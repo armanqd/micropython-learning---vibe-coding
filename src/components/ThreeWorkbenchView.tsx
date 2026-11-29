@@ -1,0 +1,607 @@
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {
+  Camera,
+  ChevronDown,
+  ChevronUp,
+  Cpu,
+  ExternalLink,
+  RotateCcw,
+  SlidersHorizontal,
+} from 'lucide-react';
+import type { Esp32BoardSpec, Esp32State, HardwareInputs } from '../types/micropython';
+import { BoardSelector } from './BoardSelector';
+import type { Esp32BoardId } from '../types/micropython';
+import { createWorkbenchMatTextures } from '../three/textures';
+import {
+  buildEsp32WorkbenchRig,
+  type InspectableComponentId,
+  type WorkbenchRig,
+} from '../three/hardwareBuilders';
+
+interface ThreeWorkbenchViewProps {
+  boardSpec: Esp32BoardSpec;
+  selectedBoardId: Esp32BoardId;
+  onSelectBoard: (id: Esp32BoardId) => void;
+  espState: Esp32State;
+  inputs: HardwareInputs;
+  onChangeInputs: (next: HardwareInputs) => void;
+  onOpenLab: () => void;
+}
+
+interface CameraPreset {
+  id: string;
+  label: string;
+  position: [number, number, number];
+  target: [number, number, number];
+}
+
+const CAMERA_PRESETS: CameraPreset[] = [
+  { id: 'iso', label: 'Workbench', position: [0.3, 6.8, 8.2], target: [0.0, 0.45, 0.0] },
+  { id: 'top', label: 'Top PCB', position: [0.0, 9.6, 0.8], target: [0.0, 0.45, 0.0] },
+  { id: 'esp', label: 'ESP32 Close', position: [-2.4, 3.8, 4.3], target: [-2.25, 0.55, 0.05] },
+  { id: 'oled', label: 'OLED & LEDs', position: [2.3, 3.4, 3.9], target: [2.05, 0.65, -0.35] },
+];
+
+function detectSoftwareGl(renderer: THREE.WebGLRenderer): boolean {
+  try {
+    const gl = renderer.getContext();
+    const debugExt = gl.getExtension('WEBGL_debug_renderer_info');
+    if (debugExt) {
+      const name = String(gl.getParameter(debugExt.UNMASKED_RENDERER_WEBGL) || '');
+      return /SwiftShader|llvmpipe|Software Rasterizer|Microsoft Basic Render/i.test(name);
+    }
+  } catch {
+    // Ignore context extension query errors
+  }
+  return false;
+}
+
+function getComponentDetails(
+  id: InspectableComponentId,
+  board: Esp32BoardSpec,
+  espState: Esp32State,
+  inputs: HardwareInputs
+): { title: string; detail: string } {
+  switch (id) {
+    case 'esp32': {
+      const ledPin = espState.pins[board.ledPin];
+      const ledBrightness = ledPin
+        ? ledPin.mode === 'PWM'
+          ? Math.round((ledPin.pwmDuty / 1023) * 100)
+          : ledPin.value
+            ? 100
+            : 0
+        : 0;
+      return {
+        title: `${board.name} (${board.architecture})`,
+        detail: `${board.cores} @ ${board.maxFreqMhz} MHz · LED GPIO ${board.ledPin} (${ledBrightness}%)`,
+      };
+    }
+    case 'oled':
+      return {
+        title: 'SSD1306 128×64 I2C OLED',
+        detail: `SCL GPIO ${board.i2cScl} / SDA GPIO ${board.i2cSda} · ${espState.oledActive ? 'Active display' : 'Standby'}`,
+      };
+    case 'neopixels':
+      return {
+        title: 'WS2812 NeoPixel 8-LED Bar',
+        detail: `Data Pin GPIO ${board.neoPixelPin} · ${espState.neopixels.filter(([r, g, b]) => r + g + b > 0).length}/8 lit`,
+      };
+    case 'dht22':
+      return {
+        title: 'DHT22 Temp & Humidity Sensor',
+        detail: `GPIO ${board.dhtPin} · ${inputs.dhtTemp.toFixed(1)}°C / ${Math.round(inputs.dhtHumidity)}% RH`,
+      };
+    case 'potentiometer':
+      return {
+        title: 'Rotary ADC Potentiometer (Click 3D knob)',
+        detail: `ADC GPIO ${board.adcPin} · Raw ${inputs.potentiometer}/4095 (${((inputs.potentiometer / 4095) * 3.3).toFixed(2)}V)`,
+      };
+    case 'button':
+      return {
+        title: 'User Tactile Push Button (Click 3D cap)',
+        detail: `GPIO ${board.buttonPin} · ${inputs.buttonPressed ? 'PRESSED (LOW)' : 'RELEASED (HIGH)'}`,
+      };
+  }
+}
+
+export function ThreeWorkbenchView({
+  boardSpec,
+  selectedBoardId,
+  onSelectBoard,
+  espState,
+  inputs,
+  onChangeInputs,
+  onOpenLab,
+}: ThreeWorkbenchViewProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const rigRef = useRef<WorkbenchRig | null>(null);
+  const presetTargetPosRef = useRef<THREE.Vector3 | null>(null);
+  const presetTargetLookRef = useRef<THREE.Vector3 | null>(null);
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const controlsRef = useRef<OrbitControls | null>(null);
+  const matTextureUpdaterRef = useRef<((dark: boolean) => void) | null>(null);
+  const inputsRef = useRef<HardwareInputs>(inputs);
+  inputsRef.current = inputs;
+  const onChangeInputsRef = useRef(onChangeInputs);
+  onChangeInputsRef.current = onChangeInputs;
+
+  const [selectedPart, setSelectedPart] = useState<InspectableComponentId>('esp32');
+  const [activePreset, setActivePreset] = useState<string>('iso');
+  const [dockExpanded, setDockExpanded] = useState(true);
+  const [webglError, setWebglError] = useState<string | null>(null);
+
+  // Initialize Three.js WebGL stage once inside ref
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+    } catch (err) {
+      setWebglError(
+        err instanceof Error ? err.message : 'WebGL context is unavailable on this device.'
+      );
+      return;
+    }
+
+    const softwareGl = detectSoftwareGl(renderer);
+    if (softwareGl) {
+      renderer.setPixelRatio(1);
+      renderer.shadowMap.enabled = false;
+    } else {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    }
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setSize(container.clientWidth || 800, container.clientHeight || 560);
+
+    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.touchAction = 'none';
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const isDarkInitially = document.documentElement.classList.contains('dark');
+    const bgHex = isDarkInitially ? 0x101614 : 0xdde8e4;
+    scene.background = new THREE.Color(bgHex);
+    scene.fog = new THREE.FogExp2(bgHex, 0.028);
+
+    // RoomEnvironment PMREM for realistic metal & gold reflections
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    const envRenderTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+    scene.environment = envRenderTarget.texture;
+    roomEnv.dispose();
+    pmremGenerator.dispose();
+
+    const camera = new THREE.PerspectiveCamera(
+      44,
+      (container.clientWidth || 800) / Math.max(container.clientHeight || 560, 1),
+      0.1,
+      60
+    );
+    camera.position.set(...CAMERA_PRESETS[0].position);
+    cameraRef.current = camera;
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 3.5;
+    controls.maxDistance = 15.5;
+    controls.minPolarAngle = 0.14;
+    controls.maxPolarAngle = Math.PI * 0.455;
+    controls.target.set(...CAMERA_PRESETS[0].target);
+    controls.update();
+    controlsRef.current = controls;
+
+    // Three-point + Hemisphere lighting
+    const hemiLight = new THREE.HemisphereLight(0xc2dcf5, 0x25302d, 0.78);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.05);
+    keyLight.position.set(5.5, 9.5, 5.2);
+    if (!softwareGl) {
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 25;
+      keyLight.shadow.camera.left = -7.5;
+      keyLight.shadow.camera.right = 7.5;
+      keyLight.shadow.camera.top = 7.5;
+      keyLight.shadow.camera.bottom = -7.5;
+      keyLight.shadow.bias = -0.0002;
+      keyLight.shadow.normalBias = 0.025;
+    }
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x7be0c3, 0.52);
+    rimLight.position.set(-6, 4.5, -5.5);
+    scene.add(rimLight);
+
+    // ESD workbench desk plane
+    let matTextures = createWorkbenchMatTextures(isDarkInitially);
+    const deskMat = new THREE.MeshStandardMaterial({
+      map: matTextures.map,
+      roughnessMap: matTextures.roughnessMap,
+      roughness: 0.88,
+      metalness: 0.04,
+    });
+    const deskGeo = new THREE.PlaneGeometry(42, 42);
+    const deskMesh = new THREE.Mesh(deskGeo, deskMat);
+    deskMesh.rotation.x = -Math.PI / 2;
+    deskMesh.receiveShadow = true;
+    scene.add(deskMesh);
+
+    const rig = buildEsp32WorkbenchRig(boardSpec);
+    scene.add(rig.root);
+    rigRef.current = rig;
+
+    matTextureUpdaterRef.current = (dark: boolean) => {
+      const nextHex = dark ? 0x101614 : 0xdde8e4;
+      scene.background = new THREE.Color(nextHex);
+      scene.fog = new THREE.FogExp2(nextHex, 0.028);
+      const nextMats = createWorkbenchMatTextures(dark);
+      deskMat.map = nextMats.map;
+      deskMat.roughnessMap = nextMats.roughnessMap;
+      deskMat.needsUpdate = true;
+      matTextures.map.dispose();
+      matTextures.roughnessMap.dispose();
+      matTextures = nextMats;
+    };
+
+    // Raycaster interaction with drag-vs-click threshold
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+
+    const onPointerDown = (e: PointerEvent) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+      // Cancel preset lerp as soon as user manually orbits
+      presetTargetPosRef.current = null;
+      presetTargetLookRef.current = null;
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist > 6) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(rig.clickables, true);
+      if (hits.length === 0) return;
+
+      const compId = hits[0].object.userData.componentId as InspectableComponentId | undefined;
+      if (!compId) return;
+
+      setSelectedPart(compId);
+
+      const cur = inputsRef.current;
+      if (compId === 'button') {
+        onChangeInputsRef.current({ ...cur, buttonPressed: !cur.buttonPressed });
+      } else if (compId === 'potentiometer') {
+        const steps = [0, 1024, 2048, 3072, 4095];
+        const nextStep = steps.find((s) => s > cur.potentiometer + 120) ?? 0;
+        onChangeInputsRef.current({ ...cur, potentiometer: nextStep });
+      }
+    };
+
+    renderer.domElement.addEventListener('pointerdown', onPointerDown);
+    renderer.domElement.addEventListener('pointerup', onPointerUp);
+
+    // ResizeObserver for crisp viewport sizing
+    const resizeObserver = new ResizeObserver(() => {
+      const w = container.clientWidth || 800;
+      const h = Math.max(container.clientHeight || 500, 1);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(container);
+
+    // WebGL context loss/restore handlers
+    let contextLost = false;
+    const onContextLost = (ev: Event) => {
+      ev.preventDefault();
+      contextLost = true;
+    };
+    const onContextRestored = () => {
+      contextLost = false;
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+    renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
+
+    // Animation loop with exponential damping & software-GL frame pacing
+    let disposed = false;
+    let rafId = 0;
+    let timeoutId = 0;
+    let prevTime = performance.now();
+
+    const tick = (now: number) => {
+      if (disposed) return;
+      const dt = Math.min((now - prevTime) / 1000, 0.08);
+      prevTime = now;
+
+      if (!contextLost && !document.hidden) {
+        if (presetTargetPosRef.current && presetTargetLookRef.current) {
+          const factor = 1 - Math.exp(-8 * dt);
+          camera.position.lerp(presetTargetPosRef.current, factor);
+          controls.target.lerp(presetTargetLookRef.current, factor);
+          if (
+            camera.position.distanceTo(presetTargetPosRef.current) < 0.02 &&
+            controls.target.distanceTo(presetTargetLookRef.current) < 0.02
+          ) {
+            presetTargetPosRef.current = null;
+            presetTargetLookRef.current = null;
+          }
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      if (softwareGl) {
+        timeoutId = window.setTimeout(() => {
+          if (!disposed) rafId = requestAnimationFrame(tick);
+        }, 16);
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onVisibilityChange = () => {
+      prevTime = performance.now();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(rafId);
+      clearTimeout(timeoutId);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      resizeObserver.disconnect();
+      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+      renderer.domElement.removeEventListener('pointerup', onPointerUp);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
+
+      controls.dispose();
+      rig.dispose();
+      deskGeo.dispose();
+      deskMat.dispose();
+      matTextures.map.dispose();
+      matTextures.roughnessMap.dispose();
+      envRenderTarget.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
+      rigRef.current = null;
+      matTextureUpdaterRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Watch dark/light class changes on <html> cleanly
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      const dark = document.documentElement.classList.contains('dark');
+      matTextureUpdaterRef.current?.(dark);
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
+
+  // Sync PCB & RF Shield textures when selected board changes
+  useEffect(() => {
+    rigRef.current?.updateBoardTextures(boardSpec);
+  }, [boardSpec]);
+
+  // Sync live simulation hardware state (onboard LED, NeoPixels, OLED, Pot knob, Button plunger)
+  useEffect(() => {
+    const rig = rigRef.current;
+    if (!rig) return;
+
+    // 1. Onboard LED
+    const ledPin = espState.pins[boardSpec.ledPin];
+    const brightness = ledPin
+      ? ledPin.mode === 'PWM'
+        ? ledPin.pwmDuty / 1023
+        : ledPin.value > 0
+          ? 1
+          : 0
+      : 0;
+    rig.onboardLedMat.emissiveIntensity = 0.08 + brightness * 2.6;
+    rig.onboardLedLight.intensity = brightness * 1.4;
+
+    // 2. NeoPixels
+    for (let i = 0; i < 8; i++) {
+      const [r, g, b] = espState.neopixels[i] ?? [0, 0, 0];
+      const mat = rig.neoLedMats[i];
+      if (!mat) continue;
+      if (r + g + b === 0) {
+        mat.color.setRGB(0.15, 0.17, 0.2);
+        mat.emissive.setRGB(0, 0, 0);
+        mat.emissiveIntensity = 0;
+      } else {
+        mat.color.setRGB(r / 255, g / 255, b / 255);
+        mat.emissive.setRGB(r / 255, g / 255, b / 255);
+        mat.emissiveIntensity = 2.0;
+      }
+    }
+
+    // 3. SSD1306 OLED Screen
+    rig.oledScreen.update(espState.oledBuffer, espState.oledActive);
+
+    // 4. Potentiometer knob rotation (-135deg to +135deg)
+    const normPot = inputs.potentiometer / 4095;
+    rig.potKnobGroup.rotation.y = THREE.MathUtils.degToRad(135 - normPot * 270);
+
+    // 5. Tactile button plunger height
+    rig.buttonPlunger.position.y = inputs.buttonPressed ? 0.175 : 0.24;
+  }, [espState, inputs, boardSpec]);
+
+  const applyCameraPreset = (preset: CameraPreset) => {
+    setActivePreset(preset.id);
+    presetTargetPosRef.current = new THREE.Vector3(...preset.position);
+    presetTargetLookRef.current = new THREE.Vector3(...preset.target);
+  };
+
+  const selectedInfo = getComponentDetails(selectedPart, boardSpec, espState, inputs);
+
+  return (
+    <div className="relative w-full h-[calc(100dvh-7.5rem)] lg:h-[calc(100dvh-4.25rem)] min-h-[520px] overflow-hidden bg-md-surface">
+      {/* WebGL Viewport Stage */}
+      <div ref={containerRef} className="absolute inset-0 w-full h-full" />
+
+      {webglError && (
+        <div className="absolute inset-0 flex items-center justify-center p-6 bg-md-surface">
+          <div className="max-w-md bg-md-card border border-md-outline-variant rounded-3xl p-6 text-center space-y-2 m3-elev-2">
+            <h2 className="font-display text-lg font-bold text-md-on-surface">
+              3D Hardware View Unavailable
+            </h2>
+            <p className="text-sm text-md-on-surface-variant">{webglError}</p>
+          </div>
+        </div>
+      )}
+
+      {/* Compact Top Overlay Controls (Solid M3 surfaces, no blur over WebGL) */}
+      <div className="absolute top-3 inset-x-3 sm:inset-x-5 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div className="pointer-events-auto flex items-center gap-2 bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl px-3 py-1.5 m3-elev-2">
+          <Cpu className="w-4 h-4 text-md-primary shrink-0" />
+          <span className="text-xs font-semibold text-md-on-surface whitespace-nowrap">
+            3D Workbench
+          </span>
+          <div className="hidden sm:block pl-1">
+            <BoardSelector
+              selectedBoardId={selectedBoardId}
+              onSelectBoard={onSelectBoard}
+              variant="select"
+            />
+          </div>
+        </div>
+
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl p-1 m3-elev-2">
+          <Camera className="w-3.5 h-3.5 text-md-on-surface-variant ml-2 mr-0.5 hidden sm:block" />
+          {CAMERA_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => applyCameraPreset(preset)}
+              className={`min-h-[34px] px-2.5 py-1 rounded-xl text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                activePreset === preset.id
+                  ? 'bg-md-primary text-md-on-primary'
+                  : 'text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface'
+              }`}
+            >
+              {preset.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => applyCameraPreset(CAMERA_PRESETS[0])}
+            title="Reset camera"
+            aria-label="Reset 3D camera"
+            className="min-w-[34px] min-h-[34px] rounded-xl flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Collapsible Compact Bottom Control Dock (<= 15% viewport height, solid surface) */}
+      <div className="absolute bottom-3 inset-x-3 sm:inset-x-5 z-10 flex justify-center pointer-events-none">
+        <div className="pointer-events-auto w-full max-w-4xl bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl m3-elev-3 overflow-hidden">
+          <div className="px-4 py-2 flex items-center justify-between gap-3">
+            <div className="min-w-0 flex items-center gap-2.5">
+              <SlidersHorizontal className="w-4 h-4 text-md-primary shrink-0" />
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-md-on-surface truncate">
+                  {selectedInfo.title}
+                </p>
+                <p className="text-[11px] text-md-on-surface-variant truncate">
+                  {selectedInfo.detail}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenLab}
+                className="m3-pressable inline-flex items-center gap-1.5 min-h-[34px] px-3 rounded-xl bg-md-secondary-container text-md-on-secondary-container text-[11px] font-semibold whitespace-nowrap"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Run in Lab
+              </button>
+              <button
+                type="button"
+                onClick={() => setDockExpanded((v) => !v)}
+                aria-label={dockExpanded ? 'Collapse 3D controls' : 'Expand 3D controls'}
+                className="min-w-[34px] min-h-[34px] rounded-xl flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container"
+              >
+                {dockExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          {dockExpanded && (
+            <div className="px-4 pb-2.5 pt-1.5 border-t border-md-outline-variant/50 flex flex-wrap items-center gap-3 text-xs">
+              <button
+                type="button"
+                onClick={() =>
+                  onChangeInputs({ ...inputs, buttonPressed: !inputs.buttonPressed })
+                }
+                className={`min-h-[34px] px-3 rounded-xl font-semibold border transition-colors ${
+                  inputs.buttonPressed
+                    ? 'bg-rose-600 text-white border-rose-500'
+                    : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                }`}
+              >
+                Button GPIO{boardSpec.buttonPin}: {inputs.buttonPressed ? 'LOW' : 'HIGH'}
+              </button>
+
+              <label className="flex items-center gap-2 bg-md-card border border-md-outline-variant rounded-xl px-3 py-1">
+                <span className="text-[11px] font-semibold text-md-on-surface-variant whitespace-nowrap">
+                  ADC GPIO{boardSpec.adcPin}:
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={4095}
+                  value={inputs.potentiometer}
+                  onChange={(e) =>
+                    onChangeInputs({ ...inputs, potentiometer: Number(e.target.value) })
+                  }
+                  className="w-24 sm:w-32 accent-md-primary"
+                />
+                <span className="font-mono text-[11px] text-md-on-surface w-10 text-right">
+                  {inputs.potentiometer}
+                </span>
+              </label>
+
+              <span className="text-[11px] text-md-on-surface-variant ml-auto hidden md:inline">
+                Drag to orbit · Scroll to zoom · Click 3D parts to inspect or toggle
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

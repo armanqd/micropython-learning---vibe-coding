@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --md-surface: #FBFDF9;
+  --md-card: #FFFFFF;
+  --md-surface-container-low: #F2F5F0;
+  --md-surface-container: #ECEFE9;
+  --md-surface-container-high: #E4E8E1;
+  --md-on-surface: #191C1A;
+  --md-on-surface-variant: #404944;
+  --md-outline: #707974;
+  --md-outline-variant: #BFC9C2;
+  --md-track: #DCE5DF;
+  --md-error: #BA1A1A;
+  --md-error-container: #FFDAD6;
+  --md-on-error-container: #410002;
+
+  /* Default Seed: PCB Emerald */
+  --md-primary: #006C51;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #89F8D0;
+  --md-on-primary-container: #002117;
+  --md-secondary-container: #CCE8DC;
+  --md-on-secondary-container: #072018;
+  --md-tertiary: #3E6373;
+  --md-tertiary-container: #C2E8FB;
+  --md-on-tertiary-container: #001F29;
+}
+
+.dark {
+  --md-surface: #111412;
+  --md-card: #191D1A;
+  --md-surface-container-low: #1D221F;
+  --md-surface-container: #232825;
+  --md-surface-container-high: #2C322E;
+  --md-on-surface: #E2E5E1;
+  --md-on-surface-variant: #BFC9C2;
+  --md-outline: #89938D;
+  --md-outline-variant: #3E4742;
+  --md-track: #2D3530;
+  --md-error: #FFB4AB;
+  --md-error-container: #93000A;
+  --md-on-error-container: #FFDAD6;
+
+  /* Dark Default Seed: PCB Emerald */
+  --md-primary: #6DDBB5;
+  --md-on-primary: #003828;
+  --md-primary-container: #00513C;
+  --md-on-primary-container: #89F8D0;
+  --md-secondary-container: #334B41;
+  --md-on-secondary-container: #CCE8DC;
+  --md-tertiary: #A6CCE0;
+  --md-tertiary-container: #244B5B;
+  --md-on-tertiary-container: #C2E8FB;
+}
+
+/* Palette: ESP Azure */
+:root[data-palette="azure"] {
+  --md-primary: #0061A4;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #D1E4FF;
+  --md-on-primary-container: #001D36;
+  --md-secondary-container: #D7E3F7;
+  --md-on-secondary-container: #101C2B;
+  --md-tertiary: #006874;
+  --md-tertiary-container: #97F0FF;
+  --md-on-tertiary-container: #001F24;
+}
+
+.dark[data-palette="azure"] {
+  --md-primary: #9ECAFF;
+  --md-on-primary: #003258;
+  --md-primary-container: #00497D;
+  --md-on-primary-container: #D1E4FF;
+  --md-secondary-container: #3B4858;
+  --md-on-secondary-container: #D7E3F7;
+  --md-tertiary: #4FD8EB;
+  --md-tertiary-container: #004F58;
+  --md-on-tertiary-container: #97F0FF;
+}
+
+/* Palette: Amber Copper */
+:root[data-palette="copper"] {
+  --md-primary: #8B5000;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #FFDCBE;
+  --md-on-primary-container: #2C1600;
+  --md-secondary-container: #F6DFCB;
+  --md-on-secondary-container: #291808;
+  --md-tertiary: #596339;
+  --md-tertiary-container: #DDE8B3;
+  --md-on-tertiary-container: #171E00;
+}
+
+.dark[data-palette="copper"] {
+  --md-primary: #FFB870;
+  --md-on-primary: #4A2800;
+  --md-primary-container: #693C00;
+  --md-on-primary-container: #FFDCBE;
+  --md-secondary-container: #59432F;
+  --md-on-secondary-container: #F6DFCB;
+  --md-tertiary: #C1CC99;
+  --md-tertiary-container: #414B24;
+  --md-on-tertiary-container: #DDE8B3;
+}
+
+/* Palette: Violet Silicon */
+:root[data-palette="violet"] {
+  --md-primary: #6750A4;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #EADDFF;
+  --md-on-primary-container: #21005D;
+  --md-secondary-container: #E8DEF8;
+  --md-on-secondary-container: #1D192B;
+  --md-tertiary: #7D5260;
+  --md-tertiary-container: #FFD8E4;
+  --md-on-tertiary-container: #31111D;
+}
+
+.dark[data-palette="violet"] {
+  --md-primary: #D0BCFF;
+  --md-on-primary: #381E72;
+  --md-primary-container: #4F378B;
+  --md-on-primary-container: #EADDFF;
+  --md-secondary-container: #4A4458;
+  --md-on-secondary-container: #E8DEF8;
+  --md-tertiary: #EFB8C8;
+  --md-tertiary-container: #633B48;
+  --md-on-tertiary-container: #FFD8E4;
+}
+
+@theme inline {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-md-primary: var(--md-primary);
+  --color-md-on-primary: var(--md-on-primary);
+  --color-md-primary-container: var(--md-primary-container);
+  --color-md-on-primary-container: var(--md-on-primary-container);
+  --color-md-secondary-container: var(--md-secondary-container);
+  --color-md-on-secondary-container: var(--md-on-secondary-container);
+  --color-md-tertiary: var(--md-tertiary);
+  --color-md-tertiary-container: var(--md-tertiary-container);
+  --color-md-on-tertiary-container: var(--md-on-tertiary-container);
+  --color-md-surface: var(--md-surface);
+  --color-md-card: var(--md-card);
+  --color-md-surface-container-low: var(--md-surface-container-low);
+  --color-md-surface-container: var(--md-surface-container);
+  --color-md-surface-container-high: var(--md-surface-container-high);
+  --color-md-on-surface: var(--md-on-surface);
+  --color-md-on-surface-variant: var(--md-on-surface-variant);
+  --color-md-outline: var(--md-outline);
+  --color-md-outline-variant: var(--md-outline-variant);
+  --color-md-track: var(--md-track);
+  --color-md-error: var(--md-error);
+  --color-md-error-container: var(--md-error-container);
+  --color-md-on-error-container: var(--md-on-error-container);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, textarea.code-input, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.m3-elev-1 {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px 1px rgba(0, 0, 0, 0.05);
+}
+
+.m3-elev-2 {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 2px 6px 2px rgba(0, 0, 0, 0.07);
+}
+
+.m3-elev-3 {
+  box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.m3-pressable {
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.m3-pressable:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

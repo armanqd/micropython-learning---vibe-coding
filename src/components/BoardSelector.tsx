@@ -1,0 +1,60 @@
+import { Cpu } from 'lucide-react';
+import { ESP32_BOARDS } from '../data/esp32Boards';
+import type { Esp32BoardId } from '../types/micropython';
+
+interface BoardSelectorProps {
+  selectedBoardId: Esp32BoardId;
+  onSelectBoard: (id: Esp32BoardId) => void;
+  variant?: 'chips' | 'select';
+}
+
+export function BoardSelector({
+  selectedBoardId,
+  onSelectBoard,
+  variant = 'chips',
+}: BoardSelectorProps) {
+  if (variant === 'select') {
+    return (
+      <div className="inline-flex items-center gap-2 bg-md-surface-container rounded-full px-3.5 py-1.5 border border-md-outline-variant/60 min-h-[40px]">
+        <Cpu className="w-4 h-4 text-md-primary shrink-0" />
+        <label htmlFor="esp-board-select" className="sr-only">
+          Select ESP32 Board
+        </label>
+        <select
+          id="esp-board-select"
+          value={selectedBoardId}
+          onChange={(e) => onSelectBoard(e.target.value as Esp32BoardId)}
+          className="bg-transparent text-xs font-semibold text-md-on-surface focus:outline-none cursor-pointer pr-1"
+        >
+          {ESP32_BOARDS.map((b) => (
+            <option key={b.id} value={b.id} className="bg-md-card text-md-on-surface">
+              {b.name} ({b.maxFreqMhz} MHz)
+            </option>
+          ))}
+        </select>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="ESP32 Board Family">
+      {ESP32_BOARDS.map((board) => {
+        const active = board.id === selectedBoardId;
+        return (
+          <button
+            key={board.id}
+            type="button"
+            onClick={() => onSelectBoard(board.id)}
+            className={`m3-pressable min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              active
+                ? 'bg-md-primary text-md-on-primary border-md-primary m3-elev-1'
+                : 'bg-md-card text-md-on-surface-variant border-md-outline-variant/70 hover:bg-md-surface-container hover:text-md-on-surface'
+            }`}
+          >
+            {board.name}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

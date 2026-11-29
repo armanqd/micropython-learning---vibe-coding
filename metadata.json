@@ -1,0 +1,6 @@
+{
+  "name": "MicroPy Lab",
+  "description": "Interactive MicroPython and ESP32 hardware learning studio with a live interpreter, virtual breadboard peripherals, syntax reference, and interactive pinout explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
