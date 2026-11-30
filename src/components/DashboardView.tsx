@@ -6,15 +6,25 @@ import {
   Clock,
   RotateCcw,
   BookOpen,
+  Play,
+  Check,
+  X,
+  Cpu,
+  FileCode2,
+  Trash2,
 } from 'lucide-react';
 import { LESSONS } from '../data/lessons';
-import type { CompletedModuleRecord, Lesson } from '../types/micropython';
+import { getBoardById } from '../data/esp32Boards';
+import type { CompletedModuleRecord, Lesson, RecentLabSnippet } from '../types/micropython';
 
 interface DashboardViewProps {
   completedRecords: CompletedModuleRecord[];
+  recentFiles: RecentLabSnippet[];
   onOpenLesson: (lessonId: string) => void;
   onResetProgress: () => void;
   onOpenLab: () => void;
+  onResumeRecentFile: (snippet: RecentLabSnippet) => void;
+  onClearRecentFiles: () => void;
 }
 
 const TRACKS: Lesson['track'][] = [
@@ -39,11 +49,22 @@ function parseMinutes(duration: string): number {
   return match ? Number(match[1]) : 5;
 }
 
+function snippetPreviewLines(code: string): string {
+  const lines = code
+    .split('\n')
+    .map((l) => l.trimEnd())
+    .filter((l) => l.trim().length > 0);
+  return lines.slice(0, 3).join('\n') || '# Empty MicroPython script';
+}
+
 export function DashboardView({
   completedRecords,
+  recentFiles,
   onOpenLesson,
   onResetProgress,
   onOpenLab,
+  onResumeRecentFile,
+  onClearRecentFiles,
 }: DashboardViewProps) {
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -96,36 +117,41 @@ export function DashboardView({
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {completedCount > 0 && (
             confirmReset ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
                     onResetProgress();
                     setConfirmReset(false);
                   }}
-                  className="m3-pressable min-h-[44px] px-5 py-2 text-xs font-semibold text-white bg-md-error hover:brightness-110 rounded-full transition-all whitespace-nowrap shrink-0"
+                  title="Confirm Reset Progress"
+                  aria-label="Confirm Reset Progress"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-white bg-md-error hover:brightness-110 rounded-full transition-all shrink-0"
                 >
-                  Confirm Reset
+                  <Check className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="m3-pressable min-h-[44px] px-4 py-2 text-xs font-medium text-md-on-surface bg-md-surface border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors whitespace-nowrap shrink-0"
+                  title="Cancel Reset"
+                  aria-label="Cancel Reset"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0"
                 >
-                  Cancel
+                  <X className="w-4 h-4" />
                 </button>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-medium text-md-on-surface bg-md-surface border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors whitespace-nowrap shrink-0"
+                title="Reset Progress"
+                aria-label="Reset Progress"
+                className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                Reset Progress
+                <RotateCcw className="w-4 h-4" />
               </button>
             )
           )}
@@ -134,14 +160,24 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onOpenLesson(nextLesson.id)}
-            className="m3-pressable inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all whitespace-nowrap shrink-0"
+            title={
+              completedCount === 0
+                ? 'Start Lesson 01'
+                : completedCount === totalLessons
+                  ? 'Review Lesson 01'
+                  : `Continue Lesson ${nextLesson.number}`
+            }
+            aria-label={
+              completedCount === 0
+                ? 'Start Lesson 01'
+                : completedCount === totalLessons
+                  ? 'Review Lesson 01'
+                  : `Continue Lesson ${nextLesson.number}`
+            }
+            className="m3-pressable inline-flex items-center gap-2 min-h-[42px] px-4 py-2 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all whitespace-nowrap shrink-0"
           >
-            {completedCount === 0
-              ? 'Start Lesson 01'
-              : completedCount === totalLessons
-                ? 'Review Lesson 01'
-                : `Continue Lesson ${nextLesson.number}`}
-            <ArrowRight className="w-4 h-4" />
+            <Play className="w-3.5 h-3.5" />
+            <span>{`Lesson ${nextLesson.number}`}</span>
           </button>
         </div>
       </div>
@@ -224,16 +260,18 @@ export function DashboardView({
         </section>
 
         <section className="lg:col-span-7 bg-md-card rounded-3xl border border-md-outline-variant/60 p-6 flex flex-col justify-between gap-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2">
             <h2 className="font-display text-lg font-semibold text-md-on-surface">
               Progress by Learning Track
             </h2>
             <button
               type="button"
               onClick={onOpenLab}
-              className="m3-pressable min-h-[40px] px-4 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold hover:brightness-95 transition-all whitespace-nowrap"
+              title="Open ESP32 Lab"
+              aria-label="Open ESP32 Lab"
+              className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0"
             >
-              Open ESP32 Lab
+              <Cpu className="w-4 h-4" />
             </button>
           </div>
 
@@ -247,8 +285,8 @@ export function DashboardView({
 
               return (
                 <div key={trackName} className="py-3.5 first:pt-0 last:pb-0 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="space-y-0.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="space-y-0.5 min-w-0">
                       <div className="text-sm font-semibold text-md-on-surface">{trackName}</div>
                       <div className="text-xs text-md-on-surface-variant tabular-nums">
                         {doneInTrack} of {trackLessons.length} modules completed · {trackPct}%
@@ -257,11 +295,19 @@ export function DashboardView({
                     <button
                       type="button"
                       onClick={() => onOpenLesson(firstIncomplete.id)}
-                      className="m3-pressable min-h-[40px] px-4 py-1.5 text-xs font-semibold text-md-on-secondary-container bg-md-surface-container hover:bg-md-secondary-container rounded-full transition-colors whitespace-nowrap shrink-0"
+                      title={
+                        doneInTrack === trackLessons.length
+                          ? `Review ${trackName}`
+                          : `Open Lesson ${firstIncomplete.number}`
+                      }
+                      aria-label={
+                        doneInTrack === trackLessons.length
+                          ? `Review ${trackName}`
+                          : `Open Lesson ${firstIncomplete.number}`
+                      }
+                      className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] text-md-on-secondary-container bg-md-surface-container hover:bg-md-secondary-container rounded-full transition-colors shrink-0"
                     >
-                      {doneInTrack === trackLessons.length
-                        ? 'Review Track'
-                        : `Lesson ${firstIncomplete.number}`}
+                      <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="h-2 bg-md-track rounded-full overflow-hidden">
@@ -276,6 +322,100 @@ export function DashboardView({
           </div>
         </section>
       </div>
+
+      {/* Recent Files (Last 3 Lab Snippets) */}
+      <section className="bg-md-card rounded-3xl border border-md-outline-variant/60 overflow-hidden">
+        <div className="px-6 py-4 border-b border-md-outline-variant/40 flex items-center justify-between gap-2">
+          <div className="space-y-0.5 min-w-0">
+            <h2 className="font-display text-lg font-semibold text-md-on-surface">
+              Recent Files
+            </h2>
+            <p className="text-xs text-md-on-surface-variant">
+              Resume your last 3 MicroPython snippets from the ESP32 Lab
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-xs font-mono text-md-on-surface-variant tabular-nums">
+              {recentFiles.length} / 3
+            </span>
+            {recentFiles.length > 0 && (
+              <button
+                type="button"
+                onClick={onClearRecentFiles}
+                title="Clear recent files"
+                aria-label="Clear recent files"
+                className="m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors shrink-0"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {recentFiles.length === 0 ? (
+          <div className="p-8 text-center space-y-3">
+            <FileCode2 className="w-7 h-7 text-md-outline mx-auto" />
+            <div className="space-y-1 max-w-md mx-auto">
+              <p className="text-sm font-semibold text-md-on-surface">No recent Lab files yet</p>
+              <p className="text-xs text-md-on-surface-variant leading-relaxed">
+                Open the ESP32 Lab to edit or run a MicroPython script. Your last 3 snippets will appear here for one-tap resume.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenLab}
+              title="Open ESP32 Lab"
+              aria-label="Open ESP32 Lab"
+              className="m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all"
+            >
+              <Cpu className="w-4 h-4" />
+            </button>
+          </div>
+        ) : (
+          <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {recentFiles.slice(0, 3).map((file) => {
+              const boardSpec = getBoardById(file.boardId);
+              const lineCount = file.code.split('\n').length;
+              return (
+                <div
+                  key={file.id}
+                  className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 p-4 flex flex-col justify-between gap-3 min-w-0 hover:border-md-primary/50 transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <span className="w-9 h-9 rounded-xl bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center shrink-0">
+                        <FileCode2 className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-semibold text-md-on-surface truncate">
+                          {file.title}
+                        </h3>
+                        <div className="text-[11px] text-md-on-surface-variant font-mono tabular-nums truncate">
+                          {boardSpec.name} · {lineCount}L · {formatCompletedDate(file.updatedAt)}
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onResumeRecentFile(file)}
+                      title={`Resume ${file.title} in Lab`}
+                      aria-label={`Resume ${file.title} in ESP32 Lab`}
+                      className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 m3-elev-1 transition-all shrink-0"
+                    >
+                      <Play className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <pre className="bg-slate-950 text-slate-200 rounded-xl border border-slate-800 px-3 py-2.5 font-mono text-[11px] leading-relaxed overflow-hidden whitespace-pre-wrap break-all">
+                    <code>{snippetPreviewLines(file.code)}</code>
+                  </pre>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
       {/* Recently Completed Modules */}
       <section className="bg-md-card rounded-3xl border border-md-outline-variant/60 overflow-hidden">
@@ -337,17 +477,19 @@ export function DashboardView({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
+                <div className="flex items-center gap-2 shrink-0">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-md-primary">
                     <CheckCircle2 className="w-4 h-4" />
-                    Completed
+                    <span className="hidden sm:inline">Completed</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => onOpenLesson(lesson.id)}
-                    className="m3-pressable min-h-[40px] px-4 py-1.5 text-xs font-semibold text-md-on-surface bg-md-surface border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors whitespace-nowrap"
+                    title={`Revisit ${lesson.title}`}
+                    aria-label={`Revisit ${lesson.title}`}
+                    className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] text-md-on-surface bg-md-surface border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0"
                   >
-                    Revisit
+                    <RotateCcw className="w-4 h-4" />
                   </button>
                 </div>
               </li>
@@ -408,9 +550,15 @@ export function DashboardView({
                       <button
                         type="button"
                         onClick={() => onOpenLesson(lesson.id)}
-                        className="m3-pressable min-h-[36px] px-4 py-1.5 text-xs font-semibold text-md-on-secondary-container bg-md-surface-container hover:bg-md-secondary-container rounded-full transition-colors whitespace-nowrap"
+                        title={isDone ? `Revisit ${lesson.title}` : `Start ${lesson.title}`}
+                        aria-label={isDone ? `Revisit ${lesson.title}` : `Start ${lesson.title}`}
+                        className="m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] text-md-on-secondary-container bg-md-surface-container hover:bg-md-secondary-container rounded-full transition-colors shrink-0"
                       >
-                        {isDone ? 'Revisit' : 'Start'}
+                        {isDone ? (
+                          <RotateCcw className="w-3.5 h-3.5" />
+                        ) : (
+                          <Play className="w-3.5 h-3.5" />
+                        )}
                       </button>
                     </td>
                   </tr>

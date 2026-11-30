@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
-import { Play, Square, RotateCcw, Download, Check, Terminal, Cpu, Cable, Bug, Box } from 'lucide-react';
+import { Play, Square, RotateCcw, Download, Check, Terminal, Cpu, Cable, Bug, Box, Layers } from 'lucide-react';
 import { LAB_TEMPLATES } from '../data/labTemplates';
 import { getBoardById } from '../data/esp32Boards';
 import {
@@ -27,6 +27,9 @@ import { DiagnosticPanel } from './DiagnosticPanel';
 interface LabViewProps {
   externalCode: string | null;
   externalRunKey: number;
+  externalAutoRun?: boolean;
+  externalSnippetId?: string | null;
+  externalSnippetTitle?: string | null;
   selectedBoardId: Esp32BoardId;
   onSelectBoard: (id: Esp32BoardId) => void;
   sharedEspState?: Esp32State;
@@ -34,7 +37,32 @@ interface LabViewProps {
   sharedInputs?: HardwareInputs;
   onChangeSharedInputs?: Dispatch<SetStateAction<HardwareInputs>>;
   onActiveCodeChange?: (code: string) => void;
+  onSaveRecentSnippet?: (snippet: {
+    id: string;
+    title: string;
+    code: string;
+    boardId: Esp32BoardId;
+  }) => void;
   onOpen3DWorkbench?: () => void;
+}
+
+function inferSnippetTitle(code: string, fallbackTitle?: string | null): string {
+  const firstComment = code
+    .split('\n')
+    .map((line) => line.trim())
+    .find((line) => line.startsWith('#') && line.replace(/^#+\s*/, '').trim().length > 2);
+  if (firstComment) {
+    const cleaned = firstComment.replace(/^#+\s*/, '').trim();
+    return cleaned.length > 42 ? `${cleaned.slice(0, 39)}...` : cleaned;
+  }
+  if (fallbackTitle && fallbackTitle.trim()) return fallbackTitle.trim();
+  if (/SSD1306/i.test(code)) return 'OLED Display Script';
+  if (/NeoPixel/i.test(code)) return 'NeoPixel Strip Script';
+  if (/\bPWM\b/.test(code)) return 'PWM Signal Script';
+  if (/\bADC\b/.test(code)) return 'Analog ADC Reader';
+  if (/WLAN/i.test(code)) return 'Wi-Fi Station Script';
+  if (/\bPin\b/.test(code)) return 'GPIO Hardware Script';
+  return 'ESP32 MicroPython Script';
 }
 
 function nowTimeLabel(): string {
@@ -44,6 +72,9 @@ function nowTimeLabel(): string {
 export function LabView({
   externalCode,
   externalRunKey,
+  externalAutoRun = true,
+  externalSnippetId,
+  externalSnippetTitle,
   selectedBoardId,
   onSelectBoard,
   sharedEspState,
@@ -51,11 +82,23 @@ export function LabView({
   sharedInputs,
   onChangeSharedInputs,
   onActiveCodeChange,
+  onSaveRecentSnippet,
   onOpen3DWorkbench,
 }: LabViewProps) {
   const boardSpec = useMemo(() => getBoardById(selectedBoardId), [selectedBoardId]);
 
-  const [selectedTplId, setSelectedTplId] = useState<string>(LAB_TEMPLATES[0].id);
+  const initialMatchedTpl = useMemo(
+    () =>
+      externalCode
+        ? LAB_TEMPLATES.find((t) => t.code.trim() === externalCode.trim())
+        : LAB_TEMPLATES[0],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  const [selectedTplId, setSelectedTplId] = useState<string>(
+    initialMatchedTpl ? initialMatchedTpl.id : 'custom'
+  );
   const [code, setCode] = useState<string>(externalCode ?? LAB_TEMPLATES[0].code);
   const [localEspState, setLocalEspState] = useState<Esp32State>(() => createInitialEsp32State());
   const espState = sharedEspState ?? localEspState;
@@ -71,6 +114,37 @@ export function LabView({
   const setInputs = onChangeSharedInputs ?? setLocalInputs;
   const inputsRef = useRef<HardwareInputs>(inputs);
   inputsRef.current = inputs;
+
+  const sessionSnippetIdRef = useRef<string>(
+    externalSnippetId ?? (initialMatchedTpl ? `tpl-${initialMatchedTpl.id}` : 'custom-scratch')
+  );
+  const sessionSnippetTitleRef = useRef<string>(
+    externalSnippetTitle ?? initialMatchedTpl?.title ?? inferSnippetTitle(externalCode ?? LAB_TEMPLATES[0].code)
+  );
+  const dirtySnippetRef = useRef<boolean>(false);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latestCodeRef = useRef<string>(code);
+  latestCodeRef.current = code;
+  const latestBoardRef = useRef<Esp32BoardId>(selectedBoardId);
+  latestBoardRef.current = selectedBoardId;
+  const onSaveRecentSnippetRef = useRef(onSaveRecentSnippet);
+  onSaveRecentSnippetRef.current = onSaveRecentSnippet;
+
+  const flushRecentSave = (overrideCode?: string, overrideId?: string, overrideTitle?: string) => {
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+    const snippetCode = overrideCode ?? latestCodeRef.current;
+    if (!snippetCode.trim()) return;
+    dirtySnippetRef.current = false;
+    onSaveRecentSnippetRef.current?.({
+      id: overrideId ?? sessionSnippetIdRef.current,
+      title: overrideTitle ?? sessionSnippetTitleRef.current,
+      code: snippetCode,
+      boardId: latestBoardRef.current,
+    });
+  };
 
   useEffect(() => {
     onActiveCodeChange?.(code);
@@ -99,6 +173,11 @@ export function LabView({
 
   useEffect(() => {
     return () => {
+      if (dirtySnippetRef.current) {
+        flushRecentSave();
+      } else if (saveTimerRef.current) {
+        clearTimeout(saveTimerRef.current);
+      }
       stopFlagRef.current = true;
       debugResumeRef.current?.('stop');
       debugResumeRef.current = null;
@@ -121,6 +200,7 @@ export function LabView({
     sourceCode: string,
     debugOptions?: { debugMode?: boolean; startPaused?: boolean }
   ) => {
+    flushRecentSave(sourceCode);
     stopFlagRef.current = true;
     debugResumeRef.current?.('stop');
     debugResumeRef.current = null;
@@ -188,9 +268,20 @@ export function LabView({
 
   useEffect(() => {
     if (externalCode !== null && externalRunKey > 0) {
+      const matchedTpl = LAB_TEMPLATES.find((t) => t.code.trim() === externalCode.trim());
+      const nextId =
+        externalSnippetId ??
+        (matchedTpl ? `tpl-${matchedTpl.id}` : `ext-${externalCode.trim().slice(0, 48)}`);
+      const nextTitle =
+        externalSnippetTitle ?? matchedTpl?.title ?? inferSnippetTitle(externalCode);
+      sessionSnippetIdRef.current = nextId;
+      sessionSnippetTitleRef.current = nextTitle;
       setCode(externalCode);
-      setSelectedTplId('custom');
-      void executeCode(externalCode);
+      setSelectedTplId(matchedTpl ? matchedTpl.id : 'custom');
+      flushRecentSave(externalCode, nextId, nextTitle);
+      if (externalAutoRun) {
+        void executeCode(externalCode);
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [externalRunKey]);
@@ -247,6 +338,25 @@ export function LabView({
     setBreakpoints(new Set());
     setSelectedTplId(tpl.id);
     setCode(tpl.code);
+    const nextId = `tpl-${tpl.id}`;
+    sessionSnippetIdRef.current = nextId;
+    sessionSnippetTitleRef.current = tpl.title;
+    flushRecentSave(tpl.code, nextId, tpl.title);
+  };
+
+  const handleCodeEdit = (nextCode: string) => {
+    setCode(nextCode);
+    const matchedTpl = LAB_TEMPLATES.find((t) => t.id === selectedTplId);
+    if (matchedTpl && nextCode.trim() !== matchedTpl.code.trim()) {
+      sessionSnippetTitleRef.current = inferSnippetTitle(nextCode, `${matchedTpl.title} (Edited)`);
+    } else if (!matchedTpl) {
+      sessionSnippetTitleRef.current = inferSnippetTitle(nextCode, sessionSnippetTitleRef.current);
+    }
+    dirtySnippetRef.current = true;
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
+      flushRecentSave(nextCode);
+    }, 350);
   };
 
   const handleDownloadPy = () => {
@@ -389,95 +499,102 @@ export function LabView({
 
       {/* Two-Column Workbench */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-6 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
+        <div className="lg:col-span-6 min-w-0 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {!isRunning ? (
                 <>
                   <button
                     type="button"
                     onClick={() => void executeCode(code)}
-                    className="m3-pressable inline-flex items-center gap-2 min-h-[44px] px-5 py-2 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all whitespace-nowrap shrink-0"
+                    title="Run Code"
+                    aria-label="Run Code"
+                    className="m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0"
                   >
-                    <Play className="w-3.5 h-3.5" />
-                    Run Code
+                    <Play className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     onClick={handleStartDebug}
-                    className="m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-semibold text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all whitespace-nowrap shrink-0"
+                    title="Step Debug"
+                    aria-label="Start Step Debugger"
+                    className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all shrink-0"
                   >
-                    <Bug className="w-3.5 h-3.5" />
-                    Debug
+                    <Bug className="w-4 h-4" />
                   </button>
                 </>
               ) : (
                 <button
                   type="button"
                   onClick={handleStop}
-                  className="m3-pressable inline-flex items-center gap-2 min-h-[44px] px-5 py-2 text-xs font-semibold text-white bg-md-error hover:brightness-110 rounded-full m3-elev-1 transition-all whitespace-nowrap shrink-0"
+                  title="Stop Script"
+                  aria-label="Stop Script"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-white bg-md-error hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0"
                 >
-                  <Square className="w-3.5 h-3.5" />
-                  Stop Script
+                  <Square className="w-4 h-4" />
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={handleResetBoard}
-                className="m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-medium text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors whitespace-nowrap shrink-0"
+                title="Reset Board"
+                aria-label="Reset Board"
+                className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                Reset Board
+                <RotateCcw className="w-4 h-4" />
               </button>
 
               <button
                 type="button"
                 onClick={handleDownloadPy}
-                className="m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-semibold text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all whitespace-nowrap shrink-0"
+                title="Download .py"
+                aria-label="Download MicroPython .py file"
+                className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all shrink-0"
               >
-                <Download className="w-3.5 h-3.5" />
-                Download .py
+                <Download className="w-4 h-4" />
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsDebuggerOpen((v) => !v)}
                 aria-pressed={isDebuggerOpen}
-                className={`m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-semibold rounded-full border transition-colors whitespace-nowrap shrink-0 ${
+                title="Toggle Debugger Panel"
+                aria-label="Toggle Debugger Panel"
+                className={`m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full border transition-colors shrink-0 ${
                   isDebuggerOpen
                     ? 'bg-md-secondary-container text-md-on-secondary-container border-md-primary'
                     : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
                 }`}
               >
-                <Bug className="w-3.5 h-3.5 text-md-primary" />
-                Debugger
+                <Layers className="w-4 h-4 text-md-primary" />
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsMonitorOpen(true)}
-                className="m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-semibold text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors whitespace-nowrap shrink-0"
+                title="Serial Monitor"
+                aria-label="Open Serial Monitor"
+                className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0"
               >
-                <Terminal className="w-3.5 h-3.5 text-md-primary" />
-                Serial Monitor
+                <Terminal className="w-4 h-4 text-md-primary" />
               </button>
             </div>
 
-            <span className="text-xs font-mono text-md-on-surface-variant tabular-nums">
+            <span className="text-[11px] font-mono text-md-on-surface-variant tabular-nums shrink-0">
               {pauseState
-                ? `State: PAUSED (L${pauseState.lineNumber})`
+                ? `PAUSED L${pauseState.lineNumber}`
                 : isDebugging
-                  ? 'State: DEBUGGING'
+                  ? 'DEBUG'
                   : isRunning
-                    ? 'State: RUNNING'
-                    : 'State: IDLE'}
+                    ? 'RUNNING'
+                    : 'IDLE'}
             </span>
           </div>
 
           <CodeEditor
             value={code}
-            onChange={setCode}
+            onChange={handleCodeEdit}
             readOnly={isRunning}
             minHeightClass="min-h-[340px]"
             ariaLabel="ESP32 Lab MicroPython editor"
@@ -513,33 +630,37 @@ export function LabView({
           />
         </div>
 
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 min-w-0 space-y-4">
           {/* Segmented Switch: Live Hardware vs Wiring Guide */}
-          <div className="flex items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-1 p-1 bg-md-surface-container rounded-xl">
+          <div className="flex items-center justify-between gap-2">
+            <div className="inline-flex max-w-full items-center gap-1 p-1 bg-md-surface-container rounded-xl">
               <button
                 type="button"
                 onClick={() => setRightPane('hardware')}
-                className={`inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                title="Virtual Board & Peripherals"
+                aria-label="Virtual Board and Peripherals"
+                className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   rightPane === 'hardware'
                     ? 'bg-md-card text-md-on-surface m3-elev-1'
                     : 'text-md-on-surface-variant hover:text-md-on-surface'
                 }`}
               >
                 <Cpu className="w-3.5 h-3.5 text-md-primary" />
-                Virtual Board &amp; Peripherals
+                <span>Board</span>
               </button>
               <button
                 type="button"
                 onClick={() => setRightPane('wiring')}
-                className={`inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                title="Wiring Guide"
+                aria-label="Wiring Guide"
+                className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   rightPane === 'wiring'
                     ? 'bg-md-card text-md-on-surface m3-elev-1'
                     : 'text-md-on-surface-variant hover:text-md-on-surface'
                 }`}
               >
                 <Cable className="w-3.5 h-3.5 text-md-primary" />
-                Wiring Guide
+                <span>Wiring</span>
               </button>
             </div>
 
@@ -547,10 +668,11 @@ export function LabView({
               <button
                 type="button"
                 onClick={onOpen3DWorkbench}
-                className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold hover:brightness-95 transition-all whitespace-nowrap shrink-0"
+                title="Inspect in 3D Workbench"
+                aria-label="Inspect in 3D Workbench"
+                className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0"
               >
-                <Box className="w-3.5 h-3.5" />
-                Inspect in 3D
+                <Box className="w-4 h-4" />
               </button>
             )}
           </div>

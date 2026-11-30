@@ -465,7 +465,7 @@ export function ThreeWorkbenchView({
   const selectedInfo = getComponentDetails(selectedPart, boardSpec, espState, inputs);
 
   return (
-    <div className="relative w-full h-[calc(100dvh-7.5rem)] lg:h-[calc(100dvh-4.25rem)] min-h-[520px] overflow-hidden bg-md-surface">
+    <div className="relative w-full h-[calc(100dvh-7.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] lg:h-[calc(100dvh-4.25rem)] min-h-[400px] overflow-hidden bg-md-surface">
       {/* WebGL Viewport Stage */}
       <div ref={containerRef} className="absolute inset-0 w-full h-full" />
 
@@ -482,7 +482,7 @@ export function ThreeWorkbenchView({
 
       {/* Compact Top Overlay Controls (Solid M3 surfaces, no blur over WebGL) */}
       <div className="absolute top-3 inset-x-3 sm:inset-x-5 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-        <div className="pointer-events-auto flex items-center gap-2 bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl px-3 py-1.5 m3-elev-2">
+        <div className="pointer-events-auto max-w-full flex items-center gap-2 bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl px-3 py-1.5 m3-elev-2">
           <Cpu className="w-4 h-4 text-md-primary shrink-0" />
           <span className="text-xs font-semibold text-md-on-surface whitespace-nowrap">
             3D Workbench
@@ -496,7 +496,7 @@ export function ThreeWorkbenchView({
           </div>
         </div>
 
-        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl p-1 m3-elev-2">
+        <div className="pointer-events-auto max-w-full flex flex-wrap items-center gap-1 bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl p-1 m3-elev-2">
           <Camera className="w-3.5 h-3.5 text-md-on-surface-variant ml-2 mr-0.5 hidden sm:block" />
           {CAMERA_PRESETS.map((preset) => (
             <button
@@ -544,10 +544,11 @@ export function ThreeWorkbenchView({
               <button
                 type="button"
                 onClick={onOpenLab}
-                className="m3-pressable inline-flex items-center gap-1.5 min-h-[34px] px-3 rounded-xl bg-md-secondary-container text-md-on-secondary-container text-[11px] font-semibold whitespace-nowrap"
+                title="Run in ESP32 Lab"
+                aria-label="Open and run in ESP32 Lab"
+                className="m3-pressable inline-flex items-center justify-center min-w-[34px] min-h-[34px] rounded-xl bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
-                Run in Lab
+                <ExternalLink className="w-4 h-4" />
               </button>
               <button
                 type="button"

@@ -226,7 +226,7 @@ export function GeminiChatDrawer({
         onClick={onClose}
         aria-hidden="true"
       />
-      <aside className="w-full max-w-lg h-full bg-md-surface border-l border-md-outline-variant flex flex-col m3-elev-4">
+      <aside className="w-full max-w-lg h-full pt-safe pb-safe bg-md-surface border-l border-md-outline-variant flex flex-col m3-elev-4">
         {/* Header */}
         <div className="px-4 py-3.5 bg-md-surface-container-low border-b border-md-outline-variant/60 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">

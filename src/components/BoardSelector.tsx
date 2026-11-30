@@ -15,7 +15,7 @@ export function BoardSelector({
 }: BoardSelectorProps) {
   if (variant === 'select') {
     return (
-      <div className="inline-flex items-center gap-2 bg-md-surface-container rounded-full px-3.5 py-1.5 border border-md-outline-variant/60 min-h-[40px]">
+      <div className="inline-flex max-w-full min-w-0 items-center gap-2 bg-md-surface-container rounded-full px-3.5 py-1.5 border border-md-outline-variant/60 min-h-[40px]">
         <Cpu className="w-4 h-4 text-md-primary shrink-0" />
         <label htmlFor="esp-board-select" className="sr-only">
           Select ESP32 Board
@@ -24,7 +24,7 @@ export function BoardSelector({
           id="esp-board-select"
           value={selectedBoardId}
           onChange={(e) => onSelectBoard(e.target.value as Esp32BoardId)}
-          className="bg-transparent text-xs font-semibold text-md-on-surface focus:outline-none cursor-pointer pr-1"
+          className="min-w-0 max-w-full bg-transparent text-xs font-semibold text-md-on-surface focus:outline-none cursor-pointer pr-1 truncate"
         >
           {ESP32_BOARDS.map((b) => (
             <option key={b.id} value={b.id} className="bg-md-card text-md-on-surface">

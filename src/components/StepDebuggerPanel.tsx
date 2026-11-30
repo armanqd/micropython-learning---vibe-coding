@@ -62,15 +62,16 @@ export function StepDebuggerPanel({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           {!isRunning ? (
             <button
               type="button"
               onClick={onStartDebug}
-              className="m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold hover:brightness-110 transition-all whitespace-nowrap shrink-0"
+              title={sortedBreakpoints.length > 0 ? 'Debug (Breakpoints)' : 'Step from Line 1'}
+              aria-label={sortedBreakpoints.length > 0 ? 'Debug with Breakpoints' : 'Step from Line 1'}
+              className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 transition-all shrink-0"
             >
-              <StepForward className="w-3.5 h-3.5" />
-              {sortedBreakpoints.length > 0 ? 'Debug (Breakpoints)' : 'Step from Line 1'}
+              <StepForward className="w-4 h-4" />
             </button>
           ) : (
             <>
@@ -78,27 +79,30 @@ export function StepDebuggerPanel({
                 type="button"
                 onClick={onStep}
                 disabled={!isPaused}
-                className="m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold hover:brightness-110 disabled:opacity-40 transition-all whitespace-nowrap shrink-0"
+                title="Step Next Line"
+                aria-label="Step Next Line"
+                className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 disabled:opacity-40 transition-all shrink-0"
               >
-                <StepForward className="w-3.5 h-3.5" />
-                Step
+                <StepForward className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={onContinue}
                 disabled={!isPaused}
-                className="m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold hover:brightness-95 disabled:opacity-40 transition-all whitespace-nowrap shrink-0"
+                title="Continue Execution"
+                aria-label="Continue Execution"
+                className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 disabled:opacity-40 transition-all shrink-0"
               >
-                <Play className="w-3.5 h-3.5" />
-                Continue
+                <Play className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={onStop}
-                className="m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-md-error text-white text-xs font-semibold hover:brightness-110 transition-all whitespace-nowrap shrink-0"
+                title="Stop Debugger"
+                aria-label="Stop Debugger"
+                className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-error text-white hover:brightness-110 transition-all shrink-0"
               >
-                <Square className="w-3.5 h-3.5" />
-                Stop
+                <Square className="w-4 h-4" />
               </button>
             </>
           )}
@@ -144,10 +148,11 @@ export function StepDebuggerPanel({
           <button
             type="button"
             onClick={onClearBreakpoints}
-            className="inline-flex items-center gap-1 text-xs font-medium text-md-on-surface-variant hover:text-md-on-surface transition-colors whitespace-nowrap shrink-0"
+            title="Clear all breakpoints"
+            aria-label="Clear all breakpoints"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors shrink-0"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            Clear All
           </button>
         )}
       </div>

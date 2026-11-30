@@ -1,4 +1,17 @@
-import { LayoutDashboard, BookOpen, Code2, Cpu, Grid3x3, FolderKanban, Box, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import {
+  LayoutDashboard,
+  BookOpen,
+  Code2,
+  Cpu,
+  Grid3x3,
+  FolderKanban,
+  Box,
+  Sparkles,
+  MoreHorizontal,
+  X,
+  ChevronRight,
+} from 'lucide-react';
 import type { AppTab, ThemeMode, ThemePalette } from '../types/micropython';
 import { PWAInstallButton } from './PWAInstallButton';
 import { ThemePicker } from './ThemePicker';
@@ -13,15 +26,75 @@ interface HeaderProps {
   onOpenTutor: () => void;
 }
 
-const NAV_ITEMS: Array<{ id: AppTab; label: string; shortLabel: string; icon: typeof LayoutDashboard }> = [
-  { id: 'dashboard', label: 'Dashboard', shortLabel: 'Home', icon: LayoutDashboard },
-  { id: 'lessons', label: 'Lessons', shortLabel: 'Lessons', icon: BookOpen },
-  { id: 'syntax', label: 'Syntax & Modules', shortLabel: 'Syntax', icon: Code2 },
-  { id: 'projects', label: 'Projects', shortLabel: 'Projects', icon: FolderKanban },
-  { id: 'lab', label: 'ESP32 Lab', shortLabel: 'Lab', icon: Cpu },
-  { id: 'studio3d', label: '3D Board', shortLabel: '3D', icon: Box },
-  { id: 'pinout', label: 'Pinout', shortLabel: 'Pinout', icon: Grid3x3 },
+const DESKTOP_NAV_ITEMS: Array<{ id: AppTab; label: string; icon: typeof LayoutDashboard }> = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'lessons', label: 'Lessons', icon: BookOpen },
+  { id: 'syntax', label: 'Syntax & Modules', icon: Code2 },
+  { id: 'projects', label: 'Projects', icon: FolderKanban },
+  { id: 'lab', label: 'ESP32 Lab', icon: Cpu },
+  { id: 'studio3d', label: '3D Board', icon: Box },
+  { id: 'pinout', label: 'Pinout', icon: Grid3x3 },
 ];
+
+const MORE_MENU_CATEGORIES: Array<{
+  category: string;
+  items: Array<{ id: AppTab; label: string; subtitle: string; icon: typeof Code2 }>;
+}> = [
+  {
+    category: 'Interactive Views',
+    items: [
+      {
+        id: 'studio3d',
+        label: '3D Board Workbench',
+        subtitle: 'Interactive Three.js ESP32 hardware stage',
+        icon: Box,
+      },
+      {
+        id: 'syntax',
+        label: 'Syntax & Modules',
+        subtitle: 'Search MicroPython & machine library APIs',
+        icon: Code2,
+      },
+    ],
+  },
+  {
+    category: 'Primary Sections',
+    items: [
+      {
+        id: 'dashboard',
+        label: 'Dashboard',
+        subtitle: 'Track curriculum progress & mastery',
+        icon: LayoutDashboard,
+      },
+      {
+        id: 'lessons',
+        label: 'Lessons',
+        subtitle: 'Guided MicroPython & ESP32 modules',
+        icon: BookOpen,
+      },
+      {
+        id: 'lab',
+        label: 'ESP32 Lab',
+        subtitle: 'Code editor, simulator, debugger & REPL',
+        icon: Cpu,
+      },
+      {
+        id: 'projects',
+        label: 'Projects Library',
+        subtitle: 'Starter ESP32 hardware circuits & code',
+        icon: FolderKanban,
+      },
+      {
+        id: 'pinout',
+        label: 'GPIO Pinout & Wiring',
+        subtitle: 'Interactive pin map for all 14 ESP32 boards',
+        icon: Grid3x3,
+      },
+    ],
+  },
+];
+
+const MORE_TAB_IDS: AppTab[] = ['syntax', 'studio3d'];
 
 export function Header({
   activeTab,
@@ -32,23 +105,31 @@ export function Header({
   onChangeThemePalette,
   onOpenTutor,
 }: HeaderProps) {
+  const [moreOpen, setMoreOpen] = useState(false);
+  const isMoreActive = MORE_TAB_IDS.includes(activeTab);
+
+  const handleSelectMobileTab = (tab: AppTab) => {
+    setMoreOpen(false);
+    onSelectTab(tab);
+  };
+
   return (
     <>
-      {/* Material 3 Top App Bar */}
-      <header className="sticky top-0 z-30 bg-md-surface-container-low border-b border-md-outline-variant/50">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-12 sm:h-16 flex items-center justify-between gap-3 sm:gap-6">
+      {/* Material 3 Top App Bar with Android status-bar safe-area inset */}
+      <header className="sticky top-0 z-30 pt-safe bg-md-surface-container-low border-b border-md-outline-variant/50 w-full">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
           {/* Zone 1: Single text wordmark */}
           <button
             type="button"
-            onClick={() => onSelectTab('dashboard')}
-            className="font-display text-lg font-bold tracking-tight text-md-on-surface whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary rounded-lg"
+            onClick={() => handleSelectMobileTab('dashboard')}
+            className="font-display text-base sm:text-lg font-bold tracking-tight text-md-on-surface whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary rounded-lg"
           >
             MicroPy Lab
           </button>
 
           {/* Zone 2: Desktop Material 3 Navigation Destinations */}
           <nav className="hidden lg:flex items-center gap-1.5" aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => {
+            {DESKTOP_NAV_ITEMS.map((item) => {
               const active = activeTab === item.id;
               return (
                 <button
@@ -67,15 +148,16 @@ export function Header({
             })}
           </nav>
 
-          {/* Zone 3: AI Tutor + Theme Picker + Install Action */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Zone 3: Icon-led Quick Actions */}
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={onOpenTutor}
-              className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold hover:brightness-110 transition-all whitespace-nowrap shrink-0"
+              title="AI Tutor"
+              aria-label="Open AI Tutor"
+              className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 transition-all shrink-0"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">AI Tutor</span>
+              <Sparkles className="w-4 h-4" />
             </button>
             <ThemePicker
               mode={themeMode}
@@ -84,49 +166,129 @@ export function Header({
               onChangePalette={onChangeThemePalette}
             />
             <PWAInstallButton />
+            <button
+              type="button"
+              onClick={() => setMoreOpen((v) => !v)}
+              aria-expanded={moreOpen}
+              aria-label="More tools and views"
+              className={`lg:hidden m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full border transition-colors shrink-0 ${
+                isMoreActive || moreOpen
+                  ? 'bg-md-secondary-container text-md-on-secondary-container border-md-primary/40'
+                  : 'bg-md-surface-container text-md-on-surface border-md-outline-variant/60 hover:bg-md-surface-container-high'
+              }`}
+            >
+              <MoreHorizontal className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Android / Mobile Material 3 Bottom Navigation Bar */}
-      <nav
-        aria-label="Mobile bottom navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-md-surface-container border-t border-md-outline-variant/60 pb-safe"
-      >
-        <div className="grid grid-cols-7 h-16 items-center px-0.5">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
+      {/* Mobile Categorized More Menu Bottom Sheet */}
+      {moreOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-black/45"
+          role="dialog"
+          aria-modal="true"
+          aria-label="More app sections"
+          onClick={() => setMoreOpen(false)}
+        >
+          <div
+            className="w-full bg-md-surface rounded-t-3xl border-t border-md-outline-variant/60 p-5 pb-safe space-y-4 m3-elev-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-10 h-1 bg-md-outline-variant rounded-full mx-auto" />
+
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-base font-bold text-md-on-surface">
+                Explore &amp; Tools
+              </h2>
               <button
-                key={item.id}
                 type="button"
-                onClick={() => onSelectTab(item.id)}
-                className="m3-pressable flex flex-col items-center justify-center min-h-[48px] min-w-[40px] py-1 focus-visible:outline-none"
+                onClick={() => setMoreOpen(false)}
+                aria-label="Close menu"
+                className="min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container"
               >
-                <span
-                  className={`w-10 h-7 rounded-full flex items-center justify-center transition-colors ${
-                    active
-                      ? 'bg-md-secondary-container text-md-on-secondary-container'
-                      : 'text-md-on-surface-variant'
-                  }`}
-                >
-                  <Icon className="w-[17px] h-[17px]" strokeWidth={active ? 2.25 : 1.75} />
-                </span>
-                <span
-                  className={`text-[10px] mt-0.5 leading-tight whitespace-nowrap ${
-                    active
-                      ? 'font-semibold text-md-on-surface'
-                      : 'font-medium text-md-on-surface-variant'
-                  }`}
-                >
-                  {item.shortLabel}
-                </span>
+                <X className="w-4 h-4" />
               </button>
-            );
-          })}
+            </div>
+
+            <div className="space-y-4 max-h-[65dvh] overflow-y-auto">
+              {MORE_MENU_CATEGORIES.map((group) => (
+                <div key={group.category} className="space-y-1.5">
+                  <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant">
+                    {group.category}
+                  </p>
+                  <div className="space-y-1.5">
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      const active = activeTab === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => handleSelectMobileTab(item.id)}
+                          className={`m3-pressable w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border text-left transition-colors ${
+                            active
+                              ? 'bg-md-secondary-container text-md-on-secondary-container border-md-primary/40'
+                              : 'bg-md-card text-md-on-surface border-md-outline-variant/50 hover:bg-md-surface-container'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                                active
+                                  ? 'bg-md-primary text-md-on-primary'
+                                  : 'bg-md-surface-container text-md-primary'
+                              }`}
+                            >
+                              <Icon className="w-5 h-5" />
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-sm font-semibold truncate">{item.label}</div>
+                              <div className="text-xs text-md-on-surface-variant truncate">
+                                {item.subtitle}
+                              </div>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-md-on-surface-variant shrink-0" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+
+              {/* Assistant Category */}
+              <div className="space-y-1.5">
+                <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant">
+                  Assistant
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onOpenTutor();
+                  }}
+                  className="m3-pressable w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-md-primary-container/60 text-md-on-primary-container border border-md-primary/30 text-left"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-10 h-10 rounded-xl bg-md-primary text-md-on-primary flex items-center justify-center shrink-0">
+                      <Sparkles className="w-5 h-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold truncate">AI Tutor &amp; Debugger</div>
+                      <div className="text-xs opacity-80 truncate">
+                        Get MicroPython &amp; wiring help for your ESP32
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 shrink-0" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-      </nav>
+      )}
     </>
   );
 }

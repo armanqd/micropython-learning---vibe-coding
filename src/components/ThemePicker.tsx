@@ -37,10 +37,10 @@ export function ThemePicker({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label="Choose app theme"
-        className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full bg-md-surface-container text-md-on-surface border border-md-outline-variant/60 hover:bg-md-surface-container-high text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+        title="Appearance & Theme"
+        className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-md-surface-container text-md-on-surface border border-md-outline-variant/60 hover:bg-md-surface-container-high transition-colors shrink-0"
       >
         <Palette className="w-4 h-4 text-md-primary" />
-        <span className="hidden sm:inline">Theme</span>
       </button>
 
       {open && (
@@ -53,7 +53,7 @@ export function ThemePicker({
           <div
             role="dialog"
             aria-label="Material You Theme Settings"
-            className="fixed sm:absolute bottom-0 sm:bottom-auto sm:top-12 right-0 left-0 sm:left-auto z-50 w-full sm:w-80 bg-md-card text-md-on-surface rounded-t-3xl sm:rounded-3xl border border-md-outline-variant/60 p-5 m3-elev-3 space-y-4"
+            className="fixed sm:absolute bottom-0 sm:bottom-auto sm:top-12 right-0 left-0 sm:left-auto z-50 w-full sm:w-80 bg-md-card text-md-on-surface rounded-t-3xl sm:rounded-3xl border border-md-outline-variant/60 p-5 pb-safe m3-elev-3 space-y-4"
           >
             <div className="w-10 h-1 bg-md-outline-variant rounded-full mx-auto sm:hidden" />
 

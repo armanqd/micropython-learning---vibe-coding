@@ -52,11 +52,11 @@ export function PWAInstallButton() {
           }
           setShowGuide(true);
         }}
-        className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold hover:brightness-95 transition-all whitespace-nowrap shrink-0"
+        title="Install Android APK / App"
+        aria-label="Install Android APK or WebAPK"
+        className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0"
       >
         <Smartphone className="w-4 h-4" />
-        <span className="hidden sm:inline">Android / APK</span>
-        <span className="sm:hidden">APK</span>
       </button>
 
       {showGuide && (
@@ -66,7 +66,7 @@ export function PWAInstallButton() {
           aria-modal="true"
           aria-labelledby="install-dialog-title"
         >
-          <div className="w-full sm:max-w-lg bg-md-surface rounded-t-3xl sm:rounded-3xl p-6 m3-elev-3 border border-md-outline-variant/60 space-y-4">
+          <div className="w-full sm:max-w-lg bg-md-surface rounded-t-3xl sm:rounded-3xl p-6 pb-safe m3-elev-3 border border-md-outline-variant/60 space-y-4">
             <div className="w-10 h-1 bg-md-outline-variant rounded-full mx-auto sm:hidden" />
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">

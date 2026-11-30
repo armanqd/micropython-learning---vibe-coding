@@ -60,6 +60,14 @@ export interface CompletedModuleRecord {
   completedAt: string; // ISO timestamp
 }
 
+export interface RecentLabSnippet {
+  id: string;
+  title: string;
+  code: string;
+  boardId: Esp32BoardId;
+  updatedAt: string; // ISO timestamp
+}
+
 export type PinMode = 'UNSET' | 'IN' | 'OUT' | 'PWM' | 'ADC' | 'I2C';
 export type PinPull = 'NONE' | 'PULL_UP' | 'PULL_DOWN';
 

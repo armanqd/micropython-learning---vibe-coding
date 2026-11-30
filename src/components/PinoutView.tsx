@@ -165,15 +165,15 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
 
       {/* Two-Column Interactive Board + Pin Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-6">
+        <div className="lg:col-span-7 min-w-0 bg-md-card rounded-3xl border border-md-outline-variant/60 p-3.5 sm:p-6">
           <div className="flex items-center justify-between mb-4 text-xs text-md-on-surface-variant">
             <span>Tap any header pin to inspect electrical rules</span>
             <span className="font-mono tabular-nums">{board.pins.length} header pins</span>
           </div>
 
-          <div className="grid grid-cols-11 gap-2 items-stretch">
+          <div className="grid grid-cols-11 gap-1.5 sm:gap-2 items-stretch">
             {/* Left Header Column */}
-            <div className="col-span-4 space-y-1.5">
+            <div className="col-span-4 min-w-0 space-y-1.5">
               {leftPins.map((pin) => {
                 const isSelected =
                   selectedPin.side === pin.side && selectedPin.index === pin.index;
@@ -197,9 +197,9 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
             </div>
 
             {/* Center PCB Core Illustration */}
-            <div className="col-span-3 bg-slate-900 rounded-2xl border border-slate-800 p-3 flex flex-col items-center justify-between text-center">
-              <div className="w-full py-6 px-2 bg-slate-300 rounded-xl border border-slate-400 text-slate-900">
-                <div className="font-mono text-[11px] font-bold">{board.name}</div>
+            <div className="col-span-3 min-w-0 bg-slate-900 rounded-2xl border border-slate-800 p-2 sm:p-3 flex flex-col items-center justify-between text-center">
+              <div className="w-full py-6 px-1.5 sm:px-2 bg-slate-300 rounded-xl border border-slate-400 text-slate-900 overflow-hidden">
+                <div className="font-mono text-[10px] sm:text-[11px] font-bold break-words">{board.name}</div>
                 <div className="font-mono text-[9px] text-slate-700 mt-1">
                   {board.architecture.split(' ')[0]}
                 </div>
@@ -208,21 +208,21 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
                 </div>
               </div>
 
-              <div className="my-4 space-y-2 text-[10px] font-mono text-slate-400">
-                <div className="px-2 py-1 rounded-lg bg-slate-800 text-slate-200">
+              <div className="my-4 space-y-2 text-[9px] sm:text-[10px] font-mono text-slate-400 w-full">
+                <div className="px-1.5 py-1 rounded-lg bg-slate-800 text-slate-200 break-words">
                   Selected: {selectedPin.label}
                 </div>
                 <div>3.3V CMOS Logic</div>
                 <div>Do not apply 5V to GPIOs</div>
               </div>
 
-              <div className="w-16 h-9 bg-slate-300 rounded-lg border border-slate-400 flex items-center justify-center font-mono text-[9px] font-semibold text-slate-800">
+              <div className="w-full max-w-16 h-9 bg-slate-300 rounded-lg border border-slate-400 flex items-center justify-center font-mono text-[8px] sm:text-[9px] font-semibold text-slate-800">
                 {board.usb.includes('OTG') ? 'USB-OTG' : 'USB-UART'}
               </div>
             </div>
 
             {/* Right Header Column */}
-            <div className="col-span-4 space-y-1.5">
+            <div className="col-span-4 min-w-0 space-y-1.5">
               {rightPins.map((pin) => {
                 const isSelected =
                   selectedPin.side === pin.side && selectedPin.index === pin.index;
@@ -232,13 +232,13 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
                     key={`R-${pin.index}`}
                     type="button"
                     onClick={() => setSelectedPin(pin)}
-                    className={`m3-pressable w-full flex items-center justify-between px-2.5 py-2 rounded-xl border text-xs font-mono transition-colors ${getPinStyle(
+                    className={`m3-pressable w-full flex items-center justify-between px-2 sm:px-2.5 py-2 rounded-xl border text-[11px] sm:text-xs font-mono transition-colors ${getPinStyle(
                       pin,
                       isSelected,
                       isHighlighted
                     )}`}
                   >
-                    <span className="text-[10px] opacity-65 mr-1.5 tabular-nums">{pin.index}</span>
+                    <span className="text-[10px] opacity-65 mr-1 tabular-nums">{pin.index}</span>
                     <span className="truncate text-right">{pin.label}</span>
                   </button>
                 );
@@ -248,7 +248,7 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
         </div>
 
         {/* Selected Pin Datasheet Card + General Rules */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 min-w-0 space-y-4">
           <div className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-5 sm:p-6 space-y-4">
             <div className="flex items-start justify-between gap-3 pb-3 border-b border-md-outline-variant/40">
               <div className="space-y-1">

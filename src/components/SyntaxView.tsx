@@ -102,13 +102,36 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
     });
   }, [category, searchTokens]);
 
-  const handleCopy = async (id: string, code: string) => {
+  const handleCopy = async (id: string, text: string) => {
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(code);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1500);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
     } catch {
-      // Clipboard blocked in non-HTTPS contexts
+      // Fallback below
+    }
+
+    if (!copied) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(el);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1800);
     }
   };
 
@@ -216,10 +239,11 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
               setQuery('');
               setCategory('All');
             }}
-            className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium text-md-primary hover:bg-md-primary-container/40 transition-colors"
+            title={`Reset filters (${filtered.length} shown)`}
+            aria-label="Reset filters"
+            className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full text-md-primary bg-md-primary-container/40 hover:bg-md-primary-container/70 transition-colors shrink-0"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Reset filters ({filtered.length} shown)
+            <RotateCcw className="w-4 h-4" />
           </button>
         )}
       </div>
@@ -297,48 +321,46 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
           {filtered.map((entry) => (
             <article
               key={entry.id}
-              className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-5 sm:p-6 flex flex-col justify-between gap-4"
+              className="bg-md-card min-w-0 rounded-3xl border border-md-outline-variant/60 p-5 sm:p-6 flex flex-col justify-between gap-4"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1">
+                  <div className="space-y-1 min-w-0">
                     <div className="text-xs text-md-on-surface-variant">{entry.category}</div>
                     <h3 className="font-display text-lg font-semibold text-md-on-surface">
                       {highlightMatch(entry.title, searchTokens)}
                     </h3>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(entry.id, entry.code)}
-                      className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 text-xs font-medium text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high rounded-full transition-colors whitespace-nowrap shrink-0"
-                    >
-                      {copiedId === entry.id ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-md-primary" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          Copy
-                        </>
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onTryInLab(entry.code)}
-                      className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all whitespace-nowrap shrink-0"
-                    >
-                      <Play className="w-3 h-3" />
-                      Try in Lab
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onTryInLab(entry.code)}
+                    title="Try in Lab"
+                    aria-label={`Try ${entry.title} in ESP32 Lab`}
+                    className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0"
+                  >
+                    <Play className="w-4 h-4" />
+                  </button>
                 </div>
 
-                <div className="font-mono text-xs text-md-on-tertiary-container bg-md-tertiary-container/50 border border-md-tertiary/20 rounded-2xl px-3.5 py-2.5 overflow-x-auto">
-                  {highlightMatch(entry.signature, searchTokens)}
+                {/* API Signature Code Block with Copy to Clipboard */}
+                <div className="flex items-center justify-between gap-2 font-mono text-xs text-md-on-tertiary-container bg-md-tertiary-container/50 border border-md-tertiary/20 rounded-2xl pl-3.5 pr-2 py-2">
+                  <div className="min-w-0 overflow-x-auto whitespace-nowrap">
+                    {highlightMatch(entry.signature, searchTokens)}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopy(`sig-${entry.id}`, entry.signature)}
+                    aria-label={`Copy ${entry.title} signature to clipboard`}
+                    title={copiedId === `sig-${entry.id}` ? 'Copied!' : 'Copy to Clipboard'}
+                    className="m3-pressable inline-flex items-center justify-center w-8 h-8 rounded-xl bg-md-card/85 hover:bg-md-card text-md-on-surface border border-md-outline-variant/50 transition-colors shrink-0"
+                  >
+                    {copiedId === `sig-${entry.id}` ? (
+                      <Check className="w-3.5 h-3.5 text-md-primary" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
                 </div>
 
                 <p className="text-sm text-md-on-surface-variant leading-relaxed">
@@ -352,9 +374,30 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
                   </p>
                 )}
 
-                <pre className="bg-slate-950 text-slate-100 rounded-2xl border border-slate-800 p-4 font-mono text-xs leading-5 overflow-x-auto">
-                  <code>{entry.code}</code>
-                </pre>
+                {/* MicroPython Code Block with Copy to Clipboard Header */}
+                <div className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden">
+                  <div className="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-slate-900/90 border-b border-slate-800">
+                    <span className="font-mono text-[11px] font-medium text-slate-400">
+                      MicroPython · main.py
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopy(entry.id, entry.code)}
+                      title={copiedId === entry.id ? 'Copied to Clipboard!' : 'Copy to Clipboard'}
+                      aria-label={`Copy ${entry.title} code to clipboard`}
+                      className="m3-pressable inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-colors shrink-0"
+                    >
+                      {copiedId === entry.id ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5 text-slate-300" />
+                      )}
+                    </button>
+                  </div>
+                  <pre className="p-4 text-slate-100 font-mono text-xs leading-5 overflow-x-auto">
+                    <code>{entry.code}</code>
+                  </pre>
+                </div>
               </div>
 
               <ul className="pt-2 border-t border-md-outline-variant/40 space-y-1 text-xs text-md-on-surface-variant list-disc list-inside">

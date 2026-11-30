@@ -148,7 +148,7 @@ export function SerialMonitorOverlay({
       aria-modal="true"
       aria-labelledby="serial-monitor-title"
     >
-      <div className="w-full sm:max-w-5xl h-[90vh] sm:h-[84vh] flex flex-col bg-md-card text-md-on-surface rounded-t-3xl sm:rounded-3xl border border-md-outline-variant/70 m3-elev-3 overflow-hidden">
+      <div className="w-full sm:max-w-5xl h-[90vh] sm:h-[84vh] pb-safe flex flex-col bg-md-card text-md-on-surface rounded-t-3xl sm:rounded-3xl border border-md-outline-variant/70 m3-elev-3 overflow-hidden">
         <div className="w-10 h-1.5 bg-md-outline-variant rounded-full mx-auto mt-2.5 sm:hidden shrink-0" />
 
         {/* Overlay Header: Port Identity, Connection Action, Close */}

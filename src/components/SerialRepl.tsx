@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Trash2, Terminal, Maximize2 } from 'lucide-react';
+import { Trash2, Terminal, Maximize2, CornerDownLeft } from 'lucide-react';
 import type { SerialLine } from '../types/micropython';
 
 interface SerialReplProps {
@@ -49,24 +49,26 @@ export function SerialRepl({
           <span className="text-slate-600" aria-hidden="true">·</span>
           <span className="text-slate-400 font-mono tabular-nums">{baudRate} baud</span>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           {onOpenMonitor && (
             <button
               type="button"
               onClick={onOpenMonitor}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:text-emerald-200 rounded hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              title="Open Serial Monitor"
+              aria-label="Open Serial Monitor"
+              className="inline-flex items-center justify-center w-8 h-8 text-emerald-300 hover:text-emerald-200 rounded-lg hover:bg-slate-800 transition-colors shrink-0"
             >
               <Maximize2 className="w-3.5 h-3.5" />
-              Monitor
             </button>
           )}
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-400 hover:text-slate-100 rounded hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+            title="Clear Serial Output"
+            aria-label="Clear Serial Output"
+            className="inline-flex items-center justify-center w-8 h-8 text-slate-400 hover:text-slate-100 rounded-lg hover:bg-slate-800 transition-colors shrink-0"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            Clear
           </button>
         </div>
       </div>
@@ -138,9 +140,11 @@ export function SerialRepl({
         <button
           type="submit"
           disabled={isRunning || !command.trim()}
-          className="px-2.5 py-1 text-xs font-medium text-slate-200 bg-slate-800 rounded hover:bg-slate-700 disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+          title="Run REPL command"
+          aria-label="Evaluate REPL command"
+          className="inline-flex items-center justify-center w-8 h-8 text-slate-200 bg-slate-800 rounded-lg hover:bg-slate-700 disabled:opacity-40 transition-colors shrink-0"
         >
-          Eval
+          <CornerDownLeft className="w-3.5 h-3.5" />
         </button>
       </form>
     </div>

@@ -7,8 +7,9 @@ import {
   Lightbulb,
   ChevronRight,
   AlertCircle,
-  BookOpen,
   FileDown,
+  Code2,
+  ExternalLink,
 } from 'lucide-react';
 import { LESSONS } from '../data/lessons';
 import {
@@ -289,7 +290,7 @@ export function LessonsView({
 
       {/* Two-Zone Sandbox Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 min-w-0 space-y-4">
           {/* M3 Outlined Lesson Card */}
           <div className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -304,22 +305,24 @@ export function LessonsView({
                 </h2>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={handleExportPdf}
-                  className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high border border-md-outline-variant/70 rounded-full transition-colors whitespace-nowrap shrink-0"
+                  title="Export Lesson PDF"
+                  aria-label="Export lesson as offline PDF"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high border border-md-outline-variant/70 rounded-full transition-colors shrink-0"
                 >
-                  <FileDown className="w-3.5 h-3.5 text-md-primary" />
-                  Export PDF
+                  <FileDown className="w-4 h-4 text-md-primary" />
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenInLab(codeMap[activeLesson.id] ?? activeLesson.starterCode)}
-                  className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all whitespace-nowrap shrink-0"
+                  title="Open in Full Lab"
+                  aria-label="Open lesson code in Full Lab"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all shrink-0"
                 >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  Open in Full Lab
+                  <ExternalLink className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -393,45 +396,55 @@ export function LessonsView({
 
           {/* M3 Code Editor Action Row & Workspace */}
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
                 {!isRunning ? (
                   <button
                     type="button"
                     onClick={handleRun}
-                    className="m3-pressable inline-flex items-center gap-2 min-h-[44px] px-5 py-2 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all whitespace-nowrap shrink-0"
+                    title="Run & Verify"
+                    aria-label="Run and Verify code"
+                    className="m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0"
                   >
-                    <Play className="w-3.5 h-3.5" />
-                    Run &amp; Verify
+                    <Play className="w-4 h-4" />
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={handleStop}
-                    className="m3-pressable inline-flex items-center gap-2 min-h-[44px] px-5 py-2 text-xs font-semibold text-white bg-md-error hover:brightness-110 rounded-full m3-elev-1 transition-all whitespace-nowrap shrink-0"
+                    title="Stop Script"
+                    aria-label="Stop Script"
+                    className="m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-white bg-md-error hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0"
                   >
-                    <Square className="w-3.5 h-3.5" />
-                    Stop Script
+                    <Square className="w-4 h-4" />
                   </button>
                 )}
 
                 <button
                   type="button"
                   onClick={handleCheckSolution}
-                  className="m3-pressable min-h-[44px] px-4 py-2 text-xs font-semibold text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all whitespace-nowrap shrink-0"
+                  title="Check Solution State"
+                  aria-label="Check Solution State"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all shrink-0"
                 >
-                  Check State
+                  <CheckCircle2 className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setShowHint((h) => !h)}
-                  className="m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-medium text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors whitespace-nowrap shrink-0"
+                  title={showHint ? 'Hide Hint' : 'Show Hint'}
+                  aria-label={showHint ? 'Hide Hint' : 'Show Hint'}
+                  aria-pressed={showHint}
+                  className={`m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full border transition-colors shrink-0 ${
+                    showHint
+                      ? 'bg-amber-100 dark:bg-amber-950/60 border-amber-400 text-amber-700 dark:text-amber-300'
+                      : 'bg-md-card border-md-outline-variant text-amber-600 dark:text-amber-400 hover:bg-md-surface-container'
+                  }`}
                 >
-                  <Lightbulb className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                  {showHint ? 'Hide Hint' : 'Hint'}
+                  <Lightbulb className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
@@ -441,9 +454,11 @@ export function LessonsView({
                       [activeLesson.id]: activeLesson.solutionCode,
                     }))
                   }
-                  className="m3-pressable min-h-[44px] px-4 py-2 text-xs font-medium text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors whitespace-nowrap shrink-0"
+                  title="Load Solution"
+                  aria-label="Load Solution Code"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0"
                 >
-                  Load Solution
+                  <Code2 className="w-4 h-4 text-md-primary" />
                 </button>
                 <button
                   type="button"
@@ -454,11 +469,11 @@ export function LessonsView({
                     }));
                     setCheckResult(null);
                   }}
+                  title="Reset Starter Code"
                   aria-label="Reset lesson starter code"
-                  className="m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-medium text-md-on-surface-variant bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors whitespace-nowrap shrink-0"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface-variant bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Reset
+                  <RotateCcw className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -481,8 +496,8 @@ export function LessonsView({
           </div>
         </div>
 
-        <div className="lg:col-span-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
+        <div className="lg:col-span-5 min-w-0 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-md-on-surface-variant">Target Board</span>
             <BoardSelector
               selectedBoardId={effectiveBoardId}

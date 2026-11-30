@@ -1,4 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
+import {
+  LayoutDashboard,
+  BookOpen,
+  Cpu,
+  FolderKanban,
+  Grid3x3,
+} from 'lucide-react';
 import { Header } from './components/Header';
 import { DashboardView } from './components/DashboardView';
 import { LessonsView } from './components/LessonsView';
@@ -19,12 +26,14 @@ import type {
   Esp32BoardId,
   Esp32State,
   HardwareInputs,
+  RecentLabSnippet,
   ThemeMode,
   ThemePalette,
 } from './types/micropython';
 
 const LEGACY_STORAGE_KEY = 'micropy_lab_completed_v1';
 const PROGRESS_STORAGE_KEY = 'micropy_lab_progress_v2';
+const RECENT_FILES_STORAGE_KEY = 'micropy_lab_recent_files_v1';
 const THEME_MODE_KEY = 'micropy_lab_theme_mode_v1';
 const THEME_PALETTE_KEY = 'micropy_lab_theme_palette_v1';
 const BOARD_STORAGE_KEY = 'micropy_lab_board_v1';
@@ -35,6 +44,18 @@ const LIGHT_THEME_COLORS: Record<ThemePalette, string> = {
   copper: '#8B5000',
   violet: '#6750A4',
 };
+
+const MOBILE_BOTTOM_TABS: Array<{
+  id: AppTab;
+  label: string;
+  icon: typeof LayoutDashboard;
+}> = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'lessons', label: 'Lessons', icon: BookOpen },
+  { id: 'lab', label: 'Lab', icon: Cpu },
+  { id: 'projects', label: 'Projects', icon: FolderKanban },
+  { id: 'pinout', label: 'Pinout', icon: Grid3x3 },
+];
 
 function loadThemeMode(): ThemeMode {
   try {
@@ -101,19 +122,53 @@ function loadInitialProgress(): CompletedModuleRecord[] {
   return [];
 }
 
+function loadInitialRecentFiles(): RecentLabSnippet[] {
+  try {
+    const raw = localStorage.getItem(RECENT_FILES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (item): item is RecentLabSnippet =>
+          typeof item === 'object' &&
+          item !== null &&
+          typeof item.id === 'string' &&
+          typeof item.title === 'string' &&
+          typeof item.code === 'string' &&
+          typeof item.boardId === 'string' &&
+          typeof item.updatedAt === 'string' &&
+          ESP32_BOARDS.some((b) => b.id === item.boardId)
+      )
+      .slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('dashboard');
   const [activeLessonId, setActiveLessonId] = useState<string>(LESSONS[0].id);
   const [completedRecords, setCompletedRecords] = useState<CompletedModuleRecord[]>(
     loadInitialProgress
   );
+  const [recentFiles, setRecentFiles] = useState<RecentLabSnippet[]>(loadInitialRecentFiles);
   const [themeMode, setThemeMode] = useState<ThemeMode>(loadThemeMode);
   const [themePalette, setThemePalette] = useState<ThemePalette>(loadThemePalette);
   const [selectedBoardId, setSelectedBoardId] = useState<Esp32BoardId>(loadBoardId);
 
-  const [labCode, setLabCode] = useState<string | null>(null);
+  const [labCode, setLabCode] = useState<string | null>(() => loadInitialRecentFiles()[0]?.code ?? null);
   const [labRunKey, setLabRunKey] = useState(0);
-  const [activeEditorCode, setActiveEditorCode] = useState<string>(LAB_TEMPLATES[0].code);
+  const [labAutoRun, setLabAutoRun] = useState(true);
+  const [labSnippetId, setLabSnippetId] = useState<string | null>(
+    () => loadInitialRecentFiles()[0]?.id ?? null
+  );
+  const [labSnippetTitle, setLabSnippetTitle] = useState<string | null>(
+    () => loadInitialRecentFiles()[0]?.title ?? null
+  );
+  const [activeEditorCode, setActiveEditorCode] = useState<string>(
+    () => loadInitialRecentFiles()[0]?.code ?? LAB_TEMPLATES[0].code
+  );
   const [sharedEspState, setSharedEspState] = useState<Esp32State>(() =>
     createInitialEsp32State()
   );
@@ -180,6 +235,47 @@ export default function App() {
     }
   }, [selectedBoardId]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(RECENT_FILES_STORAGE_KEY, JSON.stringify(recentFiles));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [recentFiles]);
+
+  const handleSaveRecentSnippet = (snippet: {
+    id: string;
+    title: string;
+    code: string;
+    boardId: Esp32BoardId;
+  }) => {
+    const trimmed = snippet.code.trim();
+    if (!trimmed) return;
+    const entry: RecentLabSnippet = {
+      id: snippet.id,
+      title: snippet.title,
+      code: snippet.code,
+      boardId: snippet.boardId,
+      updatedAt: new Date().toISOString(),
+    };
+    setRecentFiles((prev) => {
+      const filtered = prev.filter(
+        (item) => item.id !== snippet.id && item.code.trim() !== trimmed
+      );
+      return [entry, ...filtered].slice(0, 3);
+    });
+    setLabCode(snippet.code);
+    setLabSnippetId(snippet.id);
+    setLabSnippetTitle(snippet.title);
+  };
+
+  const handleClearRecentFiles = () => {
+    setRecentFiles([]);
+    setLabCode(null);
+    setLabSnippetId(null);
+    setLabSnippetTitle(null);
+  };
+
   const handleMarkCompleted = (lessonId: string) => {
     const timestamp = new Date().toISOString();
     setCompletedRecords((prev) => {
@@ -200,7 +296,22 @@ export default function App() {
 
   const handleOpenInLab = (code: string) => {
     setLabCode(code);
+    setLabSnippetId(null);
+    setLabSnippetTitle(null);
+    setLabAutoRun(true);
     setActiveEditorCode(code);
+    setLabRunKey((k) => k + 1);
+    setActiveTab('lab');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleResumeRecentFile = (snippet: RecentLabSnippet) => {
+    setSelectedBoardId(snippet.boardId);
+    setLabCode(snippet.code);
+    setLabSnippetId(snippet.id);
+    setLabSnippetTitle(snippet.title);
+    setLabAutoRun(false);
+    setActiveEditorCode(snippet.code);
     setLabRunKey((k) => k + 1);
     setActiveTab('lab');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -209,7 +320,7 @@ export default function App() {
   const completedIds = completedRecords.map((r) => r.lessonId);
 
   return (
-    <div className="min-h-screen flex flex-col bg-md-surface text-md-on-surface transition-colors">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-md-surface text-md-on-surface transition-colors">
       <Header
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -220,67 +331,120 @@ export default function App() {
         onOpenTutor={() => setIsTutorOpen(true)}
       />
 
-      <main className={activeTab === 'studio3d' ? 'flex-1 pb-16 lg:pb-0' : 'flex-1 pb-24 lg:pb-8'}>
-        {activeTab === 'dashboard' && (
-          <DashboardView
-            completedRecords={completedRecords}
-            onOpenLesson={handleOpenLesson}
-            onResetProgress={handleResetProgress}
-            onOpenLab={() => setActiveTab('lab')}
-          />
-        )}
-        {activeTab === 'lessons' && (
-          <LessonsView
-            completedIds={completedIds}
-            onMarkCompleted={handleMarkCompleted}
-            onOpenInLab={handleOpenInLab}
-            selectedLessonId={activeLessonId}
-            onSelectLessonId={setActiveLessonId}
-            selectedBoardId={selectedBoardId}
-            onSelectBoard={setSelectedBoardId}
-          />
-        )}
-        {activeTab === 'syntax' && <SyntaxView onTryInLab={handleOpenInLab} />}
-        {activeTab === 'projects' && (
-          <ProjectsView
-            selectedBoardId={selectedBoardId}
-            onSelectBoard={setSelectedBoardId}
-            onOpenInLab={handleOpenInLab}
-          />
-        )}
-        {activeTab === 'lab' && (
-          <LabView
-            externalCode={labCode}
-            externalRunKey={labRunKey}
-            selectedBoardId={selectedBoardId}
-            onSelectBoard={setSelectedBoardId}
-            sharedEspState={sharedEspState}
-            onChangeSharedEspState={setSharedEspState}
-            sharedInputs={sharedInputs}
-            onChangeSharedInputs={setSharedInputs}
-            onActiveCodeChange={setActiveEditorCode}
-            onOpen3DWorkbench={() => setActiveTab('studio3d')}
-          />
-        )}
-        {activeTab === 'studio3d' && (
-          <ThreeWorkbenchView
-            boardSpec={activeBoardSpec}
-            selectedBoardId={selectedBoardId}
-            onSelectBoard={setSelectedBoardId}
-            espState={sharedEspState}
-            inputs={sharedInputs}
-            onChangeInputs={setSharedInputs}
-            onOpenLab={() => setActiveTab('lab')}
-          />
-        )}
-        {activeTab === 'pinout' && (
-          <PinoutView
-            selectedBoardId={selectedBoardId}
-            onSelectBoard={setSelectedBoardId}
-            onOpenInLab={handleOpenInLab}
-          />
-        )}
+      <main className="flex-1 w-full min-w-0 pb-safe lg:pb-0">
+        <div className={activeTab === 'studio3d' ? 'pb-16 lg:pb-0' : 'pb-24 lg:pb-8'}>
+          {activeTab === 'dashboard' && (
+            <DashboardView
+              completedRecords={completedRecords}
+              recentFiles={recentFiles}
+              onOpenLesson={handleOpenLesson}
+              onResetProgress={handleResetProgress}
+              onOpenLab={() => setActiveTab('lab')}
+              onResumeRecentFile={handleResumeRecentFile}
+              onClearRecentFiles={handleClearRecentFiles}
+            />
+          )}
+          {activeTab === 'lessons' && (
+            <LessonsView
+              completedIds={completedIds}
+              onMarkCompleted={handleMarkCompleted}
+              onOpenInLab={handleOpenInLab}
+              selectedLessonId={activeLessonId}
+              onSelectLessonId={setActiveLessonId}
+              selectedBoardId={selectedBoardId}
+              onSelectBoard={setSelectedBoardId}
+            />
+          )}
+          {activeTab === 'syntax' && <SyntaxView onTryInLab={handleOpenInLab} />}
+          {activeTab === 'projects' && (
+            <ProjectsView
+              selectedBoardId={selectedBoardId}
+              onSelectBoard={setSelectedBoardId}
+              onOpenInLab={handleOpenInLab}
+            />
+          )}
+          {activeTab === 'lab' && (
+            <LabView
+              externalCode={labCode}
+              externalRunKey={labRunKey}
+              externalAutoRun={labAutoRun}
+              externalSnippetId={labSnippetId}
+              externalSnippetTitle={labSnippetTitle}
+              selectedBoardId={selectedBoardId}
+              onSelectBoard={setSelectedBoardId}
+              sharedEspState={sharedEspState}
+              onChangeSharedEspState={setSharedEspState}
+              sharedInputs={sharedInputs}
+              onChangeSharedInputs={setSharedInputs}
+              onActiveCodeChange={setActiveEditorCode}
+              onSaveRecentSnippet={handleSaveRecentSnippet}
+              onOpen3DWorkbench={() => setActiveTab('studio3d')}
+            />
+          )}
+          {activeTab === 'studio3d' && (
+            <ThreeWorkbenchView
+              boardSpec={activeBoardSpec}
+              selectedBoardId={selectedBoardId}
+              onSelectBoard={setSelectedBoardId}
+              espState={sharedEspState}
+              inputs={sharedInputs}
+              onChangeInputs={setSharedInputs}
+              onOpenLab={() => setActiveTab('lab')}
+            />
+          )}
+          {activeTab === 'pinout' && (
+            <PinoutView
+              selectedBoardId={selectedBoardId}
+              onSelectBoard={setSelectedBoardId}
+              onOpenInLab={handleOpenInLab}
+            />
+          )}
+        </div>
       </main>
+
+      {/* Fixed Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-md-surface-container border-t border-md-outline-variant/60 pb-safe"
+      >
+        <div className="grid grid-cols-5 h-16 items-center px-1">
+          {MOBILE_BOTTOM_TABS.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(item.id);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                aria-current={active ? 'page' : undefined}
+                className="m3-pressable flex flex-col items-center justify-center min-h-[48px] py-1 focus-visible:outline-none"
+              >
+                <span
+                  className={`w-12 h-7 rounded-full flex items-center justify-center transition-colors ${
+                    active
+                      ? 'bg-md-secondary-container text-md-on-secondary-container'
+                      : 'text-md-on-surface-variant'
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.25 : 1.75} />
+                </span>
+                <span
+                  className={`text-[11px] mt-0.5 leading-tight whitespace-nowrap ${
+                    active
+                      ? 'font-semibold text-md-on-surface'
+                      : 'font-medium text-md-on-surface-variant'
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       <GeminiChatDrawer
         isOpen={isTutorOpen}
