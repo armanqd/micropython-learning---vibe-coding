@@ -323,10 +323,13 @@ export function SerialMonitorOverlay({
             <button
               type="button"
               onClick={onClear}
-              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors whitespace-nowrap shrink-0"
+              disabled={lines.length === 0}
+              title="Clear Console"
+              aria-label="Clear Console"
+              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              Clear
+              Clear Console
             </button>
           </div>
         </div>

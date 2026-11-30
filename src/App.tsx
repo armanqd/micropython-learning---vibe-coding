@@ -361,6 +361,8 @@ export default function App() {
               selectedBoardId={selectedBoardId}
               onSelectBoard={setSelectedBoardId}
               onOpenInLab={handleOpenInLab}
+              recentFiles={recentFiles}
+              onResumeRecentFile={handleResumeRecentFile}
             />
           )}
           {activeTab === 'lab' && (

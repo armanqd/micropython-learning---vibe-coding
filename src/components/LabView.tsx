@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
-import { Play, Square, RotateCcw, Download, Check, Terminal, Cpu, Cable, Bug, Box, Layers } from 'lucide-react';
+import { Play, Square, RotateCcw, Download, Check, Terminal, Cpu, Cable, Bug, Box, Layers, FileCode2, HardDrive, Gauge, AlertCircle, AlertTriangle, Code2, Plus, X } from 'lucide-react';
 import { LAB_TEMPLATES } from '../data/labTemplates';
+import {
+  CODE_SNIPPETS,
+  buildCodeWithSnippet,
+  type CodeSnippetItem,
+  type SnippetCategory,
+} from '../data/codeSnippets';
 import { getBoardById } from '../data/esp32Boards';
+import { lintMicroPythonCode } from '../engine/micropythonLinter';
 import {
   createInitialEsp32State,
   MicroPythonEngine,
@@ -67,6 +74,61 @@ function inferSnippetTitle(code: string, fallbackTitle?: string | null): string 
 
 function nowTimeLabel(): string {
   return new Date().toTimeString().slice(0, 8);
+}
+
+interface CodeStats {
+  totalLines: number;
+  activeLines: number;
+  byteSize: number;
+  estimatedMemoryKb: number;
+  sramPct: number;
+  moduleCount: number;
+}
+
+function estimateCodeStats(source: string, sramKb: number): CodeStats {
+  const lines = source.length === 0 ? [] : source.split('\n');
+  const totalLines = lines.length;
+  const activeLines = lines.filter((line) => {
+    const trimmed = line.trim();
+    return trimmed.length > 0 && !trimmed.startsWith('#');
+  }).length;
+  const byteSize = new TextEncoder().encode(source).length;
+
+  const importMatches = source.match(/^\s*(?:from\s+[\w.]+\s+import|import\s+[\w.,\s]+)/gm) ?? [];
+  const moduleCount = importMatches.length;
+
+  let driverKb = 0;
+  if (/\b(?:network|WLAN)\b/.test(source)) driverKb += 28.0;
+  if (/\b(?:ssd1306|SSD1306)\b/i.test(source)) driverKb += 1.5;
+  if (/\b(?:neopixel|NeoPixel)\b/i.test(source)) driverKb += 0.8;
+  if (/\b(?:dht|DHT11|DHT22)\b/i.test(source)) driverKb += 0.4;
+  if (/\b(?:I2C|SoftI2C|SPI)\b/.test(source)) driverKb += 0.6;
+  if (/\b(?:uasyncio|asyncio)\b/.test(source)) driverKb += 3.2;
+  if (/\b(?:ujson|json)\b/.test(source)) driverKb += 1.4;
+
+  const peripheralInstances = source.match(/\b(?:Pin|PWM|ADC)\s*\(/g) ?? [];
+  driverKb += peripheralInstances.length * 0.25;
+
+  const blockNodes = (source.match(/^\s*(?:for|while|def|class)\b/gm) ?? []).length;
+  const bytecodeKb = (byteSize * 1.6 + activeLines * 32 + blockNodes * 96) / 1024;
+
+  const estimatedMemoryKb =
+    source.trim().length === 0 ? 4.0 : 4.5 + bytecodeKb + driverKb + moduleCount * 0.45;
+  const sramPct = sramKb > 0 ? Math.min(100, (estimatedMemoryKb / sramKb) * 100) : 0;
+
+  return {
+    totalLines,
+    activeLines,
+    byteSize,
+    estimatedMemoryKb,
+    sramPct,
+    moduleCount,
+  };
+}
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  return `${(bytes / 1024).toFixed(1)} KB`;
 }
 
 export function LabView({
@@ -164,6 +226,12 @@ export function LabView({
   const [isDebuggerOpen, setIsDebuggerOpen] = useState(false);
   const [isDebugging, setIsDebugging] = useState(false);
   const [pauseState, setPauseState] = useState<DebugPauseState | null>(null);
+  const [exportedPy, setExportedPy] = useState(false);
+  const [isSnippetsOpen, setIsSnippetsOpen] = useState(false);
+  const [snippetCategory, setSnippetCategory] = useState<'All' | SnippetCategory>('All');
+  const [snippetSearch, setSnippetSearch] = useState('');
+  const [externalCaret, setExternalCaret] = useState<{ pos: number; key: number } | null>(null);
+  const editorCursorRef = useRef<number | null>(null);
   const debugResumeRef = useRef<((action: DebugResumeAction) => void) | null>(null);
 
   const stopFlagRef = useRef(false);
@@ -216,6 +284,16 @@ export function LabView({
     const freshState = createInitialEsp32State();
     setEspState(freshState);
     latestStateRef.current = freshState;
+
+    const preLintErrors = lintMicroPythonCode(sourceCode, boardSpec).filter(
+      (d) => d.severity === 'error'
+    );
+    if (preLintErrors.length > 0) {
+      appendSerial(
+        'stderr',
+        `Pre-run lint: ${preLintErrors.length} syntax ${preLintErrors.length === 1 ? 'error' : 'errors'} detected (L${preLintErrors[0].line}: ${preLintErrors[0].message}).`
+      );
+    }
 
     appendSerial(
       'system',
@@ -359,24 +437,72 @@ export function LabView({
     }, 350);
   };
 
+  const activeTemplate = LAB_TEMPLATES.find((t) => t.id === selectedTplId);
+  const codeStats = useMemo(
+    () => estimateCodeStats(code, boardSpec.sramKb),
+    [code, boardSpec.sramKb]
+  );
+  const lintSummary = useMemo(() => {
+    const items = lintMicroPythonCode(code, boardSpec);
+    return {
+      errors: items.filter((d) => d.severity === 'error').length,
+      warnings: items.filter((d) => d.severity === 'warning').length,
+    };
+  }, [code, boardSpec]);
+
+  const exportFilename = useMemo(() => {
+    const rawTitle =
+      activeTemplate?.title ?? inferSnippetTitle(code, sessionSnippetTitleRef.current);
+    const slug = rawTitle
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_')
+      .replace(/^_|_$/g, '');
+    return `${slug || 'esp32_main'}.py`;
+  }, [activeTemplate, code]);
+
+  const handleInsertSnippet = (snippet: CodeSnippetItem) => {
+    if (isRunning) return;
+    const { nextCode, nextCursorPos } = buildCodeWithSnippet(
+      code,
+      snippet,
+      boardSpec,
+      editorCursorRef.current
+    );
+    setSelectedTplId('custom');
+    handleCodeEdit(nextCode);
+    setExternalCaret({ pos: nextCursorPos, key: Date.now() });
+    appendSerial('system', `Inserted snippet: ${snippet.title} (${snippet.getPinsLabel(boardSpec)})`);
+  };
+
+  const filteredSnippets = useMemo(() => {
+    const q = snippetSearch.trim().toLowerCase();
+    return CODE_SNIPPETS.filter((s) => {
+      if (snippetCategory !== 'All' && s.category !== snippetCategory) return false;
+      if (!q) return true;
+      return (
+        s.title.toLowerCase().includes(q) ||
+        s.summary.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q)
+      );
+    });
+  }, [snippetCategory, snippetSearch]);
+
   const handleDownloadPy = () => {
-    const baseName = activeTemplate
-      ? activeTemplate.title
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '_')
-          .replace(/^_|_$/g, '')
-      : 'esp32_main';
-    const filename = `${baseName || 'main'}.py`;
+    if (!code.trim()) return;
+    const filename = exportFilename;
     const blob = new Blob([code], { type: 'text/x-python;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
     link.download = filename;
+    link.rel = 'noopener';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    appendSerial('system', `Saved script as ${filename}`);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setExportedPy(true);
+    window.setTimeout(() => setExportedPy(false), 1800);
+    appendSerial('system', `Exported editor code as ${filename} (${formatBytes(codeStats.byteSize)})`);
   };
 
   const handleEvalRepl = async (cmd: string) => {
@@ -442,8 +568,6 @@ export function LabView({
     appendSerial('stderr', 'Traceback (most recent call last):');
     appendSerial('stderr', 'KeyboardInterrupt: interrupted via Ctrl-C');
   };
-
-  const activeTemplate = LAB_TEMPLATES.find((t) => t.id === selectedTplId);
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
@@ -548,11 +672,38 @@ export function LabView({
               <button
                 type="button"
                 onClick={handleDownloadPy}
-                title="Download .py"
-                aria-label="Download MicroPython .py file"
-                className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all shrink-0"
+                disabled={!code.trim()}
+                title={`Export editor code as ${exportFilename}`}
+                aria-label={`Export editor code as ${exportFilename}`}
+                className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 disabled:opacity-45 rounded-full transition-all whitespace-nowrap shrink-0"
               >
-                <Download className="w-4 h-4" />
+                {exportedPy ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-md-primary" />
+                    <span>Saved .py</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Export .py</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsSnippetsOpen((v) => !v)}
+                aria-expanded={isSnippetsOpen}
+                title="Code Snippets Library"
+                aria-label="Toggle Code Snippets Library"
+                className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-full border transition-colors whitespace-nowrap shrink-0 ${
+                  isSnippetsOpen
+                    ? 'bg-md-secondary-container text-md-on-secondary-container border-md-primary'
+                    : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                }`}
+              >
+                <Code2 className="w-3.5 h-3.5 text-md-primary" />
+                <span>Snippets</span>
               </button>
 
               <button
@@ -581,29 +732,248 @@ export function LabView({
               </button>
             </div>
 
-            <span className="text-[11px] font-mono text-md-on-surface-variant tabular-nums shrink-0">
-              {pauseState
-                ? `PAUSED L${pauseState.lineNumber}`
-                : isDebugging
-                  ? 'DEBUG'
-                  : isRunning
-                    ? 'RUNNING'
-                    : 'IDLE'}
-            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              {lintSummary.errors > 0 ? (
+                <span
+                  title={`${lintSummary.errors} syntax error${lintSummary.errors === 1 ? '' : 's'} detected`}
+                  className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-md-error tabular-nums"
+                >
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  <span>{lintSummary.errors} ERR</span>
+                </span>
+              ) : lintSummary.warnings > 0 ? (
+                <span
+                  title={`${lintSummary.warnings} lint warning${lintSummary.warnings === 1 ? '' : 's'} detected`}
+                  className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400 tabular-nums"
+                >
+                  <AlertTriangle className="w-3.5 h-3.5" />
+                  <span>{lintSummary.warnings} WARN</span>
+                </span>
+              ) : null}
+
+              <span className="text-[11px] font-mono text-md-on-surface-variant tabular-nums">
+                {pauseState
+                  ? `PAUSED L${pauseState.lineNumber}`
+                  : isDebugging
+                    ? 'DEBUG'
+                    : isRunning
+                      ? 'RUNNING'
+                      : 'IDLE'}
+              </span>
+            </div>
           </div>
+
+          {/* Code Snippets Library Drawer */}
+          {isSnippetsOpen && (
+            <section
+              aria-label="MicroPython Code Snippets Library"
+              className="bg-md-card rounded-2xl border border-md-outline-variant/70 p-3.5 space-y-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Code2 className="w-4 h-4 text-md-primary shrink-0" />
+                  <h2 className="font-display text-sm font-semibold text-md-on-surface truncate">
+                    Code Snippets
+                  </h2>
+                  <span className="text-[11px] font-mono text-md-on-surface-variant shrink-0">
+                    ({boardSpec.name})
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsSnippetsOpen(false)}
+                  title="Close Code Snippets"
+                  aria-label="Close Code Snippets"
+                  className="m3-pressable inline-flex items-center justify-center w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
+                <div className="flex flex-wrap items-center gap-1">
+                  {(['All', 'GPIO & PWM', 'Buses & Sensors', 'Displays & Net'] as const).map(
+                    (cat) => {
+                      const active = snippetCategory === cat;
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() => setSnippetCategory(cat)}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                            active
+                              ? 'bg-md-secondary-container text-md-on-secondary-container'
+                              : 'bg-md-surface-container-low text-md-on-surface-variant hover:text-md-on-surface'
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      );
+                    }
+                  )}
+                </div>
+
+                <input
+                  type="text"
+                  value={snippetSearch}
+                  onChange={(e) => setSnippetSearch(e.target.value)}
+                  placeholder="Filter snippets..."
+                  aria-label="Filter code snippets"
+                  className="min-h-[34px] px-3 py-1 rounded-full bg-md-surface-container-low border border-md-outline-variant text-xs text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:border-md-primary sm:w-44"
+                />
+              </div>
+
+              {filteredSnippets.length === 0 ? (
+                <div className="py-4 text-center text-xs text-md-on-surface-variant">
+                  No snippets match "{snippetSearch.trim()}".
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-0.5">
+                  {filteredSnippets.map((snip) => {
+                    const wifiDisabled = Boolean(snip.requiresWifi && !boardSpec.wifi);
+                    return (
+                      <div
+                        key={snip.id}
+                        className="bg-md-surface-container-low rounded-xl border border-md-outline-variant/50 px-3 py-2.5 flex items-center justify-between gap-2.5 min-w-0"
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span className="text-xs font-semibold text-md-on-surface truncate">
+                              {snip.title}
+                            </span>
+                            <span className="text-[10px] font-mono text-md-primary shrink-0">
+                              {snip.getPinsLabel(boardSpec)}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-md-on-surface-variant truncate">
+                            {wifiDisabled
+                              ? `${boardSpec.name} has no Wi-Fi radio`
+                              : snip.summary}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleInsertSnippet(snip)}
+                          disabled={isRunning}
+                          title={`Insert ${snip.title} at cursor`}
+                          aria-label={`Insert ${snip.title} snippet`}
+                          className="m3-pressable inline-flex items-center justify-center min-w-[34px] min-h-[34px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 disabled:opacity-40 transition-all shrink-0"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          )}
 
           <CodeEditor
             value={code}
             onChange={handleCodeEdit}
             readOnly={isRunning}
-            minHeightClass="min-h-[340px]"
+            minHeightClass="h-[360px] sm:h-[400px]"
             ariaLabel="ESP32 Lab MicroPython editor"
             breakpoints={breakpoints}
             onToggleBreakpoint={handleToggleBreakpoint}
             activeDebugLine={pauseState?.lineNumber ?? null}
             enableSyntaxAssist
             boardSpec={boardSpec}
+            onCursorChange={(pos) => {
+              editorCursorRef.current = pos;
+            }}
+            externalCaret={externalCaret}
           />
+
+          {/* Compact Real-Time Code & Memory Info Panel */}
+          <section
+            aria-label="Active code statistics"
+            className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/60 px-3.5 py-2.5 space-y-2"
+          >
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0">
+                  <FileCode2 className="w-3.5 h-3.5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium">
+                    Lines
+                  </div>
+                  <div className="text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate">
+                    {codeStats.totalLines}{' '}
+                    <span className="text-[10px] font-normal text-md-on-surface-variant">
+                      ({codeStats.activeLines} active)
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0">
+                  <HardDrive className="w-3.5 h-3.5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium">
+                    Script Size
+                  </div>
+                  <div className="text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate">
+                    {formatBytes(codeStats.byteSize)}{' '}
+                    <span className="text-[10px] font-normal text-md-on-surface-variant">
+                      · {codeStats.moduleCount} imp
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0">
+                  <Gauge className="w-3.5 h-3.5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium">
+                    Est. Memory
+                  </div>
+                  <div className="text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate">
+                    ~{codeStats.estimatedMemoryKb.toFixed(1)} KB
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0">
+                  <Cpu className="w-3.5 h-3.5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium">
+                    SRAM Load
+                  </div>
+                  <div className="text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate">
+                    {codeStats.sramPct.toFixed(1)}%{' '}
+                    <span className="text-[10px] font-normal text-md-on-surface-variant">
+                      / {boardSpec.sramKb}K
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className="h-1.5 bg-md-track rounded-full overflow-hidden"
+              title={`Estimated ${codeStats.estimatedMemoryKb.toFixed(1)} KB of ${boardSpec.sramKb} KB ${boardSpec.name} SRAM`}
+            >
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${
+                  codeStats.sramPct > 75
+                    ? 'bg-md-error'
+                    : codeStats.sramPct > 45
+                      ? 'bg-amber-500'
+                      : 'bg-md-primary'
+                }`}
+                style={{ width: `${Math.max(2, codeStats.sramPct)}%` }}
+              />
+            </div>
+          </section>
 
           {(isDebuggerOpen || isDebugging || breakpoints.size > 0) && (
             <StepDebuggerPanel

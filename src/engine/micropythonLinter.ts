@@ -180,14 +180,94 @@ function stripInlineComment(line: string): string {
   return line;
 }
 
+function collectImportedSymbols(rawLines: string[]): {
+  modules: Set<string>;
+  directSymbols: Set<string>;
+} {
+  const modules = new Set<string>();
+  const directSymbols = new Set<string>();
+
+  for (const raw of rawLines) {
+    const clean = stripInlineComment(raw).trim();
+    if (clean.startsWith('import ')) {
+      const parts = clean.slice(7).split(',');
+      for (const part of parts) {
+        const mod = part.trim().split(/\s+/)[0]?.split('.')[0];
+        if (mod) modules.add(mod);
+      }
+    } else if (clean.startsWith('from ')) {
+      const m = clean.match(/^from\s+([a-zA-Z0-9_]+)\s+import\s+(.+)$/);
+      if (m) {
+        const modName = m[1];
+        const syms = m[2].split(',');
+        for (const s of syms) {
+          const sym = s.trim().split(/\s+/)[0];
+          if (sym === '*') {
+            for (const exp of MODULE_EXPORTS[modName] ?? []) {
+              directSymbols.add(exp);
+            }
+          } else if (sym) {
+            directSymbols.add(sym);
+          }
+        }
+      }
+    }
+  }
+
+  return { modules, directSymbols };
+}
+
+function maskStrings(line: string): string {
+  let out = '';
+  let inSingle = false;
+  let inDouble = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    const prev = i > 0 ? line[i - 1] : '';
+    if (ch === "'" && !inDouble && prev !== '\\') {
+      inSingle = !inSingle;
+      out += "'";
+    } else if (ch === '"' && !inSingle && prev !== '\\') {
+      inDouble = !inDouble;
+      out += '"';
+    } else if (inSingle || inDouble) {
+      out += ' ';
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
 export function lintMicroPythonCode(
   code: string,
   boardSpec?: Esp32BoardSpec
 ): SyntaxDiagnostic[] {
   const diagnostics: SyntaxDiagnostic[] = [];
   const rawLines = code.split('\n');
+  const { modules: importedModules, directSymbols } = collectImportedSymbols(rawLines);
+  const instanceTypes = inferInstanceTypes(code);
+
   let expectIndentAfterLine: number | null = null;
   let expectedParentIndent = 0;
+  let inTripleQuote: '"""' | "'''" | null = null;
+  let tripleStartLine = 1;
+  const openBracketStack: Array<{ ch: string; line: number }> = [];
+  const pairs: Record<string, string> = { '(': ')', '[': ']', '{': '}' };
+  const closers: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
+
+  let hasWhileTrue = false;
+  let whileTrueLine = 1;
+  let hasSleepCall = false;
+  let usesOled = false;
+  let oledLine = 1;
+  let callsOledShow = false;
+  let usesNeoPixel = false;
+  let neoPixelLine = 1;
+  let callsNeoPixelWrite = false;
+  let readsDhtValues = false;
+  let dhtReadLine = 1;
+  let callsDhtMeasure = false;
 
   for (let idx = 0; idx < rawLines.length; idx++) {
     const lineNum = idx + 1;
@@ -199,14 +279,44 @@ export function lintMicroPythonCode(
         severity: 'warning',
         code: 'INDENT_TAB',
         message: 'Tab character detected; MicroPython recommends 4 spaces per indent level.',
+        suggestion: 'Replace tabs with 4 spaces.',
       });
+    }
+
+    // Handle multi-line triple-quoted docstrings/strings cleanly
+    if (inTripleQuote) {
+      const closeIdx = rawLine.indexOf(inTripleQuote);
+      if (closeIdx !== -1) {
+        inTripleQuote = null;
+      }
+      continue;
     }
 
     const noComment = stripInlineComment(rawLine);
     const trimmed = noComment.trim();
     if (!trimmed) continue;
 
+    // Detect triple-quote start on this line
+    const tqDouble = trimmed.indexOf('"""');
+    const tqSingle = trimmed.indexOf("'''");
+    const firstTq =
+      tqDouble !== -1 && (tqSingle === -1 || tqDouble < tqSingle)
+        ? '"""'
+        : tqSingle !== -1
+          ? "'''"
+          : null;
+    if (firstTq) {
+      const startPos = trimmed.indexOf(firstTq);
+      const closePos = trimmed.indexOf(firstTq, startPos + 3);
+      if (closePos === -1) {
+        inTripleQuote = firstTq;
+        tripleStartLine = lineNum;
+        continue;
+      }
+    }
+
     const indent = rawLine.length - rawLine.trimStart().length;
+    const wasMultilineContinuation = openBracketStack.length > 0;
 
     if (expectIndentAfterLine !== null) {
       if (indent <= expectedParentIndent) {
@@ -219,15 +329,19 @@ export function lintMicroPythonCode(
         });
       }
       expectIndentAfterLine = null;
+    } else if (!wasMultilineContinuation && indent > 0 && idx === 0) {
+      diagnostics.push({
+        line: lineNum,
+        severity: 'error',
+        code: 'UNEXPECTED_INDENT',
+        message: 'IndentationError: unexpected indent at start of script.',
+        suggestion: 'Remove leading spaces on line 1.',
+      });
     }
 
-    // Check unclosed quotes & brackets on single-line expressions
+    // Check quotes & brackets (supporting multi-line bracket expressions)
     let inSingle = false;
     let inDouble = false;
-    const stack: Array<{ ch: string; pos: number }> = [];
-    const pairs: Record<string, string> = { '(': ')', '[': ']', '{': '}' };
-    const closers: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
-
     for (let c = 0; c < noComment.length; c++) {
       const ch = noComment[c];
       const prev = c > 0 ? noComment[c - 1] : '';
@@ -237,15 +351,16 @@ export function lintMicroPythonCode(
         inDouble = !inDouble;
       } else if (!inSingle && !inDouble) {
         if (ch in pairs) {
-          stack.push({ ch, pos: c });
+          openBracketStack.push({ ch, line: lineNum });
         } else if (ch in closers) {
-          const top = stack.pop();
+          const top = openBracketStack.pop();
           if (!top || top.ch !== closers[ch]) {
             diagnostics.push({
               line: lineNum,
               severity: 'error',
               code: 'BRACKET_MISMATCH',
               message: `SyntaxError: unmatched '${ch}'.`,
+              suggestion: `Check opening/closing brackets around line ${lineNum}.`,
             });
             break;
           }
@@ -259,14 +374,81 @@ export function lintMicroPythonCode(
         severity: 'error',
         code: 'UNTERMINATED_STR',
         message: `SyntaxError: unterminated ${inSingle ? 'single' : 'double'}-quoted string literal.`,
+        suggestion: `Add closing ${inSingle ? "'" : '"'} quote.`,
       });
-    } else if (stack.length > 0 && !trimmed.endsWith(',')) {
-      const last = stack[stack.length - 1];
+    }
+
+    const codeOnly = maskStrings(noComment);
+    const trimmedCode = codeOnly.trim();
+
+    // Check C/Arduino/JS habit mistakes outside string literals
+    const boolTypos = trimmedCode.match(/\b(true|false|null)\b/);
+    if (boolTypos) {
+      const fixMap: Record<string, string> = {
+        true: 'True',
+        false: 'False',
+        null: 'None',
+      };
+      const bad = boolTypos[1];
       diagnostics.push({
         line: lineNum,
         severity: 'error',
-        code: 'UNCLOSED_BRACKET',
-        message: `SyntaxError: '${last.ch}' was never closed.`,
+        code: 'CASE_LITERAL',
+        message: `NameError: '${bad}' is not defined in MicroPython.`,
+        suggestion: `Use capitalized '${fixMap[bad]}' instead of '${bad}'.`,
+      });
+    }
+
+    if (/&&|\|\|/.test(trimmedCode)) {
+      diagnostics.push({
+        line: lineNum,
+        severity: 'error',
+        code: 'C_LOGICAL_OP',
+        message: "SyntaxError: Python uses 'and' / 'or' instead of '&&' / '||'.",
+        suggestion: "Replace '&&' with 'and', or '||' with 'or'.",
+      });
+    }
+
+    if (/\bPin\.(OUTPUT|INPUT)\b/.test(trimmedCode)) {
+      const badConst = trimmedCode.includes('Pin.OUTPUT') ? 'Pin.OUTPUT' : 'Pin.INPUT';
+      const rightConst = badConst === 'Pin.OUTPUT' ? 'Pin.OUT' : 'Pin.IN';
+      diagnostics.push({
+        line: lineNum,
+        severity: 'error',
+        code: 'PIN_CONST_TYPO',
+        message: `AttributeError: 'Pin' has no attribute '${badConst.split('.')[1]}'.`,
+        suggestion: `Use '${rightConst}' in MicroPython.`,
+      });
+    }
+
+    if (/^print\s+["'f]/.test(trimmed)) {
+      diagnostics.push({
+        line: lineNum,
+        severity: 'error',
+        code: 'PRINT_PARENS',
+        message: "SyntaxError: Missing parentheses in call to 'print'.",
+        suggestion: 'Wrap arguments in print(...).',
+      });
+    }
+
+    if (trimmedCode.endsWith(';') && !trimmedCode.startsWith('import ')) {
+      diagnostics.push({
+        line: lineNum,
+        severity: 'warning',
+        code: 'TRAILING_SEMICOLON',
+        message: 'Unnecessary semicolon at end of Python statement.',
+        suggestion: "Remove trailing ';'.",
+      });
+    }
+
+    // Check C-style brace blocks like `if (x > 1) {` or `while True {`
+    if (/^(?:if|elif|else|for|while|def)\b.*\{\s*$/.test(trimmedCode)) {
+      diagnostics.push({
+        line: lineNum,
+        severity: 'error',
+        code: 'C_STYLE_BRACE',
+        message: "SyntaxError: Python uses ':' and indentation instead of '{ }'.",
+        suggestion: "Replace '{' with ':' and indent the block body.",
       });
     }
 
@@ -282,14 +464,13 @@ export function lintMicroPythonCode(
     }
 
     // Check missing colon on control blocks
-    const blockHeaderMatch = trimmed.match(/^(if|elif|else|for|while|def|try|except|finally)\b(.*)$/);
-    if (blockHeaderMatch && !trimmed.endsWith(':')) {
-      // Allow single-line expressions like ternary `x = a if cond else b`
+    const blockHeaderMatch = trimmed.match(/^(if|elif|else|for|while|def|try|except|finally|class)\b(.*)$/);
+    if (blockHeaderMatch && !trimmed.endsWith(':') && !trimmedCode.endsWith('{') && openBracketStack.length === 0) {
       const isControlStart =
         trimmed === 'else' ||
         trimmed === 'try' ||
         trimmed === 'finally' ||
-        /^(if|elif|while|def)\s+.+/.test(trimmed) ||
+        /^(if|elif|while|def|class)\s+.+/.test(trimmed) ||
         /^for\s+.+\s+in\s+.+/.test(trimmed) ||
         /^except(\s+.+)?$/.test(trimmed);
       if (isControlStart) {
@@ -304,18 +485,19 @@ export function lintMicroPythonCode(
     }
 
     // Check assignment inside condition: if x = 1:
-    const condMatch = trimmed.match(/^(?:if|elif|while)\s+(.+):$/);
+    const condMatch = trimmedCode.match(/^(?:if|elif|while)\s+(.+):$/);
     if (condMatch && /(^|[^=!<>])=([^=]|$)/.test(condMatch[1])) {
       diagnostics.push({
         line: lineNum,
         severity: 'error',
         code: 'ASSIGN_IN_COND',
         message: "SyntaxError: invalid '=' inside condition; did you mean '=='?",
+        suggestion: "Use '==' for equality comparison.",
       });
     }
 
     if (
-      /^(if|elif|else|for|while|def|try|except|finally)\b/.test(trimmed) &&
+      /^(if|elif|else|for|while|def|try|except|finally|class)\b/.test(trimmed) &&
       trimmed.endsWith(':')
     ) {
       expectIndentAfterLine = lineNum;
@@ -368,11 +550,119 @@ export function lintMicroPythonCode(
           }
         }
       }
+    } else {
+      // Missing import detection for common MicroPython APIs
+      const directMachine = trimmedCode.match(/\b(Pin|PWM|ADC|I2C|SPI|UART)\s*\(/);
+      if (
+        directMachine &&
+        !trimmedCode.includes(`machine.${directMachine[1]}`) &&
+        !directSymbols.has(directMachine[1])
+      ) {
+        diagnostics.push({
+          line: lineNum,
+          severity: 'error',
+          code: 'MISSING_IMPORT',
+          message: `NameError: '${directMachine[1]}' is not imported.`,
+          suggestion: `Add 'from machine import ${directMachine[1]}' at the top.`,
+        });
+      }
+
+      const directTime = trimmedCode.match(/\b(sleep_ms|sleep_us|ticks_ms|ticks_diff)\s*\(/);
+      if (
+        directTime &&
+        !trimmedCode.includes(`time.${directTime[1]}`) &&
+        !trimmedCode.includes(`utime.${directTime[1]}`) &&
+        !directSymbols.has(directTime[1])
+      ) {
+        diagnostics.push({
+          line: lineNum,
+          severity: 'error',
+          code: 'MISSING_IMPORT',
+          message: `NameError: '${directTime[1]}' is not imported.`,
+          suggestion: `Add 'from time import ${directTime[1]}' at the top.`,
+        });
+      }
+
+      const modDot = trimmedCode.match(/\b(machine|ssd1306|neopixel|dht|network|gc)\./);
+      if (modDot && !importedModules.has(modDot[1])) {
+        diagnostics.push({
+          line: lineNum,
+          severity: 'error',
+          code: 'MISSING_IMPORT',
+          message: `NameError: module '${modDot[1]}' is used before being imported.`,
+          suggestion: `Add 'import ${modDot[1]}' at the top.`,
+        });
+      }
+    }
+
+    // Track loop / peripheral workflow patterns
+    if (/^while\s+True\s*:/.test(trimmedCode)) {
+      hasWhileTrue = true;
+      whileTrueLine = lineNum;
+    }
+    if (/\bsleep(?:_ms|_us)?\s*\(/.test(trimmedCode)) {
+      hasSleepCall = true;
+    }
+    if (/\bSSD1306_I2C\s*\(/.test(trimmedCode) || /\boled\.(?:text|fill|rect|pixel|hline|vline)\s*\(/.test(trimmedCode)) {
+      usesOled = true;
+      oledLine = lineNum;
+    }
+    if (/\.show\s*\(\s*\)/.test(trimmedCode)) callsOledShow = true;
+
+    if (/\bNeoPixel\s*\(/.test(trimmedCode) || /\bnp\[/.test(trimmedCode) || /\bnp\.fill\s*\(/.test(trimmedCode)) {
+      usesNeoPixel = true;
+      neoPixelLine = lineNum;
+    }
+    if (/\.write\s*\(\s*\)/.test(trimmedCode)) callsNeoPixelWrite = true;
+
+    if (/\.(?:temperature|humidity)\s*\(\s*\)/.test(trimmedCode)) {
+      readsDhtValues = true;
+      dhtReadLine = lineNum;
+    }
+    if (/\.measure\s*\(\s*\)/.test(trimmedCode)) callsDhtMeasure = true;
+
+    // PWM duty cycle bounds check (10-bit 0..1023)
+    const dutyCall = trimmedCode.match(/\.duty\(\s*(-?\d+)\s*\)/);
+    if (dutyCall) {
+      const val = Number(dutyCall[1]);
+      if (val < 0 || val > 1023) {
+        diagnostics.push({
+          line: lineNum,
+          severity: 'warning',
+          code: 'PWM_DUTY_RANGE',
+          message: `PWM duty(${val}) is outside 10-bit range (0..1023).`,
+          suggestion: 'Clamp duty to 0..1023 or use duty_u16() for 0..65535.',
+        });
+      }
+    }
+
+    // Check Pin vs ADC method mix-ups on inferred instances
+    const methodCall = trimmedCode.match(/\b([a-zA-Z_][a-zA-Z0-9_]*)\.(read|value)\s*\(/);
+    if (methodCall) {
+      const [, obj, meth] = methodCall;
+      const objType = instanceTypes[obj];
+      if (objType === 'PinInstance' && meth === 'read') {
+        diagnostics.push({
+          line: lineNum,
+          severity: 'error',
+          code: 'PIN_METHOD_ERR',
+          message: `AttributeError: Pin '${obj}' has no '.read()' method.`,
+          suggestion: `Use '${obj}.value()' for digital pins.`,
+        });
+      } else if (objType === 'ADCInstance' && meth === 'value') {
+        diagnostics.push({
+          line: lineNum,
+          severity: 'error',
+          code: 'ADC_METHOD_ERR',
+          message: `AttributeError: ADC '${obj}' has no '.value()' method.`,
+          suggestion: `Use '${obj}.read()' or '${obj}.read_u16()'.`,
+        });
+      }
     }
 
     // Board-aware hardware validation
     if (boardSpec) {
-      if (!boardSpec.wifi && /network\.WLAN\s*\(/.test(trimmed)) {
+      if (!boardSpec.wifi && /network\.WLAN\s*\(/.test(trimmedCode)) {
         diagnostics.push({
           line: lineNum,
           severity: 'warning',
@@ -381,7 +671,7 @@ export function lintMicroPythonCode(
         });
       }
 
-      const pinMatches = trimmed.matchAll(/\bPin\(\s*(\d+)\b/g);
+      const pinMatches = trimmedCode.matchAll(/\bPin\(\s*(\d+)\b/g);
       for (const m of pinMatches) {
         const gpioNum = Number(m[1]);
         const pinMeta = boardSpec.pins.find((p) => p.gpio === gpioNum);
@@ -392,17 +682,32 @@ export function lintMicroPythonCode(
             code: 'UNMAPPED_GPIO',
             message: `GPIO ${gpioNum} is not exposed on the ${boardSpec.name} header.`,
           });
-        } else if (pinMeta.flashPin) {
-          diagnostics.push({
-            line: lineNum,
-            severity: 'warning',
-            code: 'SPI_FLASH_PIN',
-            message: `GPIO ${gpioNum} is tied to internal SPI Flash on ${boardSpec.name} — avoid using it for I/O.`,
-          });
+        } else {
+          if (pinMeta.flashPin) {
+            diagnostics.push({
+              line: lineNum,
+              severity: 'warning',
+              code: 'SPI_FLASH_PIN',
+              message: `GPIO ${gpioNum} is tied to internal SPI Flash on ${boardSpec.name} — avoid using it for I/O.`,
+            });
+          }
+          if (
+            pinMeta.inputOnly &&
+            (new RegExp(`Pin\\(\\s*${gpioNum}\\s*,\\s*Pin\\.OUT`).test(trimmedCode) ||
+              new RegExp(`PWM\\(\\s*Pin\\(\\s*${gpioNum}\\b`).test(trimmedCode))
+          ) {
+            diagnostics.push({
+              line: lineNum,
+              severity: 'error',
+              code: 'INPUT_ONLY_GPIO',
+              message: `ValueError: GPIO ${gpioNum} is input-only on ${boardSpec.name} and cannot drive OUT or PWM.`,
+              suggestion: `Use GPIO ${boardSpec.ledPin} or GPIO ${boardSpec.pwmPin} for output.`,
+            });
+          }
         }
       }
 
-      const adcMatches = trimmed.matchAll(/\bADC\(\s*Pin\(\s*(\d+)\b/g);
+      const adcMatches = trimmedCode.matchAll(/\bADC\(\s*Pin\(\s*(\d+)\b/g);
       for (const m of adcMatches) {
         const gpioNum = Number(m[1]);
         const pinMeta = boardSpec.pins.find((p) => p.gpio === gpioNum);
@@ -418,7 +723,78 @@ export function lintMicroPythonCode(
     }
   }
 
-  return diagnostics;
+  // End-of-file structural checks
+  if (inTripleQuote) {
+    diagnostics.push({
+      line: tripleStartLine,
+      severity: 'error',
+      code: 'UNTERMINATED_STR',
+      message: `SyntaxError: unterminated ${inTripleQuote} multi-line string started on line ${tripleStartLine}.`,
+    });
+  }
+
+  if (openBracketStack.length > 0) {
+    const last = openBracketStack[openBracketStack.length - 1];
+    diagnostics.push({
+      line: last.line,
+      severity: 'error',
+      code: 'UNCLOSED_BRACKET',
+      message: `SyntaxError: '${last.ch}' opened on line ${last.line} was never closed.`,
+    });
+  }
+
+  if (expectIndentAfterLine !== null) {
+    diagnostics.push({
+      line: expectIndentAfterLine,
+      severity: 'error',
+      code: 'INDENT_EXPECTED',
+      message: `IndentationError: expected an indented block after line ${expectIndentAfterLine}.`,
+      suggestion: 'Add an indented statement below this line.',
+    });
+  }
+
+  // Script-level MicroPython workflow checks
+  if (hasWhileTrue && !hasSleepCall) {
+    diagnostics.push({
+      line: whileTrueLine,
+      severity: 'warning',
+      code: 'BUSY_LOOP',
+      message: "'while True:' loop has no sleep/sleep_ms delay and may starve the REPL.",
+      suggestion: 'Add time.sleep_ms(50) inside the loop.',
+    });
+  }
+
+  if (usesOled && !callsOledShow) {
+    diagnostics.push({
+      line: oledLine,
+      severity: 'warning',
+      code: 'OLED_NO_SHOW',
+      message: 'OLED framebuffer updated without calling .show() — display will stay blank.',
+      suggestion: 'Call oled.show() after drawing.',
+    });
+  }
+
+  if (usesNeoPixel && !callsNeoPixelWrite) {
+    diagnostics.push({
+      line: neoPixelLine,
+      severity: 'warning',
+      code: 'NEOPIXEL_NO_WRITE',
+      message: 'NeoPixel colors set without calling .write() — LEDs will not update.',
+      suggestion: 'Call np.write() to transmit pixel colors.',
+    });
+  }
+
+  if (readsDhtValues && !callsDhtMeasure) {
+    diagnostics.push({
+      line: dhtReadLine,
+      severity: 'warning',
+      code: 'DHT_NO_MEASURE',
+      message: 'DHT temperature/humidity read without calling .measure() first.',
+      suggestion: 'Call sensor.measure() before reading values.',
+    });
+  }
+
+  return diagnostics.sort((a, b) => a.line - b.line);
 }
 
 function inferInstanceTypes(code: string): Record<string, string> {

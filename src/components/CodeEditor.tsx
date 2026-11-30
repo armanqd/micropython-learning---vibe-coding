@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -25,6 +26,8 @@ interface CodeEditorProps {
   activeDebugLine?: number | null;
   enableSyntaxAssist?: boolean;
   boardSpec?: Esp32BoardSpec;
+  onCursorChange?: (pos: number) => void;
+  externalCaret?: { pos: number; key: number } | null;
 }
 
 export function CodeEditor({
@@ -38,6 +41,8 @@ export function CodeEditor({
   activeDebugLine = null,
   enableSyntaxAssist = false,
   boardSpec,
+  onCursorChange,
+  externalCaret = null,
 }: CodeEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const gutterRef = useRef<HTMLDivElement>(null);
@@ -71,6 +76,17 @@ export function CodeEditor({
 
   const errorCount = diagnostics.filter((d) => d.severity === 'error').length;
   const warningCount = diagnostics.filter((d) => d.severity === 'warning').length;
+
+  const { cursorLine, cursorCol } = useMemo(() => {
+    if (cursorPos <= 0) return { cursorLine: 1, cursorCol: 1 };
+    const slice = value.slice(0, cursorPos).split('\n');
+    return {
+      cursorLine: slice.length,
+      cursorCol: (slice[slice.length - 1]?.length ?? 0) + 1,
+    };
+  }, [value, cursorPos]);
+
+  const activeLineDiagnostic = diagnosticByLine.get(cursorLine);
 
   const syncScroll = () => {
     if (textareaRef.current) {
@@ -137,13 +153,34 @@ export function CodeEditor({
     syncScroll();
   };
 
+  useEffect(() => {
+    if (!externalCaret || externalCaret.key <= 0) return;
+    requestAnimationFrame(() => {
+      const el = textareaRef.current;
+      if (!el) return;
+      const clamped = Math.max(0, Math.min(externalCaret.pos, el.value.length));
+      el.focus();
+      el.selectionStart = el.selectionEnd = clamped;
+      setCursorPos(clamped);
+      onCursorChange?.(clamped);
+      const lineIdx = el.value.slice(0, clamped).split('\n').length;
+      el.scrollTop = Math.max(0, (lineIdx - 6) * 24);
+      syncScroll();
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalCaret?.key]);
+
   const handleChange = (nextValue: string, pos: number) => {
     onChange(nextValue);
+    setCursorPos(pos);
+    onCursorChange?.(pos);
     refreshAutocomplete(nextValue, pos, false);
   };
 
   const handleSelectionSync = (e: SyntheticEvent<HTMLTextAreaElement>) => {
-    setCursorPos(e.currentTarget.selectionStart);
+    const pos = e.currentTarget.selectionStart;
+    setCursorPos(pos);
+    onCursorChange?.(pos);
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -213,152 +250,180 @@ export function CodeEditor({
   };
 
   const canToggleBp = Boolean(onToggleBreakpoint);
+  const gutterWidthClass = lines.length >= 100 ? 'w-16' : 'w-14';
 
   return (
     <div className="space-y-2">
-      <div
-        className={`relative flex bg-slate-950 text-slate-100 rounded-lg border border-slate-800 overflow-hidden ${minHeightClass}`}
-      >
-        {/* Line Number + Breakpoint + Diagnostic Gutter */}
-        <div
-          ref={gutterRef}
-          className="w-16 shrink-0 py-3.5 text-right text-xs leading-6 font-mono text-slate-500 bg-slate-900/90 border-r border-slate-800 select-none overflow-hidden tabular-nums"
-        >
-          {lines.map((_, idx) => {
-            const lineNum = idx + 1;
-            const hasBp = breakpoints?.has(lineNum) ?? false;
-            const isCurrent = activeDebugLine === lineNum;
-            const diag = diagnosticByLine.get(lineNum);
-            const diagTitle = diag ? `${diag.message}` : undefined;
-
-            if (!canToggleBp) {
-              return (
-                <div
-                  key={idx}
-                  title={diagTitle}
-                  className={`px-2.5 h-6 flex items-center justify-end gap-1 ${
-                    isCurrent
-                      ? 'bg-amber-500/25 text-amber-300 font-bold'
-                      : diag?.severity === 'error'
-                        ? 'text-rose-400 font-semibold'
-                        : diag?.severity === 'warning'
-                          ? 'text-amber-400'
-                          : ''
-                  }`}
-                >
-                  {diag && (
-                    <span className="text-[10px]">
-                      {diag.severity === 'error' ? '!' : '▲'}
-                    </span>
-                  )}
-                  <span>{lineNum}</span>
-                </div>
-              );
-            }
-
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => onToggleBreakpoint?.(lineNum)}
-                title={
-                  diagTitle
-                    ? `${diagTitle} (click to toggle breakpoint)`
-                    : hasBp
-                      ? `Remove breakpoint on line ${lineNum}`
-                      : `Set breakpoint on line ${lineNum}`
-                }
-                aria-label={
-                  hasBp
-                    ? `Remove breakpoint on line ${lineNum}`
-                    : `Set breakpoint on line ${lineNum}`
-                }
-                aria-pressed={hasBp}
-                className={`w-full px-2 h-6 flex items-center justify-between gap-1 text-right hover:bg-slate-800/80 transition-colors ${
-                  isCurrent
-                    ? 'bg-amber-500/25 text-amber-300 font-bold'
-                    : diag?.severity === 'error'
-                      ? 'bg-rose-500/15 text-rose-300'
-                      : diag?.severity === 'warning'
-                        ? 'text-amber-300'
-                        : ''
-                }`}
-              >
-                <span className="w-4 flex items-center justify-center shrink-0">
-                  {hasBp ? (
-                    <span
-                      className={`w-2.5 h-2.5 rounded-full ${
-                        isCurrent ? 'bg-rose-400 ring-2 ring-amber-300' : 'bg-rose-500'
-                      }`}
-                    />
-                  ) : isCurrent ? (
-                    <span className="text-[10px] leading-none text-amber-300">▶</span>
-                  ) : diag ? (
-                    <span
-                      className={`text-[10px] font-bold leading-none ${
-                        diag.severity === 'error' ? 'text-rose-400' : 'text-amber-400'
-                      }`}
-                    >
-                      {diag.severity === 'error' ? '!' : '▲'}
-                    </span>
-                  ) : null}
-                </span>
-                <span>{lineNum}</span>
-              </button>
-            );
-          })}
+      <div className="bg-slate-950 text-slate-100 rounded-xl border border-slate-800 overflow-hidden">
+        {/* Editor Line & Cursor Reference Header */}
+        <div className="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px] font-mono text-slate-400">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-slate-300 font-semibold">main.py</span>
+            {canToggleBp && (
+              <span className="hidden sm:inline text-slate-500 truncate">
+                · Click gutter to toggle breakpoint
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2.5 shrink-0 tabular-nums">
+            <span className="text-slate-300">
+              Ln {cursorLine}, Col {cursorCol}
+            </span>
+            <span className="text-slate-600" aria-hidden="true">·</span>
+            <span>{lines.length}L</span>
+          </div>
         </div>
 
-        {/* Synchronized Highlight Backdrop + Transparent Textarea + Auto-complete */}
-        <div className="relative flex-1 min-w-0">
+        <div className={`relative flex overflow-hidden ${minHeightClass}`}>
+          {/* Line Number + Breakpoint + Diagnostic Gutter */}
           <div
-            ref={highlightRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 py-3.5 overflow-hidden"
+            ref={gutterRef}
+            aria-label="Line numbers"
+            className={`${gutterWidthClass} shrink-0 pt-3.5 pb-7 text-right text-xs leading-6 font-mono text-slate-500 bg-slate-900/90 border-r border-slate-800 select-none overflow-hidden tabular-nums`}
           >
             {lines.map((_, idx) => {
               const lineNum = idx + 1;
               const hasBp = breakpoints?.has(lineNum) ?? false;
               const isCurrent = activeDebugLine === lineNum;
+              const isCursorLine = cursorLine === lineNum && !isCurrent;
               const diag = diagnosticByLine.get(lineNum);
+              const diagTitle = diag ? `${diag.message}` : undefined;
+
+              if (!canToggleBp) {
+                return (
+                  <div
+                    key={idx}
+                    title={diagTitle}
+                    className={`px-2.5 h-6 flex items-center justify-end gap-1 ${
+                      isCurrent
+                        ? 'bg-amber-500/25 text-amber-300 font-bold'
+                        : diag?.severity === 'error'
+                          ? 'bg-rose-500/15 text-rose-300 font-semibold'
+                          : diag?.severity === 'warning'
+                            ? 'text-amber-300'
+                            : isCursorLine
+                              ? 'bg-slate-800/70 text-slate-200 font-semibold'
+                              : ''
+                    }`}
+                  >
+                    {diag && (
+                      <span className="text-[10px]">
+                        {diag.severity === 'error' ? '!' : '▲'}
+                      </span>
+                    )}
+                    <span>{lineNum}</span>
+                  </div>
+                );
+              }
+
               return (
-                <div
+                <button
                   key={idx}
-                  className={`h-6 w-full ${
+                  type="button"
+                  onClick={() => onToggleBreakpoint?.(lineNum)}
+                  title={
+                    diagTitle
+                      ? `${diagTitle} (click to toggle breakpoint)`
+                      : hasBp
+                        ? `Remove breakpoint on line ${lineNum}`
+                        : `Set breakpoint on line ${lineNum}`
+                  }
+                  aria-label={
+                    hasBp
+                      ? `Remove breakpoint on line ${lineNum}`
+                      : `Set breakpoint on line ${lineNum}`
+                  }
+                  aria-pressed={hasBp}
+                  className={`w-full px-2 h-6 flex items-center justify-between gap-1 text-right hover:bg-slate-800/80 transition-colors ${
                     isCurrent
-                      ? 'bg-amber-400/20 border-y border-amber-400/40'
+                      ? 'bg-amber-500/25 text-amber-300 font-bold'
                       : diag?.severity === 'error'
-                        ? 'bg-rose-500/15 border-b border-rose-500/40'
+                        ? 'bg-rose-500/15 text-rose-300 font-semibold'
                         : diag?.severity === 'warning'
-                          ? 'bg-amber-500/10'
-                          : hasBp
-                            ? 'bg-rose-500/10'
+                          ? 'text-amber-300'
+                          : isCursorLine
+                            ? 'bg-slate-800/70 text-slate-200 font-semibold'
                             : ''
                   }`}
-                />
+                >
+                  <span className="w-3.5 flex items-center justify-center shrink-0">
+                    {hasBp ? (
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full ${
+                          isCurrent ? 'bg-rose-400 ring-2 ring-amber-300' : 'bg-rose-500'
+                        }`}
+                      />
+                    ) : isCurrent ? (
+                      <span className="text-[10px] leading-none text-amber-300">▶</span>
+                    ) : diag ? (
+                      <span
+                        className={`text-[10px] font-bold leading-none ${
+                          diag.severity === 'error' ? 'text-rose-400' : 'text-amber-400'
+                        }`}
+                      >
+                        {diag.severity === 'error' ? '!' : '▲'}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span>{lineNum}</span>
+                </button>
               );
             })}
           </div>
 
-          <textarea
-            ref={textareaRef}
-            aria-label={ariaLabel}
-            value={value}
-            onChange={(e) => handleChange(e.target.value, e.currentTarget.selectionStart)}
-            onSelect={handleSelectionSync}
-            onBlur={() => {
-              setTimeout(() => setCompletions([]), 160);
-            }}
-            onScroll={syncScroll}
-            onKeyDown={handleKeyDown}
-            readOnly={readOnly}
-            wrap="off"
-            spellCheck={false}
-            autoCapitalize="off"
-            autoComplete="off"
-            autoCorrect="off"
-            className="code-input relative z-10 w-full h-full resize-none bg-transparent py-3.5 px-4 text-[13px] leading-6 font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none overflow-auto whitespace-pre"
-          />
+          {/* Synchronized Highlight Backdrop + Transparent Textarea + Auto-complete */}
+          <div className="relative flex-1 min-w-0">
+            <div
+              ref={highlightRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 pt-3.5 pb-7 overflow-hidden"
+            >
+              {lines.map((_, idx) => {
+                const lineNum = idx + 1;
+                const hasBp = breakpoints?.has(lineNum) ?? false;
+                const isCurrent = activeDebugLine === lineNum;
+                const isCursorLine = cursorLine === lineNum && !isCurrent;
+                const diag = diagnosticByLine.get(lineNum);
+                return (
+                  <div
+                    key={idx}
+                    className={`h-6 w-full ${
+                      isCurrent
+                        ? 'bg-amber-400/20 border-y border-amber-400/40'
+                        : diag?.severity === 'error'
+                          ? 'bg-rose-500/20 border-l-2 border-rose-500 border-b border-rose-500/45'
+                          : diag?.severity === 'warning'
+                            ? 'bg-amber-500/12 border-l-2 border-amber-400'
+                            : hasBp
+                              ? 'bg-rose-500/10'
+                              : isCursorLine
+                                ? 'bg-slate-800/35'
+                                : ''
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <textarea
+              ref={textareaRef}
+              aria-label={ariaLabel}
+              value={value}
+              onChange={(e) => handleChange(e.target.value, e.currentTarget.selectionStart)}
+              onSelect={handleSelectionSync}
+              onBlur={() => {
+                setTimeout(() => setCompletions([]), 160);
+              }}
+              onScroll={syncScroll}
+              onKeyDown={handleKeyDown}
+              readOnly={readOnly}
+              wrap="off"
+              spellCheck={false}
+              autoCapitalize="off"
+              autoComplete="off"
+              autoCorrect="off"
+              className="code-input relative z-10 w-full h-full resize-none bg-transparent pt-3.5 pb-7 px-4 text-[13px] leading-6 font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none overflow-auto whitespace-pre"
+            />
 
           {/* Auto-complete Suggestion Popup */}
           {enableSyntaxAssist && completions.length > 0 && (
@@ -410,6 +475,7 @@ export function CodeEditor({
               </ul>
             </div>
           )}
+          </div>
         </div>
       </div>
 
@@ -417,36 +483,63 @@ export function CodeEditor({
       {enableSyntaxAssist && (
         <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 px-3.5 py-2.5 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               {errorCount === 0 && warningCount === 0 ? (
                 <span className="inline-flex items-center gap-1.5 font-semibold text-md-primary">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  Syntax check clean · Ctrl+Space for ESP32 autocomplete
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Syntax check clean · Ready to run</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-2 font-semibold">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (diagnostics[0]) jumpToLine(diagnostics[0].line);
+                  }}
+                  className="inline-flex items-center gap-2 font-semibold hover:underline focus:outline-none"
+                  title="Jump to first issue"
+                >
                   {errorCount > 0 && (
                     <span className="inline-flex items-center gap-1 text-md-error">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      {errorCount} syntax {errorCount === 1 ? 'error' : 'errors'}
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      {errorCount} {errorCount === 1 ? 'error' : 'errors'}
                     </span>
                   )}
                   {warningCount > 0 && (
                     <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
-                      <AlertTriangle className="w-3.5 h-3.5" />
+                      <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                       {warningCount} {warningCount === 1 ? 'warning' : 'warnings'}
                     </span>
                   )}
-                </span>
+                </button>
               )}
             </div>
-            <span className="font-mono text-[11px] text-md-on-surface-variant">
+            <span className="font-mono text-[11px] text-md-on-surface-variant shrink-0">
               {boardSpec ? `${boardSpec.name} lint` : 'MicroPython lint'}
             </span>
           </div>
 
+          {activeLineDiagnostic && (
+            <div
+              className={`px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-2 border ${
+                activeLineDiagnostic.severity === 'error'
+                  ? 'bg-md-error-container/50 border-md-error/30 text-md-on-error-container'
+                  : 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-400/30 text-amber-950 dark:text-amber-200'
+              }`}
+            >
+              {activeLineDiagnostic.severity === 'error' ? (
+                <AlertCircle className="w-3.5 h-3.5 shrink-0 text-md-error" />
+              ) : (
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+              )}
+              <span className="font-mono font-semibold shrink-0">L{cursorLine}:</span>
+              <span className="truncate">
+                {activeLineDiagnostic.suggestion ?? activeLineDiagnostic.message}
+              </span>
+            </div>
+          )}
+
           {diagnostics.length > 0 && (
-            <ul className="space-y-1 max-h-28 overflow-y-auto">
+            <ul className="space-y-1 max-h-32 overflow-y-auto">
               {diagnostics.map((d, idx) => (
                 <li key={`${d.line}-${d.code}-${idx}`}>
                   <button
@@ -458,10 +551,22 @@ export function CodeEditor({
                         : 'bg-amber-50 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-950'
                     }`}
                   >
+                    {d.severity === 'error' ? (
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-md-error" />
+                    ) : (
+                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-500" />
+                    )}
                     <span className="font-mono font-semibold shrink-0 tabular-nums">
                       L{d.line}
                     </span>
-                    <span className="leading-snug">{d.message}</span>
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="leading-snug">{d.message}</div>
+                      {d.suggestion && (
+                        <div className="text-[11px] opacity-80 leading-snug">
+                          Tip: {d.suggestion}
+                        </div>
+                      )}
+                    </div>
                   </button>
                 </li>
               ))}

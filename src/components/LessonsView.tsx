@@ -483,7 +483,7 @@ export function LessonsView({
               onChange={(next) =>
                 setCodeMap((prev) => ({ ...prev, [activeLesson.id]: next }))
               }
-              minHeightClass="min-h-[260px]"
+              minHeightClass="h-[280px] sm:h-[300px]"
               ariaLabel={`Code editor for ${activeLesson.title}`}
             />
 

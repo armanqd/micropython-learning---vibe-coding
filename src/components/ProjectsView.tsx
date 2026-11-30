@@ -9,6 +9,9 @@ import {
   Cable,
   Clock,
   FolderKanban,
+  X,
+  FileCode2,
+  RotateCcw,
 } from 'lucide-react';
 import { getBoardById } from '../data/esp32Boards';
 import {
@@ -17,13 +20,15 @@ import {
   type ProjectCategory,
   type ProjectDifficulty,
 } from '../data/projectLibrary';
-import type { Esp32BoardId } from '../types/micropython';
+import type { Esp32BoardId, RecentLabSnippet } from '../types/micropython';
 import { BoardSelector } from './BoardSelector';
 
 interface ProjectsViewProps {
   selectedBoardId: Esp32BoardId;
   onSelectBoard: (id: Esp32BoardId) => void;
   onOpenInLab: (code: string) => void;
+  recentFiles?: RecentLabSnippet[];
+  onResumeRecentFile?: (snippet: RecentLabSnippet) => void;
 }
 
 const CATEGORIES: Array<'All' | ProjectCategory> = [
@@ -46,6 +51,8 @@ export function ProjectsView({
   selectedBoardId,
   onSelectBoard,
   onOpenInLab,
+  recentFiles = [],
+  onResumeRecentFile,
 }: ProjectsViewProps) {
   const board = useMemo(() => getBoardById(selectedBoardId), [selectedBoardId]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -63,10 +70,20 @@ export function ProjectsView({
       return (
         proj.title.toLowerCase().includes(q) ||
         proj.summary.toLowerCase().includes(q) ||
+        proj.category.toLowerCase().includes(q) ||
         proj.components.some((c) => c.toLowerCase().includes(q))
       );
     });
   }, [searchQuery, selectedCategory, selectedDifficulty]);
+
+  const filteredRecentFiles = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return recentFiles;
+    return recentFiles.filter((file) => {
+      const boardName = getBoardById(file.boardId).name.toLowerCase();
+      return file.title.toLowerCase().includes(q) || boardName.includes(q);
+    });
+  }, [recentFiles, searchQuery]);
 
   const activeProject: MicroPythonProject =
     filteredProjects.find((p) => p.id === selectedProjectId) ??
@@ -132,13 +149,29 @@ export function ProjectsView({
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-md-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
-              type="search"
+              type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search projects, sensors, OLED, PWM, Wi-Fi..."
-              aria-label="Search project library"
-              className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-full bg-md-card border border-md-outline-variant text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:border-md-primary"
+              onKeyDown={(e) => {
+                if (e.key === 'Escape' && searchQuery) {
+                  setSearchQuery('');
+                }
+              }}
+              placeholder="Search projects or saved Lab files by title..."
+              aria-label="Search projects or saved Lab files by title"
+              className="w-full min-h-[42px] pl-10 pr-11 py-2 rounded-full bg-md-card border border-md-outline-variant text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:border-md-primary transition-colors"
             />
+            {searchQuery.trim().length > 0 && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                title="Clear search"
+                aria-label="Clear search"
+                className="m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-1 p-1 bg-md-surface-container rounded-xl self-start">
@@ -184,16 +217,67 @@ export function ProjectsView({
         </div>
       </div>
 
+      {/* Saved Lab Files matching search */}
+      {filteredRecentFiles.length > 0 && (
+        <section className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-display text-sm font-semibold text-md-on-surface">
+              Saved Lab Projects
+            </h2>
+            <span className="text-xs font-mono text-md-on-surface-variant tabular-nums">
+              {filteredRecentFiles.length} saved
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {filteredRecentFiles.slice(0, 3).map((file) => {
+              const fileBoard = getBoardById(file.boardId);
+              const lineCount = file.code.split('\n').length;
+              return (
+                <div
+                  key={file.id}
+                  className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 px-3.5 py-3 flex items-center justify-between gap-2.5 min-w-0"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-8 h-8 rounded-xl bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center shrink-0">
+                      <FileCode2 className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-md-on-surface truncate">
+                        {file.title}
+                      </div>
+                      <div className="text-[11px] font-mono text-md-on-surface-variant tabular-nums truncate">
+                        {fileBoard.name} · {lineCount}L
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onResumeRecentFile ? onResumeRecentFile(file) : onOpenInLab(file.code)
+                    }
+                    title={`Open ${file.title} in Lab`}
+                    aria-label={`Open ${file.title} in ESP32 Lab`}
+                    className="m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 m3-elev-1 transition-all shrink-0"
+                  >
+                    <Play className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Main Split: Project Cards + Active Blueprint Detail */}
       {filteredProjects.length === 0 ? (
         <div className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-10 text-center space-y-3">
           <FolderKanban className="w-8 h-8 text-md-outline mx-auto" />
           <div className="space-y-1">
             <h2 className="font-display text-base font-semibold text-md-on-surface">
-              No matching projects found
+              No matching blueprints found
             </h2>
             <p className="text-xs text-md-on-surface-variant">
-              Clear your search filter or pick another category to browse all {PROJECT_LIBRARY.length} ESP32 projects.
+              Reset filters to browse all {PROJECT_LIBRARY.length} ESP32 hardware projects.
             </p>
           </div>
           <button
@@ -203,9 +287,11 @@ export function ProjectsView({
               setSelectedCategory('All');
               setSelectedDifficulty('All');
             }}
-            className="m3-pressable min-h-[40px] px-5 py-2 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold"
+            title="Reset project filters"
+            aria-label="Reset project filters"
+            className="m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 m3-elev-1 transition-all"
           >
-            Show All Projects
+            <RotateCcw className="w-4 h-4" />
           </button>
         </div>
       ) : (

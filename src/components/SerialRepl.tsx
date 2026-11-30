@@ -42,14 +42,14 @@ export function SerialRepl({
 
   return (
     <div className="flex flex-col bg-slate-950 text-slate-100 rounded-lg border border-slate-800 overflow-hidden">
-      <div className="flex items-center justify-between px-3.5 py-2 bg-slate-900 border-b border-slate-800">
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-          <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Serial Monitor &amp; REPL</span>
-          <span className="text-slate-600" aria-hidden="true">·</span>
-          <span className="text-slate-400 font-mono tabular-nums">{baudRate} baud</span>
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-900 border-b border-slate-800">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-300 min-w-0">
+          <Terminal className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+          <span className="truncate">Serial Monitor &amp; REPL</span>
+          <span className="hidden sm:inline text-slate-600" aria-hidden="true">·</span>
+          <span className="hidden sm:inline text-slate-400 font-mono tabular-nums shrink-0">{baudRate} baud</span>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5 shrink-0">
           {onOpenMonitor && (
             <button
               type="button"
@@ -64,11 +64,13 @@ export function SerialRepl({
           <button
             type="button"
             onClick={onClear}
-            title="Clear Serial Output"
-            aria-label="Clear Serial Output"
-            className="inline-flex items-center justify-center w-8 h-8 text-slate-400 hover:text-slate-100 rounded-lg hover:bg-slate-800 transition-colors shrink-0"
+            disabled={lines.length === 0}
+            title="Clear Console"
+            aria-label="Clear Console"
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 text-[11px] font-medium text-slate-200 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 rounded-lg disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap shrink-0"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="w-3.5 h-3.5 text-slate-300" />
+            <span>Clear Console</span>
           </button>
         </div>
       </div>

@@ -12,6 +12,7 @@ import {
   Cpu,
   FileCode2,
   Trash2,
+  Search,
 } from 'lucide-react';
 import { LESSONS } from '../data/lessons';
 import { getBoardById } from '../data/esp32Boards';
@@ -67,6 +68,7 @@ export function DashboardView({
   onClearRecentFiles,
 }: DashboardViewProps) {
   const [confirmReset, setConfirmReset] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const completedMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -95,6 +97,41 @@ export function DashboardView({
       })
       .filter((item): item is { lesson: Lesson; completedAt: string } => item !== null);
   }, [completedRecords]);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const isSearching = normalizedQuery.length > 0;
+
+  const filteredRecentFiles = useMemo(() => {
+    if (!normalizedQuery) return recentFiles;
+    return recentFiles.filter((file) => {
+      const boardName = getBoardById(file.boardId).name.toLowerCase();
+      return (
+        file.title.toLowerCase().includes(normalizedQuery) ||
+        boardName.includes(normalizedQuery)
+      );
+    });
+  }, [recentFiles, normalizedQuery]);
+
+  const filteredLessons = useMemo(() => {
+    if (!normalizedQuery) return LESSONS;
+    return LESSONS.filter(
+      (lesson) =>
+        lesson.title.toLowerCase().includes(normalizedQuery) ||
+        lesson.number.toLowerCase().includes(normalizedQuery) ||
+        lesson.track.toLowerCase().includes(normalizedQuery) ||
+        lesson.concepts.some((c) => c.toLowerCase().includes(normalizedQuery))
+    );
+  }, [normalizedQuery]);
+
+  const filteredRecentlyCompleted = useMemo(() => {
+    if (!normalizedQuery) return recentlyCompleted;
+    return recentlyCompleted.filter(
+      ({ lesson }) =>
+        lesson.title.toLowerCase().includes(normalizedQuery) ||
+        lesson.number.toLowerCase().includes(normalizedQuery) ||
+        lesson.track.toLowerCase().includes(normalizedQuery)
+    );
+  }, [recentlyCompleted, normalizedQuery]);
 
   const ringRadius = 46;
   const ringCircumference = 2 * Math.PI * ringRadius;
@@ -180,6 +217,152 @@ export function DashboardView({
             <span>{`Lesson ${nextLesson.number}`}</span>
           </button>
         </div>
+      </div>
+
+      {/* Dashboard Quick Search Bar (Lessons & Saved Lab Files) */}
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="relative flex-1 max-w-xl">
+            <Search className="w-4 h-4 text-md-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape' && searchQuery) {
+                  setSearchQuery('');
+                }
+              }}
+              placeholder="Search lessons or recent projects by title..."
+              aria-label="Search lessons or recent projects by title"
+              className="w-full min-h-[42px] pl-10 pr-11 py-2 rounded-full bg-md-card border border-md-outline-variant text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:border-md-primary transition-colors"
+            />
+            {isSearching && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                title="Clear search"
+                aria-label="Clear search"
+                className="m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          {isSearching && (
+            <div className="text-xs font-mono text-md-on-surface-variant tabular-nums shrink-0">
+              {filteredLessons.length} lesson{filteredLessons.length === 1 ? '' : 's'} ·{' '}
+              {filteredRecentFiles.length} saved file{filteredRecentFiles.length === 1 ? '' : 's'}
+            </div>
+          )}
+        </div>
+
+        {isSearching && (
+          <section
+            aria-label="Search results"
+            className="bg-md-card rounded-3xl border border-md-outline-variant/60 overflow-hidden"
+          >
+            {filteredRecentFiles.length === 0 && filteredLessons.length === 0 ? (
+              <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-0.5 min-w-0">
+                  <p className="text-sm font-semibold text-md-on-surface">
+                    No matching lessons or saved files
+                  </p>
+                  <p className="text-xs text-md-on-surface-variant">
+                    Try another keyword from a lesson title or saved Lab project.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  title="Reset search"
+                  aria-label="Reset search"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full bg-md-surface-container text-md-on-surface border border-md-outline-variant hover:bg-md-surface-container-high transition-colors shrink-0 self-start sm:self-center"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="divide-y divide-md-outline-variant/40">
+                {filteredRecentFiles.map((file) => {
+                  const boardSpec = getBoardById(file.boardId);
+                  return (
+                    <div
+                      key={`search-file-${file.id}`}
+                      className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-md-surface-container-low transition-colors"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-8 h-8 rounded-xl bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center shrink-0">
+                          <FileCode2 className="w-4 h-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold text-md-on-surface truncate">
+                            {file.title}
+                          </div>
+                          <div className="text-[11px] font-mono text-md-on-surface-variant truncate">
+                            Saved File · {boardSpec.name} · {formatCompletedDate(file.updatedAt)}
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onResumeRecentFile(file)}
+                        title={`Resume ${file.title} in Lab`}
+                        aria-label={`Resume ${file.title} in ESP32 Lab`}
+                        className="m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 m3-elev-1 transition-all shrink-0"
+                      >
+                        <Play className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
+
+                {filteredLessons.map((lesson) => {
+                  const isDone = completedMap.has(lesson.id);
+                  return (
+                    <div
+                      key={`search-lesson-${lesson.id}`}
+                      className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-md-surface-container-low transition-colors"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-8 h-8 rounded-xl bg-md-surface-container text-md-primary font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                          {lesson.number}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span className="text-sm font-semibold text-md-on-surface truncate">
+                              {lesson.title}
+                            </span>
+                            {isDone && (
+                              <CheckCircle2 className="w-3.5 h-3.5 text-md-primary shrink-0" />
+                            )}
+                          </div>
+                          <div className="text-[11px] text-md-on-surface-variant truncate">
+                            {lesson.track} · {lesson.duration}
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenLesson(lesson.id)}
+                        title={isDone ? `Revisit ${lesson.title}` : `Start ${lesson.title}`}
+                        aria-label={isDone ? `Revisit ${lesson.title}` : `Start ${lesson.title}`}
+                        className="m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full bg-md-surface-container text-md-on-secondary-container hover:bg-md-secondary-container transition-colors shrink-0"
+                      >
+                        {isDone ? (
+                          <RotateCcw className="w-3.5 h-3.5" />
+                        ) : (
+                          <Play className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        )}
       </div>
 
       {/* Top Row: M3 Filled Tonal Summary Card + M3 Outlined Track Card */}
@@ -336,7 +519,7 @@ export function DashboardView({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs font-mono text-md-on-surface-variant tabular-nums">
-              {recentFiles.length} / 3
+              {isSearching ? `${filteredRecentFiles.length} / ${recentFiles.length}` : `${recentFiles.length} / 3`}
             </span>
             {recentFiles.length > 0 && (
               <button
@@ -371,9 +554,13 @@ export function DashboardView({
               <Cpu className="w-4 h-4" />
             </button>
           </div>
+        ) : filteredRecentFiles.length === 0 ? (
+          <div className="p-6 text-center text-xs text-md-on-surface-variant">
+            No saved Lab files match "{searchQuery.trim()}".
+          </div>
         ) : (
           <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            {recentFiles.slice(0, 3).map((file) => {
+            {filteredRecentFiles.slice(0, 3).map((file) => {
               const boardSpec = getBoardById(file.boardId);
               const lineCount = file.code.split('\n').length;
               return (
@@ -429,7 +616,9 @@ export function DashboardView({
             </p>
           </div>
           <span className="text-xs font-mono text-md-on-surface-variant tabular-nums">
-            {recentlyCompleted.length} completed
+            {isSearching
+              ? `${filteredRecentlyCompleted.length} of ${recentlyCompleted.length}`
+              : `${recentlyCompleted.length} completed`}
           </span>
         </div>
 
@@ -445,15 +634,21 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onOpenLesson(LESSONS[0].id)}
+              title="Start Lesson 01"
+              aria-label="Start Lesson 01"
               className="m3-pressable inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all"
             >
-              Start Lesson 01
-              <ArrowRight className="w-4 h-4" />
+              <Play className="w-4 h-4" />
+              <span>Lesson 01</span>
             </button>
+          </div>
+        ) : filteredRecentlyCompleted.length === 0 ? (
+          <div className="p-6 text-center text-xs text-md-on-surface-variant">
+            No completed lessons match "{searchQuery.trim()}".
           </div>
         ) : (
           <ul className="divide-y divide-md-outline-variant/40">
-            {recentlyCompleted.map(({ lesson, completedAt }) => (
+            {filteredRecentlyCompleted.map(({ lesson, completedAt }) => (
               <li
                 key={lesson.id}
                 className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-md-surface-container-low transition-colors"
@@ -500,73 +695,81 @@ export function DashboardView({
 
       {/* Full Curriculum Status Table */}
       <section className="bg-md-card rounded-3xl border border-md-outline-variant/60 overflow-hidden">
-        <div className="px-6 py-4 border-b border-md-outline-variant/40 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-md-outline-variant/40 flex items-center justify-between gap-2">
           <h2 className="font-display text-lg font-semibold text-md-on-surface">
             All Curriculum Modules
           </h2>
-          <span className="text-xs text-md-on-surface-variant tabular-nums">
-            {completedCount} of {totalLessons} verified
+          <span className="text-xs text-md-on-surface-variant tabular-nums shrink-0">
+            {isSearching
+              ? `${filteredLessons.length} of ${totalLessons} shown`
+              : `${completedCount} of ${totalLessons} verified`}
           </span>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-md-surface-container-low text-md-on-surface-variant border-b border-md-outline-variant/40">
-              <tr>
-                <th className="py-3 px-6 font-semibold">Module</th>
-                <th className="py-3 px-4 font-semibold">Title</th>
-                <th className="py-3 px-4 font-semibold">Track</th>
-                <th className="py-3 px-4 font-semibold">Est. Time</th>
-                <th className="py-3 px-4 font-semibold">Status</th>
-                <th className="py-3 px-6 font-semibold text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-md-outline-variant/30">
-              {LESSONS.map((lesson) => {
-                const isDone = completedMap.has(lesson.id);
-                return (
-                  <tr key={lesson.id} className="hover:bg-md-surface-container-low transition-colors">
-                    <td className="py-3 px-6 font-mono font-semibold text-md-on-surface tabular-nums">
-                      {lesson.number}
-                    </td>
-                    <td className="py-3 px-4 font-medium text-md-on-surface">{lesson.title}</td>
-                    <td className="py-3 px-4 text-md-on-surface-variant">{lesson.track}</td>
-                    <td className="py-3 px-4 font-mono text-md-on-surface-variant tabular-nums">
-                      {lesson.duration}
-                    </td>
-                    <td className="py-3 px-4">
-                      {isDone ? (
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-md-primary">
-                          <CheckCircle2 className="w-4 h-4" />
-                          Completed
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 font-medium text-md-on-surface-variant">
-                          <Circle className="w-4 h-4" />
-                          Not Started
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-3 px-6 text-right">
-                      <button
-                        type="button"
-                        onClick={() => onOpenLesson(lesson.id)}
-                        title={isDone ? `Revisit ${lesson.title}` : `Start ${lesson.title}`}
-                        aria-label={isDone ? `Revisit ${lesson.title}` : `Start ${lesson.title}`}
-                        className="m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] text-md-on-secondary-container bg-md-surface-container hover:bg-md-secondary-container rounded-full transition-colors shrink-0"
-                      >
+        {filteredLessons.length === 0 ? (
+          <div className="p-6 text-center text-xs text-md-on-surface-variant">
+            No curriculum lessons match "{searchQuery.trim()}".
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-md-surface-container-low text-md-on-surface-variant border-b border-md-outline-variant/40">
+                <tr>
+                  <th className="py-3 px-6 font-semibold">Module</th>
+                  <th className="py-3 px-4 font-semibold">Title</th>
+                  <th className="py-3 px-4 font-semibold">Track</th>
+                  <th className="py-3 px-4 font-semibold">Est. Time</th>
+                  <th className="py-3 px-4 font-semibold">Status</th>
+                  <th className="py-3 px-6 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-md-outline-variant/30">
+                {filteredLessons.map((lesson) => {
+                  const isDone = completedMap.has(lesson.id);
+                  return (
+                    <tr key={lesson.id} className="hover:bg-md-surface-container-low transition-colors">
+                      <td className="py-3 px-6 font-mono font-semibold text-md-on-surface tabular-nums">
+                        {lesson.number}
+                      </td>
+                      <td className="py-3 px-4 font-medium text-md-on-surface">{lesson.title}</td>
+                      <td className="py-3 px-4 text-md-on-surface-variant">{lesson.track}</td>
+                      <td className="py-3 px-4 font-mono text-md-on-surface-variant tabular-nums">
+                        {lesson.duration}
+                      </td>
+                      <td className="py-3 px-4">
                         {isDone ? (
-                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-md-primary">
+                            <CheckCircle2 className="w-4 h-4" />
+                            Completed
+                          </span>
                         ) : (
-                          <Play className="w-3.5 h-3.5" />
+                          <span className="inline-flex items-center gap-1.5 font-medium text-md-on-surface-variant">
+                            <Circle className="w-4 h-4" />
+                            Not Started
+                          </span>
                         )}
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                      </td>
+                      <td className="py-3 px-6 text-right">
+                        <button
+                          type="button"
+                          onClick={() => onOpenLesson(lesson.id)}
+                          title={isDone ? `Revisit ${lesson.title}` : `Start ${lesson.title}`}
+                          aria-label={isDone ? `Revisit ${lesson.title}` : `Start ${lesson.title}`}
+                          className="m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] text-md-on-secondary-container bg-md-surface-container hover:bg-md-secondary-container rounded-full transition-colors shrink-0"
+                        >
+                          {isDone ? (
+                            <RotateCcw className="w-3.5 h-3.5" />
+                          ) : (
+                            <Play className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
     </div>
   );
