@@ -316,3 +316,371 @@ export class OledCanvasScreen {
     this.texture.dispose();
   }
 }
+
+export function createWavesharePcbTexture(
+  skuTitle: string,
+  subtitle: string,
+  pinLabels: string[]
+): THREE.CanvasTexture {
+  const width = 512;
+  const height = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    // Classic Waveshare royal-blue solder mask
+    ctx.fillStyle = '#0B4EA2';
+    ctx.fillRect(0, 0, width, height);
+
+    // Subtle lighter blue copper trace routing under mask
+    ctx.strokeStyle = '#1562C2';
+    ctx.lineWidth = 4;
+    for (let i = 0; i < 8; i++) {
+      const y = 72 + i * 52;
+      ctx.beginPath();
+      ctx.moveTo(40, y);
+      ctx.lineTo(140, y);
+      ctx.lineTo(185, y + 22);
+      ctx.lineTo(width - 60, y + 22);
+      ctx.stroke();
+    }
+
+    // Crisp white silkscreen border
+    ctx.strokeStyle = 'rgba(248, 250, 252, 0.72)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(16, 16, width - 32, height - 32);
+
+    // Corner ENIG gold mounting rings
+    for (const [mx, my] of [
+      [38, 38],
+      [width - 38, 38],
+      [38, height - 38],
+      [width - 38, height - 38],
+    ]) {
+      ctx.fillStyle = '#EAB308';
+      ctx.beginPath();
+      ctx.arc(mx, my, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#09101C';
+      ctx.beginPath();
+      ctx.arc(mx, my, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Waveshare brand banner
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(108, 32, width - 216, 44);
+    ctx.fillStyle = '#0B4EA2';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('WAVESHARE', width / 2, 63);
+
+    // Module SKU + interface silkscreen
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = 'bold 24px monospace';
+    ctx.fillText(skuTitle, width / 2, height - 92);
+
+    ctx.fillStyle = '#BFDBFE';
+    ctx.font = '600 18px monospace';
+    ctx.fillText(subtitle, width / 2, height - 60);
+
+    // Pinout silkscreen along front edge
+    if (pinLabels.length > 0) {
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = 'bold 16px monospace';
+      const step = (width - 140) / Math.max(1, pinLabels.length - 1);
+      pinLabels.forEach((lbl, idx) => {
+        const px = pinLabels.length === 1 ? width / 2 : 70 + idx * step;
+        ctx.fillText(lbl, px, height - 24);
+      });
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+export class EpaperCanvasScreen {
+  readonly canvas: HTMLCanvasElement;
+  readonly ctx: CanvasRenderingContext2D | null;
+  readonly texture: THREE.CanvasTexture;
+  private lastRev = -1;
+
+  constructor() {
+    this.canvas = document.createElement('canvas');
+    this.canvas.width = 256;
+    this.canvas.height = 256;
+    this.ctx = this.canvas.getContext('2d');
+    this.texture = new THREE.CanvasTexture(this.canvas);
+    this.texture.colorSpace = THREE.SRGBColorSpace;
+    this.texture.minFilter = THREE.LinearFilter;
+    this.texture.magFilter = THREE.NearestFilter;
+    this.drawStandby();
+  }
+
+  private drawStandby(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    // Authentic matte cream e-paper pigment base
+    ctx.fillStyle = '#F3EFE4';
+    ctx.fillRect(0, 0, 256, 256);
+
+    ctx.strokeStyle = '#181A1C';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(10, 10, 236, 236);
+
+    ctx.fillStyle = '#181A1C';
+    ctx.fillRect(18, 18, 220, 44);
+    ctx.fillStyle = '#F3EFE4';
+    ctx.font = 'bold 22px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('WAVESHARE', 128, 47);
+
+    ctx.fillStyle = '#181A1C';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText('1.54" e-Paper V2', 128, 108);
+
+    ctx.fillStyle = '#C92A2A';
+    ctx.fillRect(36, 128, 184, 5);
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText('200x200 SPI', 128, 164);
+
+    ctx.fillStyle = '#4B5563';
+    ctx.font = '14px monospace';
+    ctx.fillText('CS:15 DC:27 RST:26', 128, 206);
+    this.texture.needsUpdate = true;
+  }
+
+  update(buffer: number[], active: boolean, revision: number): void {
+    if (!active) {
+      if (this.lastRev !== -2) {
+        this.lastRev = -2;
+        this.drawStandby();
+      }
+      return;
+    }
+    if (revision === this.lastRev) return;
+    this.lastRev = revision;
+
+    const ctx = this.ctx;
+    if (!ctx) return;
+
+    ctx.fillStyle = '#F3EFE4';
+    ctx.fillRect(0, 0, 256, 256);
+
+    const scale = 256 / 200;
+    for (let y = 0; y < 200; y++) {
+      for (let x = 0; x < 200; x++) {
+        const val = buffer[y * 200 + x];
+        if (!val) continue;
+        ctx.fillStyle = val === 2 ? '#C92A2A' : '#181A1C';
+        ctx.fillRect(
+          Math.floor(x * scale),
+          Math.floor(y * scale),
+          Math.ceil(scale),
+          Math.ceil(scale)
+        );
+      }
+    }
+    this.texture.needsUpdate = true;
+  }
+
+  dispose(): void {
+    this.texture.dispose();
+  }
+}
+
+export type WaveshareScreenVariant = 'rlcd' | 'spi' | 'qspi' | 'rgb' | 'mipi';
+
+export class LcdCanvasScreen {
+  readonly canvas: HTMLCanvasElement;
+  readonly ctx: CanvasRenderingContext2D | null;
+  readonly offscreen: HTMLCanvasElement;
+  readonly offCtx: CanvasRenderingContext2D | null;
+  readonly texture: THREE.CanvasTexture;
+  readonly variant: WaveshareScreenVariant;
+  private lastKey = '';
+
+  constructor(variant: WaveshareScreenVariant) {
+    this.variant = variant;
+    this.canvas = document.createElement('canvas');
+    this.canvas.width = 256;
+    this.canvas.height = 256;
+    this.ctx = this.canvas.getContext('2d');
+
+    this.offscreen = document.createElement('canvas');
+    this.offscreen.width = 160;
+    this.offscreen.height = 120;
+    this.offCtx = this.offscreen.getContext('2d');
+
+    this.texture = new THREE.CanvasTexture(this.canvas);
+    this.texture.colorSpace = THREE.SRGBColorSpace;
+    this.texture.minFilter = THREE.LinearFilter;
+    this.texture.magFilter = THREE.NearestFilter;
+    this.drawStandby('SPI', false);
+  }
+
+  private drawStandby(protocol: string, backlight: boolean): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+
+    if (this.variant === 'rlcd') {
+      // Reflective LCD metallic silver-pearl substrate
+      ctx.fillStyle = backlight ? '#D7EAE6' : '#CBD5CF';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = '#182226';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(10, 10, 236, 236);
+      ctx.fillStyle = '#182226';
+      ctx.fillRect(18, 18, 220, 42);
+      ctx.fillStyle = '#E6ECE8';
+      ctx.font = 'bold 20px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('WAVESHARE RLCD', 128, 46);
+
+      ctx.fillStyle = '#182226';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText('4.2" REFLECTIVE', 128, 108);
+      ctx.fillStyle = '#0B4EA2';
+      ctx.font = 'bold 17px monospace';
+      ctx.fillText(`BUS: ${protocol} FAST`, 128, 146);
+      ctx.fillStyle = '#334155';
+      ctx.font = '14px monospace';
+      ctx.fillText(backlight ? 'FRONTLIGHT: ON' : 'SUNLIGHT MODE', 128, 198);
+      this.texture.needsUpdate = true;
+      return;
+    }
+
+    const palette: Record<Exclude<WaveshareScreenVariant, 'rlcd'>, { bg: string; header: string; accent: string; title: string; sub: string }> = {
+      spi: {
+        bg: '#0B1526',
+        header: '#0B4EA2',
+        accent: '#38BDF8',
+        title: 'SPI LCD 2.4"',
+        sub: '4-WIRE ST7789',
+      },
+      qspi: {
+        bg: '#090D16',
+        header: '#0E7490',
+        accent: '#22D3EE',
+        title: 'QSPI LCD 1.85"',
+        sub: '4-LANE D0..D3',
+      },
+      rgb: {
+        bg: '#111827',
+        header: '#1D4ED8',
+        accent: '#FACC15',
+        title: 'RGB565 4.3"',
+        sub: 'HSYNC VSYNC DE',
+      },
+      mipi: {
+        bg: '#090F1A',
+        header: '#6D28D9',
+        accent: '#C084FC',
+        title: 'MIPI-DSI 5"',
+        sub: '2-LANE DIFF FFC',
+      },
+    };
+    const cfg = palette[this.variant];
+    ctx.fillStyle = cfg.bg;
+    ctx.fillRect(0, 0, 256, 256);
+
+    ctx.strokeStyle = cfg.accent;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(8, 8, 240, 240);
+
+    ctx.fillStyle = cfg.header;
+    ctx.fillRect(14, 14, 228, 44);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('WAVESHARE', 128, 43);
+
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(cfg.title, 128, 108);
+
+    ctx.fillStyle = cfg.accent;
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText(cfg.sub, 128, 145);
+
+    if (this.variant === 'rgb') {
+      const bars = ['#EF4444', '#EAB308', '#22C55E', '#3B82F6'];
+      bars.forEach((c, idx) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(42 + idx * 44, 168, 36, 26);
+      });
+    } else if (this.variant === 'mipi') {
+      ctx.strokeStyle = '#EC4899';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(128, 184, 18, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (this.variant === 'qspi') {
+      ctx.fillStyle = '#10B981';
+      ctx.fillRect(58, 174, 140, 14);
+    } else {
+      ctx.fillStyle = '#38BDF8';
+      ctx.fillRect(68, 174, 120, 12);
+    }
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '13px monospace';
+    ctx.fillText(backlight ? 'IPS BACKLIGHT ON' : 'BACKLIGHT OFF', 128, 228);
+    this.texture.needsUpdate = true;
+  }
+
+  update(
+    buffer: number[],
+    active: boolean,
+    revision: number,
+    protocol: string,
+    backlight: boolean
+  ): void {
+    const key = active ? `ACT:${revision}:${protocol}:${backlight ? 1 : 0}` : `IDLE:${protocol}:${backlight ? 1 : 0}`;
+    if (key === this.lastKey) return;
+    this.lastKey = key;
+
+    if (!active) {
+      this.drawStandby(protocol, backlight);
+      return;
+    }
+
+    const ctx = this.ctx;
+    const offCtx = this.offCtx;
+    if (!ctx || !offCtx) return;
+
+    const img = offCtx.createImageData(160, 120);
+    const data = img.data;
+    for (let i = 0; i < 160 * 120; i++) {
+      const c = buffer[i] ?? 0;
+      const idx = i * 4;
+      data[idx] = (c >> 16) & 0xff;
+      data[idx + 1] = (c >> 8) & 0xff;
+      data[idx + 2] = c & 0xff;
+      data[idx + 3] = 255;
+    }
+    offCtx.putImageData(img, 0, 0);
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(this.offscreen, 0, 0, 256, 256);
+
+    if (this.variant === 'rlcd' && backlight) {
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.14)';
+      ctx.fillRect(0, 0, 256, 256);
+    } else if (this.variant !== 'rlcd' && !backlight) {
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+      ctx.fillRect(0, 0, 256, 256);
+    }
+    this.texture.needsUpdate = true;
+  }
+
+  dispose(): void {
+    this.texture.dispose();
+  }
+}
+

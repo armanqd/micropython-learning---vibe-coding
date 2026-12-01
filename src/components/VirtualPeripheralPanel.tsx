@@ -1,11 +1,13 @@
 import { Lightbulb, Thermometer, Droplets, Gauge, Activity } from 'lucide-react';
-import type { Esp32State, SerialLine } from '../types/micropython';
+import { DEFAULT_MOUNTED_WAVESHARE } from '../data/waveshareComponents';
+import type { Esp32State, SerialLine, WaveshareComponentId } from '../types/micropython';
 
 interface VirtualPeripheralPanelProps {
   espState: Esp32State;
   serialLines: SerialLine[];
   isRunning: boolean;
   hasExecuted: boolean;
+  mountedWaveshare?: WaveshareComponentId[];
 }
 
 interface ParsedOutputMetrics {
@@ -81,6 +83,7 @@ export function VirtualPeripheralPanel({
   serialLines,
   isRunning,
   hasExecuted,
+  mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE,
 }: VirtualPeripheralPanelProps) {
   const parsed = parseOutputMetrics(serialLines);
 
@@ -88,7 +91,6 @@ export function VirtualPeripheralPanel({
   const pin5 = espState.pins[5];
   const pin34 = espState.pins[34];
 
-  // Determine effective simulated LED state from GPIO 2, GPIO 5 PWM, or printed output
   const hasPwm = pin5?.mode === 'PWM';
   const pwmRatio = hasPwm ? Math.max(0, Math.min(1, pin5.value)) : 0;
   const gpio2On = pin2 ? pin2.value > 0 : null;
@@ -112,14 +114,17 @@ export function VirtualPeripheralPanel({
     ledSource = 'Derived from Serial Output';
   }
 
-  // Determine sensor readouts from hardware state or parsed execution output
-  const tempDisplay = espState.lastDhtRead
-    ? `${espState.lastDhtRead.temp.toFixed(1)} °C`
-    : parsed.tempText ?? '—';
+  const tempDisplay = espState.lastBmeRead
+    ? `${espState.lastBmeRead.temp.toFixed(1)} °C`
+    : espState.lastDhtRead
+      ? `${espState.lastDhtRead.temp.toFixed(1)} °C`
+      : parsed.tempText ?? '—';
 
-  const humDisplay = espState.lastDhtRead
-    ? `${espState.lastDhtRead.humidity.toFixed(0)}% RH`
-    : parsed.humidityText ?? '—';
+  const humDisplay = espState.lastBmeRead
+    ? `${espState.lastBmeRead.humidity.toFixed(0)}% RH`
+    : espState.lastDhtRead
+      ? `${espState.lastDhtRead.humidity.toFixed(0)}% RH`
+      : parsed.humidityText ?? '—';
 
   const adcRaw = pin34?.mode === 'ADC' ? Math.round(pin34.value * 4095) : null;
   const adcDisplay = adcRaw !== null ? `${adcRaw} / 4095` : parsed.adcText ?? '—';
@@ -127,6 +132,7 @@ export function VirtualPeripheralPanel({
     adcRaw !== null ? `${((adcRaw * 3.3) / 4095).toFixed(2)} V` : parsed.voltageText ?? '—';
 
   const statusText = isRunning ? 'RUNNING' : hasExecuted ? 'SYNCED' : 'STANDBY';
+  const mountedSet = new Set(mountedWaveshare);
 
   return (
     <section
@@ -190,7 +196,7 @@ export function VirtualPeripheralPanel({
         <div className="sm:col-span-7 bg-md-card rounded-2xl border border-md-outline-variant/50 p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-md-on-surface">Sensor Readout</span>
-            <span className="font-mono text-md-on-surface-variant">DHT22 · ADC1</span>
+            <span className="font-mono text-md-on-surface-variant">DHT22 · BME280 · ADC1</span>
           </div>
 
           <dl className="grid grid-cols-2 gap-3 text-xs">
@@ -233,6 +239,58 @@ export function VirtualPeripheralPanel({
           </dl>
         </div>
       </div>
+
+      {/* Waveshare Mounted Status Summary */}
+      {mountedWaveshare.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 bg-md-card rounded-2xl border border-[#0B4EA2]/30 px-3.5 py-2 text-[11px] font-mono">
+          <span className="px-1.5 py-0.5 rounded bg-[#0B4EA2] text-white font-sans text-[10px] font-bold tracking-wider">
+            WAVESHARE
+          </span>
+          {mountedSet.has('ws-epaper') && (
+            <span className="text-md-on-surface">
+              e-Paper: {espState.epaperActive ? 'ACTIVE' : 'STANDBY'}
+            </span>
+          )}
+          {mountedSet.has('ws-bme280') && (
+            <span className="text-md-on-surface">
+              BME280: {espState.lastBmeRead ? `${espState.lastBmeRead.pressure.toFixed(0)}hPa` : '0x76 READY'}
+            </span>
+          )}
+          {mountedSet.has('ws-relay') && (
+            <span className={espState.relayOn ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-md-on-surface-variant'}>
+              Relay: {espState.relayOn ? 'ON' : 'OFF'}
+            </span>
+          )}
+          {mountedSet.has('ws-servo') && (
+            <span className="text-md-on-surface">Servo: {espState.servoAngle}°</span>
+          )}
+          {mountedSet.has('ws-rlcd') && (
+            <span className="text-md-on-surface">
+              RLCD ({espState.rlcd.protocol}): {espState.rlcd.active ? 'ACTIVE' : 'READY'}
+            </span>
+          )}
+          {mountedSet.has('ws-lcd-spi') && (
+            <span className="text-md-on-surface">
+              SPI LCD: {espState.lcds.spi.active ? 'ACTIVE' : 'READY'}
+            </span>
+          )}
+          {mountedSet.has('ws-lcd-qspi') && (
+            <span className="text-md-on-surface">
+              QSPI LCD: {espState.lcds.qspi.active ? 'ACTIVE' : 'READY'}
+            </span>
+          )}
+          {mountedSet.has('ws-lcd-rgb') && (
+            <span className="text-md-on-surface">
+              RGB LCD: {espState.lcds.rgb.active ? 'ACTIVE' : 'READY'}
+            </span>
+          )}
+          {mountedSet.has('ws-lcd-mipi') && (
+            <span className="text-md-on-surface">
+              MIPI LCD: {espState.lcds.mipi.active ? 'ACTIVE' : 'READY'}
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Latest Execution Output Bar */}
       <div className="bg-md-card rounded-2xl border border-md-outline-variant/50 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">

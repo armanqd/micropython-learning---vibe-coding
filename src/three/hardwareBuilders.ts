@@ -1,11 +1,12 @@
 import * as THREE from 'three';
-import type { Esp32BoardSpec } from '../types/micropython';
+import type { Esp32BoardSpec, WaveshareComponentId } from '../types/micropython';
 import {
   createContactShadowTexture,
   createPcbTexture,
   createRfShieldTexture,
   OledCanvasScreen,
 } from './textures';
+import { buildWaveshareDeckRig, type WaveshareWorkbenchRig } from './waveshareModels';
 
 export type InspectableComponentId =
   | 'esp32'
@@ -13,7 +14,8 @@ export type InspectableComponentId =
   | 'dht22'
   | 'neopixels'
   | 'potentiometer'
-  | 'button';
+  | 'button'
+  | WaveshareComponentId;
 
 export interface WorkbenchRig {
   root: THREE.Group;
@@ -28,6 +30,7 @@ export interface WorkbenchRig {
   oledScreen: OledCanvasScreen;
   pcbMesh: THREE.Mesh;
   rfShieldMesh: THREE.Mesh;
+  waveshareRig: WaveshareWorkbenchRig;
   updateBoardTextures: (boardSpec: Esp32BoardSpec) => void;
   dispose: () => void;
 }
@@ -105,10 +108,10 @@ export function buildEsp32WorkbenchRig(boardSpec: Esp32BoardSpec): WorkbenchRig 
     })
   );
 
-  // Soft contact shadow under assembly
+  // Soft contact shadow under assembly (covers ESP32 carrier + rear Waveshare deck & Tier-3 displays)
   const shadowTex = track(createContactShadowTexture());
   const shadowPlane = new THREE.Mesh(
-    track(new THREE.PlaneGeometry(11.5, 8.2)),
+    track(new THREE.PlaneGeometry(14.0, 14.8)),
     track(
       new THREE.MeshBasicMaterial({
         map: shadowTex,
@@ -119,7 +122,7 @@ export function buildEsp32WorkbenchRig(boardSpec: Esp32BoardSpec): WorkbenchRig 
     )
   );
   shadowPlane.rotation.x = -Math.PI / 2;
-  shadowPlane.position.y = 0.008;
+  shadowPlane.position.set(0, 0.005, -2.0);
   root.add(shadowPlane);
 
   // 1. Half-size Solderless Breadboard & Peripheral Carrier Plate
@@ -572,6 +575,10 @@ export function buildEsp32WorkbenchRig(boardSpec: Esp32BoardSpec): WorkbenchRig 
     root.add(wire);
   }
 
+  // 9. Rear Waveshare Brand Expansion Deck (e-Paper, BME280, Relay, Servo)
+  const waveshareRig = buildWaveshareDeckRig(clickables);
+  root.add(waveshareRig.deckGroup);
+
   const updateBoardTextures = (nextBoard: Esp32BoardSpec) => {
     const nextPcb = createPcbTexture(nextBoard);
     const nextRf = createRfShieldTexture(nextBoard);
@@ -588,6 +595,7 @@ export function buildEsp32WorkbenchRig(boardSpec: Esp32BoardSpec): WorkbenchRig 
 
   const dispose = () => {
     oledScreen.dispose();
+    waveshareRig.dispose();
     pcbTex.dispose();
     rfTex.dispose();
     for (const d of disposables) {
@@ -608,6 +616,7 @@ export function buildEsp32WorkbenchRig(boardSpec: Esp32BoardSpec): WorkbenchRig 
     oledScreen,
     pcbMesh,
     rfShieldMesh,
+    waveshareRig,
     updateBoardTextures,
     dispose,
   };

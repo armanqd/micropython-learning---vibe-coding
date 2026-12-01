@@ -32,6 +32,7 @@ const TRACKS: Lesson['track'][] = [
   'MicroPython Syntax',
   'ESP32 Digital & Analog',
   'Sensors, Displays & Wi-Fi',
+  'Waveshare Displays & Sensors',
 ];
 
 function formatCompletedDate(iso: string): string {
@@ -375,7 +376,7 @@ export function DashboardView({
             <p className="text-sm text-md-on-surface-variant">
               {completedCount === totalLessons
                 ? 'All ESP32 and MicroPython modules completed.'
-                : `${totalLessons - completedCount} module${totalLessons - completedCount === 1 ? '' : 's'} remaining across 3 tracks.`}
+                : `${totalLessons - completedCount} module${totalLessons - completedCount === 1 ? '' : 's'} remaining across ${TRACKS.length} tracks.`}
             </p>
           </div>
 

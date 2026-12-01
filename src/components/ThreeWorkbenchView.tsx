@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -11,9 +11,15 @@ import {
   RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react';
-import type { Esp32BoardSpec, Esp32State, HardwareInputs } from '../types/micropython';
+import type {
+  Esp32BoardId,
+  Esp32BoardSpec,
+  Esp32State,
+  HardwareInputs,
+  WaveshareComponentId,
+} from '../types/micropython';
 import { BoardSelector } from './BoardSelector';
-import type { Esp32BoardId } from '../types/micropython';
+import { WAVESHARE_COMPONENTS } from '../data/waveshareComponents';
 import { createWorkbenchMatTextures } from '../three/textures';
 import {
   buildEsp32WorkbenchRig,
@@ -26,8 +32,11 @@ interface ThreeWorkbenchViewProps {
   selectedBoardId: Esp32BoardId;
   onSelectBoard: (id: Esp32BoardId) => void;
   espState: Esp32State;
+  onChangeEspState: Dispatch<SetStateAction<Esp32State>>;
   inputs: HardwareInputs;
   onChangeInputs: (next: HardwareInputs) => void;
+  mountedWaveshare: WaveshareComponentId[];
+  onToggleWaveshare: (id: WaveshareComponentId) => void;
   onOpenLab: () => void;
 }
 
@@ -39,10 +48,12 @@ interface CameraPreset {
 }
 
 const CAMERA_PRESETS: CameraPreset[] = [
-  { id: 'iso', label: 'Workbench', position: [0.3, 6.8, 8.2], target: [0.0, 0.45, 0.0] },
-  { id: 'top', label: 'Top PCB', position: [0.0, 9.6, 0.8], target: [0.0, 0.45, 0.0] },
+  { id: 'iso', label: 'Workbench', position: [0.3, 9.2, 11.2], target: [0.0, 0.55, -2.2] },
+  { id: 'top', label: 'Top PCB', position: [0.0, 12.6, 0.2], target: [0.0, 0.45, -2.2] },
   { id: 'esp', label: 'ESP32 Close', position: [-2.4, 3.8, 4.3], target: [-2.25, 0.55, 0.05] },
   { id: 'oled', label: 'OLED & LEDs', position: [2.3, 3.4, 3.9], target: [2.05, 0.65, -0.35] },
+  { id: 'waveshare', label: 'Waveshare', position: [0.25, 4.55, 0.15], target: [0.0, 0.55, -4.3] },
+  { id: 'displays', label: 'Displays', position: [0.0, 5.1, -1.4], target: [0.0, 0.85, -6.85] },
 ];
 
 function detectSoftwareGl(renderer: THREE.WebGLRenderer): boolean {
@@ -105,6 +116,51 @@ function getComponentDetails(
         title: 'User Tactile Push Button (Click 3D cap)',
         detail: `GPIO ${board.buttonPin} · ${inputs.buttonPressed ? 'PRESSED (LOW)' : 'RELEASED (HIGH)'}`,
       };
+    case 'ws-epaper':
+      return {
+        title: 'Waveshare 1.54" e-Paper Module (V2)',
+        detail: `SPI CS 15 · DC 27 · RST 26 · BUSY 25 · ${espState.epaperActive ? 'Image Latched (200×200)' : 'Standby Ink Screen'}`,
+      };
+    case 'ws-bme280':
+      return {
+        title: 'Waveshare BME280 Environmental Sensor (Click to step hPa)',
+        detail: `I2C 0x76 (SCL ${board.i2cScl}/SDA ${board.i2cSda}) · ${inputs.dhtTemp.toFixed(1)}°C · ${Math.round(inputs.dhtHumidity)}% · ${inputs.pressureHpa.toFixed(1)} hPa`,
+      };
+    case 'ws-relay':
+      return {
+        title: 'Waveshare 1-Ch Opto Relay Module (Click 3D relay to toggle)',
+        detail: `IN1 GPIO 16 · Contact: ${espState.relayOn ? 'ENERGIZED (NO-COM CLOSED)' : 'IDLE (NC-COM CLOSED)'}`,
+      };
+    case 'ws-servo':
+      return {
+        title: 'Waveshare Servo Driver + SG90 (Click 3D horn to step)',
+        detail: `PWM 50 Hz GPIO 17 · Horn Angle: ${espState.servoAngle}°`,
+      };
+    case 'ws-rlcd':
+      return {
+        title: 'Waveshare 4.2" RLCD (Click 3D panel to toggle frontlight)',
+        detail: `Protocol: ${espState.rlcd.protocol} · Frontlight: ${espState.rlcd.backlight ? 'ON' : 'OFF'} · ${espState.rlcd.active ? 'Frame Active' : 'Reflective Standby'}`,
+      };
+    case 'ws-lcd-spi':
+      return {
+        title: 'Waveshare 2.4" ST7789 SPI LCD (Click 3D panel to toggle backlight)',
+        detail: `4-Wire SPI (CLK 18 / MOSI 23 / CS 5 / DC 16) · BL: ${espState.lcds.spi.backlight ? 'ON' : 'OFF'} · ${espState.lcds.spi.active ? 'Frame Active' : 'Standby'}`,
+      };
+    case 'ws-lcd-qspi':
+      return {
+        title: 'Waveshare 1.85" QSPI LCD (Click 3D panel to toggle backlight)',
+        detail: `Quad-SPI D0–D3 (IO11–14 / CLK 9 / CS 10) · BL: ${espState.lcds.qspi.backlight ? 'ON' : 'OFF'} · ${espState.lcds.qspi.active ? 'Frame Active' : 'Standby'}`,
+      };
+    case 'ws-lcd-rgb':
+      return {
+        title: 'Waveshare 4.3" RGB565 Parallel LCD (Click 3D panel to toggle backlight)',
+        detail: `16-Bit RGB565 (PCLK/HSYNC/VSYNC/DE · 40-pin FPC) · BL: ${espState.lcds.rgb.backlight ? 'ON' : 'OFF'} · ${espState.lcds.rgb.active ? 'Frame Active' : 'Standby'}`,
+      };
+    case 'ws-lcd-mipi':
+      return {
+        title: 'Waveshare 5" MIPI-DSI LCD (Click 3D panel to toggle backlight)',
+        detail: `2-Lane Differential MIPI-DSI (CLK±/D0±/D1± FFC) · BL: ${espState.lcds.mipi.backlight ? 'ON' : 'OFF'} · ${espState.lcds.mipi.active ? 'Frame Active' : 'Standby'}`,
+      };
   }
 }
 
@@ -113,8 +169,11 @@ export function ThreeWorkbenchView({
   selectedBoardId,
   onSelectBoard,
   espState,
+  onChangeEspState,
   inputs,
   onChangeInputs,
+  mountedWaveshare,
+  onToggleWaveshare,
   onOpenLab,
 }: ThreeWorkbenchViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -126,8 +185,12 @@ export function ThreeWorkbenchView({
   const matTextureUpdaterRef = useRef<((dark: boolean) => void) | null>(null);
   const inputsRef = useRef<HardwareInputs>(inputs);
   inputsRef.current = inputs;
+  const espStateRef = useRef<Esp32State>(espState);
+  espStateRef.current = espState;
   const onChangeInputsRef = useRef(onChangeInputs);
   onChangeInputsRef.current = onChangeInputs;
+  const onChangeEspStateRef = useRef(onChangeEspState);
+  onChangeEspStateRef.current = onChangeEspState;
 
   const [selectedPart, setSelectedPart] = useState<InspectableComponentId>('esp32');
   const [activePreset, setActivePreset] = useState<string>('iso');
@@ -176,7 +239,7 @@ export function ThreeWorkbenchView({
     const isDarkInitially = document.documentElement.classList.contains('dark');
     const bgHex = isDarkInitially ? 0x101614 : 0xdde8e4;
     scene.background = new THREE.Color(bgHex);
-    scene.fog = new THREE.FogExp2(bgHex, 0.028);
+    scene.fog = new THREE.FogExp2(bgHex, 0.024);
 
     // RoomEnvironment PMREM for realistic metal & gold reflections
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -199,7 +262,7 @@ export function ThreeWorkbenchView({
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.minDistance = 3.5;
-    controls.maxDistance = 15.5;
+    controls.maxDistance = 18.0;
     controls.minPolarAngle = 0.14;
     controls.maxPolarAngle = Math.PI * 0.455;
     controls.target.set(...CAMERA_PRESETS[0].target);
@@ -211,24 +274,24 @@ export function ThreeWorkbenchView({
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.05);
-    keyLight.position.set(5.5, 9.5, 5.2);
+    keyLight.position.set(5.5, 10.5, 5.2);
     if (!softwareGl) {
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.width = 1024;
       keyLight.shadow.mapSize.height = 1024;
       keyLight.shadow.camera.near = 1;
-      keyLight.shadow.camera.far = 25;
-      keyLight.shadow.camera.left = -7.5;
-      keyLight.shadow.camera.right = 7.5;
-      keyLight.shadow.camera.top = 7.5;
-      keyLight.shadow.camera.bottom = -7.5;
+      keyLight.shadow.camera.far = 32;
+      keyLight.shadow.camera.left = -10.8;
+      keyLight.shadow.camera.right = 10.8;
+      keyLight.shadow.camera.top = 10.8;
+      keyLight.shadow.camera.bottom = -10.8;
       keyLight.shadow.bias = -0.0002;
       keyLight.shadow.normalBias = 0.025;
     }
     scene.add(keyLight);
 
     const rimLight = new THREE.DirectionalLight(0x7be0c3, 0.52);
-    rimLight.position.set(-6, 4.5, -5.5);
+    rimLight.position.set(-6, 4.5, -7.5);
     scene.add(rimLight);
 
     // ESD workbench desk plane
@@ -239,20 +302,22 @@ export function ThreeWorkbenchView({
       roughness: 0.88,
       metalness: 0.04,
     });
-    const deskGeo = new THREE.PlaneGeometry(42, 42);
+    const deskGeo = new THREE.PlaneGeometry(46, 46);
     const deskMesh = new THREE.Mesh(deskGeo, deskMat);
     deskMesh.rotation.x = -Math.PI / 2;
     deskMesh.receiveShadow = true;
     scene.add(deskMesh);
 
     const rig = buildEsp32WorkbenchRig(boardSpec);
+    rig.waveshareRig.setMountedModules(mountedWaveshare);
+    rig.waveshareRig.updateState(espStateRef.current);
     scene.add(rig.root);
     rigRef.current = rig;
 
     matTextureUpdaterRef.current = (dark: boolean) => {
       const nextHex = dark ? 0x101614 : 0xdde8e4;
       scene.background = new THREE.Color(nextHex);
-      scene.fog = new THREE.FogExp2(nextHex, 0.028);
+      scene.fog = new THREE.FogExp2(nextHex, 0.024);
       const nextMats = createWorkbenchMatTextures(dark);
       deskMat.map = nextMats.map;
       deskMat.roughnessMap = nextMats.roughnessMap;
@@ -269,7 +334,6 @@ export function ThreeWorkbenchView({
 
     const onPointerDown = (e: PointerEvent) => {
       pointerDownPos = { x: e.clientX, y: e.clientY };
-      // Cancel preset lerp as soon as user manually orbits
       presetTargetPosRef.current = null;
       presetTargetLookRef.current = null;
     };
@@ -283,7 +347,16 @@ export function ThreeWorkbenchView({
       pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
       raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(rig.clickables, true);
+      const hits = raycaster
+        .intersectObjects(rig.clickables, true)
+        .filter((h) => {
+          let cur: THREE.Object3D | null = h.object;
+          while (cur) {
+            if (!cur.visible) return false;
+            cur = cur.parent;
+          }
+          return true;
+        });
       if (hits.length === 0) return;
 
       const compId = hits[0].object.userData.componentId as InspectableComponentId | undefined;
@@ -298,6 +371,80 @@ export function ThreeWorkbenchView({
         const steps = [0, 1024, 2048, 3072, 4095];
         const nextStep = steps.find((s) => s > cur.potentiometer + 120) ?? 0;
         onChangeInputsRef.current({ ...cur, potentiometer: nextStep });
+      } else if (compId === 'ws-bme280') {
+        const pressureSteps = [992.0, 1005.5, 1013.2, 1024.0, 1036.5];
+        const nextP = pressureSteps.find((p) => p > cur.pressureHpa + 2) ?? pressureSteps[0];
+        onChangeInputsRef.current({ ...cur, pressureHpa: nextP });
+      } else if (compId === 'ws-relay') {
+        onChangeEspStateRef.current((prev) => ({
+          ...prev,
+          relayOn: !prev.relayOn,
+          pins: {
+            ...prev.pins,
+            16: {
+              pin: 16,
+              mode: 'OUT',
+              pull: 'NONE',
+              value: prev.relayOn ? 0 : 1,
+              pwmFreq: 0,
+              pwmDuty: 0,
+            },
+          },
+        }));
+      } else if (compId === 'ws-servo') {
+        const curAngle = espStateRef.current.servoAngle;
+        const angleSteps = [0, 45, 90, 135, 180];
+        const nextAngle = angleSteps.find((a) => a > curAngle + 10) ?? 0;
+        const duty = Math.round(26 + (nextAngle / 180) * (128 - 26));
+        onChangeEspStateRef.current((prev) => ({
+          ...prev,
+          servoAngle: nextAngle,
+          pins: {
+            ...prev.pins,
+            17: {
+              pin: 17,
+              mode: 'PWM',
+              pull: 'NONE',
+              value: duty / 1023,
+              pwmFreq: 50,
+              pwmDuty: duty,
+            },
+          },
+        }));
+      } else if (compId === 'ws-rlcd') {
+        onChangeEspStateRef.current((prev) => ({
+          ...prev,
+          rlcd: {
+            ...prev.rlcd,
+            backlight: !prev.rlcd.backlight,
+            revision: prev.rlcd.revision + 1,
+          },
+        }));
+      } else if (
+        compId === 'ws-lcd-spi' ||
+        compId === 'ws-lcd-qspi' ||
+        compId === 'ws-lcd-rgb' ||
+        compId === 'ws-lcd-mipi'
+      ) {
+        const protoKey =
+          compId === 'ws-lcd-spi'
+            ? 'spi'
+            : compId === 'ws-lcd-qspi'
+              ? 'qspi'
+              : compId === 'ws-lcd-rgb'
+                ? 'rgb'
+                : 'mipi';
+        onChangeEspStateRef.current((prev) => ({
+          ...prev,
+          lcds: {
+            ...prev.lcds,
+            [protoKey]: {
+              ...prev.lcds[protoKey],
+              backlight: !prev.lcds[protoKey].backlight,
+              revision: prev.lcds[protoKey].revision + 1,
+            },
+          },
+        }));
       }
     };
 
@@ -350,6 +497,7 @@ export function ThreeWorkbenchView({
             presetTargetLookRef.current = null;
           }
         }
+        rig.waveshareRig.stepAnimations(dt);
         controls.update();
         renderer.render(scene, camera);
       }
@@ -412,7 +560,12 @@ export function ThreeWorkbenchView({
     rigRef.current?.updateBoardTextures(boardSpec);
   }, [boardSpec]);
 
-  // Sync live simulation hardware state (onboard LED, NeoPixels, OLED, Pot knob, Button plunger)
+  // Sync mounted Waveshare expansion modules
+  useEffect(() => {
+    rigRef.current?.waveshareRig.setMountedModules(mountedWaveshare);
+  }, [mountedWaveshare]);
+
+  // Sync live simulation hardware state (onboard LED, NeoPixels, OLED, Pot knob, Button plunger, Waveshare Deck)
   useEffect(() => {
     const rig = rigRef.current;
     if (!rig) return;
@@ -454,6 +607,9 @@ export function ThreeWorkbenchView({
 
     // 5. Tactile button plunger height
     rig.buttonPlunger.position.y = inputs.buttonPressed ? 0.175 : 0.24;
+
+    // 6. Waveshare Expansion Deck live updates
+    rig.waveshareRig.updateState(espState);
   }, [espState, inputs, boardSpec]);
 
   const applyCameraPreset = (preset: CameraPreset) => {
@@ -524,9 +680,9 @@ export function ThreeWorkbenchView({
         </div>
       </div>
 
-      {/* Collapsible Compact Bottom Control Dock (<= 15% viewport height, solid surface) */}
+      {/* Collapsible Compact Bottom Control Dock (Solid surface) */}
       <div className="absolute bottom-3 inset-x-3 sm:inset-x-5 z-10 flex justify-center pointer-events-none">
-        <div className="pointer-events-auto w-full max-w-4xl bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl m3-elev-3 overflow-hidden">
+        <div className="pointer-events-auto w-full max-w-5xl bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl m3-elev-3 overflow-hidden">
           <div className="px-4 py-2 flex items-center justify-between gap-3">
             <div className="min-w-0 flex items-center gap-2.5">
               <SlidersHorizontal className="w-4 h-4 text-md-primary shrink-0" />
@@ -562,43 +718,184 @@ export function ThreeWorkbenchView({
           </div>
 
           {dockExpanded && (
-            <div className="px-4 pb-2.5 pt-1.5 border-t border-md-outline-variant/50 flex flex-wrap items-center gap-3 text-xs">
-              <button
-                type="button"
-                onClick={() =>
-                  onChangeInputs({ ...inputs, buttonPressed: !inputs.buttonPressed })
-                }
-                className={`min-h-[34px] px-3 rounded-xl font-semibold border transition-colors ${
-                  inputs.buttonPressed
-                    ? 'bg-rose-600 text-white border-rose-500'
-                    : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
-                }`}
-              >
-                Button GPIO{boardSpec.buttonPin}: {inputs.buttonPressed ? 'LOW' : 'HIGH'}
-              </button>
-
-              <label className="flex items-center gap-2 bg-md-card border border-md-outline-variant rounded-xl px-3 py-1">
-                <span className="text-[11px] font-semibold text-md-on-surface-variant whitespace-nowrap">
-                  ADC GPIO{boardSpec.adcPin}:
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={4095}
-                  value={inputs.potentiometer}
-                  onChange={(e) =>
-                    onChangeInputs({ ...inputs, potentiometer: Number(e.target.value) })
+            <div className="px-4 pb-2.5 pt-2 border-t border-md-outline-variant/50 space-y-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onChangeInputs({ ...inputs, buttonPressed: !inputs.buttonPressed })
                   }
-                  className="w-24 sm:w-32 accent-md-primary"
-                />
-                <span className="font-mono text-[11px] text-md-on-surface w-10 text-right">
-                  {inputs.potentiometer}
-                </span>
-              </label>
+                  className={`min-h-[32px] px-2.5 rounded-xl font-semibold border transition-colors ${
+                    inputs.buttonPressed
+                      ? 'bg-rose-600 text-white border-rose-500'
+                      : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                  }`}
+                >
+                  Btn IO{boardSpec.buttonPin}: {inputs.buttonPressed ? 'LOW' : 'HIGH'}
+                </button>
 
-              <span className="text-[11px] text-md-on-surface-variant ml-auto hidden md:inline">
-                Drag to orbit · Scroll to zoom · Click 3D parts to inspect or toggle
-              </span>
+                <label className="flex items-center gap-2 bg-md-card border border-md-outline-variant rounded-xl px-2.5 py-1">
+                  <span className="text-[11px] font-semibold text-md-on-surface-variant whitespace-nowrap">
+                    ADC:
+                  </span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={4095}
+                    value={inputs.potentiometer}
+                    onChange={(e) =>
+                      onChangeInputs({ ...inputs, potentiometer: Number(e.target.value) })
+                    }
+                    className="w-20 sm:w-24 accent-md-primary"
+                  />
+                  <span className="font-mono text-[11px] text-md-on-surface w-9 text-right">
+                    {inputs.potentiometer}
+                  </span>
+                </label>
+
+                {mountedWaveshare.includes('ws-relay') && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeEspState((prev) => ({
+                        ...prev,
+                        relayOn: !prev.relayOn,
+                        pins: {
+                          ...prev.pins,
+                          16: {
+                            pin: 16,
+                            mode: 'OUT',
+                            pull: 'NONE',
+                            value: prev.relayOn ? 0 : 1,
+                            pwmFreq: 0,
+                            pwmDuty: 0,
+                          },
+                        },
+                      }))
+                    }
+                    className={`min-h-[32px] px-2.5 rounded-xl font-semibold border transition-colors ${
+                      espState.relayOn
+                        ? 'bg-emerald-600 text-white border-emerald-500'
+                        : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                    }`}
+                  >
+                    WS Relay: {espState.relayOn ? 'ON' : 'OFF'}
+                  </button>
+                )}
+
+                {mountedWaveshare.includes('ws-servo') && (
+                  <label className="flex items-center gap-2 bg-md-card border border-md-outline-variant rounded-xl px-2.5 py-1">
+                    <span className="text-[11px] font-semibold text-md-on-surface-variant whitespace-nowrap">
+                      WS Servo:
+                    </span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={180}
+                      value={espState.servoAngle}
+                      onChange={(e) => {
+                        const deg = Number(e.target.value);
+                        const duty = Math.round(26 + (deg / 180) * (128 - 26));
+                        onChangeEspState((prev) => ({
+                          ...prev,
+                          servoAngle: deg,
+                          pins: {
+                            ...prev.pins,
+                            17: {
+                              pin: 17,
+                              mode: 'PWM',
+                              pull: 'NONE',
+                              value: duty / 1023,
+                              pwmFreq: 50,
+                              pwmDuty: duty,
+                            },
+                          },
+                        }));
+                      }}
+                      className="w-20 sm:w-24 accent-[#0B4EA2]"
+                    />
+                    <span className="font-mono text-[11px] text-md-on-surface w-8 text-right">
+                      {espState.servoAngle}°
+                    </span>
+                  </label>
+                )}
+                {mountedWaveshare.includes('ws-rlcd') && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeEspState((prev) => ({
+                        ...prev,
+                        rlcd: {
+                          ...prev.rlcd,
+                          protocol: prev.rlcd.protocol === 'SPI' ? 'QSPI' : 'SPI',
+                          revision: prev.rlcd.revision + 1,
+                        },
+                      }))
+                    }
+                    className="min-h-[32px] px-2.5 rounded-xl font-semibold border bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container transition-colors"
+                  >
+                    RLCD: {espState.rlcd.protocol}
+                  </button>
+                )}
+
+                {mountedWaveshare.includes('ws-rlcd') && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeEspState((prev) => ({
+                        ...prev,
+                        rlcd: {
+                          ...prev.rlcd,
+                          backlight: !prev.rlcd.backlight,
+                          revision: prev.rlcd.revision + 1,
+                        },
+                      }))
+                    }
+                    className={`min-h-[32px] px-2.5 rounded-xl font-semibold border transition-colors ${
+                      espState.rlcd.backlight
+                        ? 'bg-amber-500 text-slate-950 border-amber-400'
+                        : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                    }`}
+                  >
+                    RLCD Light: {espState.rlcd.backlight ? 'ON' : 'OFF'}
+                  </button>
+                )}
+              </div>
+
+              {/* Waveshare Deck Mount Toggles */}
+              <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-md-outline-variant/40">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B4EA2] dark:text-sky-400 mr-1">
+                  Waveshare Deck:
+                </span>
+                {WAVESHARE_COMPONENTS.map((ws) => {
+                  const mounted = mountedWaveshare.includes(ws.id);
+                  const isTier3Display =
+                    ws.id === 'ws-rlcd' || ws.id.startsWith('ws-lcd-');
+                  return (
+                    <button
+                      key={ws.id}
+                      type="button"
+                      onClick={() => {
+                        onToggleWaveshare(ws.id);
+                        if (!mounted) {
+                          setSelectedPart(ws.id);
+                          applyCameraPreset(
+                            CAMERA_PRESETS[isTier3Display ? 5 : 4]
+                          );
+                        }
+                      }}
+                      aria-pressed={mounted}
+                      className={`min-h-[28px] px-2.5 py-0.5 rounded-lg text-[11px] font-semibold border transition-colors whitespace-nowrap ${
+                        mounted
+                          ? 'bg-[#0B4EA2] text-white border-[#0B4EA2]'
+                          : 'bg-md-card text-md-on-surface-variant border-md-outline-variant hover:text-md-on-surface'
+                      }`}
+                    >
+                      {ws.shortName}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>

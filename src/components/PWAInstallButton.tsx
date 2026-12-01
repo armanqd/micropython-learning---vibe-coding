@@ -42,6 +42,10 @@ export function PWAInstallButton() {
     URL.revokeObjectURL(url);
   };
 
+  if (isInstalled) {
+    return null;
+  }
+
   return (
     <>
       <button

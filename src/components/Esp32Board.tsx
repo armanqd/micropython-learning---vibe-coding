@@ -1,14 +1,139 @@
-import { useEffect, useRef } from 'react';
-import { Wifi, Thermometer, Droplets, Sliders, Cpu } from 'lucide-react';
-import { OLED_HEIGHT, OLED_WIDTH } from '../engine/micropythonInterpreter';
+import { useEffect, useRef, type Dispatch, type SetStateAction } from 'react';
+import {
+  Wifi,
+  Thermometer,
+  Droplets,
+  Sliders,
+  Cpu,
+  Gauge,
+  Zap,
+  Compass,
+  Play,
+  Layers,
+  Monitor,
+  Sun,
+} from 'lucide-react';
+import {
+  EPAPER_HEIGHT,
+  EPAPER_WIDTH,
+  LCD_HEIGHT,
+  LCD_WIDTH,
+  OLED_HEIGHT,
+  OLED_WIDTH,
+} from '../engine/micropythonInterpreter';
 import { getBoardById } from '../data/esp32Boards';
-import type { Esp32BoardSpec, Esp32State, HardwareInputs } from '../types/micropython';
+import {
+  DEFAULT_MOUNTED_WAVESHARE,
+  WAVESHARE_COMPONENTS,
+} from '../data/waveshareComponents';
+import type {
+  Esp32BoardSpec,
+  Esp32State,
+  HardwareInputs,
+  WaveshareComponentId,
+  WaveshareLcdState,
+} from '../types/micropython';
+
+interface LcdCanvasPreviewProps {
+  lcd: WaveshareLcdState;
+  title: string;
+  subtitle: string;
+  isReflective?: boolean;
+  accentHex: string;
+}
+
+function LcdCanvasPreview({
+  lcd,
+  title,
+  subtitle,
+  isReflective = false,
+  accentHex,
+}: LcdCanvasPreviewProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    if (!lcd.active) {
+      if (isReflective) {
+        ctx.fillStyle = lcd.backlight ? '#E7EFEA' : '#C6D2CC';
+        ctx.fillRect(0, 0, LCD_WIDTH, LCD_HEIGHT);
+        ctx.strokeStyle = '#18222B';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(5, 5, LCD_WIDTH - 10, LCD_HEIGHT - 10);
+        ctx.fillStyle = '#0B4EA2';
+        ctx.fillRect(9, 9, LCD_WIDTH - 18, 22);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('WAVESHARE RLCD', LCD_WIDTH / 2, 24);
+        ctx.fillStyle = '#11181C';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText(title, LCD_WIDTH / 2, 54);
+        ctx.font = '9px monospace';
+        ctx.fillText(`${lcd.protocol} REFLECTIVE`, LCD_WIDTH / 2, 74);
+        ctx.fillText(lcd.backlight ? 'FRONTLIGHT ON' : 'AMBIENT MODE', LCD_WIDTH / 2, 92);
+      } else {
+        ctx.fillStyle = lcd.backlight ? '#09101E' : '#04070D';
+        ctx.fillRect(0, 0, LCD_WIDTH, LCD_HEIGHT);
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(5, 5, LCD_WIDTH - 10, LCD_HEIGHT - 10);
+        ctx.fillStyle = accentHex;
+        ctx.fillRect(9, 9, LCD_WIDTH - 18, 22);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('WAVESHARE LCD', LCD_WIDTH / 2, 24);
+        ctx.fillStyle = lcd.backlight ? '#E2E8F0' : '#475569';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText(title, LCD_WIDTH / 2, 56);
+        ctx.fillStyle = lcd.backlight ? '#38BDF8' : '#334155';
+        ctx.font = '9px monospace';
+        ctx.fillText(subtitle, LCD_WIDTH / 2, 76);
+        ctx.fillText(lcd.backlight ? 'BACKLIGHT ON' : 'BACKLIGHT OFF', LCD_WIDTH / 2, 94);
+      }
+      return;
+    }
+
+    const imgData = ctx.createImageData(LCD_WIDTH, LCD_HEIGHT);
+    const buf = lcd.buffer;
+    const dimFactor = isReflective ? (lcd.backlight ? 1.0 : 0.86) : lcd.backlight ? 1.0 : 0.25;
+    for (let i = 0; i < LCD_WIDTH * LCD_HEIGHT; i++) {
+      const col = buf[i] ?? 0;
+      const idx = i * 4;
+      imgData.data[idx] = Math.round(((col >> 16) & 0xff) * dimFactor);
+      imgData.data[idx + 1] = Math.round(((col >> 8) & 0xff) * dimFactor);
+      imgData.data[idx + 2] = Math.round((col & 0xff) * dimFactor);
+      imgData.data[idx + 3] = 255;
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }, [lcd.active, lcd.backlight, lcd.buffer, lcd.protocol, lcd.revision, isReflective, title, subtitle, accentHex]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={LCD_WIDTH}
+      height={LCD_HEIGHT}
+      className="w-28 h-[84px] rounded-lg border-2 border-[#0B4EA2]/70 shrink-0"
+      style={{ imageRendering: 'pixelated' }}
+      aria-label={`${title} ${subtitle} display preview`}
+    />
+  );
+}
 
 interface Esp32BoardProps {
   state: Esp32State;
   inputs: HardwareInputs;
   onChangeInputs: (updater: (prev: HardwareInputs) => HardwareInputs) => void;
+  onChangeState?: Dispatch<SetStateAction<Esp32State>>;
   boardSpec?: Esp32BoardSpec;
+  mountedWaveshare?: WaveshareComponentId[];
+  onToggleWaveshare?: (id: WaveshareComponentId) => void;
+  onRunWaveshareSample?: (code: string, title: string) => void;
   compact?: boolean;
 }
 
@@ -16,11 +141,16 @@ export function Esp32Board({
   state,
   inputs,
   onChangeInputs,
+  onChangeState,
   boardSpec,
+  mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE,
+  onToggleWaveshare,
+  onRunWaveshareSample,
   compact = false,
 }: Esp32BoardProps) {
   const board = boardSpec ?? getBoardById('esp32');
   const oledCanvasRef = useRef<HTMLCanvasElement>(null);
+  const epaperCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = oledCanvasRef.current;
@@ -48,6 +178,58 @@ export function Esp32Board({
     ctx.putImageData(imgData, 0, 0);
   }, [state.oledBuffer]);
 
+  // Draw Waveshare 1.54" 200x200 tri-tone e-Paper canvas
+  useEffect(() => {
+    const canvas = epaperCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    if (!state.epaperActive) {
+      ctx.fillStyle = '#F3EFE4';
+      ctx.fillRect(0, 0, EPAPER_WIDTH, EPAPER_HEIGHT);
+      ctx.strokeStyle = '#181A1C';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(8, 8, EPAPER_WIDTH - 16, EPAPER_HEIGHT - 16);
+      ctx.fillStyle = '#181A1C';
+      ctx.fillRect(14, 14, EPAPER_WIDTH - 28, 34);
+      ctx.fillStyle = '#F3EFE4';
+      ctx.font = 'bold 16px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('WAVESHARE', EPAPER_WIDTH / 2, 36);
+      ctx.fillStyle = '#181A1C';
+      ctx.font = 'bold 15px monospace';
+      ctx.fillText('1.54" e-Paper V2', EPAPER_WIDTH / 2, 92);
+      ctx.fillStyle = '#C92A2A';
+      ctx.fillRect(32, 110, EPAPER_WIDTH - 64, 4);
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText('200x200 SPI READY', EPAPER_WIDTH / 2, 140);
+      return;
+    }
+
+    const imgData = ctx.createImageData(EPAPER_WIDTH, EPAPER_HEIGHT);
+    const buf = state.epaperBuffer;
+    for (let i = 0; i < EPAPER_WIDTH * EPAPER_HEIGHT; i++) {
+      const px = buf[i];
+      const idx = i * 4;
+      if (px === 1) {
+        imgData.data[idx] = 24;
+        imgData.data[idx + 1] = 26;
+        imgData.data[idx + 2] = 28;
+      } else if (px === 2) {
+        imgData.data[idx] = 201;
+        imgData.data[idx + 1] = 42;
+        imgData.data[idx + 2] = 42;
+      } else {
+        imgData.data[idx] = 243;
+        imgData.data[idx + 1] = 239;
+        imgData.data[idx + 2] = 228;
+      }
+      imgData.data[idx + 3] = 255;
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }, [state.epaperBuffer, state.epaperActive, state.epaperRevision, mountedWaveshare]);
+
   const pin2 = state.pins[2] ?? state.pins[board.ledPin];
   const onboardLedOn = pin2 ? pin2.value > 0 : false;
   const pin5 = state.pins[5] ?? state.pins[board.pwmPin];
@@ -56,13 +238,12 @@ export function Esp32Board({
   const potVolts = ((inputs.potentiometer * 3.3) / 4095).toFixed(2);
   const activePins = Object.values(state.pins).sort((a, b) => a.pin - b.pin);
 
-  const radioSummary = [
-    board.wifi,
-    board.bluetooth,
-    board.ieee802154 ? '802.15.4' : null,
-  ]
-    .filter(Boolean)
-    .join(' · ') || 'No RF Radio';
+  const radioSummary =
+    [board.wifi, board.bluetooth, board.ieee802154 ? '802.15.4' : null]
+      .filter(Boolean)
+      .join(' · ') || 'No RF Radio';
+
+  const mountedSet = new Set(mountedWaveshare);
 
   return (
     <div className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-5">
@@ -85,7 +266,9 @@ export function Esp32Board({
 
       {/* Top Hardware Schematic: Active ESP32 PCB + OLED Display */}
       <div className={`grid gap-4 ${compact ? 'grid-cols-1' : 'grid-cols-1 xl:grid-cols-12'}`}>
-        <div className={`${compact ? '' : 'xl:col-span-6'} bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 flex flex-col justify-between gap-3`}>
+        <div
+          className={`${compact ? '' : 'xl:col-span-6'} bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 flex flex-col justify-between gap-3`}
+        >
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-md-on-surface">{board.name} DevKit</span>
             <span className="font-mono text-md-on-surface-variant tabular-nums">
@@ -100,28 +283,82 @@ export function Esp32Board({
               role="img"
               aria-label={`${board.name} board with onboard LED ${onboardLedOn ? 'on' : 'off'}`}
             >
-              <rect x="8" y="8" width="304" height="130" rx="8" fill="#1E293B" stroke="#334155" strokeWidth="1.5" />
+              <rect
+                x="8"
+                y="8"
+                width="304"
+                height="130"
+                rx="8"
+                fill="#1E293B"
+                stroke="#334155"
+                strokeWidth="1.5"
+              />
 
               {Array.from({ length: 19 }).map((_, idx) => {
                 const px = 26 + idx * 14.5;
                 return (
                   <g key={idx}>
-                    <circle cx={px} cy="17" r="3" fill="#CBD5E1" stroke="#475569" strokeWidth="1" />
-                    <circle cx={px} cy="129" r="3" fill="#CBD5E1" stroke="#475569" strokeWidth="1" />
+                    <circle
+                      cx={px}
+                      cy="17"
+                      r="3"
+                      fill="#CBD5E1"
+                      stroke="#475569"
+                      strokeWidth="1"
+                    />
+                    <circle
+                      cx={px}
+                      cy="129"
+                      r="3"
+                      fill="#CBD5E1"
+                      stroke="#475569"
+                      strokeWidth="1"
+                    />
                   </g>
                 );
               })}
 
-              <rect x="28" y="34" width="118" height="78" rx="4" fill="#94A3B8" stroke="#64748B" strokeWidth="1.2" />
-              <rect x="34" y="40" width="106" height="66" rx="2" fill="#CBD5E1" opacity="0.25" />
-              <text x="87" y="66" textAnchor="middle" fill="#0F172A" fontSize="10" fontWeight="700" fontFamily="IBM Plex Mono, monospace">
+              <rect
+                x="28"
+                y="34"
+                width="118"
+                height="78"
+                rx="4"
+                fill="#94A3B8"
+                stroke="#64748B"
+                strokeWidth="1.2"
+              />
+              <rect
+                x="34"
+                y="40"
+                width="106"
+                height="66"
+                rx="2"
+                fill="#CBD5E1"
+                opacity="0.25"
+              />
+              <text
+                x="87"
+                y="66"
+                textAnchor="middle"
+                fill="#0F172A"
+                fontSize="10"
+                fontWeight="700"
+                fontFamily="IBM Plex Mono, monospace"
+              >
                 {board.name}
               </text>
-              <text x="87" y="80" textAnchor="middle" fill="#334155" fontSize="6.8" fontFamily="IBM Plex Mono, monospace">
+              <text
+                x="87"
+                y="80"
+                textAnchor="middle"
+                fill="#334155"
+                fontSize="6.8"
+                fontFamily="IBM Plex Mono, monospace"
+              >
                 {board.architecture.split(' ')[0]} · {board.maxFreqMhz}MHz
               </text>
 
-              {/* Antenna if board has wireless radio */}
               {board.wifi || board.bluetooth || board.ieee802154 ? (
                 <path
                   d="M14 52 H24 V60 H16 V68 H24 V76 H16 V84 H24 V92 H14"
@@ -133,28 +370,74 @@ export function Esp32Board({
                 <rect x="14" y="54" width="8" height="38" rx="2" fill="#475569" />
               )}
 
-              <rect x="174" y="56" width="28" height="28" rx="2" fill="#0F172A" stroke="#475569" strokeWidth="1" />
-              <text x="188" y="73" textAnchor="middle" fill="#94A3B8" fontSize="6" fontFamily="IBM Plex Mono, monospace">
+              <rect
+                x="174"
+                y="56"
+                width="28"
+                height="28"
+                rx="2"
+                fill="#0F172A"
+                stroke="#475569"
+                strokeWidth="1"
+              />
+              <text
+                x="188"
+                y="73"
+                textAnchor="middle"
+                fill="#94A3B8"
+                fontSize="6"
+                fontFamily="IBM Plex Mono, monospace"
+              >
                 {board.usb.includes('OTG') ? 'USB' : 'UART'}
               </text>
 
-              <rect x="276" y="54" width="38" height="38" rx="3" fill="#CBD5E1" stroke="#64748B" strokeWidth="1.5" />
+              <rect
+                x="276"
+                y="54"
+                width="38"
+                height="38"
+                rx="3"
+                fill="#CBD5E1"
+                stroke="#64748B"
+                strokeWidth="1.5"
+              />
               <rect x="286" y="61" width="24" height="24" rx="2" fill="#475569" />
 
               <rect x="224" y="34" width="24" height="16" rx="2" fill="#475569" />
               <circle cx="236" cy="42" r="4" fill="#E2E8F0" />
-              <text x="236" y="59" textAnchor="middle" fill="#94A3B8" fontSize="6.5" fontFamily="IBM Plex Mono, monospace">
+              <text
+                x="236"
+                y="59"
+                textAnchor="middle"
+                fill="#94A3B8"
+                fontSize="6.5"
+                fontFamily="IBM Plex Mono, monospace"
+              >
                 EN
               </text>
 
               <rect x="224" y="94" width="24" height="16" rx="2" fill="#475569" />
               <circle cx="236" cy="102" r="4" fill="#E2E8F0" />
-              <text x="236" y="89" textAnchor="middle" fill="#94A3B8" fontSize="6.5" fontFamily="IBM Plex Mono, monospace">
+              <text
+                x="236"
+                y="89"
+                textAnchor="middle"
+                fill="#94A3B8"
+                fontSize="6.5"
+                fontFamily="IBM Plex Mono, monospace"
+              >
                 BOOT
               </text>
 
               <circle cx="264" cy="40" r="3.5" fill="#EF4444" />
-              <text x="264" y="52" textAnchor="middle" fill="#94A3B8" fontSize="6" fontFamily="IBM Plex Mono, monospace">
+              <text
+                x="264"
+                y="52"
+                textAnchor="middle"
+                fill="#94A3B8"
+                fontSize="6"
+                fontFamily="IBM Plex Mono, monospace"
+              >
                 PWR
               </text>
 
@@ -169,7 +452,14 @@ export function Esp32Board({
                 stroke={onboardLedOn ? '#BAE6FD' : '#475569'}
                 strokeWidth="1"
               />
-              <text x="264" y="92" textAnchor="middle" fill={onboardLedOn ? '#7DD3FC' : '#94A3B8'} fontSize="6.5" fontFamily="IBM Plex Mono, monospace">
+              <text
+                x="264"
+                y="92"
+                textAnchor="middle"
+                fill={onboardLedOn ? '#7DD3FC' : '#94A3B8'}
+                fontSize="6.5"
+                fontFamily="IBM Plex Mono, monospace"
+              >
                 IO{board.ledPin}
               </text>
             </svg>
@@ -177,19 +467,21 @@ export function Esp32Board({
 
           <div className="flex items-center justify-between pt-2 border-t border-md-outline-variant/40 text-xs gap-2">
             <span className="inline-flex items-center gap-1.5 text-md-on-surface-variant shrink-0">
-              <Wifi className={`w-3.5 h-3.5 ${state.wifi.connected ? 'text-md-primary' : 'text-md-outline'}`} />
+              <Wifi
+                className={`w-3.5 h-3.5 ${state.wifi.connected ? 'text-md-primary' : 'text-md-outline'}`}
+              />
               Radio
             </span>
             <span className="font-mono text-md-on-surface tabular-nums truncate text-right">
-              {state.wifi.connected
-                ? `CONNECTED · ${state.wifi.ip}`
-                : radioSummary}
+              {state.wifi.connected ? `CONNECTED · ${state.wifi.ip}` : radioSummary}
             </span>
           </div>
         </div>
 
         {/* SSD1306 128x64 I2C OLED */}
-        <div className={`${compact ? '' : 'xl:col-span-6'} bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 flex flex-col justify-between gap-3`}>
+        <div
+          className={`${compact ? '' : 'xl:col-span-6'} bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 flex flex-col justify-between gap-3`}
+        >
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-md-on-surface">SSD1306 OLED (128×64 I2C)</span>
             <span className="font-mono text-md-on-surface-variant">
@@ -211,7 +503,9 @@ export function Esp32Board({
           <div className="pt-2 border-t border-md-outline-variant/40 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-md-on-surface">WS2812 NeoPixel Strip</span>
-              <span className="font-mono text-md-on-surface-variant">GPIO {board.neoPixelPin} · 8 LEDs</span>
+              <span className="font-mono text-md-on-surface-variant">
+                GPIO {board.neoPixelPin} · 8 LEDs
+              </span>
             </div>
             <div className="grid grid-cols-8 gap-1.5 bg-slate-900 rounded-xl p-2 border border-slate-800">
               {state.neopixels.map(([r, g, b], idx) => {
@@ -240,7 +534,9 @@ export function Esp32Board({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-md-on-surface">Pushbutton (GPIO {board.buttonPin})</span>
+            <span className="font-medium text-md-on-surface">
+              Pushbutton (GPIO {board.buttonPin})
+            </span>
             <span className="font-mono text-md-on-surface-variant tabular-nums">
               {inputs.buttonPressed ? 'PRESSED · 0' : 'RELEASED · 1'}
             </span>
@@ -261,7 +557,9 @@ export function Esp32Board({
             </button>
             <button
               type="button"
-              onClick={() => onChangeInputs((prev) => ({ ...prev, buttonPressed: !prev.buttonPressed }))}
+              onClick={() =>
+                onChangeInputs((prev) => ({ ...prev, buttonPressed: !prev.buttonPressed }))
+              }
               className="m3-pressable min-h-[44px] py-2 px-4 rounded-full text-xs font-semibold bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all whitespace-nowrap"
             >
               {inputs.buttonPressed ? 'Unlatch' : 'Latch'}
@@ -271,7 +569,9 @@ export function Esp32Board({
 
         <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-md-on-surface">External PWM LED (GPIO {board.pwmPin})</span>
+            <span className="font-medium text-md-on-surface">
+              External PWM LED (GPIO {board.pwmPin})
+            </span>
             <span className="font-mono text-md-on-surface-variant tabular-nums">
               {pin5?.mode === 'PWM' ? `${pin5.pwmFreq} Hz · ${pwmPct}%` : `${pwmPct}%`}
             </span>
@@ -280,8 +580,12 @@ export function Esp32Board({
             <div
               className="w-8 h-8 rounded-full border border-md-outline-variant shrink-0 transition-all duration-100"
               style={{
-                backgroundColor: pwmLevel > 0 ? `rgba(245, 158, 11, ${0.25 + pwmLevel * 0.75})` : 'var(--md-track)',
-                boxShadow: pwmLevel > 0.1 ? `0 0 ${Math.round(pwmLevel * 16)}px rgba(245, 158, 11, 0.75)` : 'none',
+                backgroundColor:
+                  pwmLevel > 0 ? `rgba(245, 158, 11, ${0.25 + pwmLevel * 0.75})` : 'var(--md-track)',
+                boxShadow:
+                  pwmLevel > 0.1
+                    ? `0 0 ${Math.round(pwmLevel * 16)}px rgba(245, 158, 11, 0.75)`
+                    : 'none',
               }}
               aria-hidden="true"
             />
@@ -302,7 +606,10 @@ export function Esp32Board({
 
         <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <label htmlFor="pot-slider" className="inline-flex items-center gap-1.5 font-medium text-md-on-surface">
+            <label
+              htmlFor="pot-slider"
+              className="inline-flex items-center gap-1.5 font-medium text-md-on-surface"
+            >
               <Sliders className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
               Potentiometer (GPIO {board.adcPin})
             </label>
@@ -331,14 +638,19 @@ export function Esp32Board({
 
         <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-md-on-surface">DHT22 Sensor (GPIO {board.dhtPin})</span>
+            <span className="font-medium text-md-on-surface">
+              DHT22 Sensor (GPIO {board.dhtPin})
+            </span>
             <span className="font-mono text-md-on-surface-variant tabular-nums">
               {inputs.dhtTemp.toFixed(1)} °C · {inputs.dhtHumidity.toFixed(0)}% RH
             </span>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="dht-temp" className="flex items-center gap-1 text-[11px] text-md-on-surface-variant mb-1">
+              <label
+                htmlFor="dht-temp"
+                className="flex items-center gap-1 text-[11px] text-md-on-surface-variant mb-1"
+              >
                 <Thermometer className="w-3 h-3 text-rose-600 dark:text-rose-400" />
                 Temp (°C)
               </label>
@@ -356,7 +668,10 @@ export function Esp32Board({
               />
             </div>
             <div>
-              <label htmlFor="dht-hum" className="flex items-center gap-1 text-[11px] text-md-on-surface-variant mb-1">
+              <label
+                htmlFor="dht-hum"
+                className="flex items-center gap-1 text-[11px] text-md-on-surface-variant mb-1"
+              >
                 <Droplets className="w-3 h-3 text-sky-600 dark:text-sky-400" />
                 Humidity (%)
               </label>
@@ -375,6 +690,481 @@ export function Esp32Board({
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Waveshare Brand ESP32 Expansion Bay */}
+      <div className="pt-2 border-t border-md-outline-variant/40 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#0B4EA2] text-white text-[10px] font-bold tracking-wider uppercase shrink-0">
+              WAVESHARE
+            </span>
+            <h4 className="text-xs font-semibold text-md-on-surface truncate">
+              ESP32 Expansion Modules (Synced with 3D Board)
+            </h4>
+          </div>
+
+          {onToggleWaveshare && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {WAVESHARE_COMPONENTS.map((ws) => {
+                const active = mountedSet.has(ws.id);
+                return (
+                  <button
+                    key={ws.id}
+                    type="button"
+                    onClick={() => onToggleWaveshare(ws.id)}
+                    aria-pressed={active}
+                    className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-[#0B4EA2] text-white border-[#0B4EA2]'
+                        : 'bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant/70 hover:text-md-on-surface'
+                    }`}
+                  >
+                    {ws.shortName}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {mountedWaveshare.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-md-outline-variant p-4 text-center text-xs text-md-on-surface-variant">
+            No Waveshare expansion modules mounted. Toggle modules above to add them to the Lab &amp; 3D Board.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {mountedSet.has('ws-epaper') && (
+              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
+                    <span className="font-semibold text-md-on-surface truncate">
+                      Waveshare 1.54&quot; e-Paper V2
+                    </span>
+                  </div>
+                  {onRunWaveshareSample && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const spec = WAVESHARE_COMPONENTS.find((w) => w.id === 'ws-epaper')!;
+                        onRunWaveshareSample(spec.sampleCode(board), spec.name);
+                      }}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0"
+                    >
+                      <Play className="w-2.5 h-2.5" />
+                      Demo
+                    </button>
+                  )}
+                </div>
+                <div className="flex items-center gap-3">
+                  <canvas
+                    ref={epaperCanvasRef}
+                    width={EPAPER_WIDTH}
+                    height={EPAPER_HEIGHT}
+                    className="w-24 h-24 rounded-lg border-2 border-[#0B4EA2]/70 bg-[#F3EFE4] shrink-0"
+                    style={{ imageRendering: 'pixelated' }}
+                    aria-label="Waveshare 1.54 inch e-Paper display preview"
+                  />
+                  <div className="min-w-0 space-y-1 text-[11px] text-md-on-surface-variant">
+                    <div className="font-mono font-semibold text-md-on-surface">
+                      {state.epaperActive ? 'IMAGE LATCHED' : 'SPI STANDBY'}
+                    </div>
+                    <div className="font-mono text-[10px]">200×200 B/W/Red Ink</div>
+                    <div className="font-mono text-[10px]">CS 15 · DC 27 · RST 26</div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {mountedSet.has('ws-bme280') && (
+              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex items-center gap-1.5">
+                    <Gauge className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
+                    <span className="font-semibold text-md-on-surface truncate">
+                      Waveshare BME280 Sensor
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-md-on-surface-variant shrink-0">
+                    I2C 0x76
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]">
+                  <div className="bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40">
+                    <div className="text-[9px] text-md-on-surface-variant">TEMP</div>
+                    <div className="font-semibold text-md-on-surface tabular-nums">
+                      {inputs.dhtTemp.toFixed(1)}°C
+                    </div>
+                  </div>
+                  <div className="bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40">
+                    <div className="text-[9px] text-md-on-surface-variant">HUM</div>
+                    <div className="font-semibold text-md-on-surface tabular-nums">
+                      {Math.round(inputs.dhtHumidity)}%
+                    </div>
+                  </div>
+                  <div className="bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40">
+                    <div className="text-[9px] text-md-on-surface-variant">PRESS</div>
+                    <div className="font-semibold text-md-on-surface tabular-nums">
+                      {inputs.pressureHpa.toFixed(0)}hPa
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="bme-press"
+                    className="flex justify-between text-[10px] font-mono text-md-on-surface-variant mb-1"
+                  >
+                    <span>Barometric Pressure</span>
+                    <span>{inputs.pressureHpa.toFixed(1)} hPa</span>
+                  </label>
+                  <input
+                    id="bme-press"
+                    type="range"
+                    min={950}
+                    max={1050}
+                    step={0.5}
+                    value={inputs.pressureHpa}
+                    onChange={(e) =>
+                      onChangeInputs((prev) => ({
+                        ...prev,
+                        pressureHpa: Number(e.target.value),
+                      }))
+                    }
+                    className="w-full accent-[#0B4EA2] cursor-pointer"
+                  />
+                </div>
+              </div>
+            )}
+
+            {mountedSet.has('ws-relay') && (
+              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex items-center gap-1.5">
+                    <Zap className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
+                    <span className="font-semibold text-md-on-surface truncate">
+                      Waveshare 1-Ch Relay
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-md-on-surface-variant shrink-0">
+                    IN1 GPIO 16
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div
+                      className="w-9 h-9 rounded-xl border border-md-outline-variant flex items-center justify-center shrink-0 transition-all"
+                      style={{
+                        backgroundColor: state.relayOn ? '#16A34A' : 'var(--md-surface-container)',
+                        boxShadow: state.relayOn ? '0 0 14px rgba(34,197,94,0.55)' : 'none',
+                      }}
+                    >
+                      <Zap
+                        className={`w-4 h-4 ${
+                          state.relayOn ? 'text-white' : 'text-md-on-surface-variant'
+                        }`}
+                      />
+                    </div>
+                    <div className="min-w-0 text-xs">
+                      <div className="font-mono font-semibold text-md-on-surface truncate">
+                        {state.relayOn ? 'ENERGIZED (NO)' : 'IDLE (NC)'}
+                      </div>
+                      <div className="text-[10px] font-mono text-md-on-surface-variant">
+                        10A 250VAC Optocoupler
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeState?.((prev) => ({
+                        ...prev,
+                        relayOn: !prev.relayOn,
+                        pins: {
+                          ...prev.pins,
+                          16: {
+                            pin: 16,
+                            mode: 'OUT',
+                            pull: 'NONE',
+                            value: prev.relayOn ? 0 : 1,
+                            pwmFreq: 0,
+                            pwmDuty: 0,
+                          },
+                        },
+                      }))
+                    }
+                    className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition-colors shrink-0 ${
+                      state.relayOn
+                        ? 'bg-emerald-600 text-white border-emerald-500'
+                        : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                    }`}
+                  >
+                    {state.relayOn ? 'Switch OFF' : 'Switch ON'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {mountedSet.has('ws-servo') && (
+              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex items-center gap-1.5">
+                    <Compass className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
+                    <span className="font-semibold text-md-on-surface truncate">
+                      Waveshare Servo Driver
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-md-on-surface-variant tabular-nums shrink-0">
+                    IO17 · {state.servoAngle}°
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <svg viewBox="0 0 64 40" className="w-16 h-10 shrink-0" aria-hidden="true">
+                    <path
+                      d="M 8 34 A 24 24 0 0 1 56 34"
+                      fill="none"
+                      stroke="#64748B"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    <g transform={`translate(32, 34) rotate(${state.servoAngle - 90})`}>
+                      <line
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="-21"
+                        stroke="#0B4EA2"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                      />
+                      <circle cx="0" cy="-21" r="2.5" fill="#F43F5E" />
+                    </g>
+                    <circle cx="32" cy="34" r="4" fill="#1E293B" />
+                  </svg>
+                  <div className="flex-1 space-y-1">
+                    <input
+                      type="range"
+                      min={0}
+                      max={180}
+                      step={1}
+                      value={state.servoAngle}
+                      aria-label="Waveshare Servo angle"
+                      onChange={(e) => {
+                        const deg = Number(e.target.value);
+                        const duty = Math.round(26 + (deg / 180) * (128 - 26));
+                        onChangeState?.((prev) => ({
+                          ...prev,
+                          servoAngle: deg,
+                          pins: {
+                            ...prev.pins,
+                            17: {
+                              pin: 17,
+                              mode: 'PWM',
+                              pull: 'NONE',
+                              value: duty / 1023,
+                              pwmFreq: 50,
+                              pwmDuty: duty,
+                            },
+                          },
+                        }));
+                      }}
+                      className="w-full accent-[#0B4EA2] cursor-pointer"
+                    />
+                    <div className="flex justify-between text-[10px] font-mono text-md-on-surface-variant tabular-nums">
+                      <span>0°</span>
+                      <span>90°</span>
+                      <span>180°</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {mountedSet.has('ws-rlcd') && (
+              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex items-center gap-1.5">
+                    <Sun className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
+                    <span className="font-semibold text-md-on-surface truncate">
+                      Waveshare 4.2&quot; RLCD
+                    </span>
+                  </div>
+                  {onRunWaveshareSample && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const spec = WAVESHARE_COMPONENTS.find((w) => w.id === 'ws-rlcd')!;
+                        onRunWaveshareSample(spec.sampleCode(board), spec.name);
+                      }}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0"
+                    >
+                      <Play className="w-2.5 h-2.5" />
+                      Demo
+                    </button>
+                  )}
+                </div>
+                <div className="flex items-center gap-3">
+                  <LcdCanvasPreview
+                    lcd={state.rlcd}
+                    title='4.2" RLCD'
+                    subtitle={state.rlcd.protocol}
+                    isReflective
+                    accentHex="#0B4EA2"
+                  />
+                  <div className="min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant">
+                    <div className="font-mono font-semibold text-md-on-surface truncate">
+                      {state.rlcd.active ? `${state.rlcd.protocol} ACTIVE` : `${state.rlcd.protocol} STANDBY`}
+                    </div>
+                    <div className="font-mono text-[10px] truncate">Sunlight Reflective LCD</div>
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onChangeState?.((prev) => ({
+                            ...prev,
+                            rlcd: {
+                              ...prev.rlcd,
+                              protocol: prev.rlcd.protocol === 'SPI' ? 'QSPI' : 'SPI',
+                              revision: prev.rlcd.revision + 1,
+                            },
+                          }))
+                        }
+                        className="px-2 py-0.5 rounded-md border border-md-outline-variant bg-md-card text-[10px] font-mono font-semibold text-md-on-surface hover:bg-md-surface-container"
+                      >
+                        Bus: {state.rlcd.protocol}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onChangeState?.((prev) => ({
+                            ...prev,
+                            rlcd: {
+                              ...prev.rlcd,
+                              backlight: !prev.rlcd.backlight,
+                              revision: prev.rlcd.revision + 1,
+                            },
+                          }))
+                        }
+                        className={`px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold transition-colors ${
+                          state.rlcd.backlight
+                            ? 'bg-amber-500 text-slate-950 border-amber-400'
+                            : 'bg-md-card text-md-on-surface-variant border-md-outline-variant'
+                        }`}
+                      >
+                        Light: {state.rlcd.backlight ? 'ON' : 'OFF'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {([
+              {
+                id: 'ws-lcd-spi' as const,
+                key: 'spi' as const,
+                title: 'Waveshare 2.4" SPI LCD',
+                shortTitle: '2.4" ST7789',
+                busLabel: '4-Wire SPI · CS 5',
+                accent: '#0B4EA2',
+                lcd: state.lcds.spi,
+              },
+              {
+                id: 'ws-lcd-qspi' as const,
+                key: 'qspi' as const,
+                title: 'Waveshare 1.85" QSPI LCD',
+                shortTitle: '1.85" QSPI',
+                busLabel: 'Quad-SPI D0–D3',
+                accent: '#0891B2',
+                lcd: state.lcds.qspi,
+              },
+              {
+                id: 'ws-lcd-rgb' as const,
+                key: 'rgb' as const,
+                title: 'Waveshare 4.3" RGB LCD',
+                shortTitle: '4.3" RGB565',
+                busLabel: '16-Bit PCLK/DE',
+                accent: '#2563EB',
+                lcd: state.lcds.rgb,
+              },
+              {
+                id: 'ws-lcd-mipi' as const,
+                key: 'mipi' as const,
+                title: 'Waveshare 5" MIPI-DSI LCD',
+                shortTitle: '5" MIPI-DSI',
+                busLabel: '2-Lane Diff DSI',
+                accent: '#7C3AED',
+                lcd: state.lcds.mipi,
+              },
+            ]).map((item) =>
+              mountedSet.has(item.id) ? (
+                <div
+                  key={item.id}
+                  className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0 flex items-center gap-1.5">
+                      <Monitor className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
+                      <span className="font-semibold text-md-on-surface truncate">
+                        {item.title}
+                      </span>
+                    </div>
+                    {onRunWaveshareSample && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const spec = WAVESHARE_COMPONENTS.find((w) => w.id === item.id)!;
+                          onRunWaveshareSample(spec.sampleCode(board), spec.name);
+                        }}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0"
+                      >
+                        <Play className="w-2.5 h-2.5" />
+                        Demo
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <LcdCanvasPreview
+                      lcd={item.lcd}
+                      title={item.shortTitle}
+                      subtitle={item.busLabel}
+                      accentHex={item.accent}
+                    />
+                    <div className="min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant">
+                      <div className="font-mono font-semibold text-md-on-surface truncate">
+                        {item.lcd.active ? `${item.lcd.protocol} ACTIVE` : `${item.lcd.protocol} READY`}
+                      </div>
+                      <div className="font-mono text-[10px] truncate">{item.busLabel}</div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onChangeState?.((prev) => ({
+                            ...prev,
+                            lcds: {
+                              ...prev.lcds,
+                              [item.key]: {
+                                ...prev.lcds[item.key],
+                                backlight: !prev.lcds[item.key].backlight,
+                                revision: prev.lcds[item.key].revision + 1,
+                              },
+                            },
+                          }))
+                        }
+                        className={`px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold transition-colors ${
+                          item.lcd.backlight
+                            ? 'bg-sky-600 text-white border-sky-500'
+                            : 'bg-md-card text-md-on-surface-variant border-md-outline-variant'
+                        }`}
+                      >
+                        BL: {item.lcd.backlight ? 'ON' : 'OFF'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : null
+            )}
+          </div>
+        )}
       </div>
 
       {/* Active GPIO Pin Register Table */}

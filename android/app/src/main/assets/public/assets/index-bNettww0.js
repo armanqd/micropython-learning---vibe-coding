@@ -11878,6 +11878,21 @@ var CodeXml = createLucideIcon("code-xml", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Compass = createLucideIcon("compass", [["path", {
+	d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",
+	key: "9ktpf1"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Copy = createLucideIcon("copy", [["rect", {
 	width: "14",
 	height: "14",
@@ -12969,7 +12984,8 @@ function usePWAInstall() {
 	const [isInstalled, setIsInstalled] = (0, import_react.useState)(false);
 	const [isIOS, setIsIOS] = (0, import_react.useState)(false);
 	(0, import_react.useEffect)(() => {
-		const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+		const cap = window.Capacitor;
+		const isStandalone = Boolean(cap?.isNativePlatform?.()) || window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 		setIsInstalled(isStandalone);
 		const userAgent = window.navigator.userAgent.toLowerCase();
 		setIsIOS(/iphone|ipad|ipod/.test(userAgent));
@@ -13092,6 +13108,7 @@ function PWAInstallButton() {
 		document.body.removeChild(link);
 		URL.revokeObjectURL(url);
 	};
+	if (isInstalled) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 		type: "button",
 		onClick: () => {
@@ -16355,7 +16372,26 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 		]
 	});
 }
+function createInitialLcdState(protocol, backlight = true) {
+	const defaultBg = protocol === "SPI" ? 726310 : 593174;
+	return {
+		active: false,
+		protocol,
+		backlight,
+		rotation: 0,
+		revision: 0,
+		buffer: new Array(19200).fill(defaultBg)
+	};
+}
 function createInitialEsp32State() {
+	const rlcdInit = {
+		active: false,
+		protocol: "SPI",
+		backlight: false,
+		rotation: 0,
+		revision: 0,
+		buffer: new Array(19200).fill(0xd0dad4)
+	};
 	return {
 		pins: {},
 		oledBuffer: new Array(8192).fill(0),
@@ -16373,6 +16409,19 @@ function createInitialEsp32State() {
 			rssi: -48
 		},
 		lastDhtRead: null,
+		epaperBuffer: new Array(4e4).fill(0),
+		epaperActive: false,
+		epaperRevision: 0,
+		relayOn: false,
+		servoAngle: 90,
+		lastBmeRead: null,
+		rlcd: rlcdInit,
+		lcds: {
+			spi: createInitialLcdState("SPI", true),
+			qspi: createInitialLcdState("QSPI", true),
+			rgb: createInitialLcdState("RGB", true),
+			mipi: createInitialLcdState("MIPI", true)
+		},
 		memFree: 111168
 	};
 }
@@ -17357,7 +17406,15 @@ var MicroPythonEngine = class {
 			pins: { ...this.state.pins },
 			oledBuffer: [...this.state.oledBuffer],
 			neopixels: this.state.neopixels.map((c) => [...c]),
-			wifi: { ...this.state.wifi }
+			wifi: { ...this.state.wifi },
+			epaperBuffer: this.state.epaperBuffer,
+			rlcd: { ...this.state.rlcd },
+			lcds: {
+				spi: { ...this.state.lcds.spi },
+				qspi: { ...this.state.lcds.qspi },
+				rgb: { ...this.state.lcds.rgb },
+				mipi: { ...this.state.lcds.mipi }
+			}
 		});
 	}
 	ensurePin(num) {
@@ -17371,6 +17428,13 @@ var MicroPythonEngine = class {
 		};
 		return this.state.pins[num];
 	}
+	syncPeripheralFromPin(pinNum, pinState) {
+		if (pinNum === 16 && pinState.mode === "OUT") this.state.relayOn = pinState.value > 0;
+		if (pinNum === 17 && pinState.mode === "PWM") {
+			const norm = Math.max(0, Math.min(1, (pinState.pwmDuty - 26) / 102));
+			this.state.servoAngle = Math.round(norm * 180);
+		}
+	}
 	createPinObject(pinArg, modeArg, pullArg, valueArg) {
 		const pinNum = Number(pinArg);
 		if (Number.isNaN(pinNum)) throw new PyRuntimeError(`Invalid Pin number: ${formatPyValue(pinArg)}`);
@@ -17379,6 +17443,7 @@ var MicroPythonEngine = class {
 		if (pullArg !== void 0 && pullArg !== null) pinState.pull = String(pullArg);
 		if (valueArg !== void 0) pinState.value = Number(valueArg) ? 1 : 0;
 		else if (pinState.mode === "IN" && pinState.pull === "PULL_UP") pinState.value = 1;
+		this.syncPeripheralFromPin(pinNum, pinState);
 		this.emitState();
 		const readCurrentPinValue = () => {
 			const inputs = this.getInputs();
@@ -17400,21 +17465,25 @@ var MicroPythonEngine = class {
 						return v;
 					}
 					pinState.value = isTruthy(positional[0]) ? 1 : 0;
+					this.syncPeripheralFromPin(pinNum, pinState);
 					this.emitState();
 					return null;
 				},
 				on: () => {
 					pinState.value = 1;
+					this.syncPeripheralFromPin(pinNum, pinState);
 					this.emitState();
 					return null;
 				},
 				off: () => {
 					pinState.value = 0;
+					this.syncPeripheralFromPin(pinNum, pinState);
 					this.emitState();
 					return null;
 				},
 				toggle: () => {
 					pinState.value = pinState.value ? 0 : 1;
+					this.syncPeripheralFromPin(pinNum, pinState);
 					this.emitState();
 					return null;
 				},
@@ -17467,6 +17536,7 @@ var MicroPythonEngine = class {
 							if (p.length === 0) return pinState.pwmDuty;
 							pinState.pwmDuty = Math.max(0, Math.min(1023, Math.round(Number(p[0]))));
 							pinState.value = pinState.pwmDuty / 1023;
+							this.syncPeripheralFromPin(pinNum, pinState);
 							this.emitState();
 							return null;
 						},
@@ -17476,6 +17546,7 @@ var MicroPythonEngine = class {
 							const u16 = Math.max(0, Math.min(65535, Number(p[0])));
 							pinState.pwmDuty = Math.round(u16 / 65535 * 1023);
 							pinState.value = u16 / 65535;
+							this.syncPeripheralFromPin(pinNum, pinState);
 							this.emitState();
 							return null;
 						},
@@ -17556,19 +17627,42 @@ var MicroPythonEngine = class {
 						sda: sdaPin
 					},
 					methods: {
-						scan: () => [60],
+						scan: () => [60, 118],
 						writeto: () => 1,
 						readfrom: (_addr, n) => new Array(Number(n) || 1).fill(0)
 					}
 				};
 			};
 			const SoftI2CCtor = (...args) => I2CCtor(0, ...args);
+			const SPICtor = (...args) => {
+				const { positional, kwargs } = unpackArgs(args);
+				const sckPin = isPyObject(kwargs.sck) ? Number(kwargs.sck.props.id) : Number(kwargs.sck ?? 18);
+				const mosiPin = isPyObject(kwargs.mosi) ? Number(kwargs.mosi.props.id) : Number(kwargs.mosi ?? 23);
+				this.ensurePin(sckPin).mode = "OUT";
+				this.ensurePin(mosiPin).mode = "OUT";
+				this.emitState();
+				return {
+					__class: "SPI",
+					props: {
+						id: positional[0] ?? 1,
+						sck: sckPin,
+						mosi: mosiPin
+					},
+					methods: {
+						init: () => null,
+						write: () => null,
+						read: (n) => new Array(Number(n) || 1).fill(0),
+						deinit: () => null
+					}
+				};
+			};
 			return {
 				Pin: PinCtor,
 				PWM: PWMCtor,
 				ADC: ADCCtor,
 				I2C: I2CCtor,
 				SoftI2C: SoftI2CCtor,
+				SPI: SPICtor,
 				freq: () => this.boardSpec.maxFreqMhz * 1e6,
 				unique_id: () => `${this.boardSpec.id}-7c9ebd4a10f2`,
 				reset: () => {
@@ -17931,6 +18025,605 @@ var MicroPythonEngine = class {
 				`${this.boardSpec.name} (${this.boardSpec.architecture})`
 			])
 		};
+		if (name === "waveshare_epd" || name === "epd1in54") {
+			const EpdCtor = (...args) => {
+				const { kwargs } = unpackArgs(args);
+				const csPin = isPyObject(kwargs.cs) ? Number(kwargs.cs.props.id) : 15;
+				const dcPin = isPyObject(kwargs.dc) ? Number(kwargs.dc.props.id) : 27;
+				const rstPin = isPyObject(kwargs.rst) ? Number(kwargs.rst.props.id) : 26;
+				const busyPin = isPyObject(kwargs.busy) ? Number(kwargs.busy.props.id) : 25;
+				const working = new Array(4e4).fill(0);
+				const setEpdPixel = (x, y, col = 1) => {
+					const xi = Math.round(x);
+					const yi = Math.round(y);
+					if (xi >= 0 && xi < 200 && yi >= 0 && yi < 200) working[yi * 200 + xi] = col === 2 ? 2 : col ? 1 : 0;
+				};
+				return {
+					__class: "EPD_1in54_V2",
+					props: {
+						width: 200,
+						height: 200,
+						cs: csPin,
+						dc: dcPin
+					},
+					methods: {
+						init: () => {
+							this.ensurePin(csPin).mode = "OUT";
+							this.ensurePin(dcPin).mode = "OUT";
+							this.ensurePin(rstPin).mode = "OUT";
+							this.ensurePin(busyPin).mode = "IN";
+							this.state.epaperActive = true;
+							this.emitState();
+							return null;
+						},
+						Clear: (col = 0) => {
+							const c = Number(col) === 255 || Number(col) === 0 ? 0 : Number(col) === 2 ? 2 : 1;
+							working.fill(c);
+							this.state.epaperBuffer = [...working];
+							this.state.epaperActive = true;
+							this.state.epaperRevision += 1;
+							this.emitState();
+							return null;
+						},
+						fill: (col = 0) => {
+							const c = Number(col) === 2 ? 2 : isTruthy(col) ? 1 : 0;
+							working.fill(c);
+							return null;
+						},
+						pixel: (x, y, col = 1) => {
+							setEpdPixel(Number(x), Number(y), Number(col));
+							return null;
+						},
+						hline: (x, y, w, col = 1) => {
+							const x0 = Number(x);
+							const y0 = Number(y);
+							const ww = Number(w);
+							const c = Number(col);
+							for (let dx = 0; dx < ww; dx++) {
+								setEpdPixel(x0 + dx, y0, c);
+								setEpdPixel(x0 + dx, y0 + 1, c);
+							}
+							return null;
+						},
+						vline: (x, y, h, col = 1) => {
+							const x0 = Number(x);
+							const y0 = Number(y);
+							const hh = Number(h);
+							const c = Number(col);
+							for (let dy = 0; dy < hh; dy++) {
+								setEpdPixel(x0, y0 + dy, c);
+								setEpdPixel(x0 + 1, y0 + dy, c);
+							}
+							return null;
+						},
+						rect: (x, y, w, h, col = 1) => {
+							const x0 = Number(x);
+							const y0 = Number(y);
+							const ww = Number(w);
+							const hh = Number(h);
+							const c = Number(col);
+							for (let dx = 0; dx < ww; dx++) {
+								setEpdPixel(x0 + dx, y0, c);
+								setEpdPixel(x0 + dx, y0 + hh - 1, c);
+							}
+							for (let dy = 0; dy < hh; dy++) {
+								setEpdPixel(x0, y0 + dy, c);
+								setEpdPixel(x0 + ww - 1, y0 + dy, c);
+							}
+							return null;
+						},
+						fill_rect: (x, y, w, h, col = 1) => {
+							const x0 = Number(x);
+							const y0 = Number(y);
+							const ww = Number(w);
+							const hh = Number(h);
+							const c = Number(col);
+							for (let dy = 0; dy < hh; dy++) for (let dx = 0; dx < ww; dx++) setEpdPixel(x0 + dx, y0 + dy, c);
+							return null;
+						},
+						text: (txt, x, y, col = 1) => {
+							const str = String(txt);
+							let cx = Number(x);
+							const cy = Number(y);
+							const c = Number(col);
+							for (const ch of str) {
+								const glyph = FONT_5X7[ch] ?? FONT_5X7[" "];
+								for (let colIdx = 0; colIdx < 5; colIdx++) {
+									const bits = glyph[colIdx];
+									for (let rowIdx = 0; rowIdx < 7; rowIdx++) if (bits >> rowIdx & 1) {
+										setEpdPixel(cx + colIdx * 2, cy + rowIdx * 2, c);
+										setEpdPixel(cx + colIdx * 2 + 1, cy + rowIdx * 2, c);
+										setEpdPixel(cx + colIdx * 2, cy + rowIdx * 2 + 1, c);
+										setEpdPixel(cx + colIdx * 2 + 1, cy + rowIdx * 2 + 1, c);
+									}
+								}
+								cx += 12;
+							}
+							return null;
+						},
+						display: () => {
+							this.state.epaperActive = true;
+							this.state.epaperBuffer = [...working];
+							this.state.epaperRevision += 1;
+							this.emitState();
+							return null;
+						},
+						sleep: () => null
+					}
+				};
+			};
+			return {
+				EPD_1in54_V2: EpdCtor,
+				EPD: EpdCtor
+			};
+		}
+		if (name === "bme280") {
+			const BME280Ctor = (...args) => {
+				const { kwargs } = unpackArgs(args);
+				const addr = Number(kwargs.address ?? 118);
+				this.ensurePin(this.boardSpec.i2cScl).mode = "I2C";
+				this.ensurePin(this.boardSpec.i2cSda).mode = "I2C";
+				const sample = () => {
+					const inputs = this.getInputs();
+					const reading = {
+						temp: inputs.dhtTemp,
+						humidity: inputs.dhtHumidity,
+						pressure: inputs.pressureHpa
+					};
+					this.state.lastBmeRead = reading;
+					this.emitState();
+					return reading;
+				};
+				return {
+					__class: "BME280",
+					props: { address: addr },
+					methods: {
+						read_compensated_data: () => {
+							const r = sample();
+							return makeTuple([
+								r.temp,
+								r.pressure,
+								r.humidity
+							]);
+						},
+						temperature: () => sample().temp,
+						humidity: () => sample().humidity,
+						pressure: () => sample().pressure,
+						values: () => {
+							const r = sample();
+							return makeTuple([
+								`${r.temp.toFixed(2)}C`,
+								`${r.pressure.toFixed(2)}hPa`,
+								`${r.humidity.toFixed(2)}%`
+							]);
+						}
+					}
+				};
+			};
+			return { BME280: BME280Ctor };
+		}
+		if (name === "waveshare") {
+			const RelayCtor = (...args) => {
+				const { positional } = unpackArgs(args);
+				const pinObj = positional[0];
+				const pinNum = isPyObject(pinObj) ? Number(pinObj.props.id) : Number(pinObj ?? 16);
+				const pinState = this.ensurePin(pinNum);
+				pinState.mode = "OUT";
+				this.emitState();
+				return {
+					__class: "WaveshareRelay",
+					props: { pin: pinNum },
+					methods: {
+						on: () => {
+							pinState.value = 1;
+							this.state.relayOn = true;
+							this.emitState();
+							return null;
+						},
+						off: () => {
+							pinState.value = 0;
+							this.state.relayOn = false;
+							this.emitState();
+							return null;
+						},
+						toggle: () => {
+							const next = pinState.value ? 0 : 1;
+							pinState.value = next;
+							this.state.relayOn = Boolean(next);
+							this.emitState();
+							return null;
+						},
+						value: (v) => {
+							if (v === void 0) return pinState.value;
+							pinState.value = isTruthy(v) ? 1 : 0;
+							this.state.relayOn = Boolean(pinState.value);
+							this.emitState();
+							return null;
+						}
+					}
+				};
+			};
+			const ServoCtor = (...args) => {
+				const { positional } = unpackArgs(args);
+				const pinObj = positional[0];
+				const pinNum = isPyObject(pinObj) ? Number(pinObj.props.id) : Number(pinObj ?? 17);
+				const pinState = this.ensurePin(pinNum);
+				pinState.mode = "PWM";
+				pinState.pwmFreq = 50;
+				this.emitState();
+				return {
+					__class: "WaveshareServo",
+					props: { pin: pinNum },
+					methods: {
+						angle: (deg) => {
+							if (deg === void 0) return this.state.servoAngle;
+							const clamped = Math.max(0, Math.min(180, Math.round(Number(deg))));
+							this.state.servoAngle = clamped;
+							pinState.pwmDuty = Math.round(26 + clamped / 180 * 102);
+							pinState.value = pinState.pwmDuty / 1023;
+							this.emitState();
+							return clamped;
+						},
+						read: () => this.state.servoAngle,
+						detach: () => {
+							pinState.mode = "UNSET";
+							this.emitState();
+							return null;
+						}
+					}
+				};
+			};
+			const resolveLcdColor = (col, isRlcd) => {
+				if (isRlcd) {
+					if (col === 0 || col === false) return 0xd4ded8;
+					if (col === 1 || col === true) return 1120284;
+					if (col === 2) return 741026;
+				}
+				if (Array.isArray(col)) {
+					const r = Math.max(0, Math.min(255, Number(col[0] ?? 0)));
+					const g = Math.max(0, Math.min(255, Number(col[1] ?? 0)));
+					const b = Math.max(0, Math.min(255, Number(col[2] ?? 0)));
+					return (r & 255) << 16 | (g & 255) << 8 | b & 255;
+				}
+				if (isTuple(col)) {
+					const r = Math.max(0, Math.min(255, Number(col.items[0] ?? 0)));
+					const g = Math.max(0, Math.min(255, Number(col.items[1] ?? 0)));
+					const b = Math.max(0, Math.min(255, Number(col.items[2] ?? 0)));
+					return (r & 255) << 16 | (g & 255) << 8 | b & 255;
+				}
+				if (typeof col === "string") {
+					const cleaned = col.trim().replace(/^#/, "");
+					const parsed = parseInt(cleaned, 16);
+					if (!Number.isNaN(parsed)) return parsed & 0xffffff;
+				}
+				const n = Number(col);
+				if (Number.isNaN(n)) return isRlcd ? 1120284 : 0xffffff;
+				return n & 0xffffff;
+			};
+			const createWaveshareLcdInstance = (target, initialProto) => {
+				const isRlcd = target === "rlcd";
+				const getSlice = () => isRlcd ? this.state.rlcd : this.state.lcds[target];
+				const setSlice = (next) => {
+					if (isRlcd) this.state.rlcd = next;
+					else this.state.lcds[target] = next;
+				};
+				const slice = getSlice();
+				slice.protocol = initialProto;
+				const working = [...slice.buffer];
+				const setPx = (x, y, rgb) => {
+					const xi = Math.round(x);
+					const yi = Math.round(y);
+					if (xi >= 0 && xi < 160 && yi >= 0 && yi < 120) working[yi * 160 + xi] = rgb;
+				};
+				const drawLine = (x0, y0, x1, y1, rgb) => {
+					let ix0 = Math.round(x0);
+					let iy0 = Math.round(y0);
+					const ix1 = Math.round(x1);
+					const iy1 = Math.round(y1);
+					const dx = Math.abs(ix1 - ix0);
+					const sx = ix0 < ix1 ? 1 : -1;
+					const dy = -Math.abs(iy1 - iy0);
+					const sy = iy0 < iy1 ? 1 : -1;
+					let err = dx + dy;
+					while (true) {
+						setPx(ix0, iy0, rgb);
+						if (ix0 === ix1 && iy0 === iy1) break;
+						const e2 = 2 * err;
+						if (e2 >= dy) {
+							err += dy;
+							ix0 += sx;
+						}
+						if (e2 <= dx) {
+							err += dx;
+							iy0 += sy;
+						}
+					}
+				};
+				const flushFrame = () => {
+					const cur = getSlice();
+					setSlice({
+						...cur,
+						active: true,
+						revision: cur.revision + 1,
+						buffer: [...working]
+					});
+					this.emitState();
+					return null;
+				};
+				const registerProtocolPins = (proto) => {
+					if (isRlcd || proto === "SPI") {
+						this.ensurePin(18).mode = "OUT";
+						this.ensurePin(23).mode = "OUT";
+						this.ensurePin(isRlcd ? 10 : 5).mode = "OUT";
+					} else if (proto === "QSPI") for (const p of [
+						9,
+						10,
+						11,
+						12,
+						13,
+						14
+					]) this.ensurePin(p).mode = "OUT";
+					else if (proto === "RGB") for (const p of [
+						3,
+						5,
+						7,
+						46
+					]) this.ensurePin(p).mode = "OUT";
+				};
+				const methods = {
+					init: () => {
+						const cur = getSlice();
+						registerProtocolPins(cur.protocol);
+						setSlice({
+							...cur,
+							active: true
+						});
+						this.emitState();
+						return null;
+					},
+					clear: (col = 0) => {
+						const rgb = resolveLcdColor(col, isRlcd);
+						working.fill(rgb);
+						return flushFrame();
+					},
+					Clear: (col = 0) => {
+						const rgb = resolveLcdColor(col, isRlcd);
+						working.fill(rgb);
+						return flushFrame();
+					},
+					fill: (col = 0) => {
+						const rgb = resolveLcdColor(col, isRlcd);
+						working.fill(rgb);
+						return null;
+					},
+					pixel: (x, y, col = 0xffffff) => {
+						setPx(Number(x), Number(y), resolveLcdColor(col, isRlcd));
+						return null;
+					},
+					hline: (x, y, w, col = 0xffffff) => {
+						const x0 = Number(x);
+						const y0 = Number(y);
+						const ww = Number(w);
+						const rgb = resolveLcdColor(col, isRlcd);
+						for (let dx = 0; dx < ww; dx++) setPx(x0 + dx, y0, rgb);
+						return null;
+					},
+					vline: (x, y, h, col = 0xffffff) => {
+						const x0 = Number(x);
+						const y0 = Number(y);
+						const hh = Number(h);
+						const rgb = resolveLcdColor(col, isRlcd);
+						for (let dy = 0; dy < hh; dy++) setPx(x0, y0 + dy, rgb);
+						return null;
+					},
+					line: (x0, y0, x1, y1, col = 0xffffff) => {
+						drawLine(Number(x0), Number(y0), Number(x1), Number(y1), resolveLcdColor(col, isRlcd));
+						return null;
+					},
+					rect: (x, y, w, h, col = 0xffffff) => {
+						const x0 = Number(x);
+						const y0 = Number(y);
+						const ww = Number(w);
+						const hh = Number(h);
+						const rgb = resolveLcdColor(col, isRlcd);
+						for (let dx = 0; dx < ww; dx++) {
+							setPx(x0 + dx, y0, rgb);
+							setPx(x0 + dx, y0 + hh - 1, rgb);
+						}
+						for (let dy = 0; dy < hh; dy++) {
+							setPx(x0, y0 + dy, rgb);
+							setPx(x0 + ww - 1, y0 + dy, rgb);
+						}
+						return null;
+					},
+					fill_rect: (x, y, w, h, col = 0xffffff) => {
+						const x0 = Number(x);
+						const y0 = Number(y);
+						const ww = Number(w);
+						const hh = Number(h);
+						const rgb = resolveLcdColor(col, isRlcd);
+						for (let dy = 0; dy < hh; dy++) for (let dx = 0; dx < ww; dx++) setPx(x0 + dx, y0 + dy, rgb);
+						return null;
+					},
+					circle: (cx, cy, r, col = 0xffffff) => {
+						const x0 = Math.round(Number(cx));
+						const y0 = Math.round(Number(cy));
+						const rr = Math.max(1, Math.round(Number(r)));
+						const rgb = resolveLcdColor(col, isRlcd);
+						for (let a = 0; a < 360; a += 2) {
+							const rad = a * Math.PI / 180;
+							setPx(x0 + Math.round(Math.cos(rad) * rr), y0 + Math.round(Math.sin(rad) * rr), rgb);
+						}
+						return null;
+					},
+					fill_circle: (cx, cy, r, col = 0xffffff) => {
+						const x0 = Math.round(Number(cx));
+						const y0 = Math.round(Number(cy));
+						const rr = Math.max(1, Math.round(Number(r)));
+						const rgb = resolveLcdColor(col, isRlcd);
+						for (let dy = -rr; dy <= rr; dy++) for (let dx = -rr; dx <= rr; dx++) if (dx * dx + dy * dy <= rr * rr) setPx(x0 + dx, y0 + dy, rgb);
+						return null;
+					},
+					text: (txt, x, y, col = 0xffffff, scaleArg = 1) => {
+						const str = String(txt);
+						let cx = Number(x);
+						const cy = Number(y);
+						const scale = Math.max(1, Math.min(3, Math.round(Number(scaleArg) || 1)));
+						const rgb = resolveLcdColor(col, isRlcd);
+						for (const ch of str) {
+							const glyph = FONT_5X7[ch] ?? FONT_5X7[" "];
+							for (let colIdx = 0; colIdx < 5; colIdx++) {
+								const bits = glyph[colIdx];
+								for (let rowIdx = 0; rowIdx < 7; rowIdx++) if (bits >> rowIdx & 1) for (let sy = 0; sy < scale; sy++) for (let sx = 0; sx < scale; sx++) setPx(cx + colIdx * scale + sx, cy + rowIdx * scale + sy, rgb);
+							}
+							cx += 6 * scale;
+						}
+						return null;
+					},
+					backlight: (on = true) => {
+						const cur = getSlice();
+						setSlice({
+							...cur,
+							backlight: isTruthy(on)
+						});
+						this.emitState();
+						return null;
+					},
+					frontlight: (on = true) => {
+						const cur = getSlice();
+						setSlice({
+							...cur,
+							backlight: isTruthy(on)
+						});
+						this.emitState();
+						return null;
+					},
+					set_protocol: (proto) => {
+						const upper = String(proto ?? "SPI").toUpperCase();
+						if (upper === "SPI" || upper === "QSPI" || upper === "RGB" || upper === "MIPI") {
+							const cur = getSlice();
+							setSlice({
+								...cur,
+								protocol: upper
+							});
+							this.emitState();
+						}
+						return null;
+					},
+					rotation: (deg) => {
+						const cur = getSlice();
+						setSlice({
+							...cur,
+							rotation: Number(deg) || 0
+						});
+						this.emitState();
+						return null;
+					},
+					show: flushFrame,
+					display: flushFrame,
+					flush: flushFrame,
+					sleep: () => null
+				};
+				return {
+					__class: isRlcd ? "WaveshareRLCD" : `WaveshareLCD_${initialProto}`,
+					props: {
+						width: 160,
+						height: 120,
+						protocol: initialProto
+					},
+					methods
+				};
+			};
+			const RlcdCtor = (...args) => {
+				const { kwargs, positional } = unpackArgs(args);
+				const proto = String(kwargs.protocol ?? positional[0] ?? "SPI").toUpperCase() === "QSPI" ? "QSPI" : "SPI";
+				return createWaveshareLcdInstance("rlcd", proto);
+			};
+			const SpiLcdCtor = () => createWaveshareLcdInstance("spi", "SPI");
+			const QspiLcdCtor = () => createWaveshareLcdInstance("qspi", "QSPI");
+			const RgbLcdCtor = () => createWaveshareLcdInstance("rgb", "RGB");
+			const MipiLcdCtor = () => createWaveshareLcdInstance("mipi", "MIPI");
+			const GenericLcdCtor = (...args) => {
+				const { kwargs, positional } = unpackArgs(args);
+				const raw = String(kwargs.protocol ?? positional[0] ?? "SPI").toUpperCase();
+				if (raw === "QSPI") return QspiLcdCtor();
+				if (raw === "RGB") return RgbLcdCtor();
+				if (raw === "MIPI" || raw === "MIPI-DSI" || raw === "DSI") return MipiLcdCtor();
+				return SpiLcdCtor();
+			};
+			const rgbColorHelper = (r, g, b) => (Math.max(0, Math.min(255, Number(r))) & 255) << 16 | (Math.max(0, Math.min(255, Number(g))) & 255) << 8 | Math.max(0, Math.min(255, Number(b))) & 255;
+			return {
+				Relay: RelayCtor,
+				Servo: ServoCtor,
+				EPD_1in54_V2: this.getModule("waveshare_epd").EPD_1in54_V2,
+				BME280: this.getModule("bme280").BME280,
+				RLCD: RlcdCtor,
+				SPI_LCD: SpiLcdCtor,
+				QSPI_LCD: QspiLcdCtor,
+				RGB_LCD: RgbLcdCtor,
+				MIPI_LCD: MipiLcdCtor,
+				LCD: GenericLcdCtor,
+				RGB565: rgbColorHelper,
+				color: rgbColorHelper
+			};
+		}
+		if (name === "waveshare_lcd") {
+			const ws = this.getModule("waveshare");
+			return {
+				RLCD: ws.RLCD,
+				SPI_LCD: ws.SPI_LCD,
+				QSPI_LCD: ws.QSPI_LCD,
+				RGB_LCD: ws.RGB_LCD,
+				MIPI_LCD: ws.MIPI_LCD,
+				LCD: ws.LCD,
+				RGB565: ws.RGB565,
+				color: ws.color,
+				BLACK: 0,
+				WHITE: 0xffffff,
+				RED: 0xef4444,
+				GREEN: 2278750,
+				BLUE: 3900150,
+				CYAN: 440020,
+				YELLOW: 0xfacc15,
+				MAGENTA: 0xd946ef,
+				WAVESHARE_BLUE: 741026
+			};
+		}
+		if (name === "rlcd") {
+			const ws = this.getModule("waveshare");
+			return {
+				RLCD: ws.RLCD,
+				RLCD_4in2: ws.RLCD
+			};
+		}
+		if (name === "st7789") {
+			const ws = this.getModule("waveshare");
+			return {
+				ST7789: ws.SPI_LCD,
+				SPI_LCD: ws.SPI_LCD
+			};
+		}
+		if (name === "qspi_lcd") {
+			const ws = this.getModule("waveshare");
+			return {
+				QSPI_LCD: ws.QSPI_LCD,
+				ST77916: ws.QSPI_LCD
+			};
+		}
+		if (name === "rgb_lcd") {
+			const ws = this.getModule("waveshare");
+			return {
+				RGB_LCD: ws.RGB_LCD,
+				RGB565Panel: ws.RGB_LCD
+			};
+		}
+		if (name === "mipi_dsi") {
+			const ws = this.getModule("waveshare");
+			return {
+				MIPI_LCD: ws.MIPI_LCD,
+				DSI_Panel: ws.MIPI_LCD
+			};
+		}
 		throw new PyRuntimeError(`ImportError: no module named '${name}'`);
 	}
 	initBuiltins() {
@@ -38444,7 +39137,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-Bf7FRUDI.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-BFvEnNx_.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -39611,7 +40304,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-J4BAdSyd.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-CQSRbfAC.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -43307,7 +44000,17 @@ var KNOWN_MODULES = /* @__PURE__ */ new Set([
 	"gc",
 	"sys",
 	"math",
-	"random"
+	"random",
+	"waveshare_epd",
+	"epd1in54",
+	"bme280",
+	"waveshare",
+	"waveshare_lcd",
+	"rlcd",
+	"st7789",
+	"qspi_lcd",
+	"rgb_lcd",
+	"mipi_dsi"
 ]);
 var MODULE_EXPORTS = {
 	machine: [
@@ -43315,6 +44018,7 @@ var MODULE_EXPORTS = {
 		"PWM",
 		"ADC",
 		"I2C",
+		"SoftI2C",
 		"SPI",
 		"UART",
 		"Timer",
@@ -43380,7 +44084,48 @@ var MODULE_EXPORTS = {
 		"randint",
 		"random",
 		"choice"
-	]
+	],
+	waveshare_epd: ["EPD_1in54_V2", "EPD"],
+	epd1in54: ["EPD_1in54_V2", "EPD"],
+	bme280: ["BME280"],
+	waveshare: [
+		"Relay",
+		"Servo",
+		"EPD_1in54_V2",
+		"BME280",
+		"RLCD",
+		"SPI_LCD",
+		"QSPI_LCD",
+		"RGB_LCD",
+		"MIPI_LCD",
+		"LCD",
+		"RGB565",
+		"color"
+	],
+	waveshare_lcd: [
+		"RLCD",
+		"SPI_LCD",
+		"QSPI_LCD",
+		"RGB_LCD",
+		"MIPI_LCD",
+		"LCD",
+		"RGB565",
+		"color",
+		"BLACK",
+		"WHITE",
+		"RED",
+		"GREEN",
+		"BLUE",
+		"CYAN",
+		"YELLOW",
+		"MAGENTA",
+		"WAVESHARE_BLUE"
+	],
+	rlcd: ["RLCD", "RLCD_4in2"],
+	st7789: ["ST7789", "SPI_LCD"],
+	qspi_lcd: ["QSPI_LCD", "ST77916"],
+	rgb_lcd: ["RGB_LCD", "RGB565Panel"],
+	mipi_dsi: ["MIPI_LCD", "DSI_Panel"]
 };
 var MEMBER_COMPLETIONS = {
 	machine: [
@@ -43662,6 +44407,112 @@ var MEMBER_COMPLETIONS = {
 			kind: "const",
 			detail: "Python language version string"
 		}
+	],
+	waveshare_epd: [{
+		label: "EPD_1in54_V2()",
+		insertText: "EPD_1in54_V2()",
+		kind: "class",
+		detail: "Waveshare 1.54\" 200x200 e-Paper driver"
+	}],
+	bme280: [{
+		label: "BME280()",
+		insertText: "BME280(i2c=i2c, address=0x76)",
+		kind: "class",
+		detail: "Waveshare BME280 temp/humidity/pressure"
+	}],
+	waveshare: [
+		{
+			label: "RLCD()",
+			insertText: "RLCD(protocol=\"QSPI\")",
+			kind: "class",
+			detail: "Waveshare 4.2\" Reflective LCD (SPI/QSPI)"
+		},
+		{
+			label: "SPI_LCD()",
+			insertText: "SPI_LCD()",
+			kind: "class",
+			detail: "Waveshare 2.4\" 4-Wire SPI IPS LCD"
+		},
+		{
+			label: "QSPI_LCD()",
+			insertText: "QSPI_LCD()",
+			kind: "class",
+			detail: "Waveshare 1.85\" Quad-SPI D0-D3 LCD"
+		},
+		{
+			label: "RGB_LCD()",
+			insertText: "RGB_LCD()",
+			kind: "class",
+			detail: "Waveshare 4.3\" 16-bit Parallel RGB565 LCD"
+		},
+		{
+			label: "MIPI_LCD()",
+			insertText: "MIPI_LCD()",
+			kind: "class",
+			detail: "Waveshare 5\" 2-Lane MIPI-DSI LCD"
+		},
+		{
+			label: "Relay()",
+			insertText: "Relay(Pin(16))",
+			kind: "class",
+			detail: "Waveshare 1-Ch Opto Relay controller"
+		},
+		{
+			label: "Servo()",
+			insertText: "Servo(Pin(17))",
+			kind: "class",
+			detail: "Waveshare 50Hz Servo actuator controller"
+		},
+		{
+			label: "EPD_1in54_V2()",
+			insertText: "EPD_1in54_V2()",
+			kind: "class",
+			detail: "Waveshare 1.54\" e-Paper driver"
+		},
+		{
+			label: "BME280()",
+			insertText: "BME280(i2c=i2c)",
+			kind: "class",
+			detail: "Waveshare BME280 I2C sensor"
+		}
+	],
+	waveshare_lcd: [
+		{
+			label: "RLCD()",
+			insertText: "RLCD(protocol=\"QSPI\")",
+			kind: "class",
+			detail: "Waveshare 4.2\" Reflective LCD (SPI/QSPI)"
+		},
+		{
+			label: "SPI_LCD()",
+			insertText: "SPI_LCD()",
+			kind: "class",
+			detail: "Waveshare 2.4\" ST7789 SPI LCD"
+		},
+		{
+			label: "QSPI_LCD()",
+			insertText: "QSPI_LCD()",
+			kind: "class",
+			detail: "Waveshare 1.85\" Quad-SPI LCD"
+		},
+		{
+			label: "RGB_LCD()",
+			insertText: "RGB_LCD()",
+			kind: "class",
+			detail: "Waveshare 4.3\" RGB565 Parallel LCD"
+		},
+		{
+			label: "MIPI_LCD()",
+			insertText: "MIPI_LCD()",
+			kind: "class",
+			detail: "Waveshare 5\" MIPI-DSI 2-Lane LCD"
+		},
+		{
+			label: "RGB565()",
+			insertText: "RGB565(255, 180, 0)",
+			kind: "func",
+			detail: "Pack RGB color integer"
+		}
 	]
 };
 var INSTANCE_METHODS = {
@@ -43849,6 +44700,143 @@ var INSTANCE_METHODS = {
 			insertText: "disconnect()",
 			kind: "method",
 			detail: "Disconnect from current AP"
+		}
+	],
+	EPDInstance: [
+		{
+			label: "init()",
+			insertText: "init()",
+			kind: "method",
+			detail: "Initialize Waveshare e-Paper SPI controller"
+		},
+		{
+			label: "Clear()",
+			insertText: "Clear(0)",
+			kind: "method",
+			detail: "Clear e-Paper to white (0) or black (1)"
+		},
+		{
+			label: "text()",
+			insertText: "text(\"WAVESHARE\", 20, 20, 1)",
+			kind: "method",
+			detail: "Draw text on e-Paper buffer"
+		},
+		{
+			label: "rect()",
+			insertText: "rect(6, 6, 188, 188, 1)",
+			kind: "method",
+			detail: "Draw rectangle outline"
+		},
+		{
+			label: "fill_rect()",
+			insertText: "fill_rect(",
+			kind: "method",
+			detail: "Draw filled rectangle (color 1=black, 2=red)"
+		},
+		{
+			label: "display()",
+			insertText: "display()",
+			kind: "method",
+			detail: "Flush frame buffer to e-Paper panel"
+		}
+	],
+	BMEInstance: [
+		{
+			label: "temperature()",
+			insertText: "temperature()",
+			kind: "method",
+			detail: "Read ambient temperature (°C)"
+		},
+		{
+			label: "humidity()",
+			insertText: "humidity()",
+			kind: "method",
+			detail: "Read relative humidity (%)"
+		},
+		{
+			label: "pressure()",
+			insertText: "pressure()",
+			kind: "method",
+			detail: "Read barometric pressure (hPa)"
+		},
+		{
+			label: "values()",
+			insertText: "values()",
+			kind: "method",
+			detail: "Return formatted (temp, pressure, hum) tuple"
+		}
+	],
+	ServoInstance: [{
+		label: "angle()",
+		insertText: "angle(90)",
+		kind: "method",
+		detail: "Rotate SG90 servo horn (0..180°)"
+	}, {
+		label: "read()",
+		insertText: "read()",
+		kind: "method",
+		detail: "Return current servo angle in degrees"
+	}],
+	LcdInstance: [
+		{
+			label: "init()",
+			insertText: "init()",
+			kind: "method",
+			detail: "Initialize Waveshare LCD / RLCD bus"
+		},
+		{
+			label: "fill()",
+			insertText: "fill(0x0B1526)",
+			kind: "method",
+			detail: "Fill working buffer with color"
+		},
+		{
+			label: "clear()",
+			insertText: "clear(0)",
+			kind: "method",
+			detail: "Clear and flush display"
+		},
+		{
+			label: "rect()",
+			insertText: "rect(6, 6, 148, 108, 0x38BDF8)",
+			kind: "method",
+			detail: "Draw rectangle outline"
+		},
+		{
+			label: "fill_rect()",
+			insertText: "fill_rect(8, 8, 144, 22, 0x0B4EA2)",
+			kind: "method",
+			detail: "Draw filled rectangle"
+		},
+		{
+			label: "circle()",
+			insertText: "circle(80, 60, 24, 0x22D3EE)",
+			kind: "method",
+			detail: "Draw circle outline"
+		},
+		{
+			label: "text()",
+			insertText: "text(\"WAVESHARE\", 12, 12, 0xFFFFFF)",
+			kind: "method",
+			detail: "Render text at (x, y)"
+		},
+		{
+			label: "backlight()",
+			insertText: "backlight(True)",
+			kind: "method",
+			detail: "Toggle IPS LED backlight"
+		},
+		{
+			label: "frontlight()",
+			insertText: "frontlight(True)",
+			kind: "method",
+			detail: "Toggle RLCD frontlight"
+		},
+		{
+			label: "show()",
+			insertText: "show()",
+			kind: "method",
+			detail: "Flush frame buffer to panel"
 		}
 	]
 };
@@ -44332,6 +45320,10 @@ function inferInstanceTypes(code) {
 		else if (/^(?:dht\.)?DHT(?:22|11)\s*\(/.test(rhs)) map[varName] = "DHTInstance";
 		else if (/^(?:neopixel\.)?NeoPixel\s*\(/.test(rhs)) map[varName] = "NeoPixelInstance";
 		else if (/^(?:network\.)?WLAN\s*\(/.test(rhs)) map[varName] = "WLANInstance";
+		else if (/^(?:waveshare_epd\.|waveshare\.)?EPD(?:_1in54_V2)?\s*\(/.test(rhs)) map[varName] = "EPDInstance";
+		else if (/^(?:bme280\.|waveshare\.)?BME280\s*\(/.test(rhs)) map[varName] = "BMEInstance";
+		else if (/^(?:waveshare\.)?Servo\s*\(/.test(rhs)) map[varName] = "ServoInstance";
+		else if (/^(?:waveshare_lcd\.|waveshare\.|rlcd\.|st7789\.|qspi_lcd\.|rgb_lcd\.|mipi_dsi\.)?(?:RLCD(?:_4in2)?|SPI_LCD|QSPI_LCD|RGB_LCD|MIPI_LCD|LCD|ST7789|ST77916|RGB565Panel|DSI_Panel)\s*\(/.test(rhs)) map[varName] = "LcdInstance";
 	}
 	return map;
 }
@@ -44469,6 +45461,30 @@ function getMicroPythonCompletions(code, cursorPos, boardSpec, forceOpen = false
 			insertText: "import neopixel",
 			kind: "module",
 			detail: "WS2812B addressable RGB LEDs"
+		},
+		{
+			label: "import waveshare_epd",
+			insertText: "import waveshare_epd",
+			kind: "module",
+			detail: "Waveshare 1.54\" e-Paper driver"
+		},
+		{
+			label: "import waveshare_lcd",
+			insertText: "import waveshare_lcd",
+			kind: "module",
+			detail: "Waveshare RLCD + SPI/QSPI/RGB/MIPI LCDs"
+		},
+		{
+			label: "import bme280",
+			insertText: "import bme280",
+			kind: "module",
+			detail: "Waveshare BME280 climate sensor"
+		},
+		{
+			label: "import waveshare",
+			insertText: "import waveshare",
+			kind: "module",
+			detail: "Waveshare Displays, Relay & Servo drivers"
 		},
 		{
 			label: "import gc",
@@ -45035,10 +46051,366 @@ function SerialRepl({ lines, onClear, onEvalRepl, isRunning, onOpenMonitor, baud
 		]
 	});
 }
+// src/data/waveshareComponents.ts
+var DEFAULT_MOUNTED_WAVESHARE = [
+	"ws-epaper",
+	"ws-bme280",
+	"ws-relay",
+	"ws-servo",
+	"ws-rlcd",
+	"ws-lcd-spi",
+	"ws-lcd-qspi",
+	"ws-lcd-rgb",
+	"ws-lcd-mipi"
+];
+var WAVESHARE_COMPONENTS = [
+	{
+		id: "ws-epaper",
+		brand: "Waveshare",
+		sku: "1.54inch e-Paper Module (V2)",
+		name: "Waveshare 1.54\" e-Paper (200×200)",
+		shortName: "1.54\" e-Paper",
+		category: "display-eink",
+		protocol: "SPI",
+		interfaceLabel: "SPI · 200×200",
+		pinSummary: () => "CS 15 · DC 27 · RST 26 · BUSY 25",
+		voltage: "3.3V SPI",
+		summary: "Ultra-low-power 200×200 electronic ink display on Waveshare blue PCB with SPI bus and persistent image retention.",
+		accentHex: "#0B4EA2",
+		sampleCode: (board) => `from machine import Pin, SPI
+import waveshare_epd
+
+# Waveshare 1.54inch e-Paper Module (V2) on ${board.name}
+epd = waveshare_epd.EPD_1in54_V2()
+epd.init()
+epd.Clear(0)
+
+epd.rect(6, 6, 188, 188, 1)
+epd.fill_rect(14, 14, 172, 34, 1)
+epd.text("WAVESHARE", 34, 24, 0)
+epd.text("1.54 e-Paper", 24, 68, 1)
+epd.text("${board.name}", 24, 96, 1)
+epd.hline(20, 120, 160, 2)
+epd.text("Zero Power Hold", 20, 138, 2)
+epd.display()
+print("Waveshare 1.54 e-Paper updated!")`
+	},
+	{
+		id: "ws-rlcd",
+		brand: "Waveshare",
+		sku: "ESP32-S3-RLCD-4.2 (Reflective LCD)",
+		name: "Waveshare 4.2\" RLCD (SPI / QSPI)",
+		shortName: "4.2\" RLCD",
+		category: "display-rlcd",
+		protocol: "SPI",
+		interfaceLabel: "SPI/QSPI · Reflective",
+		pinSummary: () => "SCK 12 · MOSI 11 · CS 10 · DC 9 · BL 46",
+		voltage: "3.3V · Low-Power Reflective",
+		summary: "Sunlight-readable 4.2\" Waveshare Reflective LCD (RLCD) supporting SPI and QSPI fast refresh with switchable frontlight.",
+		accentHex: "#0B4EA2",
+		sampleCode: (board) => `import waveshare_lcd
+
+# Waveshare 4.2" Reflective LCD (RLCD) — SPI / QSPI
+rlcd = waveshare_lcd.RLCD(protocol="QSPI")
+rlcd.init()
+rlcd.frontlight(True)
+rlcd.clear(0)
+
+rlcd.rect(4, 4, 152, 112, 1)
+rlcd.fill_rect(8, 8, 144, 22, 1)
+rlcd.text("WAVESHARE RLCD", 14, 14, 0)
+rlcd.text("4.2in Reflective", 12, 40, 1)
+rlcd.text("Bus: QSPI Fast", 12, 56, 1)
+rlcd.text("${board.name}", 12, 74, 1)
+rlcd.hline(12, 92, 136, 1)
+rlcd.text("SUNLIGHT READY", 14, 98, 1)
+rlcd.show()
+print("Waveshare 4.2 RLCD updated (QSPI + Frontlight ON)")`
+	},
+	{
+		id: "ws-lcd-spi",
+		brand: "Waveshare",
+		sku: "2.4inch IPS LCD Module (ST7789)",
+		name: "Waveshare 2.4\" SPI LCD (ST7789)",
+		shortName: "SPI LCD",
+		category: "display-lcd",
+		protocol: "SPI",
+		interfaceLabel: "4-Wire SPI · IPS",
+		pinSummary: () => "CLK 18 · MOSI 23 · CS 5 · DC 16 · RST 17",
+		voltage: "3.3V / 5V · 4-Wire SPI",
+		summary: "Waveshare 2.4\" ST7789 full-color IPS TFT LCD over 4-wire hardware SPI with hardware backlight pin.",
+		accentHex: "#0B4EA2",
+		sampleCode: (board) => `import waveshare_lcd
+
+# Waveshare 2.4" SPI LCD (ST7789 4-Wire SPI)
+lcd = waveshare_lcd.SPI_LCD()
+lcd.init()
+lcd.fill(0x0B1526)
+lcd.fill_rect(0, 0, 160, 22, 0x0B4EA2)
+lcd.text("WS 2.4 SPI LCD", 10, 7, 0xFFFFFF)
+lcd.rect(8, 30, 144, 82, 0x38BDF8)
+lcd.text("Proto: 4W-SPI", 16, 40, 0x38BDF8)
+lcd.text("MCU: ${board.name}", 16, 56, 0xF8FAFC)
+lcd.fill_rect(16, 76, 36, 22, 0xEF4444)
+lcd.fill_rect(60, 76, 36, 22, 0x22C55E)
+lcd.fill_rect(104, 76, 36, 22, 0x3B82F6)
+lcd.show()
+print("Waveshare SPI LCD frame flushed")`
+	},
+	{
+		id: "ws-lcd-qspi",
+		brand: "Waveshare",
+		sku: "1.85inch QSPI IPS LCD (ST77916)",
+		name: "Waveshare 1.85\" QSPI LCD (Quad-SPI)",
+		shortName: "QSPI LCD",
+		category: "display-lcd",
+		protocol: "QSPI",
+		interfaceLabel: "Quad-SPI · D0–D3",
+		pinSummary: () => "CLK 9 · CS 10 · D0..D3 IO11..14",
+		voltage: "3.3V · 80 MHz Quad-SPI",
+		summary: "High-speed 4-lane Quad-SPI (SIO0–SIO3) Waveshare IPS LCD for smooth DMA gauge and telemetry rendering.",
+		accentHex: "#0B4EA2",
+		sampleCode: (board) => `import waveshare_lcd
+
+# Waveshare 1.85" QSPI LCD (4-Lane Quad-SPI DMA)
+qspi = waveshare_lcd.QSPI_LCD()
+qspi.init()
+qspi.fill(0x090D16)
+qspi.rect(4, 4, 152, 112, 0x06B6D4)
+qspi.fill_rect(4, 4, 152, 20, 0x0E7490)
+qspi.text("WS QSPI 4-LANE", 12, 10, 0xFFFFFF)
+qspi.circle(52, 70, 26, 0x22D3EE)
+qspi.fill_circle(52, 70, 12, 0x10B981)
+qspi.text("80MHz", 92, 48, 0xFDE047)
+qspi.text("D0-D3", 92, 66, 0xE2E8F0)
+qspi.text("${board.name}", 92, 84, 0x94A3B8)
+qspi.show()
+print("Waveshare QSPI LCD updated via D0-D3!")`
+	},
+	{
+		id: "ws-lcd-rgb",
+		brand: "Waveshare",
+		sku: "4.3inch RGB565 Touch LCD (ST7262)",
+		name: "Waveshare 4.3\" RGB Parallel LCD",
+		shortName: "RGB LCD",
+		category: "display-lcd",
+		protocol: "RGB",
+		interfaceLabel: "16-bit RGB565 · DE",
+		pinSummary: () => "PCLK 7 · HSYNC 46 · VSYNC 3 · DE 5 · RGB565",
+		voltage: "5V BL · 40-Pin FPC",
+		summary: "40-pin 16-bit parallel RGB565 Waveshare panel driven by continuous LCD_CAM sync clocks (HSYNC, VSYNC, DE, PCLK).",
+		accentHex: "#0B4EA2",
+		sampleCode: (board) => `import waveshare_lcd
+
+# Waveshare 4.3" Parallel RGB565 LCD (HSYNC/VSYNC/DE/PCLK)
+rgb = waveshare_lcd.RGB_LCD()
+rgb.init()
+rgb.fill(0x111827)
+rgb.fill_rect(0, 0, 160, 22, 0x1D4ED8)
+rgb.text("WS RGB565 PARALLEL", 6, 7, 0xFFFFFF)
+for i in range(6):
+    cols = [0xEF4444, 0xF97316, 0xEAB308, 0x22C55E, 0x06B6D4, 0x8B5CF6]
+    rgb.fill_rect(8 + i * 24, 32, 22, 26, cols[i])
+rgb.text("16-BIT PCLK/DE", 12, 68, 0xF8FAFC)
+rgb.text("40-PIN FPC BUS", 12, 84, 0xFDE047)
+rgb.text("${board.name}", 12, 100, 0x93C5FD)
+rgb.show()
+print("Waveshare RGB565 Parallel LCD active!")`
+	},
+	{
+		id: "ws-lcd-mipi",
+		brand: "Waveshare",
+		sku: "5inch MIPI-DSI IPS Display (EK79007)",
+		name: "Waveshare 5\" MIPI-DSI LCD",
+		shortName: "MIPI LCD",
+		category: "display-lcd",
+		protocol: "MIPI",
+		interfaceLabel: "2-Lane MIPI-DSI",
+		pinSummary: () => "DSI_CLK± · D0± · D1± · I2C Touch",
+		voltage: "5V / 3.3V · FFC DSI",
+		summary: "High-bandwidth 2-lane differential MIPI-DSI Waveshare IPS display over a 15-pin shielded FFC ribbon (ESP32-P4 class).",
+		accentHex: "#0B4EA2",
+		sampleCode: (board) => `import waveshare_lcd
+
+# Waveshare 5" MIPI-DSI IPS LCD (2-Lane Differential DSI)
+mipi = waveshare_lcd.MIPI_LCD()
+mipi.init()
+mipi.fill(0x090F1A)
+mipi.fill_rect(0, 0, 160, 22, 0x6D28D9)
+mipi.text("WS MIPI-DSI 2L", 10, 7, 0xFFFFFF)
+mipi.rect(6, 28, 148, 84, 0xA855F7)
+mipi.fill_circle(118, 70, 20, 0xEC4899)
+mipi.circle(118, 70, 26, 0x38BDF8)
+mipi.text("DSI CLK+D0+D1", 12, 42, 0xE9D5FF)
+mipi.text("Diff HighSpeed", 12, 60, 0x38BDF8)
+mipi.text("${board.name}", 12, 82, 0xF8FAFC)
+mipi.show()
+print("Waveshare 2-Lane MIPI-DSI frame active!")`
+	},
+	{
+		id: "ws-bme280",
+		brand: "Waveshare",
+		sku: "BME280 Environmental Sensor",
+		name: "Waveshare BME280 Sensor (I2C 0x76)",
+		shortName: "BME280 Sensor",
+		category: "sensor",
+		interfaceLabel: "I2C · 0x76",
+		pinSummary: (board) => `SCL ${board.i2cScl} · SDA ${board.i2cSda}`,
+		voltage: "3.3V / 5V I2C",
+		summary: "Precision Bosch BME280 breakout measuring temperature, relative humidity, and barometric pressure over I2C.",
+		accentHex: "#0B4EA2",
+		sampleCode: (board) => `from machine import Pin, I2C
+import bme280
+
+# Waveshare BME280 Sensor on ${board.name} I2C bus
+i2c = I2C(0, scl=Pin(${board.i2cScl}), sda=Pin(${board.i2cSda}))
+print("I2C devices:", [hex(a) for a in i2c.scan()])
+
+sensor = bme280.BME280(i2c=i2c, address=0x76)
+t = sensor.temperature()
+h = sensor.humidity()
+p = sensor.pressure()
+print(f"Temp: {t:.1f} C | Hum: {h:.0f} % | Press: {p:.1f} hPa")`
+	},
+	{
+		id: "ws-relay",
+		brand: "Waveshare",
+		sku: "RPi/ESP32 1-Ch Relay Board",
+		name: "Waveshare 1-Ch Opto Relay Module",
+		shortName: "1-Ch Relay",
+		category: "actuator",
+		interfaceLabel: "GPIO 16 · NO/NC",
+		pinSummary: () => "IN1 GPIO 16",
+		voltage: "3.3V Logic · 10A",
+		summary: "Photo-coupled isolated power relay with screw terminals (NO/COM/NC) and live status LED on Waveshare blue PCB.",
+		accentHex: "#0B4EA2",
+		sampleCode: () => `from machine import Pin
+from time import sleep_ms
+
+# Waveshare 1-Ch Opto-Isolated Relay on GPIO 16
+relay = Pin(16, Pin.OUT)
+
+for i in range(3):
+    relay.on()
+    print("Relay IN1 HIGH -> NO/COM CLOSED")
+    sleep_ms(350)
+    relay.off()
+    print("Relay IN1 LOW  -> NO/COM OPEN")
+    sleep_ms(250)`
+	},
+	{
+		id: "ws-servo",
+		brand: "Waveshare",
+		sku: "Servo Driver + SG90 Actuator",
+		name: "Waveshare PWM Servo Driver (0–180°)",
+		shortName: "Servo Driver",
+		category: "actuator",
+		interfaceLabel: "PWM 50Hz · IO17",
+		pinSummary: () => "SIG GPIO 17",
+		voltage: "5V V+ · 3.3V PWM",
+		summary: "Waveshare 50 Hz servo driver breakout driving an SG90 micro actuator across 0°–180° in real time.",
+		accentHex: "#0B4EA2",
+		sampleCode: () => `from machine import Pin
+from time import sleep_ms
+import waveshare
+
+# Waveshare Servo Driver on GPIO 17
+servo = waveshare.Servo(Pin(17))
+
+for angle in [0, 45, 90, 135, 180, 90]:
+    servo.angle(angle)
+    print(f"Servo horn -> {angle} deg")
+    sleep_ms(220)`
+	}
+];
+function getWaveshareById(id) {
+	return WAVESHARE_COMPONENTS.find((c) => c.id === id) ?? WAVESHARE_COMPONENTS[0];
+}
 // src/components/Esp32Board.tsx
-function Esp32Board({ state, inputs, onChangeInputs, boardSpec, compact = false }) {
+function LcdCanvasPreview({ lcd, title, subtitle, isReflective = false, accentHex }) {
+	const canvasRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		if (!lcd.active) {
+			if (isReflective) {
+				ctx.fillStyle = lcd.backlight ? "#E7EFEA" : "#C6D2CC";
+				ctx.fillRect(0, 0, 160, 120);
+				ctx.strokeStyle = "#18222B";
+				ctx.lineWidth = 2;
+				ctx.strokeRect(5, 5, 150, 110);
+				ctx.fillStyle = "#0B4EA2";
+				ctx.fillRect(9, 9, 142, 22);
+				ctx.fillStyle = "#FFFFFF";
+				ctx.font = "bold 10px monospace";
+				ctx.textAlign = "center";
+				ctx.fillText("WAVESHARE RLCD", 80, 24);
+				ctx.fillStyle = "#11181C";
+				ctx.font = "bold 11px monospace";
+				ctx.fillText(title, 80, 54);
+				ctx.font = "9px monospace";
+				ctx.fillText(`${lcd.protocol} REFLECTIVE`, 80, 74);
+				ctx.fillText(lcd.backlight ? "FRONTLIGHT ON" : "AMBIENT MODE", 80, 92);
+			} else {
+				ctx.fillStyle = lcd.backlight ? "#09101E" : "#04070D";
+				ctx.fillRect(0, 0, 160, 120);
+				ctx.strokeStyle = accentHex;
+				ctx.lineWidth = 2;
+				ctx.strokeRect(5, 5, 150, 110);
+				ctx.fillStyle = accentHex;
+				ctx.fillRect(9, 9, 142, 22);
+				ctx.fillStyle = "#FFFFFF";
+				ctx.font = "bold 10px monospace";
+				ctx.textAlign = "center";
+				ctx.fillText("WAVESHARE LCD", 80, 24);
+				ctx.fillStyle = lcd.backlight ? "#E2E8F0" : "#475569";
+				ctx.font = "bold 11px monospace";
+				ctx.fillText(title, 80, 56);
+				ctx.fillStyle = lcd.backlight ? "#38BDF8" : "#334155";
+				ctx.font = "9px monospace";
+				ctx.fillText(subtitle, 80, 76);
+				ctx.fillText(lcd.backlight ? "BACKLIGHT ON" : "BACKLIGHT OFF", 80, 94);
+			}
+			return;
+		}
+		const imgData = ctx.createImageData(160, 120);
+		const buf = lcd.buffer;
+		const dimFactor = isReflective ? lcd.backlight ? 1 : .86 : lcd.backlight ? 1 : .25;
+		for (let i = 0; i < 19200; i++) {
+			const col = buf[i] ?? 0;
+			const idx = i * 4;
+			imgData.data[idx] = Math.round((col >> 16 & 255) * dimFactor);
+			imgData.data[idx + 1] = Math.round((col >> 8 & 255) * dimFactor);
+			imgData.data[idx + 2] = Math.round((col & 255) * dimFactor);
+			imgData.data[idx + 3] = 255;
+		}
+		ctx.putImageData(imgData, 0, 0);
+	}, [
+		lcd.active,
+		lcd.backlight,
+		lcd.buffer,
+		lcd.protocol,
+		lcd.revision,
+		isReflective,
+		title,
+		subtitle,
+		accentHex
+	]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+		ref: canvasRef,
+		width: 160,
+		height: 120,
+		className: "w-28 h-[84px] rounded-lg border-2 border-[#0B4EA2]/70 shrink-0",
+		style: { imageRendering: "pixelated" },
+		"aria-label": `${title} ${subtitle} display preview`
+	});
+}
+function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE, onToggleWaveshare, onRunWaveshareSample, compact = false }) {
 	const board = boardSpec ?? getBoardById("esp32");
 	const oledCanvasRef = (0, import_react.useRef)(null);
+	const epaperCanvasRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
 		const canvas = oledCanvasRef.current;
 		if (!canvas) return;
@@ -45063,6 +46435,59 @@ function Esp32Board({ state, inputs, onChangeInputs, boardSpec, compact = false 
 		}
 		ctx.putImageData(imgData, 0, 0);
 	}, [state.oledBuffer]);
+	(0, import_react.useEffect)(() => {
+		const canvas = epaperCanvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		if (!state.epaperActive) {
+			ctx.fillStyle = "#F3EFE4";
+			ctx.fillRect(0, 0, 200, 200);
+			ctx.strokeStyle = "#181A1C";
+			ctx.lineWidth = 3;
+			ctx.strokeRect(8, 8, 184, 184);
+			ctx.fillStyle = "#181A1C";
+			ctx.fillRect(14, 14, 172, 34);
+			ctx.fillStyle = "#F3EFE4";
+			ctx.font = "bold 16px monospace";
+			ctx.textAlign = "center";
+			ctx.fillText("WAVESHARE", 100, 36);
+			ctx.fillStyle = "#181A1C";
+			ctx.font = "bold 15px monospace";
+			ctx.fillText("1.54\" e-Paper V2", 100, 92);
+			ctx.fillStyle = "#C92A2A";
+			ctx.fillRect(32, 110, 136, 4);
+			ctx.font = "bold 13px monospace";
+			ctx.fillText("200x200 SPI READY", 100, 140);
+			return;
+		}
+		const imgData = ctx.createImageData(200, 200);
+		const buf = state.epaperBuffer;
+		for (let i = 0; i < 4e4; i++) {
+			const px = buf[i];
+			const idx = i * 4;
+			if (px === 1) {
+				imgData.data[idx] = 24;
+				imgData.data[idx + 1] = 26;
+				imgData.data[idx + 2] = 28;
+			} else if (px === 2) {
+				imgData.data[idx] = 201;
+				imgData.data[idx + 1] = 42;
+				imgData.data[idx + 2] = 42;
+			} else {
+				imgData.data[idx] = 243;
+				imgData.data[idx + 1] = 239;
+				imgData.data[idx + 2] = 228;
+			}
+			imgData.data[idx + 3] = 255;
+		}
+		ctx.putImageData(imgData, 0, 0);
+	}, [
+		state.epaperBuffer,
+		state.epaperActive,
+		state.epaperRevision,
+		mountedWaveshare
+	]);
 	const pin2 = state.pins[2] ?? state.pins[board.ledPin];
 	const onboardLedOn = pin2 ? pin2.value > 0 : false;
 	const pin5 = state.pins[5] ?? state.pins[board.pwmPin];
@@ -45075,6 +46500,7 @@ function Esp32Board({ state, inputs, onChangeInputs, boardSpec, compact = false 
 		board.bluetooth,
 		board.ieee802154 ? "802.15.4" : null
 	].filter(Boolean).join(" · ") || "No RF Radio";
+	const mountedSet = new Set(mountedWaveshare);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-5",
 		children: [
@@ -45612,6 +47038,475 @@ function Esp32Board({ state, inputs, onChangeInputs, boardSpec, compact = false 
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "pt-2 border-t border-md-outline-variant/40 space-y-3.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "inline-flex items-center px-2 py-0.5 rounded-md bg-[#0B4EA2] text-white text-[10px] font-bold tracking-wider uppercase shrink-0",
+							children: "WAVESHARE"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+							className: "text-xs font-semibold text-md-on-surface truncate",
+							children: "ESP32 Expansion Modules (Synced with 3D Board)"
+						})]
+					}), onToggleWaveshare && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap items-center gap-1.5",
+						children: WAVESHARE_COMPONENTS.map((ws) => {
+							const active = mountedSet.has(ws.id);
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onToggleWaveshare(ws.id),
+								"aria-pressed": active,
+								className: `min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors whitespace-nowrap ${active ? "bg-[#0B4EA2] text-white border-[#0B4EA2]" : "bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant/70 hover:text-md-on-surface"}`,
+								children: ws.shortName
+							}, ws.id);
+						})
+					})]
+				}), mountedWaveshare.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "rounded-2xl border border-dashed border-md-outline-variant p-4 text-center text-xs text-md-on-surface-variant",
+					children: "No Waveshare expansion modules mounted. Toggle modules above to add them to the Lab & 3D Board."
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
+					children: [
+						mountedSet.has("ws-epaper") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2 text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers$1, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-semibold text-md-on-surface truncate",
+										children: "Waveshare 1.54\" e-Paper V2"
+									})]
+								}), onRunWaveshareSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										const spec = WAVESHARE_COMPONENTS.find((w) => w.id === "ws-epaper");
+										onRunWaveshareSample(spec.sampleCode(board), spec.name);
+									},
+									className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-2.5 h-2.5" }), "Demo"]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+									ref: epaperCanvasRef,
+									width: 200,
+									height: 200,
+									className: "w-24 h-24 rounded-lg border-2 border-[#0B4EA2]/70 bg-[#F3EFE4] shrink-0",
+									style: { imageRendering: "pixelated" },
+									"aria-label": "Waveshare 1.54 inch e-Paper display preview"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 space-y-1 text-[11px] text-md-on-surface-variant",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono font-semibold text-md-on-surface",
+											children: state.epaperActive ? "IMAGE LATCHED" : "SPI STANDBY"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono text-[10px]",
+											children: "200×200 B/W/Red Ink"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono text-[10px]",
+											children: "CS 15 · DC 27 · RST 26"
+										})
+									]
+								})]
+							})]
+						}),
+						mountedSet.has("ws-bme280") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2 text-xs",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Gauge, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-semibold text-md-on-surface truncate",
+											children: "Waveshare BME280 Sensor"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-mono text-[11px] text-md-on-surface-variant shrink-0",
+										children: "I2C 0x76"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[9px] text-md-on-surface-variant",
+												children: "TEMP"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "font-semibold text-md-on-surface tabular-nums",
+												children: [inputs.dhtTemp.toFixed(1), "°C"]
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[9px] text-md-on-surface-variant",
+												children: "HUM"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "font-semibold text-md-on-surface tabular-nums",
+												children: [Math.round(inputs.dhtHumidity), "%"]
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[9px] text-md-on-surface-variant",
+												children: "PRESS"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "font-semibold text-md-on-surface tabular-nums",
+												children: [inputs.pressureHpa.toFixed(0), "hPa"]
+											})]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									htmlFor: "bme-press",
+									className: "flex justify-between text-[10px] font-mono text-md-on-surface-variant mb-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Barometric Pressure" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [inputs.pressureHpa.toFixed(1), " hPa"] })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									id: "bme-press",
+									type: "range",
+									min: 950,
+									max: 1050,
+									step: .5,
+									value: inputs.pressureHpa,
+									onChange: (e) => onChangeInputs((prev) => ({
+										...prev,
+										pressureHpa: Number(e.target.value)
+									})),
+									className: "w-full accent-[#0B4EA2] cursor-pointer"
+								})] })
+							]
+						}),
+						mountedSet.has("ws-relay") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2 text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-semibold text-md-on-surface truncate",
+										children: "Waveshare 1-Ch Relay"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-mono text-[11px] text-md-on-surface-variant shrink-0",
+									children: "IN1 GPIO 16"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2.5 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "w-9 h-9 rounded-xl border border-md-outline-variant flex items-center justify-center shrink-0 transition-all",
+										style: {
+											backgroundColor: state.relayOn ? "#16A34A" : "var(--md-surface-container)",
+											boxShadow: state.relayOn ? "0 0 14px rgba(34,197,94,0.55)" : "none"
+										},
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: `w-4 h-4 ${state.relayOn ? "text-white" : "text-md-on-surface-variant"}` })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 text-xs",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono font-semibold text-md-on-surface truncate",
+											children: state.relayOn ? "ENERGIZED (NO)" : "IDLE (NC)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[10px] font-mono text-md-on-surface-variant",
+											children: "10A 250VAC Optocoupler"
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => onChangeState?.((prev) => ({
+										...prev,
+										relayOn: !prev.relayOn,
+										pins: {
+											...prev.pins,
+											16: {
+												pin: 16,
+												mode: "OUT",
+												pull: "NONE",
+												value: prev.relayOn ? 0 : 1,
+												pwmFreq: 0,
+												pwmDuty: 0
+											}
+										}
+									})),
+									className: `min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition-colors shrink-0 ${state.relayOn ? "bg-emerald-600 text-white border-emerald-500" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+									children: state.relayOn ? "Switch OFF" : "Switch ON"
+								})]
+							})]
+						}),
+						mountedSet.has("ws-servo") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2 text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Compass, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-semibold text-md-on-surface truncate",
+										children: "Waveshare Servo Driver"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-mono text-[11px] text-md-on-surface-variant tabular-nums shrink-0",
+									children: [
+										"IO17 · ",
+										state.servoAngle,
+										"°"
+									]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+									viewBox: "0 0 64 40",
+									className: "w-16 h-10 shrink-0",
+									"aria-hidden": "true",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M 8 34 A 24 24 0 0 1 56 34",
+											fill: "none",
+											stroke: "#64748B",
+											strokeWidth: "3",
+											strokeLinecap: "round"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+											transform: `translate(32, 34) rotate(${state.servoAngle - 90})`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+												x1: "0",
+												y1: "0",
+												x2: "0",
+												y2: "-21",
+												stroke: "#0B4EA2",
+												strokeWidth: "3.5",
+												strokeLinecap: "round"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+												cx: "0",
+												cy: "-21",
+												r: "2.5",
+												fill: "#F43F5E"
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "32",
+											cy: "34",
+											r: "4",
+											fill: "#1E293B"
+										})
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex-1 space-y-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "range",
+										min: 0,
+										max: 180,
+										step: 1,
+										value: state.servoAngle,
+										"aria-label": "Waveshare Servo angle",
+										onChange: (e) => {
+											const deg = Number(e.target.value);
+											const duty = Math.round(26 + deg / 180 * 102);
+											onChangeState?.((prev) => ({
+												...prev,
+												servoAngle: deg,
+												pins: {
+													...prev.pins,
+													17: {
+														pin: 17,
+														mode: "PWM",
+														pull: "NONE",
+														value: duty / 1023,
+														pwmFreq: 50,
+														pwmDuty: duty
+													}
+												}
+											}));
+										},
+										className: "w-full accent-[#0B4EA2] cursor-pointer"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex justify-between text-[10px] font-mono text-md-on-surface-variant tabular-nums",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "0°" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "90°" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "180°" })
+										]
+									})]
+								})]
+							})]
+						}),
+						mountedSet.has("ws-rlcd") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2 text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-semibold text-md-on-surface truncate",
+										children: "Waveshare 4.2\" RLCD"
+									})]
+								}), onRunWaveshareSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										const spec = WAVESHARE_COMPONENTS.find((w) => w.id === "ws-rlcd");
+										onRunWaveshareSample(spec.sampleCode(board), spec.name);
+									},
+									className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-2.5 h-2.5" }), "Demo"]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LcdCanvasPreview, {
+									lcd: state.rlcd,
+									title: "4.2\" RLCD",
+									subtitle: state.rlcd.protocol,
+									isReflective: true,
+									accentHex: "#0B4EA2"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono font-semibold text-md-on-surface truncate",
+											children: state.rlcd.active ? `${state.rlcd.protocol} ACTIVE` : `${state.rlcd.protocol} STANDBY`
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono text-[10px] truncate",
+											children: "Sunlight Reflective LCD"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap gap-1.5 pt-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => onChangeState?.((prev) => ({
+													...prev,
+													rlcd: {
+														...prev.rlcd,
+														protocol: prev.rlcd.protocol === "SPI" ? "QSPI" : "SPI",
+														revision: prev.rlcd.revision + 1
+													}
+												})),
+												className: "px-2 py-0.5 rounded-md border border-md-outline-variant bg-md-card text-[10px] font-mono font-semibold text-md-on-surface hover:bg-md-surface-container",
+												children: ["Bus: ", state.rlcd.protocol]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => onChangeState?.((prev) => ({
+													...prev,
+													rlcd: {
+														...prev.rlcd,
+														backlight: !prev.rlcd.backlight,
+														revision: prev.rlcd.revision + 1
+													}
+												})),
+												className: `px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold transition-colors ${state.rlcd.backlight ? "bg-amber-500 text-slate-950 border-amber-400" : "bg-md-card text-md-on-surface-variant border-md-outline-variant"}`,
+												children: ["Light: ", state.rlcd.backlight ? "ON" : "OFF"]
+											})]
+										})
+									]
+								})]
+							})]
+						}),
+						[
+							{
+								id: "ws-lcd-spi",
+								key: "spi",
+								title: "Waveshare 2.4\" SPI LCD",
+								shortTitle: "2.4\" ST7789",
+								busLabel: "4-Wire SPI · CS 5",
+								accent: "#0B4EA2",
+								lcd: state.lcds.spi
+							},
+							{
+								id: "ws-lcd-qspi",
+								key: "qspi",
+								title: "Waveshare 1.85\" QSPI LCD",
+								shortTitle: "1.85\" QSPI",
+								busLabel: "Quad-SPI D0–D3",
+								accent: "#0891B2",
+								lcd: state.lcds.qspi
+							},
+							{
+								id: "ws-lcd-rgb",
+								key: "rgb",
+								title: "Waveshare 4.3\" RGB LCD",
+								shortTitle: "4.3\" RGB565",
+								busLabel: "16-Bit PCLK/DE",
+								accent: "#2563EB",
+								lcd: state.lcds.rgb
+							},
+							{
+								id: "ws-lcd-mipi",
+								key: "mipi",
+								title: "Waveshare 5\" MIPI-DSI LCD",
+								shortTitle: "5\" MIPI-DSI",
+								busLabel: "2-Lane Diff DSI",
+								accent: "#7C3AED",
+								lcd: state.lcds.mipi
+							}
+						].map((item) => mountedSet.has(item.id) ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2 text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-semibold text-md-on-surface truncate",
+										children: item.title
+									})]
+								}), onRunWaveshareSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										const spec = WAVESHARE_COMPONENTS.find((w) => w.id === item.id);
+										onRunWaveshareSample(spec.sampleCode(board), spec.name);
+									},
+									className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-2.5 h-2.5" }), "Demo"]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LcdCanvasPreview, {
+									lcd: item.lcd,
+									title: item.shortTitle,
+									subtitle: item.busLabel,
+									accentHex: item.accent
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono font-semibold text-md-on-surface truncate",
+											children: item.lcd.active ? `${item.lcd.protocol} ACTIVE` : `${item.lcd.protocol} READY`
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono text-[10px] truncate",
+											children: item.busLabel
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => onChangeState?.((prev) => ({
+												...prev,
+												lcds: {
+													...prev.lcds,
+													[item.key]: {
+														...prev.lcds[item.key],
+														backlight: !prev.lcds[item.key].backlight,
+														revision: prev.lcds[item.key].revision + 1
+													}
+												}
+											})),
+											className: `px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold transition-colors ${item.lcd.backlight ? "bg-sky-600 text-white border-sky-500" : "bg-md-card text-md-on-surface-variant border-md-outline-variant"}`,
+											children: ["BL: ", item.lcd.backlight ? "ON" : "OFF"]
+										})
+									]
+								})]
+							})]
+						}, item.id) : null)
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "pt-1",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between mb-2",
@@ -45747,7 +47642,8 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 		buttonPressed: false,
 		potentiometer: 2048,
 		dhtTemp: 24.5,
-		dhtHumidity: 52
+		dhtHumidity: 52,
+		pressureHpa: 1013.2
 	});
 	const inputsRef = (0, import_react.useRef)(inputs);
 	inputsRef.current = inputs;
@@ -46932,6 +48828,119 @@ if sta.isconnected():
     led.on()
     print("IP Config:", sta.ifconfig())
     print("Free RAM:", gc.mem_free(), "bytes")`
+	},
+	{
+		id: "tpl-waveshare-station",
+		title: "Waveshare e-Paper + BME280",
+		description: "Reads Waveshare BME280 temp, humidity, and pressure over I2C and renders an electronic-ink badge on the Waveshare 1.54\" e-Paper.",
+		code: `from machine import Pin, I2C
+import bme280, waveshare_epd
+
+i2c = I2C(0, scl=Pin(22), sda=Pin(21))
+bme = bme280.BME280(i2c=i2c, address=0x76)
+epd = waveshare_epd.EPD_1in54_V2()
+
+t = bme.temperature()
+h = bme.humidity()
+p = bme.pressure()
+
+epd.init()
+epd.Clear(0)
+epd.rect(6, 6, 188, 188, 1)
+epd.fill_rect(12, 12, 176, 32, 1)
+epd.text("WAVESHARE", 34, 21, 0)
+epd.text(f"T:{t:.1f} C", 20, 62, 1)
+epd.text(f"H:{h:.0f} %", 20, 92, 1)
+epd.text(f"P:{p:.0f}hPa", 20, 122, 2)
+epd.hline(16, 152, 168, 2)
+epd.text("BME280 + EPD", 22, 164, 1)
+epd.display()
+
+print(f"Waveshare Station -> {t:.1f}C | {h:.0f}% | {p:.1f}hPa")`
+	},
+	{
+		id: "tpl-waveshare-actuators",
+		title: "Waveshare Relay + Servo",
+		description: "Drives the Waveshare 1-Ch Opto Relay (GPIO 16) and sweeps the Waveshare SG90 Servo Driver (GPIO 17) in sync.",
+		code: `from machine import Pin
+from time import sleep_ms
+import waveshare
+
+relay = waveshare.Relay(Pin(16))
+servo = waveshare.Servo(Pin(17))
+
+for angle in [0, 45, 90, 135, 180, 90]:
+    servo.angle(angle)
+    if angle >= 90:
+        relay.on()
+    else:
+        relay.off()
+    print(f"Servo={angle} deg | Relay={'ON' if angle >= 90 else 'OFF'}")
+    sleep_ms(260)`
+	},
+	{
+		id: "tpl-waveshare-rlcd-spi",
+		title: "Waveshare RLCD + SPI/QSPI",
+		description: "Drives the Waveshare 4.2\" Reflective LCD (RLCD), 2.4\" ST7789 SPI LCD, and 1.85\" Quad-SPI (D0–D3) LCD side by side.",
+		code: `import waveshare_lcd
+
+rlcd = waveshare_lcd.RLCD(protocol="QSPI")
+spi_lcd = waveshare_lcd.SPI_LCD()
+qspi_lcd = waveshare_lcd.QSPI_LCD()
+
+rlcd.init()
+rlcd.frontlight(True)
+rlcd.clear(0)
+rlcd.fill_rect(6, 6, 148, 22, 1)
+rlcd.text("4.2in RLCD", 20, 13, 0)
+rlcd.text("Reflective QSPI", 14, 46, 1)
+rlcd.text("Sunlight Mode", 14, 70, 1)
+rlcd.show()
+
+spi_lcd.init()
+spi_lcd.fill(0x0B1526)
+spi_lcd.fill_rect(0, 0, 160, 22, 0x0B4EA2)
+spi_lcd.text("SPI LCD (ST7789)", 10, 7, 0xFFFFFF)
+spi_lcd.fill_rect(14, 40, 132, 16, 0x38BDF8)
+spi_lcd.fill_rect(14, 68, 96, 16, 0x22C55E)
+spi_lcd.show()
+
+qspi_lcd.init()
+qspi_lcd.fill(0x090D16)
+qspi_lcd.circle(80, 64, 34, 0x22D3EE)
+qspi_lcd.fill_circle(80, 64, 14, 0x10B981)
+qspi_lcd.text("QSPI 4-LANE", 34, 10, 0xFDE047)
+qspi_lcd.show()
+print("Updated Waveshare RLCD + SPI + QSPI displays!")`
+	},
+	{
+		id: "tpl-waveshare-rgb-mipi",
+		title: "Waveshare RGB + MIPI LCD",
+		description: "Renders telemetry frames on the Waveshare 4.3\" 16-bit RGB565 parallel panel and 5\" 2-lane MIPI-DSI IPS display.",
+		code: `import waveshare_lcd
+
+rgb = waveshare_lcd.RGB_LCD()
+mipi = waveshare_lcd.MIPI_LCD()
+
+rgb.init()
+rgb.fill(0x111827)
+rgb.fill_rect(0, 0, 160, 22, 0x1D4ED8)
+rgb.text("RGB565 16-BIT", 18, 7, 0xFFFFFF)
+for i, col in enumerate([0xEF4444, 0xF97316, 0x22C55E, 0x3B82F6]):
+    rgb.fill_rect(14 + i * 34, 38, 26, 38, col)
+rgb.text("PCLK HSYNC VSYNC", 10, 92, 0xFDE047)
+rgb.show()
+
+mipi.init()
+mipi.fill(0x090F1A)
+mipi.fill_rect(0, 0, 160, 22, 0x6D28D9)
+mipi.text("MIPI-DSI 2-LANE", 12, 7, 0xFFFFFF)
+mipi.rect(6, 28, 148, 84, 0xA855F7)
+mipi.fill_circle(116, 70, 22, 0xEC4899)
+mipi.circle(116, 70, 28, 0x38BDF8)
+mipi.text("DSI CLK+D0+D1", 12, 52, 0xE9D5FF)
+mipi.show()
+print("Updated Waveshare RGB565 + MIPI-DSI panels!")`
 	}
 ];
 // src/data/codeSnippets.ts
@@ -47067,6 +49076,142 @@ for _ in range(5):
         last_tick = ticks_ms()
         print("Tick @", last_tick, "ms")
     sleep_ms(50)`
+	},
+	{
+		id: "snip-ws-epaper",
+		title: "Waveshare 1.54\" e-Paper",
+		category: "Waveshare",
+		summary: "Draws a crisp label & red accent line on 200×200 e-Paper.",
+		imports: ["import waveshare_epd"],
+		getPinsLabel: () => "SPI CS15/DC27",
+		getBody: (b) => `epd = waveshare_epd.EPD_1in54_V2()
+epd.init()
+epd.Clear(0)
+epd.rect(6, 6, 188, 188, 1)
+epd.fill_rect(14, 14, 172, 34, 1)
+epd.text("WAVESHARE", 34, 24, 0)
+epd.text("${b.name}", 24, 72, 1)
+epd.hline(20, 108, 160, 2)
+epd.text("e-Paper V2 OK", 20, 130, 2)
+epd.display()`
+	},
+	{
+		id: "snip-ws-bme280",
+		title: "Waveshare BME280 Sensor",
+		category: "Waveshare",
+		summary: "Reads temp, humidity, and barometric pressure @ 0x76.",
+		imports: ["from machine import Pin, I2C", "import bme280"],
+		getPinsLabel: (b) => `I2C ${b.i2cScl}/${b.i2cSda} · 0x76`,
+		getBody: (b) => `i2c = I2C(0, scl=Pin(${b.i2cScl}), sda=Pin(${b.i2cSda}))
+bme = bme280.BME280(i2c=i2c, address=0x76)
+print(f"BME280: {bme.temperature():.1f}C, {bme.humidity():.0f}%, {bme.pressure():.1f}hPa")`
+	},
+	{
+		id: "snip-ws-relay",
+		title: "Waveshare 1-Ch Relay",
+		category: "Waveshare",
+		summary: "Pulses the Waveshare optocoupler relay on GPIO 16.",
+		imports: ["from machine import Pin", "from time import sleep_ms"],
+		getPinsLabel: () => "GPIO 16 (IN1)",
+		getBody: () => `relay = Pin(16, Pin.OUT)
+relay.on()
+print("Waveshare Relay: ENERGIZED")
+sleep_ms(400)
+relay.off()
+print("Waveshare Relay: IDLE")`
+	},
+	{
+		id: "snip-ws-servo",
+		title: "Waveshare Servo Sweep",
+		category: "Waveshare",
+		summary: "Sweeps the Waveshare SG90 servo horn 0° → 180° → 90°.",
+		imports: [
+			"from machine import Pin",
+			"from time import sleep_ms",
+			"import waveshare"
+		],
+		getPinsLabel: () => "GPIO 17 (50Hz)",
+		getBody: () => `servo = waveshare.Servo(Pin(17))
+for ang in [0, 90, 180, 90]:
+    servo.angle(ang)
+    sleep_ms(220)`
+	},
+	{
+		id: "snip-ws-rlcd",
+		title: "Waveshare 4.2\" RLCD",
+		category: "Waveshare",
+		summary: "Reflective LCD over SPI/QSPI with sunlight-ready frontlight.",
+		imports: ["import waveshare_lcd"],
+		getPinsLabel: () => "SPI / QSPI · BL 46",
+		getBody: (b) => `rlcd = waveshare_lcd.RLCD(protocol="QSPI")
+rlcd.init()
+rlcd.frontlight(True)
+rlcd.clear(0)
+rlcd.rect(4, 4, 152, 112, 1)
+rlcd.text("WAVESHARE RLCD", 14, 16, 1)
+rlcd.text("${b.name}", 14, 46, 1)
+rlcd.text("SPI/QSPI READY", 14, 76, 1)
+rlcd.show()`
+	},
+	{
+		id: "snip-ws-lcd-spi",
+		title: "Waveshare SPI LCD",
+		category: "Waveshare",
+		summary: "4-wire SPI color IPS TFT (ST7789) graphics & bars.",
+		imports: ["import waveshare_lcd"],
+		getPinsLabel: () => "4W SPI · CS 5 / DC 16",
+		getBody: (b) => `lcd = waveshare_lcd.SPI_LCD()
+lcd.init()
+lcd.fill(0x0B1526)
+lcd.fill_rect(0, 0, 160, 20, 0x0B4EA2)
+lcd.text("SPI IPS ST7789", 14, 6, 0xFFFFFF)
+lcd.text("${b.name}", 14, 44, 0x38BDF8)
+lcd.show()`
+	},
+	{
+		id: "snip-ws-lcd-qspi",
+		title: "Waveshare QSPI LCD",
+		category: "Waveshare",
+		summary: "Quad-SPI 4-lane (D0–D3) high-speed DMA graphics.",
+		imports: ["import waveshare_lcd"],
+		getPinsLabel: () => "QSPI · D0..D3",
+		getBody: () => `qspi = waveshare_lcd.QSPI_LCD()
+qspi.init()
+qspi.fill(0x090D16)
+qspi.circle(80, 62, 34, 0x22D3EE)
+qspi.fill_circle(80, 62, 14, 0x10B981)
+qspi.text("QSPI 4-LANE", 34, 10, 0xFDE047)
+qspi.show()`
+	},
+	{
+		id: "snip-ws-lcd-rgb",
+		title: "Waveshare RGB LCD",
+		category: "Waveshare",
+		summary: "16-bit Parallel RGB565 panel with HSYNC/VSYNC/DE/PCLK.",
+		imports: ["import waveshare_lcd"],
+		getPinsLabel: () => "16-bit RGB565 · FPC",
+		getBody: () => `rgb = waveshare_lcd.RGB_LCD()
+rgb.init()
+rgb.fill(0x111827)
+for i, col in enumerate([0xEF4444, 0xEAB308, 0x22C55E, 0x3B82F6]):
+    rgb.fill_rect(12 + i * 36, 36, 28, 42, col)
+rgb.text("RGB565 PARALLEL", 16, 12, 0xFFFFFF)
+rgb.show()`
+	},
+	{
+		id: "snip-ws-lcd-mipi",
+		title: "Waveshare MIPI LCD",
+		category: "Waveshare",
+		summary: "2-Lane differential MIPI-DSI IPS display over FFC cable.",
+		imports: ["import waveshare_lcd"],
+		getPinsLabel: () => "2-Lane MIPI-DSI",
+		getBody: () => `mipi = waveshare_lcd.MIPI_LCD()
+mipi.init()
+mipi.fill(0x090F1A)
+mipi.rect(6, 6, 148, 108, 0xA855F7)
+mipi.fill_circle(110, 64, 22, 0xEC4899)
+mipi.text("MIPI-DSI 2L", 16, 22, 0xE9D5FF)
+mipi.show()`
 	}
 ];
 /**
@@ -47172,7 +49317,7 @@ function parseOutputMetrics(serialLines) {
 		latestStdout: stdoutLines.length > 0 ? stdoutLines[stdoutLines.length - 1].text : null
 	};
 }
-function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted }) {
+function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE }) {
 	const parsed = parseOutputMetrics(serialLines);
 	const pin2 = espState.pins[2];
 	const pin5 = espState.pins[5];
@@ -47197,11 +49342,13 @@ function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted 
 		ledLabel = parsed.ledOnFromPrint ? "ON (Output Signal)" : "OFF (Output Signal)";
 		ledSource = "Derived from Serial Output";
 	}
-	const tempDisplay = espState.lastDhtRead ? `${espState.lastDhtRead.temp.toFixed(1)} °C` : parsed.tempText ?? "—";
-	const humDisplay = espState.lastDhtRead ? `${espState.lastDhtRead.humidity.toFixed(0)}% RH` : parsed.humidityText ?? "—";
+	const tempDisplay = espState.lastBmeRead ? `${espState.lastBmeRead.temp.toFixed(1)} °C` : espState.lastDhtRead ? `${espState.lastDhtRead.temp.toFixed(1)} °C` : parsed.tempText ?? "—";
+	const humDisplay = espState.lastBmeRead ? `${espState.lastBmeRead.humidity.toFixed(0)}% RH` : espState.lastDhtRead ? `${espState.lastDhtRead.humidity.toFixed(0)}% RH` : parsed.humidityText ?? "—";
 	const adcRaw = pin34?.mode === "ADC" ? Math.round(pin34.value * 4095) : null;
 	const adcDisplay = adcRaw !== null ? `${adcRaw} / 4095` : parsed.adcText ?? "—";
 	const voltDisplay = adcRaw !== null ? `${(adcRaw * 3.3 / 4095).toFixed(2)} V` : parsed.voltageText ?? "—";
+	const statusText = isRunning ? "RUNNING" : hasExecuted ? "SYNCED" : "STANDBY";
+	const mountedSet = new Set(mountedWaveshare);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"aria-label": "Virtual Peripheral",
 		className: "bg-md-surface-container-low rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-4",
@@ -47216,7 +49363,7 @@ function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted 
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "font-mono text-xs font-medium text-md-on-surface-variant tabular-nums",
-					children: isRunning ? "RUNNING" : hasExecuted ? "SYNCED" : "STANDBY"
+					children: statusText
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -47262,7 +49409,7 @@ function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted 
 							children: "Sensor Readout"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "font-mono text-md-on-surface-variant",
-							children: "DHT22 · ADC1"
+							children: "DHT22 · BME280 · ADC1"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dl", {
 						className: "grid grid-cols-2 gap-3 text-xs",
@@ -47310,6 +49457,60 @@ function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted 
 						]
 					})]
 				})]
+			}),
+			mountedWaveshare.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center gap-2 bg-md-card rounded-2xl border border-[#0B4EA2]/30 px-3.5 py-2 text-[11px] font-mono",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "px-1.5 py-0.5 rounded bg-[#0B4EA2] text-white font-sans text-[10px] font-bold tracking-wider",
+						children: "WAVESHARE"
+					}),
+					mountedSet.has("ws-epaper") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-md-on-surface",
+						children: ["e-Paper: ", espState.epaperActive ? "ACTIVE" : "STANDBY"]
+					}),
+					mountedSet.has("ws-bme280") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-md-on-surface",
+						children: ["BME280: ", espState.lastBmeRead ? `${espState.lastBmeRead.pressure.toFixed(0)}hPa` : "0x76 READY"]
+					}),
+					mountedSet.has("ws-relay") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: espState.relayOn ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-md-on-surface-variant",
+						children: ["Relay: ", espState.relayOn ? "ON" : "OFF"]
+					}),
+					mountedSet.has("ws-servo") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-md-on-surface",
+						children: [
+							"Servo: ",
+							espState.servoAngle,
+							"°"
+						]
+					}),
+					mountedSet.has("ws-rlcd") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-md-on-surface",
+						children: [
+							"RLCD (",
+							espState.rlcd.protocol,
+							"): ",
+							espState.rlcd.active ? "ACTIVE" : "READY"
+						]
+					}),
+					mountedSet.has("ws-lcd-spi") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-md-on-surface",
+						children: ["SPI LCD: ", espState.lcds.spi.active ? "ACTIVE" : "READY"]
+					}),
+					mountedSet.has("ws-lcd-qspi") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-md-on-surface",
+						children: ["QSPI LCD: ", espState.lcds.qspi.active ? "ACTIVE" : "READY"]
+					}),
+					mountedSet.has("ws-lcd-rgb") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-md-on-surface",
+						children: ["RGB LCD: ", espState.lcds.rgb.active ? "ACTIVE" : "READY"]
+					}),
+					mountedSet.has("ws-lcd-mipi") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-md-on-surface",
+						children: ["MIPI LCD: ", espState.lcds.mipi.active ? "ACTIVE" : "READY"]
+					})
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "bg-md-card rounded-2xl border border-md-outline-variant/50 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs",
@@ -47961,6 +50162,380 @@ for i in range(8):
     np[i] = (0, 180, 110) if i % 2 == 0 else (14, 165, 233)
 np.write()
 print("NeoPixel bar updated on GPIO ${board.neoPixelPin}")`
+		},
+		{
+			id: "ws-epaper",
+			name: "Waveshare 1.54\" e-Paper (V2)",
+			subtitle: "SPI 200×200 e-Ink Display Module",
+			voltage: "3.3V Power & SPI Bus",
+			safetyNote: "Connect VCC strictly to 3.3V on Waveshare 1.54\" e-Paper modules unless using the onboard level-shifted carrier.",
+			steps: [
+				{
+					id: "wsepd-vcc",
+					title: "Supply 3.3V & GND",
+					fromLabel: "3V3",
+					toLabel: "e-Paper VCC / GND",
+					pinQuery: { label: "3V3" },
+					wireColor: "#EF4444",
+					wireName: "3.3V Power",
+					instruction: `Wire ${board.name} 3V3 and GND to the Waveshare PH2.0 red/black leads.`
+				},
+				{
+					id: "wsepd-cs",
+					title: "Connect SPI Chip Select (CS)",
+					fromLabel: "GPIO 15 (CS)",
+					toLabel: "e-Paper CS",
+					pinQuery: { gpio: 15 },
+					wireColor: "#F59E0B",
+					wireName: "SPI CS",
+					instruction: "Connect ESP32 GPIO 15 to the Waveshare e-Paper CS pin."
+				},
+				{
+					id: "wsepd-dc",
+					title: "Connect Data/Command (DC)",
+					fromLabel: "GPIO 27 (DC)",
+					toLabel: "e-Paper DC",
+					pinQuery: { gpio: 27 },
+					wireColor: "#0EA5E9",
+					wireName: "SPI DC",
+					instruction: "Connect ESP32 GPIO 27 to DC and GPIO 26 / GPIO 25 to RST / BUSY."
+				},
+				{
+					id: "wsepd-sck",
+					title: "Wire SPI Clock (SCK)",
+					fromLabel: "GPIO 18 (CLK)",
+					toLabel: "e-Paper CLK",
+					pinQuery: { gpio: 18 },
+					wireColor: "#8B5CF6",
+					wireName: "SPI CLK",
+					instruction: "Connect ESP32 GPIO 18 to CLK and GPIO 23 to DIN (MOSI)."
+				}
+			],
+			code: getWaveshareById("ws-epaper").sampleCode(board)
+		},
+		{
+			id: "ws-bme280",
+			name: "Waveshare BME280 Sensor",
+			subtitle: "Bosch I2C Temp, Humidity & Pressure",
+			voltage: "3.3V Logic & I2C (0x76)",
+			safetyNote: "Waveshare BME280 breakout defaults to I2C address 0x76 (SDO pulled low). Shares SCL/SDA cleanly with SSD1306 OLED (0x3C).",
+			steps: [
+				{
+					id: "wsbme-vcc",
+					title: "Connect 3.3V Power",
+					fromLabel: "3V3",
+					toLabel: "BME280 VCC",
+					pinQuery: { label: "3V3" },
+					wireColor: "#EF4444",
+					wireName: "3.3V Power",
+					instruction: `Connect ${board.name} 3V3 to Waveshare BME280 VCC.`
+				},
+				{
+					id: "wsbme-scl",
+					title: "Wire I2C Clock (SCL)",
+					fromLabel: `GPIO ${board.i2cScl} (SCL)`,
+					toLabel: "BME280 SCL",
+					pinQuery: { gpio: board.i2cScl },
+					wireColor: "#8B5CF6",
+					wireName: "I2C SCL",
+					instruction: `Connect GPIO ${board.i2cScl} to Waveshare BME280 SCL.`
+				},
+				{
+					id: "wsbme-sda",
+					title: "Wire I2C Data (SDA)",
+					fromLabel: `GPIO ${board.i2cSda} (SDA)`,
+					toLabel: "BME280 SDA",
+					pinQuery: { gpio: board.i2cSda },
+					wireColor: "#0EA5E9",
+					wireName: "I2C SDA",
+					instruction: `Connect GPIO ${board.i2cSda} to Waveshare BME280 SDA.`
+				}
+			],
+			code: getWaveshareById("ws-bme280").sampleCode(board)
+		},
+		{
+			id: "ws-relay",
+			name: "Waveshare 1-Ch Relay",
+			subtitle: "Optocoupler Isolated 10A Switch",
+			voltage: "3.3V Control · 10A Load",
+			safetyNote: "Keep high-voltage AC loads strictly isolated to the green NO/COM/NC screw terminal side; never touch terminals while energized.",
+			steps: [{
+				id: "wsrel-vcc",
+				title: "Power Optocoupler Stage",
+				fromLabel: "5V",
+				toLabel: "Relay VCC",
+				pinQuery: { label: "5V" },
+				wireColor: "#EF4444",
+				wireName: "5V Coil",
+				instruction: "Connect 5V (VBUS) and GND to power the Waveshare relay coil."
+			}, {
+				id: "wsrel-in1",
+				title: "Connect Trigger Signal (IN1)",
+				fromLabel: "GPIO 16",
+				toLabel: "Relay IN1",
+				pinQuery: { gpio: 16 },
+				wireColor: "#10B981",
+				wireName: "Signal IN1",
+				instruction: "Wire ESP32 GPIO 16 to Waveshare Relay IN1."
+			}],
+			code: getWaveshareById("ws-relay").sampleCode(board)
+		},
+		{
+			id: "ws-servo",
+			name: "Waveshare Servo Driver",
+			subtitle: "50 Hz PWM Actuator (0°–180°)",
+			voltage: "5V Servo Rail · 3.3V PWM",
+			safetyNote: "Power SG90/MG90S servo motors from the 5V rail rather than the ESP32 3.3V regulator to prevent brownout resets under load.",
+			steps: [{
+				id: "wssrv-vcc",
+				title: "Supply 5V Servo Power",
+				fromLabel: "5V",
+				toLabel: "Servo V+ (Red)",
+				pinQuery: { label: "5V" },
+				wireColor: "#EF4444",
+				wireName: "5V Power",
+				instruction: "Connect board 5V and GND to the Waveshare Servo header V+ and GND."
+			}, {
+				id: "wssrv-pwm",
+				title: "Connect 50 Hz PWM Signal",
+				fromLabel: "GPIO 17 (PWM)",
+				toLabel: "Servo SIG (Orange)",
+				pinQuery: { gpio: 17 },
+				wireColor: "#F97316",
+				wireName: "PWM 50Hz",
+				instruction: "Wire ESP32 GPIO 17 to the Waveshare Servo Driver SIG pin."
+			}],
+			code: getWaveshareById("ws-servo").sampleCode(board)
+		},
+		{
+			id: "ws-rlcd",
+			name: "Waveshare 4.2\" RLCD (SPI/QSPI)",
+			subtitle: "Reflective Sunlight-Readable LCD",
+			voltage: "3.3V Logic · SPI / QSPI",
+			safetyNote: "Connect VCC to 3.3V strictly; toggle BL/Frontlight via GPIO 46 (or active PWM) for low-light visibility.",
+			steps: [
+				{
+					id: "wsrlcd-vcc",
+					title: "Supply 3.3V & GND",
+					fromLabel: "3V3",
+					toLabel: "RLCD VCC / GND",
+					pinQuery: { label: "3V3" },
+					wireColor: "#EF4444",
+					wireName: "3.3V Power",
+					instruction: `Connect ${board.name} 3V3 and GND to the Waveshare 4.2" RLCD power header.`
+				},
+				{
+					id: "wsrlcd-cs",
+					title: "Connect Chip Select (CS)",
+					fromLabel: "GPIO 10 (CS)",
+					toLabel: "RLCD CS",
+					pinQuery: { gpio: 10 },
+					wireColor: "#F59E0B",
+					wireName: "SPI CS",
+					instruction: "Wire GPIO 10 to RLCD CS (supports both 4-wire SPI and Quad-SPI framing)."
+				},
+				{
+					id: "wsrlcd-clk",
+					title: "Connect SPI/QSPI Clock (SCK)",
+					fromLabel: "GPIO 12 (SCK)",
+					toLabel: "RLCD CLK",
+					pinQuery: { gpio: 12 },
+					wireColor: "#8B5CF6",
+					wireName: "SCK Clock",
+					instruction: "Wire GPIO 12 to RLCD SCK and GPIO 11 (MOSI/D0) for display data."
+				},
+				{
+					id: "wsrlcd-dc",
+					title: "Connect DC & Frontlight (BL)",
+					fromLabel: "GPIO 9 (DC)",
+					toLabel: "RLCD DC / BL",
+					pinQuery: { gpio: 9 },
+					wireColor: "#0EA5E9",
+					wireName: "DC / Light",
+					instruction: "Connect GPIO 9 to DC and GPIO 46 (or PWM pin) to Frontlight Enable."
+				}
+			],
+			code: getWaveshareById("ws-rlcd").sampleCode(board)
+		},
+		{
+			id: "ws-lcd-spi",
+			name: "Waveshare 2.4\" SPI LCD",
+			subtitle: "ST7789 4-Wire Hardware SPI IPS",
+			voltage: "3.3V / 5V · 4-Wire SPI",
+			safetyNote: "Hardware VSPI clock (GPIO 18) supports up to 40 MHz transfers; keep jumper wires short for clean edges.",
+			steps: [
+				{
+					id: "wsspi-vcc",
+					title: "Power LCD Module",
+					fromLabel: "3V3",
+					toLabel: "LCD VCC / GND",
+					pinQuery: { label: "3V3" },
+					wireColor: "#EF4444",
+					wireName: "3.3V Power",
+					instruction: `Connect ${board.name} 3V3 and GND to the Waveshare 2.4" SPI LCD VCC/GND.`
+				},
+				{
+					id: "wsspi-sck",
+					title: "Wire SPI Clock (CLK) & MOSI",
+					fromLabel: "GPIO 18 (CLK)",
+					toLabel: "LCD CLK / DIN",
+					pinQuery: { gpio: 18 },
+					wireColor: "#8B5CF6",
+					wireName: "SPI CLK",
+					instruction: "Connect GPIO 18 to CLK and GPIO 23 to DIN (MOSI)."
+				},
+				{
+					id: "wsspi-cs",
+					title: "Wire Chip Select (CS)",
+					fromLabel: "GPIO 5 (CS)",
+					toLabel: "LCD CS",
+					pinQuery: { gpio: 5 },
+					wireColor: "#F59E0B",
+					wireName: "LCD CS",
+					instruction: "Connect GPIO 5 to LCD CS."
+				},
+				{
+					id: "wsspi-dc",
+					title: "Wire DC & RST Lines",
+					fromLabel: "GPIO 16 (DC)",
+					toLabel: "LCD DC / RST",
+					pinQuery: { gpio: 16 },
+					wireColor: "#0EA5E9",
+					wireName: "DC / RST",
+					instruction: "Connect GPIO 16 to DC and GPIO 17 to RST."
+				}
+			],
+			code: getWaveshareById("ws-lcd-spi").sampleCode(board)
+		},
+		{
+			id: "ws-lcd-qspi",
+			name: "Waveshare 1.85\" QSPI LCD",
+			subtitle: "Quad-SPI 4-Lane (D0–D3) IPS",
+			voltage: "3.3V · 80 MHz Quad-SPI",
+			safetyNote: "Quad-SPI sends 4 bits per clock cycle over SIO0–SIO3. Route D0–D3 on equal-length pins (IO11–IO14) on ESP32-S3/P4.",
+			steps: [
+				{
+					id: "wsqspi-vcc",
+					title: "Connect 3.3V Power",
+					fromLabel: "3V3",
+					toLabel: "QSPI VCC / GND",
+					pinQuery: { label: "3V3" },
+					wireColor: "#EF4444",
+					wireName: "3.3V Power",
+					instruction: `Supply 3.3V and GND to the Waveshare 1.85" QSPI display.`
+				},
+				{
+					id: "wsqspi-clk",
+					title: "Connect QSPI Clock & CS",
+					fromLabel: "GPIO 9 (CLK)",
+					toLabel: "QSPI CLK / CS10",
+					pinQuery: { gpio: 9 },
+					wireColor: "#8B5CF6",
+					wireName: "QSPI CLK",
+					instruction: "Wire GPIO 9 to QSPI CLK and GPIO 10 to QSPI CS."
+				},
+				{
+					id: "wsqspi-d0",
+					title: "Connect Quad Data Lanes (D0–D3)",
+					fromLabel: "GPIO 11 (D0)",
+					toLabel: "QSPI D0..D3 (IO11-14)",
+					pinQuery: { gpio: 11 },
+					wireColor: "#06B6D4",
+					wireName: "D0-D3 Bus",
+					instruction: "Wire SIO0..SIO3 (D0–D3) to consecutive DMA GPIO pins 11, 12, 13, 14."
+				}
+			],
+			code: getWaveshareById("ws-lcd-qspi").sampleCode(board)
+		},
+		{
+			id: "ws-lcd-rgb",
+			name: "Waveshare 4.3\" RGB LCD",
+			subtitle: "16-Bit Parallel RGB565 (40-Pin FPC)",
+			voltage: "5V Backlight · 3.3V RGB565",
+			safetyNote: "Parallel RGB panels require an MCU with an LCD_CAM peripheral + PSRAM (ESP32-S3 or ESP32-P4) and stable 5V backlight power.",
+			steps: [
+				{
+					id: "wsrgb-pwr",
+					title: "Supply 5V Backlight & 3.3V Logic",
+					fromLabel: "5V",
+					toLabel: "RGB FPC LEDA / VCC",
+					pinQuery: { label: "5V" },
+					wireColor: "#EF4444",
+					wireName: "5V + 3V3",
+					instruction: "Power backlight LEDA from 5V rail and logic IO from 3.3V via the 40-pin ZIF."
+				},
+				{
+					id: "wsrgb-pclk",
+					title: "Connect Pixel Clock (PCLK)",
+					fromLabel: "GPIO 7 (PCLK)",
+					toLabel: "FPC PCLK",
+					pinQuery: { gpio: 7 },
+					wireColor: "#8B5CF6",
+					wireName: "PCLK",
+					instruction: "Route ESP32-S3 LCD_PCLK (GPIO 7) through the 40-pin FPC to panel PCLK."
+				},
+				{
+					id: "wsrgb-de",
+					title: "Connect HSYNC / VSYNC / DE",
+					fromLabel: "GPIO 5 (DE)",
+					toLabel: "FPC DE/HSYNC/VSYNC",
+					pinQuery: { gpio: 5 },
+					wireColor: "#0EA5E9",
+					wireName: "Sync Ctrl",
+					instruction: "Route DE (IO5), HSYNC (IO46), and VSYNC (IO3) for continuous scanout."
+				},
+				{
+					id: "wsrgb-data",
+					title: "Connect 16-Bit RGB565 Bus",
+					fromLabel: "GPIO 14 (R/G/B)",
+					toLabel: "FPC D0..D15 RGB565",
+					pinQuery: { gpio: 14 },
+					wireColor: "#10B981",
+					wireName: "RGB565",
+					instruction: "Map 5 Red, 6 Green, and 5 Blue parallel data lines to ESP32 LCD_CAM pins."
+				}
+			],
+			code: getWaveshareById("ws-lcd-rgb").sampleCode(board)
+		},
+		{
+			id: "ws-lcd-mipi",
+			name: "Waveshare 5\" MIPI-DSI LCD",
+			subtitle: "2-Lane Differential High-Speed DSI",
+			voltage: "5V Rail · Differential FFC",
+			safetyNote: "Never hot-plug the 15-pin MIPI FFC ribbon while powered. Differential DSI pairs (CLK±, D0±, D1±) require matched trace lengths (ESP32-P4 class).",
+			steps: [
+				{
+					id: "wsmipi-pwr",
+					title: "Connect 5V Display Rail",
+					fromLabel: "5V",
+					toLabel: "MIPI DSI 5V / GND",
+					pinQuery: { label: "5V" },
+					wireColor: "#EF4444",
+					wireName: "5V Power",
+					instruction: "Connect 5V and GND to power the Waveshare 5\" MIPI backlight driver."
+				},
+				{
+					id: "wsmipi-dsi",
+					title: "Seat 15-Pin Differential FFC",
+					fromLabel: "DSI CLK±/D0±/D1±",
+					toLabel: "MIPI 15P ZIF",
+					pinQuery: { label: "3V3" },
+					wireColor: "#A855F7",
+					wireName: "2L MIPI-DSI",
+					instruction: "Lock the shielded 15-pin FFC ribbon into the MIPI-DSI ZIF connector (contacts down)."
+				},
+				{
+					id: "wsmipi-i2c",
+					title: "Wire I2C Touch & Reset",
+					fromLabel: `GPIO ${board.i2cScl} (SCL)`,
+					toLabel: "DSI Touch SCL/SDA",
+					pinQuery: { gpio: board.i2cScl },
+					wireColor: "#0EA5E9",
+					wireName: "Touch I2C",
+					instruction: `Connect I2C SCL (GPIO ${board.i2cScl}) and SDA (GPIO ${board.i2cSda}) for GT911 touch & panel init.`
+				}
+			],
+			code: getWaveshareById("ws-lcd-mipi").sampleCode(board)
 		}
 	];
 }
@@ -48126,7 +50701,7 @@ function WiringGuidePanel({ board, onTryInLab }) {
 								}),
 								activeGuide.steps.map((step, idx) => {
 									const count = activeGuide.steps.length;
-									const y = (count <= 2 ? 108 : count === 3 ? 98 : 88) + idx * (count <= 2 ? 58 : count === 3 ? 46 : 36);
+									const y = (count <= 2 ? 108 : count === 3 ? 98 : count === 4 ? 88 : 80) + idx * (count <= 2 ? 58 : count === 3 ? 46 : count === 4 ? 36 : 30);
 									const isFocused = showAllWires || idx === clampedStepIdx;
 									const isCurrent = idx === clampedStepIdx;
 									const loc = findHeaderLocation(board, step.pinQuery);
@@ -49011,6 +51586,15 @@ function inferSnippetTitle(code, fallbackTitle) {
 		return cleaned.length > 42 ? `${cleaned.slice(0, 39)}...` : cleaned;
 	}
 	if (fallbackTitle && fallbackTitle.trim()) return fallbackTitle.trim();
+	if (/waveshare_epd|EPD_1in54/i.test(code)) return "Waveshare e-Paper Script";
+	if (/\bRLCD\s*\(/i.test(code)) return "Waveshare 4.2\" RLCD Script";
+	if (/\bQSPI_LCD\s*\(/i.test(code)) return "Waveshare QSPI LCD Script";
+	if (/\bRGB_LCD\s*\(/i.test(code)) return "Waveshare RGB565 LCD Script";
+	if (/\bMIPI_LCD\s*\(/i.test(code)) return "Waveshare MIPI-DSI LCD Script";
+	if (/\bSPI_LCD\s*\(|waveshare_lcd|st7789/i.test(code)) return "Waveshare SPI LCD Script";
+	if (/BME280|bme280/i.test(code)) return "Waveshare BME280 Script";
+	if (/\bRelay\s*\(/i.test(code)) return "Waveshare Relay Script";
+	if (/\bServo\s*\(/i.test(code)) return "Waveshare Servo Script";
 	if (/SSD1306/i.test(code)) return "OLED Display Script";
 	if (/NeoPixel/i.test(code)) return "NeoPixel Strip Script";
 	if (/\bPWM\b/.test(code)) return "PWM Signal Script";
@@ -49033,6 +51617,10 @@ function estimateCodeStats(source, sramKb) {
 	const moduleCount = (source.match(/^\s*(?:from\s+[\w.]+\s+import|import\s+[\w.,\s]+)/gm) ?? []).length;
 	let driverKb = 0;
 	if (/\b(?:network|WLAN)\b/.test(source)) driverKb += 28;
+	if (/\b(?:waveshare_epd|epd1in54|EPD_1in54_V2)\b/i.test(source)) driverKb += 6.2;
+	if (/\b(?:RGB_LCD|MIPI_LCD|rgb_lcd|mipi_dsi)\b/i.test(source)) driverKb += 42;
+	if (/\b(?:waveshare_lcd|RLCD|SPI_LCD|QSPI_LCD|st7789|qspi_lcd)\b/i.test(source)) driverKb += 18.5;
+	if (/\b(?:bme280|BME280)\b/i.test(source)) driverKb += 1.1;
 	if (/\b(?:ssd1306|SSD1306)\b/i.test(source)) driverKb += 1.5;
 	if (/\b(?:neopixel|NeoPixel)\b/i.test(source)) driverKb += .8;
 	if (/\b(?:dht|DHT11|DHT22)\b/i.test(source)) driverKb += .4;
@@ -49057,7 +51645,7 @@ function formatBytes(bytes) {
 	if (bytes < 1024) return `${bytes} B`;
 	return `${(bytes / 1024).toFixed(1)} KB`;
 }
-function LabView({ externalCode, externalRunKey, externalAutoRun = true, externalSnippetId, externalSnippetTitle, selectedBoardId, onSelectBoard, sharedEspState, onChangeSharedEspState, sharedInputs, onChangeSharedInputs, onActiveCodeChange, onSaveRecentSnippet, onOpen3DWorkbench }) {
+function LabView({ externalCode, externalRunKey, externalAutoRun = true, externalSnippetId, externalSnippetTitle, selectedBoardId, onSelectBoard, sharedEspState, onChangeSharedEspState, sharedInputs, onChangeSharedInputs, onActiveCodeChange, onSaveRecentSnippet, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE, onToggleWaveshare, onOpen3DWorkbench }) {
 	const boardSpec = (0, import_react.useMemo)(() => getBoardById(selectedBoardId), [selectedBoardId]);
 	const initialMatchedTpl = (0, import_react.useMemo)(() => externalCode ? LAB_TEMPLATES.find((t) => t.code.trim() === externalCode.trim()) : LAB_TEMPLATES[0], []);
 	const [selectedTplId, setSelectedTplId] = (0, import_react.useState)(initialMatchedTpl ? initialMatchedTpl.id : "custom");
@@ -49069,7 +51657,8 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		buttonPressed: false,
 		potentiometer: 2048,
 		dhtTemp: 24.5,
-		dhtHumidity: 52
+		dhtHumidity: 52,
+		pressureHpa: 1013.2
 	});
 	const inputs = sharedInputs ?? localInputs;
 	const setInputs = onChangeSharedInputs ?? setLocalInputs;
@@ -49563,7 +52152,8 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 											"All",
 											"GPIO & PWM",
 											"Buses & Sensors",
-											"Displays & Net"
+											"Displays & Net",
+											"Waveshare"
 										].map((cat) => {
 											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 												type: "button",
@@ -49814,7 +52404,8 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 								espState,
 								serialLines,
 								isRunning,
-								hasExecuted
+								hasExecuted,
+								mountedWaveshare
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DiagnosticPanel, {
 								boardSpec,
@@ -49828,7 +52419,18 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 								state: espState,
 								inputs,
 								onChangeInputs: setInputs,
-								boardSpec
+								onChangeState: setEspState,
+								boardSpec,
+								mountedWaveshare,
+								onToggleWaveshare,
+								onRunWaveshareSample: (sampleCode, title) => {
+									const nextId = `ws-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+									sessionSnippetIdRef.current = nextId;
+									sessionSnippetTitleRef.current = title;
+									setSelectedTplId("custom");
+									setCode(sampleCode);
+									executeCode(sampleCode);
+								}
 							})
 						]
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WiringGuidePanel, {
@@ -88640,6 +91242,1087 @@ var OledCanvasScreen = class {
 		this.texture.dispose();
 	}
 };
+function createWavesharePcbTexture(skuTitle, subtitle, pinLabels) {
+	const width = 512;
+	const height = 512;
+	const canvas = document.createElement("canvas");
+	canvas.width = width;
+	canvas.height = height;
+	const ctx = canvas.getContext("2d");
+	if (ctx) {
+		ctx.fillStyle = "#0B4EA2";
+		ctx.fillRect(0, 0, width, height);
+		ctx.strokeStyle = "#1562C2";
+		ctx.lineWidth = 4;
+		for (let i = 0; i < 8; i++) {
+			const y = 72 + i * 52;
+			ctx.beginPath();
+			ctx.moveTo(40, y);
+			ctx.lineTo(140, y);
+			ctx.lineTo(185, y + 22);
+			ctx.lineTo(452, y + 22);
+			ctx.stroke();
+		}
+		ctx.strokeStyle = "rgba(248, 250, 252, 0.72)";
+		ctx.lineWidth = 4;
+		ctx.strokeRect(16, 16, 480, 480);
+		for (const [mx, my] of [
+			[38, 38],
+			[474, 38],
+			[38, 474],
+			[474, 474]
+		]) {
+			ctx.fillStyle = "#EAB308";
+			ctx.beginPath();
+			ctx.arc(mx, my, 15, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = "#09101C";
+			ctx.beginPath();
+			ctx.arc(mx, my, 8, 0, Math.PI * 2);
+			ctx.fill();
+		}
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(108, 32, 296, 44);
+		ctx.fillStyle = "#0B4EA2";
+		ctx.font = "bold 26px sans-serif";
+		ctx.textAlign = "center";
+		ctx.fillText("WAVESHARE", width / 2, 63);
+		ctx.fillStyle = "#F8FAFC";
+		ctx.font = "bold 24px monospace";
+		ctx.fillText(skuTitle, width / 2, 420);
+		ctx.fillStyle = "#BFDBFE";
+		ctx.font = "600 18px monospace";
+		ctx.fillText(subtitle, width / 2, 452);
+		if (pinLabels.length > 0) {
+			ctx.fillStyle = "#F8FAFC";
+			ctx.font = "bold 16px monospace";
+			const step = 372 / Math.max(1, pinLabels.length - 1);
+			pinLabels.forEach((lbl, idx) => {
+				const px = pinLabels.length === 1 ? width / 2 : 70 + idx * step;
+				ctx.fillText(lbl, px, 488);
+			});
+		}
+	}
+	const tex = new CanvasTexture(canvas);
+	tex.colorSpace = SRGBColorSpace;
+	tex.anisotropy = 4;
+	return tex;
+}
+var EpaperCanvasScreen = class {
+	constructor() {
+		this.lastRev = -1;
+		this.canvas = document.createElement("canvas");
+		this.canvas.width = 256;
+		this.canvas.height = 256;
+		this.ctx = this.canvas.getContext("2d");
+		this.texture = new CanvasTexture(this.canvas);
+		this.texture.colorSpace = SRGBColorSpace;
+		this.texture.minFilter = LinearFilter;
+		this.texture.magFilter = NearestFilter;
+		this.drawStandby();
+	}
+	drawStandby() {
+		const ctx = this.ctx;
+		if (!ctx) return;
+		ctx.fillStyle = "#F3EFE4";
+		ctx.fillRect(0, 0, 256, 256);
+		ctx.strokeStyle = "#181A1C";
+		ctx.lineWidth = 4;
+		ctx.strokeRect(10, 10, 236, 236);
+		ctx.fillStyle = "#181A1C";
+		ctx.fillRect(18, 18, 220, 44);
+		ctx.fillStyle = "#F3EFE4";
+		ctx.font = "bold 22px monospace";
+		ctx.textAlign = "center";
+		ctx.fillText("WAVESHARE", 128, 47);
+		ctx.fillStyle = "#181A1C";
+		ctx.font = "bold 20px monospace";
+		ctx.fillText("1.54\" e-Paper V2", 128, 108);
+		ctx.fillStyle = "#C92A2A";
+		ctx.fillRect(36, 128, 184, 5);
+		ctx.font = "bold 16px monospace";
+		ctx.fillText("200x200 SPI", 128, 164);
+		ctx.fillStyle = "#4B5563";
+		ctx.font = "14px monospace";
+		ctx.fillText("CS:15 DC:27 RST:26", 128, 206);
+		this.texture.needsUpdate = true;
+	}
+	update(buffer, active, revision) {
+		if (!active) {
+			if (this.lastRev !== -2) {
+				this.lastRev = -2;
+				this.drawStandby();
+			}
+			return;
+		}
+		if (revision === this.lastRev) return;
+		this.lastRev = revision;
+		const ctx = this.ctx;
+		if (!ctx) return;
+		ctx.fillStyle = "#F3EFE4";
+		ctx.fillRect(0, 0, 256, 256);
+		const scale = 1.28;
+		for (let y = 0; y < 200; y++) for (let x = 0; x < 200; x++) {
+			const val = buffer[y * 200 + x];
+			if (!val) continue;
+			ctx.fillStyle = val === 2 ? "#C92A2A" : "#181A1C";
+			ctx.fillRect(Math.floor(x * scale), Math.floor(y * scale), Math.ceil(scale), Math.ceil(scale));
+		}
+		this.texture.needsUpdate = true;
+	}
+	dispose() {
+		this.texture.dispose();
+	}
+};
+var LcdCanvasScreen = class {
+	constructor(variant) {
+		this.lastKey = "";
+		this.variant = variant;
+		this.canvas = document.createElement("canvas");
+		this.canvas.width = 256;
+		this.canvas.height = 256;
+		this.ctx = this.canvas.getContext("2d");
+		this.offscreen = document.createElement("canvas");
+		this.offscreen.width = 160;
+		this.offscreen.height = 120;
+		this.offCtx = this.offscreen.getContext("2d");
+		this.texture = new CanvasTexture(this.canvas);
+		this.texture.colorSpace = SRGBColorSpace;
+		this.texture.minFilter = LinearFilter;
+		this.texture.magFilter = NearestFilter;
+		this.drawStandby("SPI", false);
+	}
+	drawStandby(protocol, backlight) {
+		const ctx = this.ctx;
+		if (!ctx) return;
+		if (this.variant === "rlcd") {
+			ctx.fillStyle = backlight ? "#D7EAE6" : "#CBD5CF";
+			ctx.fillRect(0, 0, 256, 256);
+			ctx.strokeStyle = "#182226";
+			ctx.lineWidth = 4;
+			ctx.strokeRect(10, 10, 236, 236);
+			ctx.fillStyle = "#182226";
+			ctx.fillRect(18, 18, 220, 42);
+			ctx.fillStyle = "#E6ECE8";
+			ctx.font = "bold 20px monospace";
+			ctx.textAlign = "center";
+			ctx.fillText("WAVESHARE RLCD", 128, 46);
+			ctx.fillStyle = "#182226";
+			ctx.font = "bold 20px monospace";
+			ctx.fillText("4.2\" REFLECTIVE", 128, 108);
+			ctx.fillStyle = "#0B4EA2";
+			ctx.font = "bold 17px monospace";
+			ctx.fillText(`BUS: ${protocol} FAST`, 128, 146);
+			ctx.fillStyle = "#334155";
+			ctx.font = "14px monospace";
+			ctx.fillText(backlight ? "FRONTLIGHT: ON" : "SUNLIGHT MODE", 128, 198);
+			this.texture.needsUpdate = true;
+			return;
+		}
+		const cfg = {
+			spi: {
+				bg: "#0B1526",
+				header: "#0B4EA2",
+				accent: "#38BDF8",
+				title: "SPI LCD 2.4\"",
+				sub: "4-WIRE ST7789"
+			},
+			qspi: {
+				bg: "#090D16",
+				header: "#0E7490",
+				accent: "#22D3EE",
+				title: "QSPI LCD 1.85\"",
+				sub: "4-LANE D0..D3"
+			},
+			rgb: {
+				bg: "#111827",
+				header: "#1D4ED8",
+				accent: "#FACC15",
+				title: "RGB565 4.3\"",
+				sub: "HSYNC VSYNC DE"
+			},
+			mipi: {
+				bg: "#090F1A",
+				header: "#6D28D9",
+				accent: "#C084FC",
+				title: "MIPI-DSI 5\"",
+				sub: "2-LANE DIFF FFC"
+			}
+		}[this.variant];
+		ctx.fillStyle = cfg.bg;
+		ctx.fillRect(0, 0, 256, 256);
+		ctx.strokeStyle = cfg.accent;
+		ctx.lineWidth = 3;
+		ctx.strokeRect(8, 8, 240, 240);
+		ctx.fillStyle = cfg.header;
+		ctx.fillRect(14, 14, 228, 44);
+		ctx.fillStyle = "#FFFFFF";
+		ctx.font = "bold 20px monospace";
+		ctx.textAlign = "center";
+		ctx.fillText("WAVESHARE", 128, 43);
+		ctx.fillStyle = "#F8FAFC";
+		ctx.font = "bold 20px monospace";
+		ctx.fillText(cfg.title, 128, 108);
+		ctx.fillStyle = cfg.accent;
+		ctx.font = "bold 16px monospace";
+		ctx.fillText(cfg.sub, 128, 145);
+		if (this.variant === "rgb") [
+			"#EF4444",
+			"#EAB308",
+			"#22C55E",
+			"#3B82F6"
+		].forEach((c, idx) => {
+			ctx.fillStyle = c;
+			ctx.fillRect(42 + idx * 44, 168, 36, 26);
+		});
+		else if (this.variant === "mipi") {
+			ctx.strokeStyle = "#EC4899";
+			ctx.lineWidth = 3;
+			ctx.beginPath();
+			ctx.arc(128, 184, 18, 0, Math.PI * 2);
+			ctx.stroke();
+		} else if (this.variant === "qspi") {
+			ctx.fillStyle = "#10B981";
+			ctx.fillRect(58, 174, 140, 14);
+		} else {
+			ctx.fillStyle = "#38BDF8";
+			ctx.fillRect(68, 174, 120, 12);
+		}
+		ctx.fillStyle = "#94A3B8";
+		ctx.font = "13px monospace";
+		ctx.fillText(backlight ? "IPS BACKLIGHT ON" : "BACKLIGHT OFF", 128, 228);
+		this.texture.needsUpdate = true;
+	}
+	update(buffer, active, revision, protocol, backlight) {
+		const key = active ? `ACT:${revision}:${protocol}:${backlight ? 1 : 0}` : `IDLE:${protocol}:${backlight ? 1 : 0}`;
+		if (key === this.lastKey) return;
+		this.lastKey = key;
+		if (!active) {
+			this.drawStandby(protocol, backlight);
+			return;
+		}
+		const ctx = this.ctx;
+		const offCtx = this.offCtx;
+		if (!ctx || !offCtx) return;
+		const img = offCtx.createImageData(160, 120);
+		const data = img.data;
+		for (let i = 0; i < 19200; i++) {
+			const c = buffer[i] ?? 0;
+			const idx = i * 4;
+			data[idx] = c >> 16 & 255;
+			data[idx + 1] = c >> 8 & 255;
+			data[idx + 2] = c & 255;
+			data[idx + 3] = 255;
+		}
+		offCtx.putImageData(img, 0, 0);
+		ctx.imageSmoothingEnabled = false;
+		ctx.drawImage(this.offscreen, 0, 0, 256, 256);
+		if (this.variant === "rlcd" && backlight) {
+			ctx.fillStyle = "rgba(186, 230, 253, 0.14)";
+			ctx.fillRect(0, 0, 256, 256);
+		} else if (this.variant !== "rlcd" && !backlight) {
+			ctx.fillStyle = "rgba(2, 6, 23, 0.72)";
+			ctx.fillRect(0, 0, 256, 256);
+		}
+		this.texture.needsUpdate = true;
+	}
+	dispose() {
+		this.texture.dispose();
+	}
+};
+// src/three/waveshareModels.ts
+function tagModule(obj, componentId, label) {
+	obj.traverse((child) => {
+		child.userData.componentId = componentId;
+		child.userData.componentLabel = label;
+	});
+}
+function buildWaveshareDeckRig(clickables) {
+	const deckGroup = new Group();
+	const disposables = [];
+	const track = (item) => {
+		disposables.push(item);
+		return item;
+	};
+	const goldMat = track(new MeshStandardMaterial({
+		color: 0xe6be53,
+		metalness: .88,
+		roughness: .22
+	}));
+	const silverMat = track(new MeshStandardMaterial({
+		color: 0xcbd5e1,
+		metalness: .85,
+		roughness: .25
+	}));
+	const darkPlasticMat = track(new MeshStandardMaterial({
+		color: 1711910,
+		roughness: .6,
+		metalness: .08
+	}));
+	const glassBezelMat = track(new MeshStandardMaterial({
+		color: 724758,
+		roughness: .14,
+		metalness: .2
+	}));
+	const whitePlasticMat = track(new MeshStandardMaterial({
+		color: 0xf1f5f9,
+		roughness: .42,
+		metalness: .04
+	}));
+	const copperFlexMat = track(new MeshStandardMaterial({
+		color: 0xd97706,
+		roughness: .34,
+		metalness: .48
+	}));
+	const wsEdgeBlueMat = track(new MeshStandardMaterial({
+		color: 605309,
+		roughness: .46,
+		metalness: .14
+	}));
+	const deckBaseMat = track(new MeshStandardMaterial({
+		color: 1581355,
+		roughness: .54,
+		metalness: .22
+	}));
+	const deckPlate = new Mesh(track(new BoxGeometry(9.6, .18, 2.5)), deckBaseMat);
+	deckPlate.position.set(0, .11, -4.35);
+	deckPlate.castShadow = true;
+	deckPlate.receiveShadow = true;
+	deckGroup.add(deckPlate);
+	for (const bx of [
+		-3.6,
+		0,
+		3.6
+	]) {
+		const rail = new Mesh(track(new BoxGeometry(.42, .12, .72)), silverMat);
+		rail.position.set(bx, .12, -3.12);
+		rail.castShadow = true;
+		deckGroup.add(rail);
+	}
+	const deckStripMat = track(new MeshStandardMaterial({
+		color: 741026,
+		roughness: .35,
+		metalness: .2
+	}));
+	const deckStrip = new Mesh(track(new BoxGeometry(9.2, .025, .1)), deckStripMat);
+	deckStrip.position.set(0, .21, -3.22);
+	deckGroup.add(deckStrip);
+	const displayRackGroup = new Group();
+	const displayRackBase = new Mesh(track(new BoxGeometry(11.6, .2, 2.2)), deckBaseMat);
+	displayRackBase.position.set(.08, .12, -6.85);
+	displayRackBase.castShadow = true;
+	displayRackBase.receiveShadow = true;
+	displayRackGroup.add(displayRackBase);
+	for (const bx of [
+		-3.8,
+		-1.2,
+		1.4,
+		4
+	]) {
+		const bridgeRail = new Mesh(track(new BoxGeometry(.36, .12, .65)), silverMat);
+		bridgeRail.position.set(bx, .12, -5.65);
+		bridgeRail.castShadow = true;
+		displayRackGroup.add(bridgeRail);
+	}
+	const displayRackStrip = new Mesh(track(new BoxGeometry(11.2, .028, .1)), deckStripMat);
+	displayRackStrip.position.set(.08, .23, -5.85);
+	displayRackGroup.add(displayRackStrip);
+	deckGroup.add(displayRackGroup);
+	const wireGroups = {
+		"ws-epaper": new Group(),
+		"ws-bme280": new Group(),
+		"ws-relay": new Group(),
+		"ws-servo": new Group(),
+		"ws-rlcd": new Group(),
+		"ws-lcd-spi": new Group(),
+		"ws-lcd-qspi": new Group(),
+		"ws-lcd-rgb": new Group(),
+		"ws-lcd-mipi": new Group()
+	};
+	const addJumperWire = (modId, from, via, to, color) => {
+		const curve = new CatmullRomCurve3([
+			new Vector3(...from),
+			new Vector3(...via),
+			new Vector3(...to)
+		]);
+		const wire = new Mesh(track(new TubeGeometry(curve, 22, .025, 8, false)), track(new MeshStandardMaterial({
+			color,
+			roughness: .42,
+			metalness: .05
+		})));
+		wire.castShadow = true;
+		wireGroups[modId].add(wire);
+	};
+	const epaperGroup = new Group();
+	epaperGroup.position.set(-3.45, .3, -4.35);
+	const epdStandoffGeo = track(new CylinderGeometry(.06, .06, .14, 6));
+	for (const [sx, sz] of [
+		[-.95, -.82],
+		[.95, -.82],
+		[-.95, .82],
+		[.95, .82]
+	]) {
+		const st = new Mesh(epdStandoffGeo, goldMat);
+		st.position.set(sx, -.05, sz);
+		epaperGroup.add(st);
+	}
+	const epdTopMat = track(new MeshStandardMaterial({
+		map: track(createWavesharePcbTexture("1.54\" e-Paper V2", "200x200 SPI", [
+			"CS",
+			"DC",
+			"RST",
+			"BUSY"
+		])),
+		roughness: .4,
+		metalness: .16
+	}));
+	const epdPcb = new Mesh(track(new BoxGeometry(2.15, .08, 1.9)), [
+		wsEdgeBlueMat,
+		wsEdgeBlueMat,
+		epdTopMat,
+		wsEdgeBlueMat,
+		wsEdgeBlueMat,
+		wsEdgeBlueMat
+	]);
+	epdPcb.castShadow = true;
+	epdPcb.receiveShadow = true;
+	epaperGroup.add(epdPcb);
+	const epdBezel = new Mesh(track(new BoxGeometry(1.52, .06, 1.52)), whitePlasticMat);
+	epdBezel.position.set(-.1, .065, -.06);
+	epdBezel.castShadow = true;
+	epaperGroup.add(epdBezel);
+	const epaperScreen = new EpaperCanvasScreen();
+	const epdFaceMat = track(new MeshStandardMaterial({
+		map: epaperScreen.texture,
+		roughness: .72,
+		metalness: .02
+	}));
+	const epdFace = new Mesh(track(new PlaneGeometry(1.36, 1.36)), epdFaceMat);
+	epdFace.rotation.x = -Math.PI / 2;
+	epdFace.position.set(-.1, .098, -.06);
+	epaperGroup.add(epdFace);
+	const fpcRibbon = new Mesh(track(new BoxGeometry(.18, .03, .62)), copperFlexMat);
+	fpcRibbon.position.set(.74, .055, -.05);
+	epaperGroup.add(fpcRibbon);
+	const jstSocket = new Mesh(track(new BoxGeometry(.24, .16, .84)), whitePlasticMat);
+	jstSocket.position.set(.9, .1, .12);
+	epaperGroup.add(jstSocket);
+	tagModule(epaperGroup, "ws-epaper", "Waveshare 1.54\" e-Paper Module (V2)");
+	clickables.push(epaperGroup);
+	deckGroup.add(epaperGroup);
+	addJumperWire("ws-epaper", [
+		-2.55,
+		.4,
+		-3.55
+	], [
+		-2.55,
+		1.15,
+		-2.5
+	], [
+		-1.31,
+		.46,
+		-1.14
+	], 3900150);
+	addJumperWire("ws-epaper", [
+		-2.75,
+		.4,
+		-3.55
+	], [
+		-2.75,
+		1.05,
+		-2.4
+	], [
+		-1.31,
+		.46,
+		-.91
+	], 0xfacc15);
+	const bmeGroup = new Group();
+	bmeGroup.position.set(-1.15, .3, -4.35);
+	const bmeTopMat = track(new MeshStandardMaterial({
+		map: track(createWavesharePcbTexture("BME280 SENSOR", "I2C 0x76", [
+			"VCC",
+			"GND",
+			"SDA",
+			"SCL"
+		])),
+		roughness: .4,
+		metalness: .16
+	}));
+	const bmePcb = new Mesh(track(new BoxGeometry(1.58, .08, 1.58)), [
+		wsEdgeBlueMat,
+		wsEdgeBlueMat,
+		bmeTopMat,
+		wsEdgeBlueMat,
+		wsEdgeBlueMat,
+		wsEdgeBlueMat
+	]);
+	bmePcb.castShadow = true;
+	bmePcb.receiveShadow = true;
+	bmeGroup.add(bmePcb);
+	const bmeSensorCap = new Mesh(track(new BoxGeometry(.36, .1, .36)), silverMat);
+	bmeSensorCap.position.set(0, .09, -.05);
+	bmeSensorCap.castShadow = true;
+	bmeGroup.add(bmeSensorCap);
+	const bmeVent = new Mesh(track(new CylinderGeometry(.045, .045, .02, 16)), darkPlasticMat);
+	bmeVent.position.set(.06, .142, -.05);
+	bmeGroup.add(bmeVent);
+	const bmeJst = new Mesh(track(new BoxGeometry(.68, .15, .24)), whitePlasticMat);
+	bmeJst.position.set(0, .11, .54);
+	bmeGroup.add(bmeJst);
+	const pinGeo = track(new CylinderGeometry(.024, .024, .2, 8));
+	for (let i = 0; i < 4; i++) {
+		const p = new Mesh(pinGeo, goldMat);
+		p.position.set(-.24 + i * .16, .12, .68);
+		bmeGroup.add(p);
+	}
+	tagModule(bmeGroup, "ws-bme280", "Waveshare BME280 Sensor (I2C 0x76)");
+	clickables.push(bmeGroup);
+	deckGroup.add(bmeGroup);
+	addJumperWire("ws-bme280", [
+		-1.07,
+		.42,
+		-3.67
+	], [
+		-1.05,
+		1.18,
+		-2.3
+	], [
+		-1.31,
+		.46,
+		-.68
+	], 3718648);
+	addJumperWire("ws-bme280", [
+		-.91,
+		.42,
+		-3.67
+	], [
+		-.92,
+		1.08,
+		-2.18
+	], [
+		-1.31,
+		.46,
+		-.45
+	], 0xa855f7);
+	const relayGroup = new Group();
+	relayGroup.position.set(1.15, .3, -4.35);
+	const relayTopMat = track(new MeshStandardMaterial({
+		map: track(createWavesharePcbTexture("1-CH RELAY", "10A 250V OPTO", [
+			"VCC",
+			"GND",
+			"IN1"
+		])),
+		roughness: .4,
+		metalness: .16
+	}));
+	const relayPcb = new Mesh(track(new BoxGeometry(1.96, .08, 1.72)), [
+		wsEdgeBlueMat,
+		wsEdgeBlueMat,
+		relayTopMat,
+		wsEdgeBlueMat,
+		wsEdgeBlueMat,
+		wsEdgeBlueMat
+	]);
+	relayPcb.castShadow = true;
+	relayPcb.receiveShadow = true;
+	relayGroup.add(relayPcb);
+	const relayCube = new Mesh(track(new BoxGeometry(.86, .64, .72)), track(new MeshStandardMaterial({
+		color: 959977,
+		roughness: .32,
+		metalness: .08
+	})));
+	relayCube.position.set(-.22, .36, -.14);
+	relayCube.castShadow = true;
+	relayGroup.add(relayCube);
+	const termMat = track(new MeshStandardMaterial({
+		color: 1409085,
+		roughness: .45
+	}));
+	const termBlock = new Mesh(track(new BoxGeometry(.46, .42, .96)), termMat);
+	termBlock.position.set(.62, .25, -.14);
+	termBlock.castShadow = true;
+	relayGroup.add(termBlock);
+	const screwGeo = track(new CylinderGeometry(.065, .065, .06, 12));
+	for (let i = 0; i < 3; i++) {
+		const sc = new Mesh(screwGeo, silverMat);
+		sc.position.set(.62, .47, -.44 + i * .3);
+		relayGroup.add(sc);
+	}
+	const optoIc = new Mesh(track(new BoxGeometry(.28, .12, .24)), darkPlasticMat);
+	optoIc.position.set(-.46, .1, .46);
+	relayGroup.add(optoIc);
+	const relayLedMat = track(new MeshStandardMaterial({
+		color: 2278750,
+		emissive: 2278750,
+		emissiveIntensity: .08,
+		roughness: .2
+	}));
+	const relayLed = new Mesh(track(new SphereGeometry(.07, 14, 12)), relayLedMat);
+	relayLed.position.set(.16, .09, .48);
+	relayGroup.add(relayLed);
+	const relayLedLight = new PointLight(2278750, 0, 2, 2);
+	relayLedLight.position.set(.16, .34, .48);
+	relayGroup.add(relayLedLight);
+	const relayIndicatorMesh = new Mesh(track(new BoxGeometry(.32, .06, .12)), track(new MeshStandardMaterial({
+		color: 0xf43f5e,
+		roughness: .35
+	})));
+	relayIndicatorMesh.position.set(-.22, .7, -.14);
+	relayGroup.add(relayIndicatorMesh);
+	tagModule(relayGroup, "ws-relay", "Waveshare 1-Ch Opto Relay (Click to toggle)");
+	clickables.push(relayGroup);
+	deckGroup.add(relayGroup);
+	addJumperWire("ws-relay", [
+		1.15,
+		.42,
+		-3.56
+	], [
+		.25,
+		1.32,
+		-2.1
+	], [
+		-1.31,
+		.46,
+		.01
+	], 2278750);
+	const servoGroup = new Group();
+	servoGroup.position.set(3.45, .3, -4.35);
+	const servoTopMat = track(new MeshStandardMaterial({
+		map: track(createWavesharePcbTexture("SERVO DRIVER", "50Hz PWM IO17", [
+			"SIG",
+			"5V",
+			"GND"
+		])),
+		roughness: .4,
+		metalness: .16
+	}));
+	const servoPcb = new Mesh(track(new BoxGeometry(1.96, .08, 1.72)), [
+		wsEdgeBlueMat,
+		wsEdgeBlueMat,
+		servoTopMat,
+		wsEdgeBlueMat,
+		wsEdgeBlueMat,
+		wsEdgeBlueMat
+	]);
+	servoPcb.castShadow = true;
+	servoPcb.receiveShadow = true;
+	servoGroup.add(servoPcb);
+	const sg90Mat = track(new MeshStandardMaterial({
+		color: 165063,
+		roughness: .32,
+		metalness: .08
+	}));
+	const sg90Body = new Mesh(track(new BoxGeometry(.96, .56, .56)), sg90Mat);
+	sg90Body.position.set(0, .32, -.1);
+	sg90Body.castShadow = true;
+	servoGroup.add(sg90Body);
+	const sg90Ears = new Mesh(track(new BoxGeometry(1.26, .07, .54)), sg90Mat);
+	sg90Ears.position.set(0, .44, -.1);
+	servoGroup.add(sg90Ears);
+	const gearDome = new Mesh(track(new CylinderGeometry(.24, .25, .16, 20)), sg90Mat);
+	gearDome.position.set(-.22, .64, -.1);
+	servoGroup.add(gearDome);
+	const servoArmGroup = new Group();
+	servoArmGroup.position.set(-.22, .75, -.1);
+	const hornHub = new Mesh(track(new CylinderGeometry(.14, .14, .08, 18)), whitePlasticMat);
+	servoArmGroup.add(hornHub);
+	const hornWing = new Mesh(track(new BoxGeometry(.94, .05, .16)), whitePlasticMat);
+	hornWing.castShadow = true;
+	servoArmGroup.add(hornWing);
+	const hornPointer = new Mesh(track(new BoxGeometry(.22, .06, .08)), track(new MeshStandardMaterial({
+		color: 0xf43f5e,
+		roughness: .35
+	})));
+	hornPointer.position.set(.36, .015, 0);
+	servoArmGroup.add(hornPointer);
+	servoGroup.add(servoArmGroup);
+	for (let i = 0; i < 3; i++) {
+		const p = new Mesh(pinGeo, goldMat);
+		p.position.set(-.22 + i * .22, .12, .62);
+		servoGroup.add(p);
+	}
+	tagModule(servoGroup, "ws-servo", "Waveshare Servo Driver (Click to step angle)");
+	clickables.push(servoGroup);
+	deckGroup.add(servoGroup);
+	addJumperWire("ws-servo", [
+		3.23,
+		.42,
+		-3.73
+	], [
+		1.2,
+		1.48,
+		-2
+	], [
+		-1.31,
+		.46,
+		.47
+	], 0xf97316);
+	const buildDisplayEaselModule = (opts) => {
+		const group = new Group();
+		group.position.set(opts.xPos, .22, -6.85);
+		const footGeo = track(new BoxGeometry(.22, .32, .56));
+		for (const fx of [-opts.pcbW * .34, opts.pcbW * .34]) {
+			const foot = new Mesh(footGeo, silverMat);
+			foot.position.set(fx, .16, .25);
+			foot.castShadow = true;
+			group.add(foot);
+		}
+		const tiltPivot = new Group();
+		tiltPivot.position.set(0, .72, 0);
+		tiltPivot.rotation.x = MathUtils.degToRad(56);
+		const pcbTex = track(createWavesharePcbTexture(opts.skuTitle, opts.subtitle, opts.pins));
+		const topMat = track(new MeshStandardMaterial({
+			map: pcbTex,
+			roughness: .38,
+			metalness: .16
+		}));
+		const pcb = new Mesh(track(new BoxGeometry(opts.pcbW, .08, opts.pcbD)), [
+			wsEdgeBlueMat,
+			wsEdgeBlueMat,
+			topMat,
+			wsEdgeBlueMat,
+			wsEdgeBlueMat,
+			wsEdgeBlueMat
+		]);
+		pcb.castShadow = true;
+		pcb.receiveShadow = true;
+		tiltPivot.add(pcb);
+		const stGeo = track(new CylinderGeometry(.045, .045, .08, 6));
+		for (const [sx, sz] of [
+			[-opts.pcbW * .44, -opts.pcbD * .42],
+			[opts.pcbW * .44, -opts.pcbD * .42],
+			[-opts.pcbW * .44, opts.pcbD * .42],
+			[opts.pcbW * .44, opts.pcbD * .42]
+		]) {
+			const st = new Mesh(stGeo, goldMat);
+			st.position.set(sx, .045, sz);
+			tiltPivot.add(st);
+		}
+		const bezelMesh = new Mesh(track(new BoxGeometry(opts.screenW + .18, .065, opts.screenH + .18)), opts.isReflective ? silverMat : glassBezelMat);
+		bezelMesh.position.set(0, .068, -.08);
+		bezelMesh.castShadow = true;
+		tiltPivot.add(bezelMesh);
+		const faceMat = track(opts.isReflective ? new MeshStandardMaterial({
+			map: opts.screen.texture,
+			emissiveMap: opts.screen.texture,
+			emissive: 0xdbeafe,
+			emissiveIntensity: 0,
+			roughness: .34,
+			metalness: .24
+		}) : new MeshStandardMaterial({
+			map: opts.screen.texture,
+			emissiveMap: opts.screen.texture,
+			emissive: 0xffffff,
+			emissiveIntensity: .85,
+			roughness: .18,
+			metalness: .04
+		}));
+		const faceMesh = new Mesh(track(new PlaneGeometry(opts.screenW, opts.screenH)), faceMat);
+		faceMesh.rotation.x = -Math.PI / 2;
+		faceMesh.position.set(0, .104, -.08);
+		tiltPivot.add(faceMesh);
+		if (opts.connectorType === "qspi-jst") {
+			const jst = new Mesh(track(new BoxGeometry(.68, .12, .22)), whitePlasticMat);
+			jst.position.set(-.25, .09, opts.pcbD * .38);
+			tiltPivot.add(jst);
+			const sw = new Mesh(track(new BoxGeometry(.28, .09, .14)), darkPlasticMat);
+			sw.position.set(.45, .08, opts.pcbD * .38);
+			tiltPivot.add(sw);
+		} else if (opts.connectorType === "spi-pins") {
+			const hdr = new Mesh(track(new BoxGeometry(1.1, .12, .16)), darkPlasticMat);
+			hdr.position.set(0, .09, opts.pcbD * .4);
+			tiltPivot.add(hdr);
+			for (let i = 0; i < 6; i++) {
+				const pin = new Mesh(track(new BoxGeometry(.04, .14, .04)), goldMat);
+				pin.position.set(-.42 + i * .168, .14, opts.pcbD * .4);
+				tiltPivot.add(pin);
+			}
+		} else if (opts.connectorType === "qspi-ribbon") {
+			const ic = new Mesh(track(new BoxGeometry(.28, .08, .28)), darkPlasticMat);
+			ic.position.set(-.48, .07, opts.pcbD * .38);
+			tiltPivot.add(ic);
+			const fpc = new Mesh(track(new BoxGeometry(.62, .04, .24)), copperFlexMat);
+			fpc.position.set(.18, .06, opts.pcbD * .39);
+			tiltPivot.add(fpc);
+		} else if (opts.connectorType === "rgb-40pin-fpc") {
+			const zif = new Mesh(track(new BoxGeometry(1.42, .1, .18)), darkPlasticMat);
+			zif.position.set(0, .09, opts.pcbD * .38);
+			tiltPivot.add(zif);
+			const wideFpc = new Mesh(track(new BoxGeometry(1.3, .025, .34)), copperFlexMat);
+			wideFpc.position.set(0, .055, opts.pcbD * .46);
+			tiltPivot.add(wideFpc);
+		} else if (opts.connectorType === "mipi-ffc") {
+			const dsiSocket = new Mesh(track(new BoxGeometry(.92, .12, .2)), whitePlasticMat);
+			dsiSocket.position.set(0, .09, opts.pcbD * .38);
+			tiltPivot.add(dsiSocket);
+			const ffcCable = new Mesh(track(new BoxGeometry(.84, .024, .38)), silverMat);
+			ffcCable.position.set(0, .058, opts.pcbD * .48);
+			tiltPivot.add(ffcCable);
+			for (const cx of [-.62, .62]) {
+				const choke = new Mesh(track(new BoxGeometry(.16, .08, .16)), darkPlasticMat);
+				choke.position.set(cx, .08, opts.pcbD * .38);
+				tiltPivot.add(choke);
+			}
+		}
+		group.add(tiltPivot);
+		tagModule(group, opts.id, opts.label);
+		clickables.push(group);
+		deckGroup.add(group);
+		return {
+			group,
+			faceMat
+		};
+	};
+	const rlcdScreen = new LcdCanvasScreen("rlcd");
+	const rlcdBuilt = buildDisplayEaselModule({
+		id: "ws-rlcd",
+		label: "Waveshare 4.2\" RLCD (SPI/QSPI Reflective)",
+		xPos: -4.55,
+		pcbW: 2.05,
+		pcbD: 1.85,
+		screenW: 1.62,
+		screenH: 1.24,
+		skuTitle: "4.2\" RLCD",
+		subtitle: "SPI / QSPI REFL",
+		pins: [
+			"SCK",
+			"MOSI",
+			"CS",
+			"BL"
+		],
+		screen: rlcdScreen,
+		isReflective: true,
+		connectorType: "qspi-jst"
+	});
+	const spiLcdScreen = new LcdCanvasScreen("spi");
+	const spiLcdBuilt = buildDisplayEaselModule({
+		id: "ws-lcd-spi",
+		label: "Waveshare 2.4\" SPI LCD (ST7789 4-Wire)",
+		xPos: -2.25,
+		pcbW: 1.9,
+		pcbD: 1.78,
+		screenW: 1.48,
+		screenH: 1.16,
+		skuTitle: "2.4\" SPI LCD",
+		subtitle: "ST7789 4W-SPI",
+		pins: [
+			"CLK",
+			"DIN",
+			"CS",
+			"DC"
+		],
+		screen: spiLcdScreen,
+		connectorType: "spi-pins"
+	});
+	const qspiLcdScreen = new LcdCanvasScreen("qspi");
+	const qspiLcdBuilt = buildDisplayEaselModule({
+		id: "ws-lcd-qspi",
+		label: "Waveshare 1.85\" QSPI LCD (Quad-SPI D0–D3)",
+		xPos: 0,
+		pcbW: 1.88,
+		pcbD: 1.78,
+		screenW: 1.42,
+		screenH: 1.16,
+		skuTitle: "QSPI LCD",
+		subtitle: "QUAD D0-D3 80MHz",
+		pins: [
+			"CLK",
+			"CS",
+			"D0..D3"
+		],
+		screen: qspiLcdScreen,
+		connectorType: "qspi-ribbon"
+	});
+	const rgbLcdScreen = new LcdCanvasScreen("rgb");
+	const rgbLcdBuilt = buildDisplayEaselModule({
+		id: "ws-lcd-rgb",
+		label: "Waveshare 4.3\" RGB565 Parallel LCD (40-Pin FPC)",
+		xPos: 2.3,
+		pcbW: 2.15,
+		pcbD: 1.82,
+		screenW: 1.74,
+		screenH: 1.18,
+		skuTitle: "4.3\" RGB565",
+		subtitle: "HSYNC VSYNC DE",
+		pins: [
+			"PCLK",
+			"DE",
+			"RGB565"
+		],
+		screen: rgbLcdScreen,
+		connectorType: "rgb-40pin-fpc"
+	});
+	const mipiLcdScreen = new LcdCanvasScreen("mipi");
+	const mipiLcdBuilt = buildDisplayEaselModule({
+		id: "ws-lcd-mipi",
+		label: "Waveshare 5\" MIPI-DSI LCD (2-Lane Diff FFC)",
+		xPos: 4.7,
+		pcbW: 2.25,
+		pcbD: 1.86,
+		screenW: 1.84,
+		screenH: 1.22,
+		skuTitle: "5\" MIPI-DSI",
+		subtitle: "2-LANE DIFF FFC",
+		pins: [
+			"CLK±",
+			"D0±",
+			"D1±"
+		],
+		screen: mipiLcdScreen,
+		connectorType: "mipi-ffc"
+	});
+	addJumperWire("ws-rlcd", [
+		-4.55,
+		.38,
+		-6.1
+	], [
+		-4.55,
+		.72,
+		-3.5
+	], [
+		-3.19,
+		.46,
+		-1.14
+	], 9741240);
+	addJumperWire("ws-lcd-spi", [
+		-2.25,
+		.38,
+		-6.1
+	], [
+		-2.25,
+		.85,
+		-3.4
+	], [
+		-3.19,
+		.46,
+		-.91
+	], 3718648);
+	addJumperWire("ws-lcd-qspi", [
+		0,
+		.38,
+		-6.1
+	], [
+		-.45,
+		.92,
+		-3.4
+	], [
+		-3.19,
+		.46,
+		-.68
+	], 2282478);
+	addJumperWire("ws-lcd-rgb", [
+		2.3,
+		.38,
+		-6.1
+	], [
+		.85,
+		.96,
+		-3.3
+	], [
+		-1.31,
+		.46,
+		-1.37
+	], 0xfacc15);
+	addJumperWire("ws-lcd-mipi", [
+		4.7,
+		.38,
+		-6.1
+	], [
+		2.4,
+		1.05,
+		-3.2
+	], [
+		-1.31,
+		.46,
+		-1.6
+	], 0xa855f7);
+	for (const id of Object.keys(wireGroups)) deckGroup.add(wireGroups[id]);
+	const moduleGroups = {
+		"ws-epaper": epaperGroup,
+		"ws-bme280": bmeGroup,
+		"ws-relay": relayGroup,
+		"ws-servo": servoGroup,
+		"ws-rlcd": rlcdBuilt.group,
+		"ws-lcd-spi": spiLcdBuilt.group,
+		"ws-lcd-qspi": qspiLcdBuilt.group,
+		"ws-lcd-rgb": rgbLcdBuilt.group,
+		"ws-lcd-mipi": mipiLcdBuilt.group
+	};
+	let targetServoRad = 0;
+	let currentServoRad = 0;
+	const setMountedModules = (mounted) => {
+		const set = new Set(mounted);
+		for (const id of Object.keys(moduleGroups)) {
+			const visible = set.has(id);
+			moduleGroups[id].visible = visible;
+			wireGroups[id].visible = visible;
+		}
+		const anyTier3 = set.has("ws-rlcd") || set.has("ws-lcd-spi") || set.has("ws-lcd-qspi") || set.has("ws-lcd-rgb") || set.has("ws-lcd-mipi");
+		displayRackGroup.visible = anyTier3;
+	};
+	const updateState = (espState) => {
+		epaperScreen.update(espState.epaperBuffer, espState.epaperActive, espState.epaperRevision);
+		rlcdScreen.update(espState.rlcd.buffer, espState.rlcd.active, espState.rlcd.revision, espState.rlcd.protocol, espState.rlcd.backlight);
+		rlcdBuilt.faceMat.emissiveIntensity = espState.rlcd.backlight ? .25 : 0;
+		spiLcdScreen.update(espState.lcds.spi.buffer, espState.lcds.spi.active, espState.lcds.spi.revision, espState.lcds.spi.protocol, espState.lcds.spi.backlight);
+		spiLcdBuilt.faceMat.emissiveIntensity = espState.lcds.spi.backlight ? .85 : .08;
+		qspiLcdScreen.update(espState.lcds.qspi.buffer, espState.lcds.qspi.active, espState.lcds.qspi.revision, espState.lcds.qspi.protocol, espState.lcds.qspi.backlight);
+		qspiLcdBuilt.faceMat.emissiveIntensity = espState.lcds.qspi.backlight ? .88 : .08;
+		rgbLcdScreen.update(espState.lcds.rgb.buffer, espState.lcds.rgb.active, espState.lcds.rgb.revision, espState.lcds.rgb.protocol, espState.lcds.rgb.backlight);
+		rgbLcdBuilt.faceMat.emissiveIntensity = espState.lcds.rgb.backlight ? .9 : .08;
+		mipiLcdScreen.update(espState.lcds.mipi.buffer, espState.lcds.mipi.active, espState.lcds.mipi.revision, espState.lcds.mipi.protocol, espState.lcds.mipi.backlight);
+		mipiLcdBuilt.faceMat.emissiveIntensity = espState.lcds.mipi.backlight ? .92 : .08;
+		const on = espState.relayOn;
+		relayLedMat.color.setHex(on ? 2278750 : 3359061);
+		relayLedMat.emissive.setHex(on ? 2278750 : 0);
+		relayLedMat.emissiveIntensity = on ? 2.4 : 0;
+		relayLedLight.intensity = on ? 1.3 : 0;
+		relayIndicatorMesh.rotation.z = on ? MathUtils.degToRad(16) : MathUtils.degToRad(-16);
+		targetServoRad = MathUtils.degToRad(espState.servoAngle - 90);
+	};
+	const stepAnimations = (dt) => {
+		if (Math.abs(targetServoRad - currentServoRad) > .002) {
+			currentServoRad = MathUtils.damp(currentServoRad, targetServoRad, 11, dt);
+			servoArmGroup.rotation.y = currentServoRad;
+			return true;
+		}
+		if (currentServoRad !== targetServoRad) {
+			currentServoRad = targetServoRad;
+			servoArmGroup.rotation.y = currentServoRad;
+		}
+		return false;
+	};
+	const dispose = () => {
+		epaperScreen.dispose();
+		rlcdScreen.dispose();
+		spiLcdScreen.dispose();
+		qspiLcdScreen.dispose();
+		rgbLcdScreen.dispose();
+		mipiLcdScreen.dispose();
+		for (const d of disposables) d.dispose();
+	};
+	return {
+		deckGroup,
+		moduleGroups,
+		wireGroups,
+		epaperScreen,
+		rlcdScreen,
+		spiLcdScreen,
+		qspiLcdScreen,
+		rgbLcdScreen,
+		mipiLcdScreen,
+		relayLedMat,
+		relayLedLight,
+		relayIndicatorMesh,
+		servoArmGroup,
+		targetServoRad,
+		currentServoRad,
+		setMountedModules,
+		updateState,
+		stepAnimations,
+		dispose
+	};
+}
 // src/three/hardwareBuilders.ts
 function createRoundedBoardGeometry(width, depth, thickness, radius) {
 	const hw = width / 2;
@@ -88700,14 +92383,14 @@ function buildEsp32WorkbenchRig(boardSpec) {
 		metalness: .12
 	}));
 	const shadowTex = track(createContactShadowTexture());
-	const shadowPlane = new Mesh(track(new PlaneGeometry(11.5, 8.2)), track(new MeshBasicMaterial({
+	const shadowPlane = new Mesh(track(new PlaneGeometry(14, 14.8)), track(new MeshBasicMaterial({
 		map: shadowTex,
 		transparent: true,
 		depthWrite: false,
 		opacity: .55
 	})));
 	shadowPlane.rotation.x = -Math.PI / 2;
-	shadowPlane.position.y = .008;
+	shadowPlane.position.set(0, .005, -2);
 	root.add(shadowPlane);
 	const carrierGroup = new Group();
 	const carrierBase = new Mesh(track(createRoundedBoardGeometry(9.4, 6.2, .18, .28)), track(new MeshStandardMaterial({
@@ -89155,6 +92838,8 @@ function buildEsp32WorkbenchRig(boardSpec) {
 		wire.castShadow = true;
 		root.add(wire);
 	}
+	const waveshareRig = buildWaveshareDeckRig(clickables);
+	root.add(waveshareRig.deckGroup);
 	const updateBoardTextures = (nextBoard) => {
 		const nextPcb = createPcbTexture(nextBoard);
 		const nextRf = createRfShieldTexture(nextBoard);
@@ -89170,6 +92855,7 @@ function buildEsp32WorkbenchRig(boardSpec) {
 	};
 	const dispose = () => {
 		oledScreen.dispose();
+		waveshareRig.dispose();
 		pcbTex.dispose();
 		rfTex.dispose();
 		for (const d of disposables) d.dispose();
@@ -89187,6 +92873,7 @@ function buildEsp32WorkbenchRig(boardSpec) {
 		oledScreen,
 		pcbMesh,
 		rfShieldMesh,
+		waveshareRig,
 		updateBoardTextures,
 		dispose
 	};
@@ -89198,13 +92885,13 @@ var CAMERA_PRESETS = [
 		label: "Workbench",
 		position: [
 			.3,
-			6.8,
-			8.2
+			9.2,
+			11.2
 		],
 		target: [
 			0,
-			.45,
-			0
+			.55,
+			-2.2
 		]
 	},
 	{
@@ -89212,13 +92899,13 @@ var CAMERA_PRESETS = [
 		label: "Top PCB",
 		position: [
 			0,
-			9.6,
-			.8
+			12.6,
+			.2
 		],
 		target: [
 			0,
 			.45,
-			0
+			-2.2
 		]
 	},
 	{
@@ -89247,6 +92934,34 @@ var CAMERA_PRESETS = [
 			2.05,
 			.65,
 			-.35
+		]
+	},
+	{
+		id: "waveshare",
+		label: "Waveshare",
+		position: [
+			.25,
+			4.55,
+			.15
+		],
+		target: [
+			0,
+			.55,
+			-4.3
+		]
+	},
+	{
+		id: "displays",
+		label: "Displays",
+		position: [
+			0,
+			5.1,
+			-1.4
+		],
+		target: [
+			0,
+			.85,
+			-6.85
 		]
 	}
 ];
@@ -89291,9 +93006,45 @@ function getComponentDetails(id, board, espState, inputs) {
 			title: "User Tactile Push Button (Click 3D cap)",
 			detail: `GPIO ${board.buttonPin} · ${inputs.buttonPressed ? "PRESSED (LOW)" : "RELEASED (HIGH)"}`
 		};
+		case "ws-epaper": return {
+			title: "Waveshare 1.54\" e-Paper Module (V2)",
+			detail: `SPI CS 15 · DC 27 · RST 26 · BUSY 25 · ${espState.epaperActive ? "Image Latched (200×200)" : "Standby Ink Screen"}`
+		};
+		case "ws-bme280": return {
+			title: "Waveshare BME280 Environmental Sensor (Click to step hPa)",
+			detail: `I2C 0x76 (SCL ${board.i2cScl}/SDA ${board.i2cSda}) · ${inputs.dhtTemp.toFixed(1)}°C · ${Math.round(inputs.dhtHumidity)}% · ${inputs.pressureHpa.toFixed(1)} hPa`
+		};
+		case "ws-relay": return {
+			title: "Waveshare 1-Ch Opto Relay Module (Click 3D relay to toggle)",
+			detail: `IN1 GPIO 16 · Contact: ${espState.relayOn ? "ENERGIZED (NO-COM CLOSED)" : "IDLE (NC-COM CLOSED)"}`
+		};
+		case "ws-servo": return {
+			title: "Waveshare Servo Driver + SG90 (Click 3D horn to step)",
+			detail: `PWM 50 Hz GPIO 17 · Horn Angle: ${espState.servoAngle}°`
+		};
+		case "ws-rlcd": return {
+			title: "Waveshare 4.2\" RLCD (Click 3D panel to toggle frontlight)",
+			detail: `Protocol: ${espState.rlcd.protocol} · Frontlight: ${espState.rlcd.backlight ? "ON" : "OFF"} · ${espState.rlcd.active ? "Frame Active" : "Reflective Standby"}`
+		};
+		case "ws-lcd-spi": return {
+			title: "Waveshare 2.4\" ST7789 SPI LCD (Click 3D panel to toggle backlight)",
+			detail: `4-Wire SPI (CLK 18 / MOSI 23 / CS 5 / DC 16) · BL: ${espState.lcds.spi.backlight ? "ON" : "OFF"} · ${espState.lcds.spi.active ? "Frame Active" : "Standby"}`
+		};
+		case "ws-lcd-qspi": return {
+			title: "Waveshare 1.85\" QSPI LCD (Click 3D panel to toggle backlight)",
+			detail: `Quad-SPI D0–D3 (IO11–14 / CLK 9 / CS 10) · BL: ${espState.lcds.qspi.backlight ? "ON" : "OFF"} · ${espState.lcds.qspi.active ? "Frame Active" : "Standby"}`
+		};
+		case "ws-lcd-rgb": return {
+			title: "Waveshare 4.3\" RGB565 Parallel LCD (Click 3D panel to toggle backlight)",
+			detail: `16-Bit RGB565 (PCLK/HSYNC/VSYNC/DE · 40-pin FPC) · BL: ${espState.lcds.rgb.backlight ? "ON" : "OFF"} · ${espState.lcds.rgb.active ? "Frame Active" : "Standby"}`
+		};
+		case "ws-lcd-mipi": return {
+			title: "Waveshare 5\" MIPI-DSI LCD (Click 3D panel to toggle backlight)",
+			detail: `2-Lane Differential MIPI-DSI (CLK±/D0±/D1± FFC) · BL: ${espState.lcds.mipi.backlight ? "ON" : "OFF"} · ${espState.lcds.mipi.active ? "Frame Active" : "Standby"}`
+		};
 	}
 }
-function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espState, inputs, onChangeInputs, onOpenLab }) {
+function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espState, onChangeEspState, inputs, onChangeInputs, mountedWaveshare, onToggleWaveshare, onOpenLab }) {
 	const containerRef = (0, import_react.useRef)(null);
 	const rigRef = (0, import_react.useRef)(null);
 	const presetTargetPosRef = (0, import_react.useRef)(null);
@@ -89303,8 +93054,12 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 	const matTextureUpdaterRef = (0, import_react.useRef)(null);
 	const inputsRef = (0, import_react.useRef)(inputs);
 	inputsRef.current = inputs;
+	const espStateRef = (0, import_react.useRef)(espState);
+	espStateRef.current = espState;
 	const onChangeInputsRef = (0, import_react.useRef)(onChangeInputs);
 	onChangeInputsRef.current = onChangeInputs;
+	const onChangeEspStateRef = (0, import_react.useRef)(onChangeEspState);
+	onChangeEspStateRef.current = onChangeEspState;
 	const [selectedPart, setSelectedPart] = (0, import_react.useState)("esp32");
 	const [activePreset, setActivePreset] = (0, import_react.useState)("iso");
 	const [dockExpanded, setDockExpanded] = (0, import_react.useState)(true);
@@ -89344,7 +93099,7 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 		const isDarkInitially = document.documentElement.classList.contains("dark");
 		const bgHex = isDarkInitially ? 1054228 : 0xdde8e4;
 		scene.background = new Color(bgHex);
-		scene.fog = new FogExp2(bgHex, .028);
+		scene.fog = new FogExp2(bgHex, .024);
 		const pmremGenerator = new PMREMGenerator(renderer);
 		const roomEnv = new RoomEnvironment();
 		const envRenderTarget = pmremGenerator.fromScene(roomEnv, .04);
@@ -89358,7 +93113,7 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 		controls.enableDamping = true;
 		controls.dampingFactor = .06;
 		controls.minDistance = 3.5;
-		controls.maxDistance = 15.5;
+		controls.maxDistance = 18;
 		controls.minPolarAngle = .14;
 		controls.maxPolarAngle = Math.PI * .455;
 		controls.target.set(...CAMERA_PRESETS[0].target);
@@ -89367,23 +93122,23 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 		const hemiLight = new HemisphereLight(0xc2dcf5, 2437165, .78);
 		scene.add(hemiLight);
 		const keyLight = new DirectionalLight(0xfff1d6, 2.05);
-		keyLight.position.set(5.5, 9.5, 5.2);
+		keyLight.position.set(5.5, 10.5, 5.2);
 		if (!softwareGl) {
 			keyLight.castShadow = true;
 			keyLight.shadow.mapSize.width = 1024;
 			keyLight.shadow.mapSize.height = 1024;
 			keyLight.shadow.camera.near = 1;
-			keyLight.shadow.camera.far = 25;
-			keyLight.shadow.camera.left = -7.5;
-			keyLight.shadow.camera.right = 7.5;
-			keyLight.shadow.camera.top = 7.5;
-			keyLight.shadow.camera.bottom = -7.5;
+			keyLight.shadow.camera.far = 32;
+			keyLight.shadow.camera.left = -10.8;
+			keyLight.shadow.camera.right = 10.8;
+			keyLight.shadow.camera.top = 10.8;
+			keyLight.shadow.camera.bottom = -10.8;
 			keyLight.shadow.bias = -2e-4;
 			keyLight.shadow.normalBias = .025;
 		}
 		scene.add(keyLight);
 		const rimLight = new DirectionalLight(8118467, .52);
-		rimLight.position.set(-6, 4.5, -5.5);
+		rimLight.position.set(-6, 4.5, -7.5);
 		scene.add(rimLight);
 		let matTextures = createWorkbenchMatTextures(isDarkInitially);
 		const deskMat = new MeshStandardMaterial({
@@ -89392,18 +93147,20 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 			roughness: .88,
 			metalness: .04
 		});
-		const deskGeo = new PlaneGeometry(42, 42);
+		const deskGeo = new PlaneGeometry(46, 46);
 		const deskMesh = new Mesh(deskGeo, deskMat);
 		deskMesh.rotation.x = -Math.PI / 2;
 		deskMesh.receiveShadow = true;
 		scene.add(deskMesh);
 		const rig = buildEsp32WorkbenchRig(boardSpec);
+		rig.waveshareRig.setMountedModules(mountedWaveshare);
+		rig.waveshareRig.updateState(espStateRef.current);
 		scene.add(rig.root);
 		rigRef.current = rig;
 		matTextureUpdaterRef.current = (dark) => {
 			const nextHex = dark ? 1054228 : 0xdde8e4;
 			scene.background = new Color(nextHex);
-			scene.fog = new FogExp2(nextHex, .028);
+			scene.fog = new FogExp2(nextHex, .024);
 			const nextMats = createWorkbenchMatTextures(dark);
 			deskMat.map = nextMats.map;
 			deskMat.roughnessMap = nextMats.roughnessMap;
@@ -89432,7 +93189,14 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 			pointerNdc.x = (e.clientX - rect.left) / rect.width * 2 - 1;
 			pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 			raycaster.setFromCamera(pointerNdc, camera);
-			const hits = raycaster.intersectObjects(rig.clickables, true);
+			const hits = raycaster.intersectObjects(rig.clickables, true).filter((h) => {
+				let cur = h.object;
+				while (cur) {
+					if (!cur.visible) return false;
+					cur = cur.parent;
+				}
+				return true;
+			});
 			if (hits.length === 0) return;
 			const compId = hits[0].object.userData.componentId;
 			if (!compId) return;
@@ -89454,6 +93218,80 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 					...cur,
 					potentiometer: nextStep
 				});
+			} else if (compId === "ws-bme280") {
+				const pressureSteps = [
+					992,
+					1005.5,
+					1013.2,
+					1024,
+					1036.5
+				];
+				const nextP = pressureSteps.find((p) => p > cur.pressureHpa + 2) ?? pressureSteps[0];
+				onChangeInputsRef.current({
+					...cur,
+					pressureHpa: nextP
+				});
+			} else if (compId === "ws-relay") onChangeEspStateRef.current((prev) => ({
+				...prev,
+				relayOn: !prev.relayOn,
+				pins: {
+					...prev.pins,
+					16: {
+						pin: 16,
+						mode: "OUT",
+						pull: "NONE",
+						value: prev.relayOn ? 0 : 1,
+						pwmFreq: 0,
+						pwmDuty: 0
+					}
+				}
+			}));
+			else if (compId === "ws-servo") {
+				const curAngle = espStateRef.current.servoAngle;
+				const nextAngle = [
+					0,
+					45,
+					90,
+					135,
+					180
+				].find((a) => a > curAngle + 10) ?? 0;
+				const duty = Math.round(26 + nextAngle / 180 * 102);
+				onChangeEspStateRef.current((prev) => ({
+					...prev,
+					servoAngle: nextAngle,
+					pins: {
+						...prev.pins,
+						17: {
+							pin: 17,
+							mode: "PWM",
+							pull: "NONE",
+							value: duty / 1023,
+							pwmFreq: 50,
+							pwmDuty: duty
+						}
+					}
+				}));
+			} else if (compId === "ws-rlcd") onChangeEspStateRef.current((prev) => ({
+				...prev,
+				rlcd: {
+					...prev.rlcd,
+					backlight: !prev.rlcd.backlight,
+					revision: prev.rlcd.revision + 1
+				}
+			}));
+			else if (compId === "ws-lcd-spi" || compId === "ws-lcd-qspi" || compId === "ws-lcd-rgb" || compId === "ws-lcd-mipi") {
+				const protoKey = compId === "ws-lcd-spi" ? "spi" : compId === "ws-lcd-qspi" ? "qspi" : compId === "ws-lcd-rgb" ? "rgb" : "mipi";
+				onChangeEspStateRef.current((prev) => ({
+					...prev,
+					lcds: {
+						...prev.lcds,
+						[protoKey]: {
+							...prev.lcds[protoKey],
+							backlight: !prev.lcds[protoKey].backlight,
+							revision: prev.lcds[protoKey].revision + 1
+						}
+					}
+				}));
 			}
 		};
 		renderer.domElement.addEventListener("pointerdown", onPointerDown);
@@ -89494,6 +93332,7 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 						presetTargetLookRef.current = null;
 					}
 				}
+				rig.waveshareRig.stepAnimations(dt);
 				controls.update();
 				renderer.render(scene, camera);
 			}
@@ -89545,6 +93384,9 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 		rigRef.current?.updateBoardTextures(boardSpec);
 	}, [boardSpec]);
 	(0, import_react.useEffect)(() => {
+		rigRef.current?.waveshareRig.setMountedModules(mountedWaveshare);
+	}, [mountedWaveshare]);
+	(0, import_react.useEffect)(() => {
 		const rig = rigRef.current;
 		if (!rig) return;
 		const ledPin = espState.pins[boardSpec.ledPin];
@@ -89573,6 +93415,7 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 		const normPot = inputs.potentiometer / 4095;
 		rig.potKnobGroup.rotation.y = MathUtils.degToRad(135 - normPot * 270);
 		rig.buttonPlunger.position.y = inputs.buttonPressed ? .175 : .24;
+		rig.waveshareRig.updateState(espState);
 	}, [
 		espState,
 		inputs,
@@ -89647,7 +93490,7 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "absolute bottom-3 inset-x-3 sm:inset-x-5 z-10 flex justify-center pointer-events-none",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "pointer-events-auto w-full max-w-4xl bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl m3-elev-3 overflow-hidden",
+					className: "pointer-events-auto w-full max-w-5xl bg-md-surface-container-high border border-md-outline-variant/80 rounded-2xl m3-elev-3 overflow-hidden",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "px-4 py-2 flex items-center justify-between gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -89680,55 +93523,157 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 							})]
 						})]
 					}), dockExpanded && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "px-4 pb-2.5 pt-1.5 border-t border-md-outline-variant/50 flex flex-wrap items-center gap-3 text-xs",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => onChangeInputs({
-									...inputs,
-									buttonPressed: !inputs.buttonPressed
+						className: "px-4 pb-2.5 pt-2 border-t border-md-outline-variant/50 space-y-2 text-xs",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onChangeInputs({
+										...inputs,
+										buttonPressed: !inputs.buttonPressed
+									}),
+									className: `min-h-[32px] px-2.5 rounded-xl font-semibold border transition-colors ${inputs.buttonPressed ? "bg-rose-600 text-white border-rose-500" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+									children: [
+										"Btn IO",
+										boardSpec.buttonPin,
+										": ",
+										inputs.buttonPressed ? "LOW" : "HIGH"
+									]
 								}),
-								className: `min-h-[34px] px-3 rounded-xl font-semibold border transition-colors ${inputs.buttonPressed ? "bg-rose-600 text-white border-rose-500" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
-								children: [
-									"Button GPIO",
-									boardSpec.buttonPin,
-									": ",
-									inputs.buttonPressed ? "LOW" : "HIGH"
-								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-								className: "flex items-center gap-2 bg-md-card border border-md-outline-variant rounded-xl px-3 py-1",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "text-[11px] font-semibold text-md-on-surface-variant whitespace-nowrap",
-										children: [
-											"ADC GPIO",
-											boardSpec.adcPin,
-											":"
-										]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "range",
-										min: 0,
-										max: 4095,
-										value: inputs.potentiometer,
-										onChange: (e) => onChangeInputs({
-											...inputs,
-											potentiometer: Number(e.target.value)
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									className: "flex items-center gap-2 bg-md-card border border-md-outline-variant rounded-xl px-2.5 py-1",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[11px] font-semibold text-md-on-surface-variant whitespace-nowrap",
+											children: "ADC:"
 										}),
-										className: "w-24 sm:w-32 accent-md-primary"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-mono text-[11px] text-md-on-surface w-10 text-right",
-										children: inputs.potentiometer
-									})
-								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[11px] text-md-on-surface-variant ml-auto hidden md:inline",
-								children: "Drag to orbit · Scroll to zoom · Click 3D parts to inspect or toggle"
-							})
-						]
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "range",
+											min: 0,
+											max: 4095,
+											value: inputs.potentiometer,
+											onChange: (e) => onChangeInputs({
+												...inputs,
+												potentiometer: Number(e.target.value)
+											}),
+											className: "w-20 sm:w-24 accent-md-primary"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono text-[11px] text-md-on-surface w-9 text-right",
+											children: inputs.potentiometer
+										})
+									]
+								}),
+								mountedWaveshare.includes("ws-relay") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onChangeEspState((prev) => ({
+										...prev,
+										relayOn: !prev.relayOn,
+										pins: {
+											...prev.pins,
+											16: {
+												pin: 16,
+												mode: "OUT",
+												pull: "NONE",
+												value: prev.relayOn ? 0 : 1,
+												pwmFreq: 0,
+												pwmDuty: 0
+											}
+										}
+									})),
+									className: `min-h-[32px] px-2.5 rounded-xl font-semibold border transition-colors ${espState.relayOn ? "bg-emerald-600 text-white border-emerald-500" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+									children: ["WS Relay: ", espState.relayOn ? "ON" : "OFF"]
+								}),
+								mountedWaveshare.includes("ws-servo") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									className: "flex items-center gap-2 bg-md-card border border-md-outline-variant rounded-xl px-2.5 py-1",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[11px] font-semibold text-md-on-surface-variant whitespace-nowrap",
+											children: "WS Servo:"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "range",
+											min: 0,
+											max: 180,
+											value: espState.servoAngle,
+											onChange: (e) => {
+												const deg = Number(e.target.value);
+												const duty = Math.round(26 + deg / 180 * 102);
+												onChangeEspState((prev) => ({
+													...prev,
+													servoAngle: deg,
+													pins: {
+														...prev.pins,
+														17: {
+															pin: 17,
+															mode: "PWM",
+															pull: "NONE",
+															value: duty / 1023,
+															pwmFreq: 50,
+															pwmDuty: duty
+														}
+													}
+												}));
+											},
+											className: "w-20 sm:w-24 accent-[#0B4EA2]"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "font-mono text-[11px] text-md-on-surface w-8 text-right",
+											children: [espState.servoAngle, "°"]
+										})
+									]
+								}),
+								mountedWaveshare.includes("ws-rlcd") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onChangeEspState((prev) => ({
+										...prev,
+										rlcd: {
+											...prev.rlcd,
+											protocol: prev.rlcd.protocol === "SPI" ? "QSPI" : "SPI",
+											revision: prev.rlcd.revision + 1
+										}
+									})),
+									className: "min-h-[32px] px-2.5 rounded-xl font-semibold border bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container transition-colors",
+									children: ["RLCD: ", espState.rlcd.protocol]
+								}),
+								mountedWaveshare.includes("ws-rlcd") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onChangeEspState((prev) => ({
+										...prev,
+										rlcd: {
+											...prev.rlcd,
+											backlight: !prev.rlcd.backlight,
+											revision: prev.rlcd.revision + 1
+										}
+									})),
+									className: `min-h-[32px] px-2.5 rounded-xl font-semibold border transition-colors ${espState.rlcd.backlight ? "bg-amber-500 text-slate-950 border-amber-400" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+									children: ["RLCD Light: ", espState.rlcd.backlight ? "ON" : "OFF"]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center gap-1.5 pt-1 border-t border-md-outline-variant/40",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[10px] font-bold uppercase tracking-wider text-[#0B4EA2] dark:text-sky-400 mr-1",
+								children: "Waveshare Deck:"
+							}), WAVESHARE_COMPONENTS.map((ws) => {
+								const mounted = mountedWaveshare.includes(ws.id);
+								const isTier3Display = ws.id === "ws-rlcd" || ws.id.startsWith("ws-lcd-");
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										onToggleWaveshare(ws.id);
+										if (!mounted) {
+											setSelectedPart(ws.id);
+											applyCameraPreset(CAMERA_PRESETS[isTier3Display ? 5 : 4]);
+										}
+									},
+									"aria-pressed": mounted,
+									className: `min-h-[28px] px-2.5 py-0.5 rounded-lg text-[11px] font-semibold border transition-colors whitespace-nowrap ${mounted ? "bg-[#0B4EA2] text-white border-[#0B4EA2]" : "bg-md-card text-md-on-surface-variant border-md-outline-variant hover:text-md-on-surface"}`,
+									children: ws.shortName
+								}, ws.id);
+							})]
+						})]
 					})]
 				})
 			})
@@ -90133,6 +94078,7 @@ var RECENT_FILES_STORAGE_KEY = "micropy_lab_recent_files_v1";
 var THEME_MODE_KEY = "micropy_lab_theme_mode_v1";
 var THEME_PALETTE_KEY = "micropy_lab_theme_palette_v1";
 var BOARD_STORAGE_KEY = "micropy_lab_board_v1";
+var WAVESHARE_STORAGE_KEY = "micropy_lab_waveshare_v2";
 var LIGHT_THEME_COLORS = {
 	emerald: "#006C51",
 	azure: "#0061A4",
@@ -90187,6 +94133,18 @@ function loadBoardId() {
 	} catch {}
 	return "esp32";
 }
+function loadInitialWaveshare() {
+	try {
+		const raw = localStorage.getItem(WAVESHARE_STORAGE_KEY);
+		if (!raw) return DEFAULT_MOUNTED_WAVESHARE;
+		const parsed = JSON.parse(raw);
+		if (Array.isArray(parsed)) {
+			const validIds = new Set(WAVESHARE_COMPONENTS.map((c) => c.id));
+			return parsed.filter((id) => typeof id === "string" && validIds.has(id));
+		}
+	} catch {}
+	return DEFAULT_MOUNTED_WAVESHARE;
+}
 function loadInitialProgress() {
 	try {
 		const rawV2 = localStorage.getItem(PROGRESS_STORAGE_KEY);
@@ -90227,6 +94185,7 @@ function App() {
 	const [themeMode, setThemeMode] = (0, import_react.useState)(loadThemeMode);
 	const [themePalette, setThemePalette] = (0, import_react.useState)(loadThemePalette);
 	const [selectedBoardId, setSelectedBoardId] = (0, import_react.useState)(loadBoardId);
+	const [mountedWaveshare, setMountedWaveshare] = (0, import_react.useState)(loadInitialWaveshare);
 	const [labCode, setLabCode] = (0, import_react.useState)(() => loadInitialRecentFiles()[0]?.code ?? null);
 	const [labRunKey, setLabRunKey] = (0, import_react.useState)(0);
 	const [labAutoRun, setLabAutoRun] = (0, import_react.useState)(true);
@@ -90238,7 +94197,8 @@ function App() {
 		buttonPressed: false,
 		potentiometer: 2048,
 		dhtTemp: 24.5,
-		dhtHumidity: 52
+		dhtHumidity: 52,
+		pressureHpa: 1013.2
 	});
 	const [isTutorOpen, setIsTutorOpen] = (0, import_react.useState)(false);
 	const activeBoardSpec = (0, import_react.useMemo)(() => getBoardById(selectedBoardId), [selectedBoardId]);
@@ -90277,6 +94237,14 @@ function App() {
 			localStorage.setItem(RECENT_FILES_STORAGE_KEY, JSON.stringify(recentFiles));
 		} catch {}
 	}, [recentFiles]);
+	(0, import_react.useEffect)(() => {
+		try {
+			localStorage.setItem(WAVESHARE_STORAGE_KEY, JSON.stringify(mountedWaveshare));
+		} catch {}
+	}, [mountedWaveshare]);
+	const handleToggleWaveshare = (id) => {
+		setMountedWaveshare((prev) => prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]);
+	};
 	const handleSaveRecentSnippet = (snippet) => {
 		const trimmed = snippet.code.trim();
 		if (!trimmed) return;
@@ -90406,6 +94374,8 @@ function App() {
 							onChangeSharedInputs: setSharedInputs,
 							onActiveCodeChange: setActiveEditorCode,
 							onSaveRecentSnippet: handleSaveRecentSnippet,
+							mountedWaveshare,
+							onToggleWaveshare: handleToggleWaveshare,
 							onOpen3DWorkbench: () => setActiveTab("studio3d")
 						}),
 						activeTab === "studio3d" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThreeWorkbenchView, {
@@ -90413,8 +94383,11 @@ function App() {
 							selectedBoardId,
 							onSelectBoard: setSelectedBoardId,
 							espState: sharedEspState,
+							onChangeEspState: setSharedEspState,
 							inputs: sharedInputs,
 							onChangeInputs: setSharedInputs,
+							mountedWaveshare,
+							onToggleWaveshare: handleToggleWaveshare,
 							onOpenLab: () => setActiveTab("lab")
 						}),
 						activeTab === "pinout" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PinoutView, {

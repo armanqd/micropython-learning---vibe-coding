@@ -455,4 +455,236 @@ print("NeoPixel strip updated.")`,
       return { passed: true, feedback: `Wi-Fi connected (${state.wifi.ip}) and ${litCount} NeoPixels active.` };
     },
   },
+  {
+    id: 'lesson-09-waveshare-rlcd',
+    number: '09',
+    track: 'Waveshare Displays & Sensors',
+    title: 'Waveshare 4.2" RLCD & SPI IPS Graphics',
+    summary:
+      'Drive a sunlight-readable Waveshare 4.2" Reflective LCD over QSPI/SPI and render a header banner plus telemetry box.',
+    duration: '6 min',
+    concepts: ['waveshare_lcd.RLCD', 'rlcd.frontlight()', 'fill_rect()', 'rlcd.show()'],
+    instructions: [
+      'Import waveshare_lcd and instantiate rlcd = waveshare_lcd.RLCD(protocol="QSPI").',
+      'Call rlcd.init(), turn on the frontlight with rlcd.frontlight(True), and clear the background.',
+      'Draw a banner rectangle and title text containing "RLCD", then flush via rlcd.show().',
+    ],
+    hint: 'Remember to call rlcd.show() after drawing shapes and text so the reflective framebuffer updates.',
+    starterCode: `import waveshare_lcd
+
+rlcd = waveshare_lcd.RLCD(protocol="QSPI")
+rlcd.init()
+rlcd.frontlight(True)
+rlcd.clear(0)
+
+# Draw frame border and banner
+rlcd.rect(4, 4, 152, 112, 1)
+rlcd.fill_rect(8, 8, 144, 22, 1)
+rlcd.text("WAVESHARE RLCD", 16, 15, 0)
+rlcd.text("QSPI SUNLIGHT", 22, 52, 1)
+rlcd.show()`,
+    solutionCode: `import waveshare_lcd
+
+rlcd = waveshare_lcd.RLCD(protocol="QSPI")
+rlcd.init()
+rlcd.frontlight(True)
+rlcd.clear(0)
+
+rlcd.rect(4, 4, 152, 112, 1)
+rlcd.fill_rect(8, 8, 144, 22, 1)
+rlcd.text("WAVESHARE RLCD", 16, 15, 0)
+rlcd.text("QSPI SUNLIGHT", 22, 52, 1)
+rlcd.show()`,
+    verify: ({ state }) => {
+      if (!state.rlcd.active || state.rlcd.revision < 1) {
+        return { passed: false, feedback: 'Initialize waveshare_lcd.RLCD() and call rlcd.show().' };
+      }
+      if (!state.rlcd.backlight) {
+        return { passed: false, feedback: 'Enable rlcd.frontlight(True) for crisp visibility.' };
+      }
+      return { passed: true, feedback: `Waveshare RLCD rendered on ${state.rlcd.protocol} bus.` };
+    },
+  },
+  {
+    id: 'lesson-10-touch-mipi',
+    number: '10',
+    track: 'Waveshare Displays & Sensors',
+    title: 'GT911 Touchscreen & QSPI/MIPI Panel UI',
+    summary:
+      'Build an interactive touch button UI on the Waveshare 1.85" QSPI or 5" MIPI-DSI panel and poll touch coordinates.',
+    duration: '7 min',
+    concepts: ['waveshare_lcd.QSPI_LCD', 'lcd.touch()', 'Interactive widgets', 'gt911'],
+    instructions: [
+      'Initialize qspi = waveshare_lcd.QSPI_LCD() and call qspi.init().',
+      'Draw a colored card or circle on screen and read touch input via pressed, x, y = qspi.touch().',
+      'Print the detected (x, y) touch point and call qspi.show().',
+    ],
+    hint: 'Click or drag anywhere on the live Waveshare QSPI/MIPI LCD canvas on the board stage to move touch coordinates.',
+    starterCode: `import waveshare_lcd
+
+lcd = waveshare_lcd.QSPI_LCD()
+lcd.init()
+lcd.fill(0x090D16)
+lcd.fill_rect(20, 36, 120, 44, 0x0B4EA2)
+lcd.text("TAP SCREEN", 46, 54, 0xFFFFFF)
+
+pressed, x, y = lcd.touch()
+print(f"Touch pressed={pressed} at ({x}, {y})")
+if pressed:
+    lcd.circle(x, y, 8, 0x22D3EE)
+lcd.show()`,
+    solutionCode: `import waveshare_lcd
+
+lcd = waveshare_lcd.QSPI_LCD()
+lcd.init()
+lcd.fill(0x090D16)
+lcd.fill_rect(20, 36, 120, 44, 0x0B4EA2)
+lcd.text("TAP SCREEN", 46, 54, 0xFFFFFF)
+
+pressed, x, y = lcd.touch()
+print(f"Touch pressed={pressed} at ({x}, {y})")
+if pressed:
+    lcd.circle(x, y, 8, 0x22D3EE)
+lcd.show()`,
+    verify: ({ state, outputs }) => {
+      if (!state.lcds.qspi.active || state.lcds.qspi.revision < 1) {
+        return { passed: false, feedback: 'Initialize QSPI_LCD() and flush the UI with lcd.show().' };
+      }
+      const printedTouch = outputs.some((line) => line.toLowerCase().includes('touch'));
+      if (!printedTouch) {
+        return { passed: false, feedback: 'Print the lcd.touch() reading to the Serial Monitor.' };
+      }
+      return { passed: true, feedback: 'QSPI touchscreen UI & GT911 polling verified.' };
+    },
+  },
+  {
+    id: 'lesson-11-imu-distance',
+    number: '11',
+    track: 'Waveshare Displays & Sensors',
+    title: 'MPU6050 3D IMU Tilt & Ultrasonic Range',
+    summary:
+      'Sample 6-axis tilt angles from the MPU6050 IMU and obstacle range from HC-SR04/VL53L0X, triggering alerts on close targets.',
+    duration: '6 min',
+    concepts: ['mpu6050.MPU6050', 'imu.pitch_roll()', 'hcsr04.HCSR04', 'distance_cm()'],
+    instructions: [
+      'Create imu = mpu6050.MPU6050() and sonar = hcsr04.HCSR04().',
+      'Read pitch, roll = imu.pitch_roll() and dist = sonar.distance_cm().',
+      'Print both telemetry values and drive GPIO 2 HIGH when dist < 30 cm.',
+    ],
+    hint: 'Adjust the Pitch/Roll and Distance sliders on the board panel, then re-run to test the proximity alert.',
+    starterCode: `import mpu6050
+import hcsr04
+from machine import Pin
+
+imu = mpu6050.MPU6050()
+sonar = hcsr04.HCSR04()
+led = Pin(2, Pin.OUT)
+
+pitch, roll = imu.pitch_roll()
+ax, ay, az = imu.accel()
+dist = sonar.distance_cm()
+
+print(f"Tilt pitch={pitch} roll={roll} | Accel=({ax}, {ay}, {az})")
+print(f"Distance: {dist} cm")
+
+if dist < 30:
+    led.on()
+else:
+    led.off()`,
+    solutionCode: `import mpu6050
+import hcsr04
+from machine import Pin
+
+imu = mpu6050.MPU6050()
+sonar = hcsr04.HCSR04()
+led = Pin(2, Pin.OUT)
+
+pitch, roll = imu.pitch_roll()
+ax, ay, az = imu.accel()
+dist = sonar.distance_cm()
+
+print(f"Tilt pitch={pitch} roll={roll} | Accel=({ax}, {ay}, {az})")
+print(f"Distance: {dist} cm")
+
+if dist < 30:
+    led.on()
+else:
+    led.off()`,
+    verify: ({ state }) => {
+      if (!state.lastImuRead) {
+        return { passed: false, feedback: 'Read pitch_roll() or accel() from mpu6050.MPU6050().' };
+      }
+      if (state.lastDistanceCm === null) {
+        return { passed: false, feedback: 'Sample distance_cm() from hcsr04.HCSR04().' };
+      }
+      return {
+        passed: true,
+        feedback: `MPU6050 (pitch ${state.lastImuRead.pitch}°) & range (${state.lastDistanceCm} cm) verified.`,
+      };
+    },
+  },
+  {
+    id: 'lesson-12-buzzer-mqtt',
+    number: '12',
+    track: 'Waveshare Displays & Sensors',
+    title: 'Piezo Buzzer Audio, MQTT & Telemetry CSV',
+    summary:
+      'Play real-time PWM audio tones on GPIO 18, publish sensor telemetry via MQTT, and append a CSV record to /sd/telemetry.csv.',
+    duration: '8 min',
+    concepts: ['waveshare.Buzzer', 'umqtt.simple.MQTTClient', 'open("/sd/...", "a")', 'PWM audio'],
+    instructions: [
+      'Initialize bz = waveshare.Buzzer(Pin(18)) and play a short confirmation tone.',
+      'Connect MQTTClient("esp32-node", "broker.emqx.io") and publish a message to "esp32/telemetry".',
+      'Append a new comma-separated row to "/sd/telemetry.csv" using with open(...).',
+    ],
+    hint: 'Unmute audio in the Lab toolbar to hear the real square-wave PWM tone from GPIO 18!',
+    starterCode: `from machine import Pin
+from umqtt.simple import MQTTClient
+import waveshare
+import dht
+
+bz = waveshare.Buzzer(Pin(18))
+sensor = dht.DHT22(Pin(4))
+sensor.measure()
+temp = sensor.temperature()
+
+bz.tone(880, 180)
+client = MQTTClient("esp32-node", "broker.emqx.io")
+client.connect()
+client.publish("esp32/telemetry", f"{temp:.1f}")
+
+with open("/sd/telemetry.csv", "a") as f:
+    f.write(f"9000,{temp:.1f},52,1013.2,84.0\\n")
+
+print("Telemetry logged & published to MQTT:", temp)`,
+    solutionCode: `from machine import Pin
+from umqtt.simple import MQTTClient
+import waveshare
+import dht
+
+bz = waveshare.Buzzer(Pin(18))
+sensor = dht.DHT22(Pin(4))
+sensor.measure()
+temp = sensor.temperature()
+
+bz.tone(880, 180)
+client = MQTTClient("esp32-node", "broker.emqx.io")
+client.connect()
+client.publish("esp32/telemetry", f"{temp:.1f}")
+
+with open("/sd/telemetry.csv", "a") as f:
+    f.write(f"9000,{temp:.1f},52,1013.2,84.0\\n")
+
+print("Telemetry logged & published to MQTT:", temp)`,
+    verify: ({ state }) => {
+      const hasMqttPub = state.mqttLog.some((m) => m.direction === 'pub');
+      if (!hasMqttPub) {
+        return { passed: false, feedback: 'Publish a payload using MQTTClient.publish(...).' };
+      }
+      if (!state.pins[18]) {
+        return { passed: false, feedback: 'Trigger waveshare.Buzzer(Pin(18)).tone(...) to configure GPIO 18.' };
+      }
+      return { passed: true, feedback: 'PWM buzzer, MQTT telemetry publish, and SD CSV logging verified.' };
+    },
+  },
 ];

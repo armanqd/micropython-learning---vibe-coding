@@ -88,11 +88,70 @@ export interface WifiState {
   rssi: number;
 }
 
+export type WaveshareComponentId =
+  | 'ws-epaper'
+  | 'ws-bme280'
+  | 'ws-relay'
+  | 'ws-servo'
+  | 'ws-rlcd'
+  | 'ws-lcd-spi'
+  | 'ws-lcd-qspi'
+  | 'ws-lcd-rgb'
+  | 'ws-lcd-mipi';
+
+export type WaveshareDisplayProtocol = 'SPI' | 'QSPI' | 'RGB' | 'MIPI';
+
+export interface WaveshareLcdState {
+  active: boolean;
+  protocol: WaveshareDisplayProtocol;
+  backlight: boolean; // Frontlight for RLCD, LED backlight for IPS LCDs
+  rotation: number;
+  revision: number;
+  buffer: number[]; // LCD_WIDTH * LCD_HEIGHT packed 0xRRGGBB colors
+}
+
+export interface VfsFile {
+  path: string; // e.g. '/flash/main.py' or '/sd/telemetry.csv'
+  storage: 'flash' | 'sd';
+  content: string;
+  updatedAt: string;
+}
+
+export interface HttpTrafficEntry {
+  id: string;
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE';
+  url: string;
+  status: number;
+  responsePreview: string;
+  timestamp: string;
+}
+
+export interface MqttPacketEntry {
+  id: string;
+  direction: 'pub' | 'sub' | 'sys';
+  topic: string;
+  payload: string;
+  timestamp: string;
+}
+
+export interface LogicSample {
+  t: number; // ms timestamp relative to capture start
+  pins: Record<number, { value: number; mode: PinMode; duty: number; freq: number }>;
+  buzzerFreq: number;
+  encoderPos: number;
+}
+
 export interface HardwareInputs {
   buttonPressed: boolean; // GPIO 14
   potentiometer: number; // GPIO 34 (0..4095)
   dhtTemp: number; // GPIO 4 (-10..50 C)
   dhtHumidity: number; // GPIO 4 (0..100 %)
+  pressureHpa: number; // Waveshare BME280 I2C (950..1050 hPa)
+  touch: { x: number; y: number; pressed: boolean }; // Capacitive/resistive touch (0..159, 0..119)
+  imu: { pitch: number; roll: number; yaw: number }; // MPU6050 6-axis tilt (-90..90 deg)
+  distanceCm: number; // HC-SR04 / VL53L0X (2..400 cm)
+  encoder: { position: number; buttonPressed: boolean }; // Rotary KY-040
+  keypadKey: string | null; // 4x4 Matrix Keypad active key
 }
 
 export interface Esp32State {
@@ -102,6 +161,34 @@ export interface Esp32State {
   neopixels: [number, number, number][]; // 8 LEDs on GPIO 13
   wifi: WifiState;
   lastDhtRead: { temp: number; humidity: number } | null;
+  epaperBuffer: number[]; // 200 * 200 pixels (0=paper, 1=black, 2=red)
+  epaperActive: boolean;
+  epaperRevision: number;
+  relayOn: boolean; // Waveshare Relay IN1 (GPIO 16)
+  servoAngle: number; // Waveshare Servo PWM (GPIO 17, 0..180 deg)
+  lastBmeRead: { temp: number; humidity: number; pressure: number } | null;
+  lastImuRead: {
+    ax: number;
+    ay: number;
+    az: number;
+    gx: number;
+    gy: number;
+    gz: number;
+    pitch: number;
+    roll: number;
+  } | null;
+  lastDistanceCm: number | null;
+  buzzer: { active: boolean; pin: number; freq: number; duty: number };
+  httpLog: HttpTrafficEntry[];
+  mqttLog: MqttPacketEntry[];
+  mqttSubscribed: string[];
+  rlcd: WaveshareLcdState; // Waveshare 4.2" RLCD (SPI / QSPI reflective LCD)
+  lcds: {
+    spi: WaveshareLcdState;
+    qspi: WaveshareLcdState;
+    rgb: WaveshareLcdState;
+    mipi: WaveshareLcdState;
+  };
   memFree: number;
 }
 
@@ -134,7 +221,11 @@ export interface LessonCheckResult {
 export interface Lesson {
   id: string;
   number: string;
-  track: 'MicroPython Syntax' | 'ESP32 Digital & Analog' | 'Sensors, Displays & Wi-Fi';
+  track:
+    | 'MicroPython Syntax'
+    | 'ESP32 Digital & Analog'
+    | 'Sensors, Displays & Wi-Fi'
+    | 'Waveshare Displays & Sensors';
   title: string;
   summary: string;
   duration: string;

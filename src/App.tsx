@@ -19,7 +19,17 @@ import { OfflineIndicator } from './components/OfflineIndicator';
 import { LESSONS } from './data/lessons';
 import { LAB_TEMPLATES } from './data/labTemplates';
 import { ESP32_BOARDS, getBoardById } from './data/esp32Boards';
-import { createInitialEsp32State } from './engine/micropythonInterpreter';
+import { DEFAULT_MOUNTED_WAVESHARE, WAVESHARE_COMPONENTS } from './data/waveshareComponents';
+import {
+  createInitialEsp32State,
+  createInitialHardwareInputs,
+} from './engine/micropythonInterpreter';
+import {
+  deleteVfsFile,
+  loadVfsFiles,
+  saveVfsFiles,
+  upsertVfsFile,
+} from './engine/virtualFs';
 import type {
   AppTab,
   CompletedModuleRecord,
@@ -29,6 +39,8 @@ import type {
   RecentLabSnippet,
   ThemeMode,
   ThemePalette,
+  VfsFile,
+  WaveshareComponentId,
 } from './types/micropython';
 
 const LEGACY_STORAGE_KEY = 'micropy_lab_completed_v1';
@@ -37,6 +49,7 @@ const RECENT_FILES_STORAGE_KEY = 'micropy_lab_recent_files_v1';
 const THEME_MODE_KEY = 'micropy_lab_theme_mode_v1';
 const THEME_PALETTE_KEY = 'micropy_lab_theme_palette_v1';
 const BOARD_STORAGE_KEY = 'micropy_lab_board_v1';
+const WAVESHARE_STORAGE_KEY = 'micropy_lab_waveshare_v2';
 
 const LIGHT_THEME_COLORS: Record<ThemePalette, string> = {
   emerald: '#006C51',
@@ -89,6 +102,21 @@ function loadBoardId(): Esp32BoardId {
     // Ignore storage errors
   }
   return 'esp32';
+}
+
+function loadInitialWaveshare(): WaveshareComponentId[] {
+  try {
+    const raw = localStorage.getItem(WAVESHARE_STORAGE_KEY);
+    if (!raw) return DEFAULT_MOUNTED_WAVESHARE;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      const validIds = new Set<string>(WAVESHARE_COMPONENTS.map((c) => c.id));
+      return parsed.filter((id): id is WaveshareComponentId => typeof id === 'string' && validIds.has(id));
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return DEFAULT_MOUNTED_WAVESHARE;
 }
 
 function loadInitialProgress(): CompletedModuleRecord[] {
@@ -156,6 +184,7 @@ export default function App() {
   const [themeMode, setThemeMode] = useState<ThemeMode>(loadThemeMode);
   const [themePalette, setThemePalette] = useState<ThemePalette>(loadThemePalette);
   const [selectedBoardId, setSelectedBoardId] = useState<Esp32BoardId>(loadBoardId);
+  const [mountedWaveshare, setMountedWaveshare] = useState<WaveshareComponentId[]>(loadInitialWaveshare);
 
   const [labCode, setLabCode] = useState<string | null>(() => loadInitialRecentFiles()[0]?.code ?? null);
   const [labRunKey, setLabRunKey] = useState(0);
@@ -172,15 +201,17 @@ export default function App() {
   const [sharedEspState, setSharedEspState] = useState<Esp32State>(() =>
     createInitialEsp32State()
   );
-  const [sharedInputs, setSharedInputs] = useState<HardwareInputs>({
-    buttonPressed: false,
-    potentiometer: 2048,
-    dhtTemp: 24.5,
-    dhtHumidity: 52,
-  });
+  const [sharedInputs, setSharedInputs] = useState<HardwareInputs>(() =>
+    createInitialHardwareInputs()
+  );
+  const [vfsFiles, setVfsFiles] = useState<VfsFile[]>(loadVfsFiles);
   const [isTutorOpen, setIsTutorOpen] = useState(false);
 
   const activeBoardSpec = useMemo(() => getBoardById(selectedBoardId), [selectedBoardId]);
+
+  useEffect(() => {
+    saveVfsFiles(vfsFiles);
+  }, [vfsFiles]);
 
   useEffect(() => {
     try {
@@ -242,6 +273,20 @@ export default function App() {
       // Ignore storage errors
     }
   }, [recentFiles]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(WAVESHARE_STORAGE_KEY, JSON.stringify(mountedWaveshare));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [mountedWaveshare]);
+
+  const handleToggleWaveshare = (id: WaveshareComponentId) => {
+    setMountedWaveshare((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   const handleSaveRecentSnippet = (snippet: {
     id: string;
@@ -353,6 +398,15 @@ export default function App() {
               onSelectLessonId={setActiveLessonId}
               selectedBoardId={selectedBoardId}
               onSelectBoard={setSelectedBoardId}
+              mountedWaveshare={mountedWaveshare}
+              onToggleWaveshare={handleToggleWaveshare}
+              vfsFiles={vfsFiles}
+              onUpsertVfsFile={(path, content, append) =>
+                setVfsFiles((prev) => upsertVfsFile(prev, path, content, append))
+              }
+              onDeleteVfsFile={(path) =>
+                setVfsFiles((prev) => deleteVfsFile(prev, path))
+              }
             />
           )}
           {activeTab === 'syntax' && <SyntaxView onTryInLab={handleOpenInLab} />}
@@ -380,7 +434,16 @@ export default function App() {
               onChangeSharedInputs={setSharedInputs}
               onActiveCodeChange={setActiveEditorCode}
               onSaveRecentSnippet={handleSaveRecentSnippet}
+              mountedWaveshare={mountedWaveshare}
+              onToggleWaveshare={handleToggleWaveshare}
               onOpen3DWorkbench={() => setActiveTab('studio3d')}
+              vfsFiles={vfsFiles}
+              onUpsertVfsFile={(path, content, append) =>
+                setVfsFiles((prev) => upsertVfsFile(prev, path, content, append))
+              }
+              onDeleteVfsFile={(path) =>
+                setVfsFiles((prev) => deleteVfsFile(prev, path))
+              }
             />
           )}
           {activeTab === 'studio3d' && (
@@ -389,8 +452,11 @@ export default function App() {
               selectedBoardId={selectedBoardId}
               onSelectBoard={setSelectedBoardId}
               espState={sharedEspState}
+              onChangeEspState={setSharedEspState}
               inputs={sharedInputs}
               onChangeInputs={setSharedInputs}
+              mountedWaveshare={mountedWaveshare}
+              onToggleWaveshare={handleToggleWaveshare}
               onOpenLab={() => setActiveTab('lab')}
             />
           )}

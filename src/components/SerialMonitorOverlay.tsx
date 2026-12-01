@@ -11,6 +11,8 @@ import {
   Clock,
   ArrowDownToLine,
   Send,
+  Usb,
+  UploadCloud,
 } from 'lucide-react';
 import type { Esp32BoardSpec, SerialLine } from '../types/micropython';
 
@@ -30,6 +32,13 @@ interface SerialMonitorOverlayProps {
   baudRate: number;
   onChangeBaudRate: (baud: number) => void;
   boardSpec: Esp32BoardSpec;
+  hwSupported?: boolean;
+  hwConnected?: boolean;
+  hwPortLabel?: string;
+  isFlashingHw?: boolean;
+  onConnectHardware?: () => void;
+  onDisconnectHardware?: () => void;
+  onFlashHardware?: () => void;
 }
 
 const BAUD_RATES = [9600, 57600, 115200, 230400, 460800, 921600];
@@ -63,6 +72,13 @@ export function SerialMonitorOverlay({
   baudRate,
   onChangeBaudRate,
   boardSpec,
+  hwSupported = false,
+  hwConnected = false,
+  hwPortLabel,
+  isFlashingHw = false,
+  onConnectHardware,
+  onDisconnectHardware,
+  onFlashHardware,
 }: SerialMonitorOverlayProps) {
   const [command, setCommand] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -170,24 +186,61 @@ export function SerialMonitorOverlay({
                 </span>
               </div>
               <div className="flex items-center gap-2 text-xs text-md-on-surface-variant truncate">
-                <span className="font-mono truncate">{portLabel}</span>
+                <span className="font-mono truncate">
+                  {hwConnected ? `Hardware: ${hwPortLabel || 'WebSerial USB'}` : portLabel}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span
                   className={`font-semibold ${
-                    isConnected ? 'text-md-primary' : 'text-md-error'
+                    hwConnected || isConnected ? 'text-md-primary' : 'text-md-error'
                   }`}
                 >
-                  {isConnected ? 'Connected' : 'Disconnected'}
+                  {hwConnected ? 'USB Board Live' : isConnected ? 'Connected' : 'Disconnected'}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {onConnectHardware && (
+              <button
+                type="button"
+                onClick={hwConnected ? onDisconnectHardware : onConnectHardware}
+                title={
+                  hwSupported
+                    ? hwConnected
+                      ? 'Disconnect physical ESP32 WebSerial'
+                      : 'Connect physical ESP32 via USB WebSerial'
+                    : 'WebSerial requires Chrome/Edge over HTTPS or desktop USB'
+                }
+                className={`m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
+                  hwConnected
+                    ? 'bg-emerald-600 text-white border-emerald-500'
+                    : 'bg-md-surface-container text-md-on-surface border-md-outline-variant hover:bg-md-surface-container-high'
+                }`}
+              >
+                <Usb className="w-3.5 h-3.5" />
+                <span>{hwConnected ? 'USB Live' : 'Real USB'}</span>
+              </button>
+            )}
+
+            {hwConnected && onFlashHardware && (
+              <button
+                type="button"
+                onClick={onFlashHardware}
+                disabled={isFlashingHw}
+                title="Flash current script to physical ESP32 as main.py"
+                className="m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0B4EA2] text-white hover:brightness-110 disabled:opacity-50 transition-all whitespace-nowrap shrink-0"
+              >
+                <UploadCloud className="w-3.5 h-3.5" />
+                <span>{isFlashingHw ? 'Flashing...' : 'Flash main.py'}</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={onToggleConnect}
-              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 isConnected
                   ? 'bg-md-secondary-container text-md-on-secondary-container hover:brightness-95'
                   : 'bg-md-primary text-md-on-primary hover:brightness-110'
@@ -201,7 +254,7 @@ export function SerialMonitorOverlay({
               ) : (
                 <>
                   <Plug className="w-3.5 h-3.5" />
-                  Connect USB
+                  Connect Virt
                 </>
               )}
             </button>
@@ -210,7 +263,7 @@ export function SerialMonitorOverlay({
               type="button"
               onClick={onClose}
               aria-label="Close Serial Monitor"
-              className="m3-pressable min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors shrink-0"
+              className="m3-pressable min-w-[38px] min-h-[38px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors shrink-0"
             >
               <X className="w-5 h-5" />
             </button>

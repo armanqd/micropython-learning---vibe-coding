@@ -14,16 +14,20 @@ import {
 import { LESSONS } from '../data/lessons';
 import {
   createInitialEsp32State,
+  createInitialHardwareInputs,
   MicroPythonEngine,
 } from '../engine/micropythonInterpreter';
 import { getBoardById } from '../data/esp32Boards';
 import { exportLessonToPdf } from '../utils/exportLessonPdf';
+import { pwmBuzzerSynth } from '../utils/pwmAudio';
 import type {
   Esp32BoardId,
   Esp32State,
   HardwareInputs,
   LessonCheckResult,
   SerialLine,
+  VfsFile,
+  WaveshareComponentId,
 } from '../types/micropython';
 import { CodeEditor } from './CodeEditor';
 import { SerialRepl } from './SerialRepl';
@@ -38,6 +42,11 @@ interface LessonsViewProps {
   onSelectLessonId?: (lessonId: string) => void;
   selectedBoardId?: Esp32BoardId;
   onSelectBoard?: (id: Esp32BoardId) => void;
+  mountedWaveshare?: WaveshareComponentId[];
+  onToggleWaveshare?: (id: WaveshareComponentId) => void;
+  vfsFiles?: VfsFile[];
+  onUpsertVfsFile?: (path: string, content: string, append?: boolean) => void;
+  onDeleteVfsFile?: (path: string) => void;
 }
 
 function nowTimeLabel(): string {
@@ -53,6 +62,11 @@ export function LessonsView({
   onSelectLessonId,
   selectedBoardId,
   onSelectBoard,
+  mountedWaveshare,
+  onToggleWaveshare,
+  vfsFiles,
+  onUpsertVfsFile,
+  onDeleteVfsFile,
 }: LessonsViewProps) {
   const [internalSelectedId, setInternalSelectedId] = useState<string>(
     selectedLessonId ?? LESSONS[0].id
@@ -78,14 +92,11 @@ export function LessonsView({
   const [checkResult, setCheckResult] = useState<LessonCheckResult | null>(null);
 
   const [espState, setEspState] = useState<Esp32State>(() => createInitialEsp32State());
-  const [inputs, setInputs] = useState<HardwareInputs>({
-    buttonPressed: false,
-    potentiometer: 2048,
-    dhtTemp: 24.5,
-    dhtHumidity: 52,
-  });
+  const [inputs, setInputs] = useState<HardwareInputs>(() => createInitialHardwareInputs());
   const inputsRef = useRef<HardwareInputs>(inputs);
   inputsRef.current = inputs;
+  const vfsFilesRef = useRef<VfsFile[]>(vfsFiles ?? []);
+  vfsFilesRef.current = vfsFiles ?? [];
 
   const [serialLines, setSerialLines] = useState<SerialLine[]>([]);
   const [stdoutHistory, setStdoutHistory] = useState<string[]>([]);
@@ -95,6 +106,17 @@ export function LessonsView({
   const engineRef = useRef<MicroPythonEngine | null>(null);
   const latestStateRef = useRef<Esp32State>(espState);
   latestStateRef.current = espState;
+
+  useEffect(() => {
+    pwmBuzzerSynth.sync(espState.buzzer.active, espState.buzzer.freq, espState.buzzer.duty);
+  }, [espState.buzzer.active, espState.buzzer.freq, espState.buzzer.duty]);
+
+  useEffect(() => {
+    return () => {
+      stopFlagRef.current = true;
+      pwmBuzzerSynth.silence();
+    };
+  }, []);
 
   useEffect(() => {
     setShowHint(false);
@@ -141,6 +163,9 @@ export function LessonsView({
         appendSerial('stdout', txt);
       },
       shouldStop: () => stopFlagRef.current,
+      getVfsFiles: () => vfsFilesRef.current,
+      onVfsWrite: onUpsertVfsFile,
+      onVfsDelete: onDeleteVfsFile,
     });
     engineRef.current = engine;
 
@@ -252,7 +277,7 @@ export function LessonsView({
       </div>
 
       {/* Horizontal Touch-Friendly Lesson Selector */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
         {LESSONS.map((lesson) => {
           const isSelected = lesson.id === activeLesson.id;
           const isDone = completedIds.includes(lesson.id);
@@ -509,7 +534,10 @@ export function LessonsView({
             state={espState}
             inputs={inputs}
             onChangeInputs={setInputs}
+            onChangeState={setEspState}
             boardSpec={boardSpec}
+            mountedWaveshare={mountedWaveshare}
+            onToggleWaveshare={onToggleWaveshare}
             compact
           />
         </div>

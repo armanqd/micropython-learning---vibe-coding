@@ -8,9 +8,17 @@ import {
   AlertTriangle,
   Layers,
 } from 'lucide-react';
-import type { Esp32BoardSpec, Esp32PinInfo } from '../types/micropython';
+import type { Esp32BoardSpec, Esp32PinInfo, WaveshareComponentId } from '../types/micropython';
+import { getWaveshareById } from '../data/waveshareComponents';
 
-type ComponentId = 'led' | 'button' | 'potentiometer' | 'dht22' | 'oled' | 'neopixel';
+type ComponentId =
+  | 'led'
+  | 'button'
+  | 'potentiometer'
+  | 'dht22'
+  | 'oled'
+  | 'neopixel'
+  | WaveshareComponentId;
 
 interface WiringStep {
   id: string;
@@ -354,6 +362,395 @@ for i in range(8):
 np.write()
 print("NeoPixel bar updated on GPIO ${board.neoPixelPin}")`,
     },
+    {
+      id: 'ws-epaper',
+      name: 'Waveshare 1.54" e-Paper (V2)',
+      subtitle: 'SPI 200×200 e-Ink Display Module',
+      voltage: '3.3V Power & SPI Bus',
+      safetyNote:
+        'Connect VCC strictly to 3.3V on Waveshare 1.54" e-Paper modules unless using the onboard level-shifted carrier.',
+      steps: [
+        {
+          id: 'wsepd-vcc',
+          title: 'Supply 3.3V & GND',
+          fromLabel: '3V3',
+          toLabel: 'e-Paper VCC / GND',
+          pinQuery: { label: '3V3' },
+          wireColor: '#EF4444',
+          wireName: '3.3V Power',
+          instruction: `Wire ${board.name} 3V3 and GND to the Waveshare PH2.0 red/black leads.`,
+        },
+        {
+          id: 'wsepd-cs',
+          title: 'Connect SPI Chip Select (CS)',
+          fromLabel: 'GPIO 15 (CS)',
+          toLabel: 'e-Paper CS',
+          pinQuery: { gpio: 15 },
+          wireColor: '#F59E0B',
+          wireName: 'SPI CS',
+          instruction: 'Connect ESP32 GPIO 15 to the Waveshare e-Paper CS pin.',
+        },
+        {
+          id: 'wsepd-dc',
+          title: 'Connect Data/Command (DC)',
+          fromLabel: 'GPIO 27 (DC)',
+          toLabel: 'e-Paper DC',
+          pinQuery: { gpio: 27 },
+          wireColor: '#0EA5E9',
+          wireName: 'SPI DC',
+          instruction: 'Connect ESP32 GPIO 27 to DC and GPIO 26 / GPIO 25 to RST / BUSY.',
+        },
+        {
+          id: 'wsepd-sck',
+          title: 'Wire SPI Clock (SCK)',
+          fromLabel: 'GPIO 18 (CLK)',
+          toLabel: 'e-Paper CLK',
+          pinQuery: { gpio: 18 },
+          wireColor: '#8B5CF6',
+          wireName: 'SPI CLK',
+          instruction: 'Connect ESP32 GPIO 18 to CLK and GPIO 23 to DIN (MOSI).',
+        },
+      ],
+      code: getWaveshareById('ws-epaper').sampleCode(board),
+    },
+    {
+      id: 'ws-bme280',
+      name: 'Waveshare BME280 Sensor',
+      subtitle: 'Bosch I2C Temp, Humidity & Pressure',
+      voltage: '3.3V Logic & I2C (0x76)',
+      safetyNote:
+        'Waveshare BME280 breakout defaults to I2C address 0x76 (SDO pulled low). Shares SCL/SDA cleanly with SSD1306 OLED (0x3C).',
+      steps: [
+        {
+          id: 'wsbme-vcc',
+          title: 'Connect 3.3V Power',
+          fromLabel: '3V3',
+          toLabel: 'BME280 VCC',
+          pinQuery: { label: '3V3' },
+          wireColor: '#EF4444',
+          wireName: '3.3V Power',
+          instruction: `Connect ${board.name} 3V3 to Waveshare BME280 VCC.`,
+        },
+        {
+          id: 'wsbme-scl',
+          title: 'Wire I2C Clock (SCL)',
+          fromLabel: `GPIO ${board.i2cScl} (SCL)`,
+          toLabel: 'BME280 SCL',
+          pinQuery: { gpio: board.i2cScl },
+          wireColor: '#8B5CF6',
+          wireName: 'I2C SCL',
+          instruction: `Connect GPIO ${board.i2cScl} to Waveshare BME280 SCL.`,
+        },
+        {
+          id: 'wsbme-sda',
+          title: 'Wire I2C Data (SDA)',
+          fromLabel: `GPIO ${board.i2cSda} (SDA)`,
+          toLabel: 'BME280 SDA',
+          pinQuery: { gpio: board.i2cSda },
+          wireColor: '#0EA5E9',
+          wireName: 'I2C SDA',
+          instruction: `Connect GPIO ${board.i2cSda} to Waveshare BME280 SDA.`,
+        },
+      ],
+      code: getWaveshareById('ws-bme280').sampleCode(board),
+    },
+    {
+      id: 'ws-relay',
+      name: 'Waveshare 1-Ch Relay',
+      subtitle: 'Optocoupler Isolated 10A Switch',
+      voltage: '3.3V Control · 10A Load',
+      safetyNote:
+        'Keep high-voltage AC loads strictly isolated to the green NO/COM/NC screw terminal side; never touch terminals while energized.',
+      steps: [
+        {
+          id: 'wsrel-vcc',
+          title: 'Power Optocoupler Stage',
+          fromLabel: '5V',
+          toLabel: 'Relay VCC',
+          pinQuery: { label: '5V' },
+          wireColor: '#EF4444',
+          wireName: '5V Coil',
+          instruction: 'Connect 5V (VBUS) and GND to power the Waveshare relay coil.',
+        },
+        {
+          id: 'wsrel-in1',
+          title: 'Connect Trigger Signal (IN1)',
+          fromLabel: 'GPIO 16',
+          toLabel: 'Relay IN1',
+          pinQuery: { gpio: 16 },
+          wireColor: '#10B981',
+          wireName: 'Signal IN1',
+          instruction: 'Wire ESP32 GPIO 16 to Waveshare Relay IN1.',
+        },
+      ],
+      code: getWaveshareById('ws-relay').sampleCode(board),
+    },
+    {
+      id: 'ws-servo',
+      name: 'Waveshare Servo Driver',
+      subtitle: '50 Hz PWM Actuator (0°–180°)',
+      voltage: '5V Servo Rail · 3.3V PWM',
+      safetyNote:
+        'Power SG90/MG90S servo motors from the 5V rail rather than the ESP32 3.3V regulator to prevent brownout resets under load.',
+      steps: [
+        {
+          id: 'wssrv-vcc',
+          title: 'Supply 5V Servo Power',
+          fromLabel: '5V',
+          toLabel: 'Servo V+ (Red)',
+          pinQuery: { label: '5V' },
+          wireColor: '#EF4444',
+          wireName: '5V Power',
+          instruction: 'Connect board 5V and GND to the Waveshare Servo header V+ and GND.',
+        },
+        {
+          id: 'wssrv-pwm',
+          title: 'Connect 50 Hz PWM Signal',
+          fromLabel: 'GPIO 17 (PWM)',
+          toLabel: 'Servo SIG (Orange)',
+          pinQuery: { gpio: 17 },
+          wireColor: '#F97316',
+          wireName: 'PWM 50Hz',
+          instruction: 'Wire ESP32 GPIO 17 to the Waveshare Servo Driver SIG pin.',
+        },
+      ],
+      code: getWaveshareById('ws-servo').sampleCode(board),
+    },
+    {
+      id: 'ws-rlcd',
+      name: 'Waveshare 4.2" RLCD (SPI/QSPI)',
+      subtitle: 'Reflective Sunlight-Readable LCD',
+      voltage: '3.3V Logic · SPI / QSPI',
+      safetyNote:
+        'Connect VCC to 3.3V strictly; toggle BL/Frontlight via GPIO 46 (or active PWM) for low-light visibility.',
+      steps: [
+        {
+          id: 'wsrlcd-vcc',
+          title: 'Supply 3.3V & GND',
+          fromLabel: '3V3',
+          toLabel: 'RLCD VCC / GND',
+          pinQuery: { label: '3V3' },
+          wireColor: '#EF4444',
+          wireName: '3.3V Power',
+          instruction: `Connect ${board.name} 3V3 and GND to the Waveshare 4.2" RLCD power header.`,
+        },
+        {
+          id: 'wsrlcd-cs',
+          title: 'Connect Chip Select (CS)',
+          fromLabel: 'GPIO 10 (CS)',
+          toLabel: 'RLCD CS',
+          pinQuery: { gpio: 10 },
+          wireColor: '#F59E0B',
+          wireName: 'SPI CS',
+          instruction: 'Wire GPIO 10 to RLCD CS (supports both 4-wire SPI and Quad-SPI framing).',
+        },
+        {
+          id: 'wsrlcd-clk',
+          title: 'Connect SPI/QSPI Clock (SCK)',
+          fromLabel: 'GPIO 12 (SCK)',
+          toLabel: 'RLCD CLK',
+          pinQuery: { gpio: 12 },
+          wireColor: '#8B5CF6',
+          wireName: 'SCK Clock',
+          instruction: 'Wire GPIO 12 to RLCD SCK and GPIO 11 (MOSI/D0) for display data.',
+        },
+        {
+          id: 'wsrlcd-dc',
+          title: 'Connect DC & Frontlight (BL)',
+          fromLabel: 'GPIO 9 (DC)',
+          toLabel: 'RLCD DC / BL',
+          pinQuery: { gpio: 9 },
+          wireColor: '#0EA5E9',
+          wireName: 'DC / Light',
+          instruction: 'Connect GPIO 9 to DC and GPIO 46 (or PWM pin) to Frontlight Enable.',
+        },
+      ],
+      code: getWaveshareById('ws-rlcd').sampleCode(board),
+    },
+    {
+      id: 'ws-lcd-spi',
+      name: 'Waveshare 2.4" SPI LCD',
+      subtitle: 'ST7789 4-Wire Hardware SPI IPS',
+      voltage: '3.3V / 5V · 4-Wire SPI',
+      safetyNote:
+        'Hardware VSPI clock (GPIO 18) supports up to 40 MHz transfers; keep jumper wires short for clean edges.',
+      steps: [
+        {
+          id: 'wsspi-vcc',
+          title: 'Power LCD Module',
+          fromLabel: '3V3',
+          toLabel: 'LCD VCC / GND',
+          pinQuery: { label: '3V3' },
+          wireColor: '#EF4444',
+          wireName: '3.3V Power',
+          instruction: `Connect ${board.name} 3V3 and GND to the Waveshare 2.4" SPI LCD VCC/GND.`,
+        },
+        {
+          id: 'wsspi-sck',
+          title: 'Wire SPI Clock (CLK) & MOSI',
+          fromLabel: 'GPIO 18 (CLK)',
+          toLabel: 'LCD CLK / DIN',
+          pinQuery: { gpio: 18 },
+          wireColor: '#8B5CF6',
+          wireName: 'SPI CLK',
+          instruction: 'Connect GPIO 18 to CLK and GPIO 23 to DIN (MOSI).',
+        },
+        {
+          id: 'wsspi-cs',
+          title: 'Wire Chip Select (CS)',
+          fromLabel: 'GPIO 5 (CS)',
+          toLabel: 'LCD CS',
+          pinQuery: { gpio: 5 },
+          wireColor: '#F59E0B',
+          wireName: 'LCD CS',
+          instruction: 'Connect GPIO 5 to LCD CS.',
+        },
+        {
+          id: 'wsspi-dc',
+          title: 'Wire DC & RST Lines',
+          fromLabel: 'GPIO 16 (DC)',
+          toLabel: 'LCD DC / RST',
+          pinQuery: { gpio: 16 },
+          wireColor: '#0EA5E9',
+          wireName: 'DC / RST',
+          instruction: 'Connect GPIO 16 to DC and GPIO 17 to RST.',
+        },
+      ],
+      code: getWaveshareById('ws-lcd-spi').sampleCode(board),
+    },
+    {
+      id: 'ws-lcd-qspi',
+      name: 'Waveshare 1.85" QSPI LCD',
+      subtitle: 'Quad-SPI 4-Lane (D0–D3) IPS',
+      voltage: '3.3V · 80 MHz Quad-SPI',
+      safetyNote:
+        'Quad-SPI sends 4 bits per clock cycle over SIO0–SIO3. Route D0–D3 on equal-length pins (IO11–IO14) on ESP32-S3/P4.',
+      steps: [
+        {
+          id: 'wsqspi-vcc',
+          title: 'Connect 3.3V Power',
+          fromLabel: '3V3',
+          toLabel: 'QSPI VCC / GND',
+          pinQuery: { label: '3V3' },
+          wireColor: '#EF4444',
+          wireName: '3.3V Power',
+          instruction: `Supply 3.3V and GND to the Waveshare 1.85" QSPI display.`,
+        },
+        {
+          id: 'wsqspi-clk',
+          title: 'Connect QSPI Clock & CS',
+          fromLabel: 'GPIO 9 (CLK)',
+          toLabel: 'QSPI CLK / CS10',
+          pinQuery: { gpio: 9 },
+          wireColor: '#8B5CF6',
+          wireName: 'QSPI CLK',
+          instruction: 'Wire GPIO 9 to QSPI CLK and GPIO 10 to QSPI CS.',
+        },
+        {
+          id: 'wsqspi-d0',
+          title: 'Connect Quad Data Lanes (D0–D3)',
+          fromLabel: 'GPIO 11 (D0)',
+          toLabel: 'QSPI D0..D3 (IO11-14)',
+          pinQuery: { gpio: 11 },
+          wireColor: '#06B6D4',
+          wireName: 'D0-D3 Bus',
+          instruction: 'Wire SIO0..SIO3 (D0–D3) to consecutive DMA GPIO pins 11, 12, 13, 14.',
+        },
+      ],
+      code: getWaveshareById('ws-lcd-qspi').sampleCode(board),
+    },
+    {
+      id: 'ws-lcd-rgb',
+      name: 'Waveshare 4.3" RGB LCD',
+      subtitle: '16-Bit Parallel RGB565 (40-Pin FPC)',
+      voltage: '5V Backlight · 3.3V RGB565',
+      safetyNote:
+        'Parallel RGB panels require an MCU with an LCD_CAM peripheral + PSRAM (ESP32-S3 or ESP32-P4) and stable 5V backlight power.',
+      steps: [
+        {
+          id: 'wsrgb-pwr',
+          title: 'Supply 5V Backlight & 3.3V Logic',
+          fromLabel: '5V',
+          toLabel: 'RGB FPC LEDA / VCC',
+          pinQuery: { label: '5V' },
+          wireColor: '#EF4444',
+          wireName: '5V + 3V3',
+          instruction: 'Power backlight LEDA from 5V rail and logic IO from 3.3V via the 40-pin ZIF.',
+        },
+        {
+          id: 'wsrgb-pclk',
+          title: 'Connect Pixel Clock (PCLK)',
+          fromLabel: 'GPIO 7 (PCLK)',
+          toLabel: 'FPC PCLK',
+          pinQuery: { gpio: 7 },
+          wireColor: '#8B5CF6',
+          wireName: 'PCLK',
+          instruction: 'Route ESP32-S3 LCD_PCLK (GPIO 7) through the 40-pin FPC to panel PCLK.',
+        },
+        {
+          id: 'wsrgb-de',
+          title: 'Connect HSYNC / VSYNC / DE',
+          fromLabel: 'GPIO 5 (DE)',
+          toLabel: 'FPC DE/HSYNC/VSYNC',
+          pinQuery: { gpio: 5 },
+          wireColor: '#0EA5E9',
+          wireName: 'Sync Ctrl',
+          instruction: 'Route DE (IO5), HSYNC (IO46), and VSYNC (IO3) for continuous scanout.',
+        },
+        {
+          id: 'wsrgb-data',
+          title: 'Connect 16-Bit RGB565 Bus',
+          fromLabel: 'GPIO 14 (R/G/B)',
+          toLabel: 'FPC D0..D15 RGB565',
+          pinQuery: { gpio: 14 },
+          wireColor: '#10B981',
+          wireName: 'RGB565',
+          instruction: 'Map 5 Red, 6 Green, and 5 Blue parallel data lines to ESP32 LCD_CAM pins.',
+        },
+      ],
+      code: getWaveshareById('ws-lcd-rgb').sampleCode(board),
+    },
+    {
+      id: 'ws-lcd-mipi',
+      name: 'Waveshare 5" MIPI-DSI LCD',
+      subtitle: '2-Lane Differential High-Speed DSI',
+      voltage: '5V Rail · Differential FFC',
+      safetyNote:
+        'Never hot-plug the 15-pin MIPI FFC ribbon while powered. Differential DSI pairs (CLK±, D0±, D1±) require matched trace lengths (ESP32-P4 class).',
+      steps: [
+        {
+          id: 'wsmipi-pwr',
+          title: 'Connect 5V Display Rail',
+          fromLabel: '5V',
+          toLabel: 'MIPI DSI 5V / GND',
+          pinQuery: { label: '5V' },
+          wireColor: '#EF4444',
+          wireName: '5V Power',
+          instruction: 'Connect 5V and GND to power the Waveshare 5" MIPI backlight driver.',
+        },
+        {
+          id: 'wsmipi-dsi',
+          title: 'Seat 15-Pin Differential FFC',
+          fromLabel: 'DSI CLK±/D0±/D1±',
+          toLabel: 'MIPI 15P ZIF',
+          pinQuery: { label: '3V3' },
+          wireColor: '#A855F7',
+          wireName: '2L MIPI-DSI',
+          instruction: 'Lock the shielded 15-pin FFC ribbon into the MIPI-DSI ZIF connector (contacts down).',
+        },
+        {
+          id: 'wsmipi-i2c',
+          title: 'Wire I2C Touch & Reset',
+          fromLabel: `GPIO ${board.i2cScl} (SCL)`,
+          toLabel: 'DSI Touch SCL/SDA',
+          pinQuery: { gpio: board.i2cScl },
+          wireColor: '#0EA5E9',
+          wireName: 'Touch I2C',
+          instruction: `Connect I2C SCL (GPIO ${board.i2cScl}) and SDA (GPIO ${board.i2cSda}) for GT911 touch & panel init.`,
+        },
+      ],
+      code: getWaveshareById('ws-lcd-mipi').sampleCode(board),
+    },
   ];
 }
 
@@ -503,8 +900,8 @@ export function WiringGuidePanel({ board, onTryInLab }: WiringGuidePanelProps) {
             {/* Dynamic Wires & Pin Terminals */}
             {activeGuide.steps.map((step, idx) => {
               const count = activeGuide.steps.length;
-              const spacing = count <= 2 ? 58 : count === 3 ? 46 : 36;
-              const startY = count <= 2 ? 108 : count === 3 ? 98 : 88;
+              const spacing = count <= 2 ? 58 : count === 3 ? 46 : count === 4 ? 36 : 30;
+              const startY = count <= 2 ? 108 : count === 3 ? 98 : count === 4 ? 88 : 80;
               const y = startY + idx * spacing;
 
               const isFocused = showAllWires || idx === clampedStepIdx;

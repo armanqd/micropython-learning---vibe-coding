@@ -30,10 +30,36 @@ const KNOWN_MODULES = new Set([
   'sys',
   'math',
   'random',
+  'waveshare_epd',
+  'epd1in54',
+  'bme280',
+  'waveshare',
+  'waveshare_lcd',
+  'rlcd',
+  'st7789',
+  'qspi_lcd',
+  'rgb_lcd',
+  'mipi_dsi',
+  'gt911',
+  'touch',
+  'mpu6050',
+  'hcsr04',
+  'vl53l0x',
+  'rotary',
+  'keypad',
+  'json',
+  'ujson',
+  'os',
+  'uos',
+  'urequests',
+  'requests',
+  'umqtt',
+  'umqtt.simple',
+  'ui_helpers',
 ]);
 
 const MODULE_EXPORTS: Record<string, string[]> = {
-  machine: ['Pin', 'PWM', 'ADC', 'I2C', 'SPI', 'UART', 'Timer', 'RTC', 'freq', 'reset', 'unique_id', 'soft_reset', 'deepsleep'],
+  machine: ['Pin', 'PWM', 'ADC', 'I2C', 'SoftI2C', 'SPI', 'UART', 'Timer', 'RTC', 'freq', 'reset', 'unique_id', 'soft_reset', 'deepsleep'],
   time: ['sleep', 'sleep_ms', 'sleep_us', 'ticks_ms', 'ticks_us', 'ticks_diff', 'ticks_add', 'time'],
   utime: ['sleep', 'sleep_ms', 'sleep_us', 'ticks_ms', 'ticks_us', 'ticks_diff', 'ticks_add', 'time'],
   dht: ['DHT22', 'DHT11'],
@@ -45,6 +71,32 @@ const MODULE_EXPORTS: Record<string, string[]> = {
   sys: ['platform', 'version', 'implementation'],
   math: ['pi', 'e', 'sin', 'cos', 'tan', 'sqrt', 'pow', 'floor', 'ceil', 'fabs'],
   random: ['randint', 'random', 'choice'],
+  waveshare_epd: ['EPD_1in54_V2', 'EPD'],
+  epd1in54: ['EPD_1in54_V2', 'EPD'],
+  bme280: ['BME280'],
+  waveshare: ['Relay', 'Servo', 'EPD_1in54_V2', 'BME280', 'RLCD', 'SPI_LCD', 'QSPI_LCD', 'RGB_LCD', 'MIPI_LCD', 'LCD', 'Buzzer', 'Touch', 'IMU', 'Distance', 'Encoder', 'Keypad', 'RGB565', 'color'],
+  waveshare_lcd: ['RLCD', 'SPI_LCD', 'QSPI_LCD', 'RGB_LCD', 'MIPI_LCD', 'LCD', 'RGB565', 'color', 'BLACK', 'WHITE', 'RED', 'GREEN', 'BLUE', 'CYAN', 'YELLOW', 'MAGENTA', 'WAVESHARE_BLUE'],
+  rlcd: ['RLCD', 'RLCD_4in2'],
+  st7789: ['ST7789', 'SPI_LCD'],
+  qspi_lcd: ['QSPI_LCD', 'ST77916'],
+  rgb_lcd: ['RGB_LCD', 'RGB565Panel'],
+  mipi_dsi: ['MIPI_LCD', 'DSI_Panel'],
+  gt911: ['GT911', 'Touch'],
+  touch: ['GT911', 'Touch'],
+  mpu6050: ['MPU6050'],
+  hcsr04: ['HCSR04'],
+  vl53l0x: ['VL53L0X'],
+  rotary: ['RotaryIRQ', 'Encoder'],
+  keypad: ['Keypad4x4'],
+  json: ['dumps', 'loads'],
+  ujson: ['dumps', 'loads'],
+  os: ['listdir', 'remove', 'stat', 'mkdir'],
+  uos: ['listdir', 'remove', 'stat', 'mkdir'],
+  urequests: ['get', 'post', 'put', 'delete'],
+  requests: ['get', 'post', 'put', 'delete'],
+  umqtt: ['simple', 'MQTTClient'],
+  'umqtt.simple': ['MQTTClient'],
+  ui_helpers: ['draw_banner', 'draw_gauge'],
 };
 
 const MEMBER_COMPLETIONS: Record<string, AutocompleteItem[]> = {
@@ -118,6 +170,63 @@ const MEMBER_COMPLETIONS: Record<string, AutocompleteItem[]> = {
     { label: 'platform', insertText: 'platform', kind: 'const', detail: 'Target port identifier (esp32)' },
     { label: 'version', insertText: 'version', kind: 'const', detail: 'Python language version string' },
   ],
+  waveshare_epd: [
+    { label: 'EPD_1in54_V2()', insertText: 'EPD_1in54_V2()', kind: 'class', detail: 'Waveshare 1.54" 200x200 e-Paper driver' },
+  ],
+  bme280: [
+    { label: 'BME280()', insertText: 'BME280(i2c=i2c, address=0x76)', kind: 'class', detail: 'Waveshare BME280 temp/humidity/pressure' },
+  ],
+  waveshare: [
+    { label: 'RLCD()', insertText: 'RLCD(protocol="QSPI")', kind: 'class', detail: 'Waveshare 4.2" Reflective LCD (SPI/QSPI)' },
+    { label: 'SPI_LCD()', insertText: 'SPI_LCD()', kind: 'class', detail: 'Waveshare 2.4" 4-Wire SPI IPS LCD' },
+    { label: 'QSPI_LCD()', insertText: 'QSPI_LCD()', kind: 'class', detail: 'Waveshare 1.85" Quad-SPI D0-D3 LCD' },
+    { label: 'RGB_LCD()', insertText: 'RGB_LCD()', kind: 'class', detail: 'Waveshare 4.3" 16-bit Parallel RGB565 LCD' },
+    { label: 'MIPI_LCD()', insertText: 'MIPI_LCD()', kind: 'class', detail: 'Waveshare 5" 2-Lane MIPI-DSI LCD' },
+    { label: 'Relay()', insertText: 'Relay(Pin(16))', kind: 'class', detail: 'Waveshare 1-Ch Opto Relay controller' },
+    { label: 'Servo()', insertText: 'Servo(Pin(17))', kind: 'class', detail: 'Waveshare 50Hz Servo actuator controller' },
+    { label: 'Buzzer()', insertText: 'Buzzer(Pin(18))', kind: 'class', detail: 'Piezo buzzer PWM tone driver' },
+    { label: 'Touch()', insertText: 'Touch()', kind: 'class', detail: 'GT911 capacitive touch controller (0x5D)' },
+    { label: 'IMU()', insertText: 'IMU()', kind: 'class', detail: 'MPU6050 6-axis accel + gyro IMU (0x68)' },
+    { label: 'Distance()', insertText: 'Distance()', kind: 'class', detail: 'HC-SR04 / VL53L0X distance sensor' },
+    { label: 'Encoder()', insertText: 'Encoder()', kind: 'class', detail: 'KY-040 rotary encoder' },
+    { label: 'Keypad()', insertText: 'Keypad()', kind: 'class', detail: '4x4 matrix keypad scanner' },
+    { label: 'EPD_1in54_V2()', insertText: 'EPD_1in54_V2()', kind: 'class', detail: 'Waveshare 1.54" e-Paper driver' },
+    { label: 'BME280()', insertText: 'BME280(i2c=i2c)', kind: 'class', detail: 'Waveshare BME280 I2C sensor' },
+  ],
+  waveshare_lcd: [
+    { label: 'RLCD()', insertText: 'RLCD(protocol="QSPI")', kind: 'class', detail: 'Waveshare 4.2" Reflective LCD (SPI/QSPI)' },
+    { label: 'SPI_LCD()', insertText: 'SPI_LCD()', kind: 'class', detail: 'Waveshare 2.4" ST7789 SPI LCD' },
+    { label: 'QSPI_LCD()', insertText: 'QSPI_LCD()', kind: 'class', detail: 'Waveshare 1.85" Quad-SPI LCD' },
+    { label: 'RGB_LCD()', insertText: 'RGB_LCD()', kind: 'class', detail: 'Waveshare 4.3" RGB565 Parallel LCD' },
+    { label: 'MIPI_LCD()', insertText: 'MIPI_LCD()', kind: 'class', detail: 'Waveshare 5" MIPI-DSI 2-Lane LCD' },
+    { label: 'RGB565()', insertText: 'RGB565(255, 180, 0)', kind: 'func', detail: 'Pack RGB color integer' },
+  ],
+  urequests: [
+    { label: 'get()', insertText: 'get("https://api.example.com/sensor")', kind: 'func', detail: 'Perform simulated HTTP GET request' },
+    { label: 'post()', insertText: 'post("https://api.example.com/telemetry", json={"ok": True})', kind: 'func', detail: 'Perform simulated HTTP POST request' },
+  ],
+  requests: [
+    { label: 'get()', insertText: 'get("https://api.example.com/sensor")', kind: 'func', detail: 'Perform simulated HTTP GET request' },
+    { label: 'post()', insertText: 'post("https://api.example.com/telemetry", json={"ok": True})', kind: 'func', detail: 'Perform simulated HTTP POST request' },
+  ],
+  os: [
+    { label: 'listdir()', insertText: 'listdir("/flash")', kind: 'func', detail: 'List files in /flash or /sd' },
+    { label: 'stat()', insertText: 'stat("/sd/telemetry.csv")', kind: 'func', detail: 'Query file size and metadata' },
+    { label: 'remove()', insertText: 'remove("/flash/temp.txt")', kind: 'func', detail: 'Delete file from virtual flash/SD' },
+  ],
+  uos: [
+    { label: 'listdir()', insertText: 'listdir("/sd")', kind: 'func', detail: 'List files in /flash or /sd' },
+    { label: 'stat()', insertText: 'stat("/sd/telemetry.csv")', kind: 'func', detail: 'Query file size and metadata' },
+    { label: 'remove()', insertText: 'remove("/flash/temp.txt")', kind: 'func', detail: 'Delete file from virtual flash/SD' },
+  ],
+  json: [
+    { label: 'dumps()', insertText: 'dumps({"temp": 24.5})', kind: 'func', detail: 'Serialize Python object to JSON string' },
+    { label: 'loads()', insertText: 'loads(raw_text)', kind: 'func', detail: 'Parse JSON string into Python dict' },
+  ],
+  ujson: [
+    { label: 'dumps()', insertText: 'dumps({"temp": 24.5})', kind: 'func', detail: 'Serialize Python object to JSON string' },
+    { label: 'loads()', insertText: 'loads(raw_text)', kind: 'func', detail: 'Parse JSON string into Python dict' },
+  ],
 };
 
 const INSTANCE_METHODS: Record<string, AutocompleteItem[]> = {
@@ -165,6 +274,72 @@ const INSTANCE_METHODS: Record<string, AutocompleteItem[]> = {
     { label: 'ifconfig()', insertText: 'ifconfig()', kind: 'method', detail: 'Return (ip, mask, gw, dns) tuple' },
     { label: 'disconnect()', insertText: 'disconnect()', kind: 'method', detail: 'Disconnect from current AP' },
   ],
+  EPDInstance: [
+    { label: 'init()', insertText: 'init()', kind: 'method', detail: 'Initialize Waveshare e-Paper SPI controller' },
+    { label: 'Clear()', insertText: 'Clear(0)', kind: 'method', detail: 'Clear e-Paper to white (0) or black (1)' },
+    { label: 'text()', insertText: 'text("WAVESHARE", 20, 20, 1)', kind: 'method', detail: 'Draw text on e-Paper buffer' },
+    { label: 'rect()', insertText: 'rect(6, 6, 188, 188, 1)', kind: 'method', detail: 'Draw rectangle outline' },
+    { label: 'fill_rect()', insertText: 'fill_rect(', kind: 'method', detail: 'Draw filled rectangle (color 1=black, 2=red)' },
+    { label: 'display()', insertText: 'display()', kind: 'method', detail: 'Flush frame buffer to e-Paper panel' },
+  ],
+  BMEInstance: [
+    { label: 'temperature()', insertText: 'temperature()', kind: 'method', detail: 'Read ambient temperature (°C)' },
+    { label: 'humidity()', insertText: 'humidity()', kind: 'method', detail: 'Read relative humidity (%)' },
+    { label: 'pressure()', insertText: 'pressure()', kind: 'method', detail: 'Read barometric pressure (hPa)' },
+    { label: 'values()', insertText: 'values()', kind: 'method', detail: 'Return formatted (temp, pressure, hum) tuple' },
+  ],
+  ServoInstance: [
+    { label: 'angle()', insertText: 'angle(90)', kind: 'method', detail: 'Rotate SG90 servo horn (0..180°)' },
+    { label: 'read()', insertText: 'read()', kind: 'method', detail: 'Return current servo angle in degrees' },
+  ],
+  LcdInstance: [
+    { label: 'init()', insertText: 'init()', kind: 'method', detail: 'Initialize Waveshare LCD / RLCD bus' },
+    { label: 'fill()', insertText: 'fill(0x0B1526)', kind: 'method', detail: 'Fill working buffer with color' },
+    { label: 'clear()', insertText: 'clear(0)', kind: 'method', detail: 'Clear and flush display' },
+    { label: 'rect()', insertText: 'rect(6, 6, 148, 108, 0x38BDF8)', kind: 'method', detail: 'Draw rectangle outline' },
+    { label: 'fill_rect()', insertText: 'fill_rect(8, 8, 144, 22, 0x0B4EA2)', kind: 'method', detail: 'Draw filled rectangle' },
+    { label: 'circle()', insertText: 'circle(80, 60, 24, 0x22D3EE)', kind: 'method', detail: 'Draw circle outline' },
+    { label: 'text()', insertText: 'text("WAVESHARE", 12, 12, 0xFFFFFF)', kind: 'method', detail: 'Render text at (x, y)' },
+    { label: 'touch()', insertText: 'touch()', kind: 'method', detail: 'Return (pressed, x, y) capacitive touch state' },
+    { label: 'get_touch()', insertText: 'get_touch()', kind: 'method', detail: 'Return (x, y) tuple if pressed or None' },
+    { label: 'backlight()', insertText: 'backlight(True)', kind: 'method', detail: 'Toggle IPS LED backlight' },
+    { label: 'frontlight()', insertText: 'frontlight(True)', kind: 'method', detail: 'Toggle RLCD frontlight' },
+    { label: 'show()', insertText: 'show()', kind: 'method', detail: 'Flush frame buffer to panel' },
+  ],
+  TouchInstance: [
+    { label: 'read()', insertText: 'read()', kind: 'method', detail: 'Return list of active (x, y) touch points' },
+    { label: 'is_pressed()', insertText: 'is_pressed()', kind: 'method', detail: 'True when touch screen is pressed' },
+    { label: 'xy()', insertText: 'xy()', kind: 'method', detail: 'Return current (x, y) tuple' },
+  ],
+  ImuInstance: [
+    { label: 'accel()', insertText: 'accel()', kind: 'method', detail: 'Read (ax, ay, az) acceleration in g' },
+    { label: 'gyro()', insertText: 'gyro()', kind: 'method', detail: 'Read (gx, gy, gz) angular velocity in deg/s' },
+    { label: 'pitch_roll()', insertText: 'pitch_roll()', kind: 'method', detail: 'Read (pitch, roll) tilt angles in degrees' },
+    { label: 'temperature()', insertText: 'temperature()', kind: 'method', detail: 'Read IMU die temperature (°C)' },
+  ],
+  DistanceInstance: [
+    { label: 'distance_cm()', insertText: 'distance_cm()', kind: 'method', detail: 'Measure distance in centimeters' },
+    { label: 'distance_mm()', insertText: 'distance_mm()', kind: 'method', detail: 'Measure distance in millimeters' },
+  ],
+  EncoderInstance: [
+    { label: 'value()', insertText: 'value()', kind: 'method', detail: 'Read rotary encoder step position' },
+    { label: 'is_pressed()', insertText: 'is_pressed()', kind: 'method', detail: 'True if encoder push switch is pressed' },
+  ],
+  KeypadInstance: [
+    { label: 'scan()', insertText: 'scan()', kind: 'method', detail: 'Return active key label or None' },
+    { label: 'get_key()', insertText: 'get_key()', kind: 'method', detail: 'Alias for scan()' },
+  ],
+  BuzzerInstance: [
+    { label: 'tone()', insertText: 'tone(880, 200)', kind: 'method', detail: 'Play piezo frequency in Hz for optional ms' },
+    { label: 'off()', insertText: 'off()', kind: 'method', detail: 'Silence PWM buzzer output' },
+  ],
+  MqttInstance: [
+    { label: 'connect()', insertText: 'connect()', kind: 'method', detail: 'Connect to simulated MQTT broker' },
+    { label: 'subscribe()', insertText: 'subscribe("esp32/cmd")', kind: 'method', detail: 'Subscribe to MQTT topic' },
+    { label: 'publish()', insertText: 'publish("esp32/telemetry", "24.5")', kind: 'method', detail: 'Publish payload to MQTT topic' },
+    { label: 'set_callback()', insertText: 'set_callback(on_msg)', kind: 'method', detail: 'Register incoming message callback' },
+    { label: 'check_msg()', insertText: 'check_msg()', kind: 'method', detail: 'Poll simulated broker inbox' },
+  ],
 };
 
 function stripInlineComment(line: string): string {
@@ -196,7 +371,7 @@ function collectImportedSymbols(rawLines: string[]): {
         if (mod) modules.add(mod);
       }
     } else if (clean.startsWith('from ')) {
-      const m = clean.match(/^from\s+([a-zA-Z0-9_]+)\s+import\s+(.+)$/);
+      const m = clean.match(/^from\s+([a-zA-Z0-9_.]+)\s+import\s+(.+)$/);
       if (m) {
         const modName = m[1];
         const syms = m[2].split(',');
@@ -241,12 +416,15 @@ function maskStrings(line: string): string {
 
 export function lintMicroPythonCode(
   code: string,
-  boardSpec?: Esp32BoardSpec
+  boardSpec?: Esp32BoardSpec,
+  extraModules?: Set<string>
 ): SyntaxDiagnostic[] {
   const diagnostics: SyntaxDiagnostic[] = [];
   const rawLines = code.split('\n');
   const { modules: importedModules, directSymbols } = collectImportedSymbols(rawLines);
   const instanceTypes = inferInstanceTypes(code);
+  const isKnownModule = (modName: string): boolean =>
+    KNOWN_MODULES.has(modName) || Boolean(extraModules?.has(modName));
 
   let expectIndentAfterLine: number | null = null;
   let expectedParentIndent = 0;
@@ -464,13 +642,13 @@ export function lintMicroPythonCode(
     }
 
     // Check missing colon on control blocks
-    const blockHeaderMatch = trimmed.match(/^(if|elif|else|for|while|def|try|except|finally|class)\b(.*)$/);
+    const blockHeaderMatch = trimmed.match(/^(if|elif|else|for|while|def|try|except|finally|class|with)\b(.*)$/);
     if (blockHeaderMatch && !trimmed.endsWith(':') && !trimmedCode.endsWith('{') && openBracketStack.length === 0) {
       const isControlStart =
         trimmed === 'else' ||
         trimmed === 'try' ||
         trimmed === 'finally' ||
-        /^(if|elif|while|def|class)\s+.+/.test(trimmed) ||
+        /^(if|elif|while|def|class|with)\s+.+/.test(trimmed) ||
         /^for\s+.+\s+in\s+.+/.test(trimmed) ||
         /^except(\s+.+)?$/.test(trimmed);
       if (isControlStart) {
@@ -497,7 +675,7 @@ export function lintMicroPythonCode(
     }
 
     if (
-      /^(if|elif|else|for|while|def|try|except|finally|class)\b/.test(trimmed) &&
+      /^(if|elif|else|for|while|def|try|except|finally|class|with)\b/.test(trimmed) &&
       trimmed.endsWith(':')
     ) {
       expectIndentAfterLine = lineNum;
@@ -508,7 +686,8 @@ export function lintMicroPythonCode(
     if (trimmed.startsWith('import ')) {
       const mods = trimmed.slice(7).split(',').map((s) => s.trim().split(/\s+/)[0]);
       for (const m of mods) {
-        if (m && !KNOWN_MODULES.has(m)) {
+        const rootMod = m.split('.')[0];
+        if (m && !isKnownModule(m) && !isKnownModule(rootMod)) {
           diagnostics.push({
             line: lineNum,
             severity: 'warning',
@@ -518,7 +697,7 @@ export function lintMicroPythonCode(
         }
       }
     } else if (trimmed.startsWith('from ')) {
-      const fromMatch = trimmed.match(/^from\s+([a-zA-Z0-9_]+)\s+import\s+(.+)$/);
+      const fromMatch = trimmed.match(/^from\s+([a-zA-Z0-9_.]+)\s+import\s+(.+)$/);
       if (!fromMatch) {
         diagnostics.push({
           line: lineNum,
@@ -528,7 +707,8 @@ export function lintMicroPythonCode(
         });
       } else {
         const modName = fromMatch[1];
-        if (!KNOWN_MODULES.has(modName)) {
+        const rootMod = modName.split('.')[0];
+        if (!isKnownModule(modName) && !isKnownModule(rootMod)) {
           diagnostics.push({
             line: lineNum,
             severity: 'warning',
@@ -813,6 +993,17 @@ function inferInstanceTypes(code: string): Record<string, string> {
     else if (/^(?:dht\.)?DHT(?:22|11)\s*\(/.test(rhs)) map[varName] = 'DHTInstance';
     else if (/^(?:neopixel\.)?NeoPixel\s*\(/.test(rhs)) map[varName] = 'NeoPixelInstance';
     else if (/^(?:network\.)?WLAN\s*\(/.test(rhs)) map[varName] = 'WLANInstance';
+    else if (/^(?:waveshare_epd\.|waveshare\.)?EPD(?:_1in54_V2)?\s*\(/.test(rhs)) map[varName] = 'EPDInstance';
+    else if (/^(?:bme280\.|waveshare\.)?BME280\s*\(/.test(rhs)) map[varName] = 'BMEInstance';
+    else if (/^(?:waveshare\.)?Servo\s*\(/.test(rhs)) map[varName] = 'ServoInstance';
+    else if (/^(?:waveshare_lcd\.|waveshare\.|rlcd\.|st7789\.|qspi_lcd\.|rgb_lcd\.|mipi_dsi\.)?(?:RLCD(?:_4in2)?|SPI_LCD|QSPI_LCD|RGB_LCD|MIPI_LCD|LCD|ST7789|ST77916|RGB565Panel|DSI_Panel)\s*\(/.test(rhs)) map[varName] = 'LcdInstance';
+    else if (/^(?:gt911\.|touch\.|waveshare\.)?(?:GT911|Touch)\s*\(/.test(rhs)) map[varName] = 'TouchInstance';
+    else if (/^(?:mpu6050\.|waveshare\.)?(?:MPU6050|IMU)\s*\(/.test(rhs)) map[varName] = 'ImuInstance';
+    else if (/^(?:hcsr04\.|vl53l0x\.|waveshare\.)?(?:HCSR04|VL53L0X|Distance)\s*\(/.test(rhs)) map[varName] = 'DistanceInstance';
+    else if (/^(?:rotary\.|waveshare\.)?(?:RotaryIRQ|Encoder)\s*\(/.test(rhs)) map[varName] = 'EncoderInstance';
+    else if (/^(?:keypad\.|waveshare\.)?(?:Keypad4x4|Keypad)\s*\(/.test(rhs)) map[varName] = 'KeypadInstance';
+    else if (/^(?:waveshare\.)?Buzzer\s*\(/.test(rhs)) map[varName] = 'BuzzerInstance';
+    else if (/^(?:umqtt(?:\.simple)?\.)?MQTTClient\s*\(/.test(rhs)) map[varName] = 'MqttInstance';
   }
   return map;
 }
@@ -881,6 +1072,10 @@ export function getMicroPythonCompletions(
     { label: 'import dht', insertText: 'import dht', kind: 'module', detail: 'DHT11 / DHT22 climate sensors' },
     { label: 'import ssd1306', insertText: 'import ssd1306', kind: 'module', detail: 'OLED display graphics driver' },
     { label: 'import neopixel', insertText: 'import neopixel', kind: 'module', detail: 'WS2812B addressable RGB LEDs' },
+    { label: 'import waveshare_epd', insertText: 'import waveshare_epd', kind: 'module', detail: 'Waveshare 1.54" e-Paper driver' },
+    { label: 'import waveshare_lcd', insertText: 'import waveshare_lcd', kind: 'module', detail: 'Waveshare RLCD + SPI/QSPI/RGB/MIPI LCDs' },
+    { label: 'import bme280', insertText: 'import bme280', kind: 'module', detail: 'Waveshare BME280 climate sensor' },
+    { label: 'import waveshare', insertText: 'import waveshare', kind: 'module', detail: 'Waveshare Displays, Relay & Servo drivers' },
     { label: 'import gc', insertText: 'import gc', kind: 'module', detail: 'Garbage collector & mem_free()' },
   ];
 

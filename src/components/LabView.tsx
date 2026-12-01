@@ -8,6 +8,7 @@ import {
   type SnippetCategory,
 } from '../data/codeSnippets';
 import { getBoardById } from '../data/esp32Boards';
+import { DEFAULT_MOUNTED_WAVESHARE } from '../data/waveshareComponents';
 import { lintMicroPythonCode } from '../engine/micropythonLinter';
 import {
   createInitialEsp32State,
@@ -20,6 +21,7 @@ import type {
   Esp32State,
   HardwareInputs,
   SerialLine,
+  WaveshareComponentId,
 } from '../types/micropython';
 import { CodeEditor } from './CodeEditor';
 import { SerialRepl } from './SerialRepl';
@@ -50,6 +52,8 @@ interface LabViewProps {
     code: string;
     boardId: Esp32BoardId;
   }) => void;
+  mountedWaveshare?: WaveshareComponentId[];
+  onToggleWaveshare?: (id: WaveshareComponentId) => void;
   onOpen3DWorkbench?: () => void;
 }
 
@@ -63,6 +67,15 @@ function inferSnippetTitle(code: string, fallbackTitle?: string | null): string 
     return cleaned.length > 42 ? `${cleaned.slice(0, 39)}...` : cleaned;
   }
   if (fallbackTitle && fallbackTitle.trim()) return fallbackTitle.trim();
+  if (/waveshare_epd|EPD_1in54/i.test(code)) return 'Waveshare e-Paper Script';
+  if (/\bRLCD\s*\(/i.test(code)) return 'Waveshare 4.2" RLCD Script';
+  if (/\bQSPI_LCD\s*\(/i.test(code)) return 'Waveshare QSPI LCD Script';
+  if (/\bRGB_LCD\s*\(/i.test(code)) return 'Waveshare RGB565 LCD Script';
+  if (/\bMIPI_LCD\s*\(/i.test(code)) return 'Waveshare MIPI-DSI LCD Script';
+  if (/\bSPI_LCD\s*\(|waveshare_lcd|st7789/i.test(code)) return 'Waveshare SPI LCD Script';
+  if (/BME280|bme280/i.test(code)) return 'Waveshare BME280 Script';
+  if (/\bRelay\s*\(/i.test(code)) return 'Waveshare Relay Script';
+  if (/\bServo\s*\(/i.test(code)) return 'Waveshare Servo Script';
   if (/SSD1306/i.test(code)) return 'OLED Display Script';
   if (/NeoPixel/i.test(code)) return 'NeoPixel Strip Script';
   if (/\bPWM\b/.test(code)) return 'PWM Signal Script';
@@ -99,6 +112,10 @@ function estimateCodeStats(source: string, sramKb: number): CodeStats {
 
   let driverKb = 0;
   if (/\b(?:network|WLAN)\b/.test(source)) driverKb += 28.0;
+  if (/\b(?:waveshare_epd|epd1in54|EPD_1in54_V2)\b/i.test(source)) driverKb += 6.2;
+  if (/\b(?:RGB_LCD|MIPI_LCD|rgb_lcd|mipi_dsi)\b/i.test(source)) driverKb += 42.0;
+  if (/\b(?:waveshare_lcd|RLCD|SPI_LCD|QSPI_LCD|st7789|qspi_lcd)\b/i.test(source)) driverKb += 18.5;
+  if (/\b(?:bme280|BME280)\b/i.test(source)) driverKb += 1.1;
   if (/\b(?:ssd1306|SSD1306)\b/i.test(source)) driverKb += 1.5;
   if (/\b(?:neopixel|NeoPixel)\b/i.test(source)) driverKb += 0.8;
   if (/\b(?:dht|DHT11|DHT22)\b/i.test(source)) driverKb += 0.4;
@@ -145,6 +162,8 @@ export function LabView({
   onChangeSharedInputs,
   onActiveCodeChange,
   onSaveRecentSnippet,
+  mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE,
+  onToggleWaveshare,
   onOpen3DWorkbench,
 }: LabViewProps) {
   const boardSpec = useMemo(() => getBoardById(selectedBoardId), [selectedBoardId]);
@@ -171,6 +190,7 @@ export function LabView({
     potentiometer: 2048,
     dhtTemp: 24.5,
     dhtHumidity: 52,
+    pressureHpa: 1013.2,
   });
   const inputs = sharedInputs ?? localInputs;
   const setInputs = onChangeSharedInputs ?? setLocalInputs;
@@ -792,7 +812,7 @@ export function LabView({
 
               <div className="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
                 <div className="flex flex-wrap items-center gap-1">
-                  {(['All', 'GPIO & PWM', 'Buses & Sensors', 'Displays & Net'] as const).map(
+                  {(['All', 'GPIO & PWM', 'Buses & Sensors', 'Displays & Net', 'Waveshare'] as const).map(
                     (cat) => {
                       const active = snippetCategory === cat;
                       return (
@@ -1054,6 +1074,7 @@ export function LabView({
                 serialLines={serialLines}
                 isRunning={isRunning}
                 hasExecuted={hasExecuted}
+                mountedWaveshare={mountedWaveshare}
               />
               <DiagnosticPanel
                 boardSpec={boardSpec}
@@ -1067,7 +1088,18 @@ export function LabView({
                 state={espState}
                 inputs={inputs}
                 onChangeInputs={setInputs}
+                onChangeState={setEspState}
                 boardSpec={boardSpec}
+                mountedWaveshare={mountedWaveshare}
+                onToggleWaveshare={onToggleWaveshare}
+                onRunWaveshareSample={(sampleCode, title) => {
+                  const nextId = `ws-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+                  sessionSnippetIdRef.current = nextId;
+                  sessionSnippetTitleRef.current = title;
+                  setSelectedTplId('custom');
+                  setCode(sampleCode);
+                  void executeCode(sampleCode);
+                }}
               />
             </div>
           ) : (
