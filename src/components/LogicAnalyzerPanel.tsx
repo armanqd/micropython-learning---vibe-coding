@@ -114,8 +114,8 @@ export function LogicAnalyzerPanel({
         let level = 0;
         if (ch.kind === 'buzzer') {
           const pin = sample.pins[18];
-          if (sample.buzzerFreq > 0 || (pin && pin.pwmDuty > 0)) {
-            const duty = pin?.pwmDuty ? pin.pwmDuty / 1023 : 0.5;
+          if (sample.buzzerFreq > 0 || (pin && pin.duty > 0)) {
+            const duty = pin?.duty ? pin.duty / 1023 : 0.5;
             level = sIdx % 2 === 0 ? duty : 0.08;
           }
         } else if (ch.pin !== undefined) {

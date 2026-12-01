@@ -28,6 +28,8 @@ interface CodeEditorProps {
   boardSpec?: Esp32BoardSpec;
   onCursorChange?: (pos: number) => void;
   externalCaret?: { pos: number; key: number } | null;
+  filenameLabel?: string;
+  extraModules?: string[];
 }
 
 export function CodeEditor({
@@ -43,6 +45,8 @@ export function CodeEditor({
   boardSpec,
   onCursorChange,
   externalCaret = null,
+  filenameLabel = 'main.py',
+  extraModules,
 }: CodeEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const gutterRef = useRef<HTMLDivElement>(null);
@@ -58,9 +62,14 @@ export function CodeEditor({
     left: 64,
   });
 
+  const extraModulesSet = useMemo(
+    () => (extraModules && extraModules.length > 0 ? new Set(extraModules) : undefined),
+    [extraModules]
+  );
+
   const diagnostics = useMemo(
-    () => (enableSyntaxAssist ? lintMicroPythonCode(value, boardSpec) : []),
-    [enableSyntaxAssist, value, boardSpec]
+    () => (enableSyntaxAssist ? lintMicroPythonCode(value, boardSpec, extraModulesSet) : []),
+    [enableSyntaxAssist, value, boardSpec, extraModulesSet]
   );
 
   const diagnosticByLine = useMemo(() => {
@@ -258,7 +267,7 @@ export function CodeEditor({
         {/* Editor Line & Cursor Reference Header */}
         <div className="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px] font-mono text-slate-400">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-slate-300 font-semibold">main.py</span>
+            <span className="text-slate-300 font-semibold truncate">{filenameLabel}</span>
             {canToggleBp && (
               <span className="hidden sm:inline text-slate-500 truncate">
                 · Click gutter to toggle breakpoint

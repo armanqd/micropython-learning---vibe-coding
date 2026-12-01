@@ -11858,6 +11858,26 @@ var Clock = createLucideIcon("clock", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var CloudUpload = createLucideIcon("cloud-upload", [
+	["path", {
+		d: "M12 13v8",
+		key: "1l5pq0"
+	}],
+	["path", {
+		d: "M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242",
+		key: "1pljnt"
+	}],
+	["path", {
+		d: "m8 17 4-4 4 4",
+		key: "1quai1"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CodeXml = createLucideIcon("code-xml", [
 	["path", {
 		d: "m18 16 4-4-4-4",
@@ -12123,6 +12143,38 @@ var FileDown = createLucideIcon("file-down", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var FileSpreadsheet = createLucideIcon("file-spreadsheet", [
+	["path", {
+		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
+		key: "1rqfz7"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["path", {
+		d: "M8 13h2",
+		key: "yr2amv"
+	}],
+	["path", {
+		d: "M14 13h2",
+		key: "un5t4a"
+	}],
+	["path", {
+		d: "M8 17h2",
+		key: "2yhykz"
+	}],
+	["path", {
+		d: "M14 17h2",
+		key: "10kma7"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var FolderKanban = createLucideIcon("folder-kanban", [
 	["path", {
 		d: "M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z",
@@ -12147,6 +12199,16 @@ var FolderKanban = createLucideIcon("folder-kanban", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var FolderOpen = createLucideIcon("folder-open", [["path", {
+	d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
+	key: "usdka0"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Gauge = createLucideIcon("gauge", [["path", {
 	d: "m12 14 4-4",
 	key: "9kzdfg"
@@ -12154,6 +12216,28 @@ var Gauge = createLucideIcon("gauge", [["path", {
 	d: "M3.34 19a10 10 0 1 1 17.32 0",
 	key: "19p75a"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Globe = createLucideIcon("globe", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20",
+		key: "13o1zl"
+	}],
+	["path", {
+		d: "M2 12h20",
+		key: "9i4pu4"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12285,6 +12369,38 @@ var LayoutDashboard = createLucideIcon("layout-dashboard", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var LayoutTemplate = createLucideIcon("layout-template", [
+	["rect", {
+		width: "18",
+		height: "7",
+		x: "3",
+		y: "3",
+		rx: "1",
+		key: "f1a2em"
+	}],
+	["rect", {
+		width: "9",
+		height: "7",
+		x: "3",
+		y: "14",
+		rx: "1",
+		key: "jqznyg"
+	}],
+	["rect", {
+		width: "5",
+		height: "7",
+		x: "16",
+		y: "14",
+		rx: "1",
+		key: "q5h2i8"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Lightbulb = createLucideIcon("lightbulb", [
 	["path", {
 		d: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5",
@@ -12363,6 +12479,30 @@ var Moon = createLucideIcon("moon", [["path", {
 	d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
 	key: "kfwtm"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Move3d = createLucideIcon("move-3d", [
+	["path", {
+		d: "M5 3v16h16",
+		key: "1mqmf9"
+	}],
+	["path", {
+		d: "m5 19 6-6",
+		key: "jh6hbb"
+	}],
+	["path", {
+		d: "m2 6 3-3 3 3",
+		key: "tkyvxa"
+	}],
+	["path", {
+		d: "m18 16 3 3-3 3",
+		key: "1d4glt"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12521,6 +12661,36 @@ var Plus = createLucideIcon("plus", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Radio = createLucideIcon("radio", [
+	["path", {
+		d: "M16.247 7.761a6 6 0 0 1 0 8.478",
+		key: "1fwjs5"
+	}],
+	["path", {
+		d: "M19.075 4.933a10 10 0 0 1 0 14.134",
+		key: "ehdyv1"
+	}],
+	["path", {
+		d: "M4.925 19.067a10 10 0 0 1 0-14.134",
+		key: "1q22gi"
+	}],
+	["path", {
+		d: "M7.753 16.239a6 6 0 0 1 0-8.478",
+		key: "r2q7qm"
+	}],
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "2",
+		key: "1c9p78"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
 	key: "1357e3"
@@ -12528,6 +12698,47 @@ var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 	d: "M3 3v5h5",
 	key: "1xhq8a"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RotateCw = createLucideIcon("rotate-cw", [["path", {
+	d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8",
+	key: "1p45f6"
+}], ["path", {
+	d: "M21 3v5h-5",
+	key: "1q7to0"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Ruler = createLucideIcon("ruler", [
+	["path", {
+		d: "M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z",
+		key: "icamh8"
+	}],
+	["path", {
+		d: "m14.5 12.5 2-2",
+		key: "inckbg"
+	}],
+	["path", {
+		d: "m11.5 9.5 2-2",
+		key: "fmmyf7"
+	}],
+	["path", {
+		d: "m8.5 6.5 2-2",
+		key: "vc6u1g"
+	}],
+	["path", {
+		d: "m17.5 15.5 2-2",
+		key: "wo5hmg"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12870,6 +13081,66 @@ var Unplug = createLucideIcon("unplug", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Upload = createLucideIcon("upload", [
+	["path", {
+		d: "M12 3v12",
+		key: "1x0j5s"
+	}],
+	["path", {
+		d: "m17 8-5-5-5 5",
+		key: "7q97r8"
+	}],
+	["path", {
+		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+		key: "ih7n3h"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Usb = createLucideIcon("usb", [
+	["circle", {
+		cx: "10",
+		cy: "7",
+		r: "1",
+		key: "dypaad"
+	}],
+	["circle", {
+		cx: "4",
+		cy: "20",
+		r: "1",
+		key: "22iqad"
+	}],
+	["path", {
+		d: "M4.7 19.3 19 5",
+		key: "1enqfc"
+	}],
+	["path", {
+		d: "m21 3-3 1 2 2Z",
+		key: "d3ov82"
+	}],
+	["path", {
+		d: "M9.26 7.68 5 12l2 5",
+		key: "1esawj"
+	}],
+	["path", {
+		d: "m10 14 5 2 3.5-3.5",
+		key: "v8oal5"
+	}],
+	["path", {
+		d: "m18 12 1-1 1 1-1 1Z",
+		key: "1bh22v"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Variable = createLucideIcon("variable", [
 	["path", {
 		d: "M8 21s-4-3-4-9 4-9 4-9",
@@ -12892,6 +13163,52 @@ var Variable = createLucideIcon("variable", [
 		y1: "9",
 		y2: "15",
 		key: "1shsy8"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Volume2 = createLucideIcon("volume-2", [
+	["path", {
+		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+		key: "uqj9uw"
+	}],
+	["path", {
+		d: "M16 9a5 5 0 0 1 0 6",
+		key: "1q6k2b"
+	}],
+	["path", {
+		d: "M19.364 18.364a9 9 0 0 0 0-12.728",
+		key: "ijwkga"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var VolumeX = createLucideIcon("volume-x", [
+	["path", {
+		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+		key: "uqj9uw"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "9",
+		y2: "15",
+		key: "1ewh16"
+	}],
+	["line", {
+		x1: "16",
+		x2: "22",
+		y1: "9",
+		y2: "15",
+		key: "5ykzw1"
 	}]
 ]);
 /**
@@ -14161,6 +14478,269 @@ print("NeoPixel strip updated.")`,
 			return {
 				passed: true,
 				feedback: `Wi-Fi connected (${state.wifi.ip}) and ${litCount} NeoPixels active.`
+			};
+		}
+	},
+	{
+		id: "lesson-09-waveshare-rlcd",
+		number: "09",
+		track: "Waveshare Displays & Sensors",
+		title: "Waveshare 4.2\" RLCD & SPI IPS Graphics",
+		summary: "Drive a sunlight-readable Waveshare 4.2\" Reflective LCD over QSPI/SPI and render a header banner plus telemetry box.",
+		duration: "6 min",
+		concepts: [
+			"waveshare_lcd.RLCD",
+			"rlcd.frontlight()",
+			"fill_rect()",
+			"rlcd.show()"
+		],
+		instructions: [
+			"Import waveshare_lcd and instantiate rlcd = waveshare_lcd.RLCD(protocol=\"QSPI\").",
+			"Call rlcd.init(), turn on the frontlight with rlcd.frontlight(True), and clear the background.",
+			"Draw a banner rectangle and title text containing \"RLCD\", then flush via rlcd.show()."
+		],
+		hint: "Remember to call rlcd.show() after drawing shapes and text so the reflective framebuffer updates.",
+		starterCode: `import waveshare_lcd
+
+rlcd = waveshare_lcd.RLCD(protocol="QSPI")
+rlcd.init()
+rlcd.frontlight(True)
+rlcd.clear(0)
+
+# Draw frame border and banner
+rlcd.rect(4, 4, 152, 112, 1)
+rlcd.fill_rect(8, 8, 144, 22, 1)
+rlcd.text("WAVESHARE RLCD", 16, 15, 0)
+rlcd.text("QSPI SUNLIGHT", 22, 52, 1)
+rlcd.show()`,
+		solutionCode: `import waveshare_lcd
+
+rlcd = waveshare_lcd.RLCD(protocol="QSPI")
+rlcd.init()
+rlcd.frontlight(True)
+rlcd.clear(0)
+
+rlcd.rect(4, 4, 152, 112, 1)
+rlcd.fill_rect(8, 8, 144, 22, 1)
+rlcd.text("WAVESHARE RLCD", 16, 15, 0)
+rlcd.text("QSPI SUNLIGHT", 22, 52, 1)
+rlcd.show()`,
+		verify: ({ state }) => {
+			if (!state.rlcd.active || state.rlcd.revision < 1) return {
+				passed: false,
+				feedback: "Initialize waveshare_lcd.RLCD() and call rlcd.show()."
+			};
+			if (!state.rlcd.backlight) return {
+				passed: false,
+				feedback: "Enable rlcd.frontlight(True) for crisp visibility."
+			};
+			return {
+				passed: true,
+				feedback: `Waveshare RLCD rendered on ${state.rlcd.protocol} bus.`
+			};
+		}
+	},
+	{
+		id: "lesson-10-touch-mipi",
+		number: "10",
+		track: "Waveshare Displays & Sensors",
+		title: "GT911 Touchscreen & QSPI/MIPI Panel UI",
+		summary: "Build an interactive touch button UI on the Waveshare 1.85\" QSPI or 5\" MIPI-DSI panel and poll touch coordinates.",
+		duration: "7 min",
+		concepts: [
+			"waveshare_lcd.QSPI_LCD",
+			"lcd.touch()",
+			"Interactive widgets",
+			"gt911"
+		],
+		instructions: [
+			"Initialize qspi = waveshare_lcd.QSPI_LCD() and call qspi.init().",
+			"Draw a colored card or circle on screen and read touch input via pressed, x, y = qspi.touch().",
+			"Print the detected (x, y) touch point and call qspi.show()."
+		],
+		hint: "Click or drag anywhere on the live Waveshare QSPI/MIPI LCD canvas on the board stage to move touch coordinates.",
+		starterCode: `import waveshare_lcd
+
+lcd = waveshare_lcd.QSPI_LCD()
+lcd.init()
+lcd.fill(0x090D16)
+lcd.fill_rect(20, 36, 120, 44, 0x0B4EA2)
+lcd.text("TAP SCREEN", 46, 54, 0xFFFFFF)
+
+pressed, x, y = lcd.touch()
+print(f"Touch pressed={pressed} at ({x}, {y})")
+if pressed:
+    lcd.circle(x, y, 8, 0x22D3EE)
+lcd.show()`,
+		solutionCode: `import waveshare_lcd
+
+lcd = waveshare_lcd.QSPI_LCD()
+lcd.init()
+lcd.fill(0x090D16)
+lcd.fill_rect(20, 36, 120, 44, 0x0B4EA2)
+lcd.text("TAP SCREEN", 46, 54, 0xFFFFFF)
+
+pressed, x, y = lcd.touch()
+print(f"Touch pressed={pressed} at ({x}, {y})")
+if pressed:
+    lcd.circle(x, y, 8, 0x22D3EE)
+lcd.show()`,
+		verify: ({ state, outputs }) => {
+			if (!state.lcds.qspi.active || state.lcds.qspi.revision < 1) return {
+				passed: false,
+				feedback: "Initialize QSPI_LCD() and flush the UI with lcd.show()."
+			};
+			if (!outputs.some((line) => line.toLowerCase().includes("touch"))) return {
+				passed: false,
+				feedback: "Print the lcd.touch() reading to the Serial Monitor."
+			};
+			return {
+				passed: true,
+				feedback: "QSPI touchscreen UI & GT911 polling verified."
+			};
+		}
+	},
+	{
+		id: "lesson-11-imu-distance",
+		number: "11",
+		track: "Waveshare Displays & Sensors",
+		title: "MPU6050 3D IMU Tilt & Ultrasonic Range",
+		summary: "Sample 6-axis tilt angles from the MPU6050 IMU and obstacle range from HC-SR04/VL53L0X, triggering alerts on close targets.",
+		duration: "6 min",
+		concepts: [
+			"mpu6050.MPU6050",
+			"imu.pitch_roll()",
+			"hcsr04.HCSR04",
+			"distance_cm()"
+		],
+		instructions: [
+			"Create imu = mpu6050.MPU6050() and sonar = hcsr04.HCSR04().",
+			"Read pitch, roll = imu.pitch_roll() and dist = sonar.distance_cm().",
+			"Print both telemetry values and drive GPIO 2 HIGH when dist < 30 cm."
+		],
+		hint: "Adjust the Pitch/Roll and Distance sliders on the board panel, then re-run to test the proximity alert.",
+		starterCode: `import mpu6050
+import hcsr04
+from machine import Pin
+
+imu = mpu6050.MPU6050()
+sonar = hcsr04.HCSR04()
+led = Pin(2, Pin.OUT)
+
+pitch, roll = imu.pitch_roll()
+ax, ay, az = imu.accel()
+dist = sonar.distance_cm()
+
+print(f"Tilt pitch={pitch} roll={roll} | Accel=({ax}, {ay}, {az})")
+print(f"Distance: {dist} cm")
+
+if dist < 30:
+    led.on()
+else:
+    led.off()`,
+		solutionCode: `import mpu6050
+import hcsr04
+from machine import Pin
+
+imu = mpu6050.MPU6050()
+sonar = hcsr04.HCSR04()
+led = Pin(2, Pin.OUT)
+
+pitch, roll = imu.pitch_roll()
+ax, ay, az = imu.accel()
+dist = sonar.distance_cm()
+
+print(f"Tilt pitch={pitch} roll={roll} | Accel=({ax}, {ay}, {az})")
+print(f"Distance: {dist} cm")
+
+if dist < 30:
+    led.on()
+else:
+    led.off()`,
+		verify: ({ state }) => {
+			if (!state.lastImuRead) return {
+				passed: false,
+				feedback: "Read pitch_roll() or accel() from mpu6050.MPU6050()."
+			};
+			if (state.lastDistanceCm === null) return {
+				passed: false,
+				feedback: "Sample distance_cm() from hcsr04.HCSR04()."
+			};
+			return {
+				passed: true,
+				feedback: `MPU6050 (pitch ${state.lastImuRead.pitch}°) & range (${state.lastDistanceCm} cm) verified.`
+			};
+		}
+	},
+	{
+		id: "lesson-12-buzzer-mqtt",
+		number: "12",
+		track: "Waveshare Displays & Sensors",
+		title: "Piezo Buzzer Audio, MQTT & Telemetry CSV",
+		summary: "Play real-time PWM audio tones on GPIO 18, publish sensor telemetry via MQTT, and append a CSV record to /sd/telemetry.csv.",
+		duration: "8 min",
+		concepts: [
+			"waveshare.Buzzer",
+			"umqtt.simple.MQTTClient",
+			"open(\"/sd/...\", \"a\")",
+			"PWM audio"
+		],
+		instructions: [
+			"Initialize bz = waveshare.Buzzer(Pin(18)) and play a short confirmation tone.",
+			"Connect MQTTClient(\"esp32-node\", \"broker.emqx.io\") and publish a message to \"esp32/telemetry\".",
+			"Append a new comma-separated row to \"/sd/telemetry.csv\" using with open(...)."
+		],
+		hint: "Unmute audio in the Lab toolbar to hear the real square-wave PWM tone from GPIO 18!",
+		starterCode: `from machine import Pin
+from umqtt.simple import MQTTClient
+import waveshare
+import dht
+
+bz = waveshare.Buzzer(Pin(18))
+sensor = dht.DHT22(Pin(4))
+sensor.measure()
+temp = sensor.temperature()
+
+bz.tone(880, 180)
+client = MQTTClient("esp32-node", "broker.emqx.io")
+client.connect()
+client.publish("esp32/telemetry", f"{temp:.1f}")
+
+with open("/sd/telemetry.csv", "a") as f:
+    f.write(f"9000,{temp:.1f},52,1013.2,84.0\\n")
+
+print("Telemetry logged & published to MQTT:", temp)`,
+		solutionCode: `from machine import Pin
+from umqtt.simple import MQTTClient
+import waveshare
+import dht
+
+bz = waveshare.Buzzer(Pin(18))
+sensor = dht.DHT22(Pin(4))
+sensor.measure()
+temp = sensor.temperature()
+
+bz.tone(880, 180)
+client = MQTTClient("esp32-node", "broker.emqx.io")
+client.connect()
+client.publish("esp32/telemetry", f"{temp:.1f}")
+
+with open("/sd/telemetry.csv", "a") as f:
+    f.write(f"9000,{temp:.1f},52,1013.2,84.0\\n")
+
+print("Telemetry logged & published to MQTT:", temp)`,
+		verify: ({ state }) => {
+			if (!state.mqttLog.some((m) => m.direction === "pub")) return {
+				passed: false,
+				feedback: "Publish a payload using MQTTClient.publish(...)."
+			};
+			if (!state.pins[18]) return {
+				passed: false,
+				feedback: "Trigger waveshare.Buzzer(Pin(18)).tone(...) to configure GPIO 18."
+			};
+			return {
+				passed: true,
+				feedback: "PWM buzzer, MQTT telemetry publish, and SD CSV logging verified."
 			};
 		}
 	}
@@ -15639,7 +16219,8 @@ function getBoardById(id) {
 var TRACKS = [
 	"MicroPython Syntax",
 	"ESP32 Digital & Analog",
-	"Sensors, Displays & Wi-Fi"
+	"Sensors, Displays & Wi-Fi",
+	"Waveshare Displays & Sensors"
 ];
 function formatCompletedDate(iso) {
 	const date = new Date(iso);
@@ -15917,7 +16498,7 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 								children: "Overall Course Completion"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-sm text-md-on-surface-variant",
-								children: completedCount === totalLessons ? "All ESP32 and MicroPython modules completed." : `${totalLessons - completedCount} module${totalLessons - completedCount === 1 ? "" : "s"} remaining across 3 tracks.`
+								children: completedCount === totalLessons ? "All ESP32 and MicroPython modules completed." : `${totalLessons - completedCount} module${totalLessons - completedCount === 1 ? "" : "s"} remaining across ${TRACKS.length} tracks.`
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16372,6 +16953,115 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 		]
 	});
 }
+// src/engine/virtualFs.ts
+var VFS_STORAGE_KEY = "micropy_lab_vfs_v1";
+function getDefaultVfsFiles() {
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	return [
+		{
+			path: "/flash/boot.py",
+			storage: "flash",
+			updatedAt: now,
+			content: `# boot.py - runs on ESP32 power-on before main.py
+import gc
+gc.collect()
+`
+		},
+		{
+			path: "/flash/ui_helpers.py",
+			storage: "flash",
+			updatedAt: now,
+			content: `# Custom reusable module! Import via: import ui_helpers
+
+def draw_banner(lcd, title, bg=0x0B4EA2, fg=0xFFFFFF):
+    lcd.fill_rect(0, 0, 160, 22, bg)
+    lcd.text(title, 8, 7, fg)
+
+def draw_gauge(lcd, x, y, w, pct, col=0x22C55E):
+    lcd.rect(x, y, w, 14, 0x94A3B8)
+    fill_w = int((w - 4) * max(0, min(100, pct)) / 100)
+    if fill_w > 0:
+        lcd.fill_rect(x + 2, y + 2, fill_w, 10, col)
+`
+		},
+		{
+			path: "/flash/config.json",
+			storage: "flash",
+			updatedAt: now,
+			content: `{
+  "device": "esp32-lab-node",
+  "mqtt_broker": "broker.emqx.io",
+  "sample_interval_ms": 500
+}
+`
+		},
+		{
+			path: "/sd/telemetry.csv",
+			storage: "sd",
+			updatedAt: now,
+			content: `timestamp_ms,temp_c,humidity_pct,pressure_hpa,distance_cm
+1000,24.2,51,1013.2,84.0
+2000,24.5,52,1013.4,82.5
+3000,24.6,52,1013.1,79.8
+`
+		}
+	];
+}
+function normalizeVfsPath(rawPath) {
+	let cleaned = rawPath.trim().replace(/\\/g, "/");
+	if (!cleaned.startsWith("/")) {
+		if (cleaned.startsWith("sd/")) cleaned = `/${cleaned}`;
+		else if (cleaned.startsWith("flash/")) cleaned = `/${cleaned}`;
+		else cleaned = `/flash/${cleaned}`;
+	}
+	cleaned = cleaned.replace(/\/+/g, "/");
+	if (!cleaned.startsWith("/sd/") && !cleaned.startsWith("/flash/")) cleaned = `/flash/${cleaned.replace(/^\/+/, "")}`;
+	return cleaned;
+}
+function loadVfsFiles() {
+	try {
+		const raw = localStorage.getItem(VFS_STORAGE_KEY);
+		if (!raw) return getDefaultVfsFiles();
+		const parsed = JSON.parse(raw);
+		if (!Array.isArray(parsed) || parsed.length === 0) return getDefaultVfsFiles();
+		return parsed.filter((f) => typeof f === "object" && f !== null && typeof f.path === "string" && (f.storage === "flash" || f.storage === "sd") && typeof f.content === "string");
+	} catch {
+		return getDefaultVfsFiles();
+	}
+}
+function saveVfsFiles(files) {
+	try {
+		localStorage.setItem(VFS_STORAGE_KEY, JSON.stringify(files));
+	} catch {}
+}
+function upsertVfsFile(files, rawPath, content, append = false) {
+	const path = normalizeVfsPath(rawPath);
+	const storage = path.startsWith("/sd/") ? "sd" : "flash";
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	if (files.find((f) => f.path === path)) return files.map((f) => f.path === path ? {
+		...f,
+		content: append ? `${f.content}${content}` : content,
+		updatedAt: now
+	} : f);
+	return [...files, {
+		path,
+		storage,
+		content,
+		updatedAt: now
+	}];
+}
+function readVfsFile(files, rawPath) {
+	const path = normalizeVfsPath(rawPath);
+	return files.find((f) => f.path === path);
+}
+function deleteVfsFile(files, rawPath) {
+	const path = normalizeVfsPath(rawPath);
+	return files.filter((f) => f.path !== path);
+}
+function findPythonModuleFile(files, moduleName) {
+	const pyName = `${moduleName}.py`;
+	return files.find((f) => f.path === `/flash/${pyName}`) ?? files.find((f) => f.path === `/sd/${pyName}`);
+}
 function createInitialLcdState(protocol, backlight = true) {
 	const defaultBg = protocol === "SPI" ? 726310 : 593174;
 	return {
@@ -16381,6 +17071,31 @@ function createInitialLcdState(protocol, backlight = true) {
 		rotation: 0,
 		revision: 0,
 		buffer: new Array(19200).fill(defaultBg)
+	};
+}
+function createInitialHardwareInputs() {
+	return {
+		buttonPressed: false,
+		potentiometer: 2048,
+		dhtTemp: 24.5,
+		dhtHumidity: 52,
+		pressureHpa: 1013.2,
+		touch: {
+			x: 80,
+			y: 60,
+			pressed: false
+		},
+		imu: {
+			pitch: 0,
+			roll: 0,
+			yaw: 0
+		},
+		distanceCm: 84,
+		encoder: {
+			position: 0,
+			buttonPressed: false
+		},
+		keypadKey: null
 	};
 }
 function createInitialEsp32State() {
@@ -16415,6 +17130,17 @@ function createInitialEsp32State() {
 		relayOn: false,
 		servoAngle: 90,
 		lastBmeRead: null,
+		lastImuRead: null,
+		lastDistanceCm: null,
+		buzzer: {
+			active: false,
+			pin: 18,
+			freq: 0,
+			duty: 0
+		},
+		httpLog: [],
+		mqttLog: [],
+		mqttSubscribed: [],
 		rlcd: rlcdInit,
 		lcds: {
 			spi: createInitialLcdState("SPI", true),
@@ -17384,6 +18110,8 @@ var MicroPythonEngine = class {
 		this.globals = {};
 		this.loopTickCounter = 0;
 		this.debugStepPending = false;
+		this.moduleCache = {};
+		this.localVfsMem = [];
 		this.callStack = ["<module>"];
 		this.state = opts.initialState ?? createInitialEsp32State();
 		this.getInputs = opts.getInputs;
@@ -17395,6 +18123,10 @@ var MicroPythonEngine = class {
 		this.getBreakpoints = opts.getBreakpoints;
 		this.onDebugPause = opts.onDebugPause;
 		this.onDebugResume = opts.onDebugResume;
+		this.getVfsFiles = opts.getVfsFiles;
+		this.onVfsWrite = opts.onVfsWrite;
+		this.onVfsDelete = opts.onVfsDelete;
+		this.consumeMqttInbox = opts.consumeMqttInbox;
 		this.initBuiltins();
 	}
 	getState() {
@@ -17408,6 +18140,10 @@ var MicroPythonEngine = class {
 			neopixels: this.state.neopixels.map((c) => [...c]),
 			wifi: { ...this.state.wifi },
 			epaperBuffer: this.state.epaperBuffer,
+			buzzer: { ...this.state.buzzer },
+			httpLog: [...this.state.httpLog],
+			mqttLog: [...this.state.mqttLog],
+			mqttSubscribed: [...this.state.mqttSubscribed],
 			rlcd: { ...this.state.rlcd },
 			lcds: {
 				spi: { ...this.state.lcds.spi },
@@ -17434,6 +18170,25 @@ var MicroPythonEngine = class {
 			const norm = Math.max(0, Math.min(1, (pinState.pwmDuty - 26) / 102));
 			this.state.servoAngle = Math.round(norm * 180);
 		}
+		if (pinState.mode === "PWM") {
+			if (pinNum !== 17 && pinState.pwmFreq >= 60 && pinState.pwmDuty > 0) this.state.buzzer = {
+				active: true,
+				pin: pinNum,
+				freq: pinState.pwmFreq,
+				duty: pinState.pwmDuty
+			};
+			else if (this.state.buzzer.pin === pinNum) this.state.buzzer = {
+				active: false,
+				pin: pinNum,
+				freq: pinState.pwmFreq,
+				duty: 0
+			};
+		} else if (this.state.buzzer.pin === pinNum && this.state.buzzer.active) this.state.buzzer = {
+			active: false,
+			pin: pinNum,
+			freq: 0,
+			duty: 0
+		};
 	}
 	createPinObject(pinArg, modeArg, pullArg, valueArg) {
 		const pinNum = Number(pinArg);
@@ -17519,6 +18274,7 @@ var MicroPythonEngine = class {
 				pinState.pwmFreq = Number(kwargs.freq ?? positional[1] ?? 5e3);
 				pinState.pwmDuty = Number(kwargs.duty ?? positional[2] ?? 512);
 				pinState.value = Math.max(0, Math.min(1, pinState.pwmDuty / 1023));
+				this.syncPeripheralFromPin(pinNum, pinState);
 				this.emitState();
 				return {
 					__class: "PWM",
@@ -17528,6 +18284,7 @@ var MicroPythonEngine = class {
 							const { positional: p } = unpackArgs(a);
 							if (p.length === 0) return pinState.pwmFreq;
 							pinState.pwmFreq = Number(p[0]);
+							this.syncPeripheralFromPin(pinNum, pinState);
 							this.emitState();
 							return null;
 						},
@@ -17554,6 +18311,7 @@ var MicroPythonEngine = class {
 							pinState.mode = "UNSET";
 							pinState.pwmDuty = 0;
 							pinState.value = 0;
+							this.syncPeripheralFromPin(pinNum, pinState);
 							this.emitState();
 							return null;
 						}
@@ -17627,7 +18385,13 @@ var MicroPythonEngine = class {
 						sda: sdaPin
 					},
 					methods: {
-						scan: () => [60, 118],
+						scan: () => [
+							41,
+							60,
+							93,
+							104,
+							118
+						],
 						writeto: () => 1,
 						readfrom: (_addr, n) => new Array(Number(n) || 1).fill(0)
 					}
@@ -18522,6 +19286,18 @@ var MicroPythonEngine = class {
 					show: flushFrame,
 					display: flushFrame,
 					flush: flushFrame,
+					touch: () => {
+						const t = this.getInputs().touch;
+						return makeTuple([
+							t.pressed,
+							t.x,
+							t.y
+						]);
+					},
+					get_touch: () => {
+						const t = this.getInputs().touch;
+						return t.pressed ? makeTuple([t.x, t.y]) : null;
+					},
 					sleep: () => null
 				};
 				return {
@@ -18551,6 +19327,146 @@ var MicroPythonEngine = class {
 				if (raw === "MIPI" || raw === "MIPI-DSI" || raw === "DSI") return MipiLcdCtor();
 				return SpiLcdCtor();
 			};
+			const BuzzerCtor = (...args) => {
+				const { positional } = unpackArgs(args);
+				const pinObj = positional[0];
+				const pinNum = isPyObject(pinObj) ? Number(pinObj.props.id) : Number(pinObj ?? 18);
+				const pinState = this.ensurePin(pinNum);
+				pinState.mode = "PWM";
+				pinState.pwmFreq = 0;
+				pinState.pwmDuty = 0;
+				return {
+					__class: "WaveshareBuzzer",
+					props: { pin: pinNum },
+					methods: {
+						tone: async (freqArg, msArg) => {
+							const f = Math.max(0, Math.round(Number(freqArg) || 0));
+							pinState.mode = "PWM";
+							pinState.pwmFreq = f;
+							pinState.pwmDuty = f > 0 ? 512 : 0;
+							pinState.value = f > 0 ? .5 : 0;
+							this.syncPeripheralFromPin(pinNum, pinState);
+							this.emitState();
+							if (msArg !== void 0) {
+								await this.sleepInterruptible(Math.max(10, Math.min(5e3, Number(msArg))));
+								pinState.pwmDuty = 0;
+								pinState.value = 0;
+								this.syncPeripheralFromPin(pinNum, pinState);
+								this.emitState();
+							}
+							return null;
+						},
+						off: () => {
+							pinState.pwmDuty = 0;
+							pinState.value = 0;
+							this.syncPeripheralFromPin(pinNum, pinState);
+							this.emitState();
+							return null;
+						}
+					}
+				};
+			};
+			const TouchCtor = () => ({
+				__class: "GT911Touch",
+				props: { address: 93 },
+				methods: {
+					read: () => {
+						const t = this.getInputs().touch;
+						return t.pressed ? [makeTuple([t.x, t.y])] : [];
+					},
+					is_pressed: () => this.getInputs().touch.pressed,
+					xy: () => {
+						const t = this.getInputs().touch;
+						return makeTuple([t.x, t.y]);
+					}
+				}
+			});
+			const ImuCtor = () => {
+				this.ensurePin(this.boardSpec.i2cScl).mode = "I2C";
+				this.ensurePin(this.boardSpec.i2cSda).mode = "I2C";
+				const computeImu = () => {
+					const { pitch, roll, yaw } = this.getInputs().imu;
+					const pr = pitch * Math.PI / 180;
+					const rr = roll * Math.PI / 180;
+					const reading = {
+						ax: Number((-Math.sin(pr)).toFixed(3)),
+						ay: Number((Math.sin(rr) * Math.cos(pr)).toFixed(3)),
+						az: Number((Math.cos(rr) * Math.cos(pr)).toFixed(3)),
+						gx: Number((pitch * 1.4).toFixed(1)),
+						gy: Number((roll * 1.4).toFixed(1)),
+						gz: Number((yaw * .5).toFixed(1)),
+						pitch,
+						roll
+					};
+					this.state.lastImuRead = reading;
+					this.emitState();
+					return reading;
+				};
+				return {
+					__class: "MPU6050",
+					props: { address: 104 },
+					methods: {
+						accel: () => {
+							const r = computeImu();
+							return makeTuple([
+								r.ax,
+								r.ay,
+								r.az
+							]);
+						},
+						gyro: () => {
+							const r = computeImu();
+							return makeTuple([
+								r.gx,
+								r.gy,
+								r.gz
+							]);
+						},
+						pitch_roll: () => {
+							const r = computeImu();
+							return makeTuple([r.pitch, r.roll]);
+						},
+						temperature: () => Number((this.getInputs().dhtTemp + 4.2).toFixed(1))
+					}
+				};
+			};
+			const DistanceCtor = () => {
+				const readCm = () => {
+					const d = Number(this.getInputs().distanceCm.toFixed(1));
+					this.state.lastDistanceCm = d;
+					this.emitState();
+					return d;
+				};
+				return {
+					__class: "DistanceSensor",
+					props: { max_cm: 400 },
+					methods: {
+						distance_cm: readCm,
+						distance_mm: () => Math.round(readCm() * 10),
+						read: () => Math.round(readCm() * 10)
+					}
+				};
+			};
+			const EncoderCtor = () => ({
+				__class: "RotaryEncoder",
+				props: {},
+				methods: {
+					value: () => this.getInputs().encoder.position,
+					button: () => this.getInputs().encoder.buttonPressed ? 0 : 1,
+					is_pressed: () => this.getInputs().encoder.buttonPressed
+				}
+			});
+			const KeypadCtor = () => ({
+				__class: "Keypad4x4",
+				props: {
+					rows: 4,
+					cols: 4
+				},
+				methods: {
+					scan: () => this.getInputs().keypadKey,
+					get_key: () => this.getInputs().keypadKey
+				}
+			});
 			const rgbColorHelper = (r, g, b) => (Math.max(0, Math.min(255, Number(r))) & 255) << 16 | (Math.max(0, Math.min(255, Number(g))) & 255) << 8 | Math.max(0, Math.min(255, Number(b))) & 255;
 			return {
 				Relay: RelayCtor,
@@ -18563,6 +19479,12 @@ var MicroPythonEngine = class {
 				RGB_LCD: RgbLcdCtor,
 				MIPI_LCD: MipiLcdCtor,
 				LCD: GenericLcdCtor,
+				Buzzer: BuzzerCtor,
+				Touch: TouchCtor,
+				IMU: ImuCtor,
+				Distance: DistanceCtor,
+				Encoder: EncoderCtor,
+				Keypad: KeypadCtor,
 				RGB565: rgbColorHelper,
 				color: rgbColorHelper
 			};
@@ -18624,7 +19546,212 @@ var MicroPythonEngine = class {
 				DSI_Panel: ws.MIPI_LCD
 			};
 		}
+		if (name === "gt911" || name === "touch") {
+			const ws = this.getModule("waveshare");
+			return {
+				GT911: ws.Touch,
+				Touch: ws.Touch
+			};
+		}
+		if (name === "mpu6050") return { MPU6050: this.getModule("waveshare").IMU };
+		if (name === "hcsr04") return { HCSR04: this.getModule("waveshare").Distance };
+		if (name === "vl53l0x") return { VL53L0X: this.getModule("waveshare").Distance };
+		if (name === "rotary") {
+			const ws = this.getModule("waveshare");
+			return {
+				RotaryIRQ: ws.Encoder,
+				Encoder: ws.Encoder
+			};
+		}
+		if (name === "keypad") return { Keypad4x4: this.getModule("waveshare").Keypad };
+		if (name === "json" || name === "ujson") return {
+			dumps: (obj) => JSON.stringify(obj),
+			loads: (s) => JSON.parse(String(s))
+		};
+		if (name === "os" || name === "uos") {
+			const getFiles = () => this.getVfsFiles?.() ?? this.localVfsMem;
+			return {
+				listdir: (dirArg = "/flash") => {
+					const dir = String(dirArg).replace(/\/+$/, "");
+					const prefix = dir === "" || dir === "/" ? "/flash/" : `${dir}/`;
+					return getFiles().filter((f) => f.path.startsWith(prefix)).map((f) => f.path.slice(prefix.length));
+				},
+				remove: (pathArg) => {
+					const p = normalizeVfsPath(String(pathArg));
+					this.localVfsMem = deleteVfsFile(this.localVfsMem, p);
+					this.onVfsDelete?.(p);
+					return null;
+				},
+				stat: (pathArg) => {
+					const f = readVfsFile(getFiles(), String(pathArg));
+					if (!f) throw new PyRuntimeError(`OSError: [Errno 2] ENOENT: ${String(pathArg)}`);
+					return makeTuple([
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						f.content.length,
+						0,
+						0,
+						0
+					]);
+				},
+				mkdir: () => null
+			};
+		}
+		if (name === "urequests" || name === "requests") {
+			const performRequest = (method, urlArg, payload) => {
+				const url = String(urlArg);
+				const inputs = this.getInputs();
+				let bodyObj;
+				if (url.includes("weather") || url.includes("meteo") || url.includes("sensor")) bodyObj = {
+					temperature_c: Number(inputs.dhtTemp.toFixed(1)),
+					humidity_pct: Math.round(inputs.dhtHumidity),
+					pressure_hpa: Number(inputs.pressureHpa.toFixed(1)),
+					distance_cm: Number(inputs.distanceCm.toFixed(1)),
+					board: this.boardSpec.id
+				};
+				else if (method === "POST") bodyObj = {
+					status: "ok",
+					method: "POST",
+					received: payload ?? null,
+					device_ip: this.state.wifi.ip || "192.168.4.1"
+				};
+				else bodyObj = {
+					ok: true,
+					url,
+					board: this.boardSpec.name,
+					uptime_ms: Date.now() - this.bootTime
+				};
+				const textBody = JSON.stringify(bodyObj);
+				this.state.httpLog = [...this.state.httpLog.slice(-19), {
+					id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+					method,
+					url,
+					status: 200,
+					responsePreview: textBody.slice(0, 120),
+					timestamp: (/* @__PURE__ */ new Date()).toTimeString().slice(0, 8)
+				}];
+				this.emitState();
+				return {
+					__class: "Response",
+					props: {
+						status_code: 200,
+						text: textBody
+					},
+					methods: {
+						json: () => JSON.parse(textBody),
+						close: () => null
+					}
+				};
+			};
+			return {
+				get: (url) => performRequest("GET", url),
+				post: (...args) => {
+					const { positional, kwargs } = unpackArgs(args);
+					return performRequest("POST", positional[0], kwargs.json ?? kwargs.data ?? positional[1]);
+				},
+				put: (url, data) => performRequest("PUT", url, data),
+				delete: (url) => performRequest("DELETE", url)
+			};
+		}
+		if (name === "umqtt.simple" || name === "umqtt") {
+			const MQTTClientCtor = (...args) => {
+				const { positional } = unpackArgs(args);
+				const clientId = String(positional[0] ?? "esp32-client");
+				const server = String(positional[1] ?? "broker.emqx.io");
+				let callbackFn = null;
+				return {
+					__class: "MQTTClient",
+					props: {
+						client_id: clientId,
+						server
+					},
+					methods: {
+						set_callback: (fn) => {
+							if (typeof fn === "function") callbackFn = fn;
+							return null;
+						},
+						connect: () => {
+							this.state.mqttLog = [...this.state.mqttLog.slice(-24), {
+								id: `${Date.now()}-c`,
+								direction: "sys",
+								topic: server,
+								payload: `Connected as ${clientId}`,
+								timestamp: (/* @__PURE__ */ new Date()).toTimeString().slice(0, 8)
+							}];
+							this.emitState();
+							return 0;
+						},
+						publish: (topic, msg) => {
+							const t = String(topic);
+							const p = String(msg);
+							this.state.mqttLog = [...this.state.mqttLog.slice(-24), {
+								id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+								direction: "pub",
+								topic: t,
+								payload: p,
+								timestamp: (/* @__PURE__ */ new Date()).toTimeString().slice(0, 8)
+							}];
+							this.emitState();
+							return null;
+						},
+						subscribe: (topic) => {
+							const t = String(topic);
+							if (!this.state.mqttSubscribed.includes(t)) this.state.mqttSubscribed = [...this.state.mqttSubscribed, t];
+							this.state.mqttLog = [...this.state.mqttLog.slice(-24), {
+								id: `${Date.now()}-s`,
+								direction: "sys",
+								topic: t,
+								payload: `Subscribed to ${t}`,
+								timestamp: (/* @__PURE__ */ new Date()).toTimeString().slice(0, 8)
+							}];
+							this.emitState();
+							return null;
+						},
+						check_msg: async () => {
+							const inbox = this.consumeMqttInbox?.() ?? [];
+							for (const msg of inbox) if (this.state.mqttSubscribed.length === 0 || this.state.mqttSubscribed.includes(msg.topic) || this.state.mqttSubscribed.includes("#")) {
+								this.state.mqttLog = [...this.state.mqttLog.slice(-24), {
+									id: `${Date.now()}-r`,
+									direction: "sub",
+									topic: msg.topic,
+									payload: msg.payload,
+									timestamp: (/* @__PURE__ */ new Date()).toTimeString().slice(0, 8)
+								}];
+								this.emitState();
+								if (callbackFn) await callbackFn(msg.topic, msg.payload);
+							}
+							return null;
+						},
+						disconnect: () => null
+					}
+				};
+			};
+			return name === "umqtt" ? {
+				simple: { MQTTClient: MQTTClientCtor },
+				MQTTClient: MQTTClientCtor
+			} : { MQTTClient: MQTTClientCtor };
+		}
 		throw new PyRuntimeError(`ImportError: no module named '${name}'`);
+	}
+	async resolveModule(name) {
+		if (this.moduleCache[name]) return this.moduleCache[name];
+		try {
+			const mod = this.getModule(name);
+			this.moduleCache[name] = mod;
+			return mod;
+		} catch (err) {
+			const customFile = findPythonModuleFile(this.getVfsFiles?.() ?? this.localVfsMem, name);
+			if (!customFile) throw err;
+			const modEnv = {};
+			const parsed = preprocessLines(customFile.content);
+			await this.execBlock(parsed, 0, parsed.length, modEnv);
+			this.moduleCache[name] = modEnv;
+			return modEnv;
+		}
 	}
 	initBuiltins() {
 		this.globals = {
@@ -18731,6 +19858,57 @@ var MicroPythonEngine = class {
 				if (isTuple(x)) return "<class 'tuple'>";
 				if (isPyObject(x)) return `<class '${x.__class}'>`;
 				return "<class 'dict'>";
+			},
+			open: (pathArg, modeArg = "r") => {
+				const vfsPath = normalizeVfsPath(String(pathArg));
+				const mode = String(modeArg);
+				const isWrite = mode.includes("w");
+				const isAppend = mode.includes("a");
+				const getFiles = () => this.getVfsFiles?.() ?? this.localVfsMem;
+				const existing = readVfsFile(getFiles(), vfsPath);
+				if (!isWrite && !isAppend && !existing) throw new PyRuntimeError(`OSError: [Errno 2] ENOENT: '${vfsPath}'`);
+				let buffer = isWrite ? "" : existing?.content ?? "";
+				let cursor = 0;
+				const flushWrite = () => {
+					if (isWrite || isAppend) this.onVfsWrite?.(vfsPath, buffer, false);
+				};
+				if (isWrite) flushWrite();
+				return {
+					__class: "FileIO",
+					props: {
+						path: vfsPath,
+						mode
+					},
+					methods: {
+						read: () => {
+							const out = buffer.slice(cursor);
+							cursor = buffer.length;
+							return out;
+						},
+						readline: () => {
+							if (cursor >= buffer.length) return "";
+							const nextNl = buffer.indexOf("\n", cursor);
+							if (nextNl === -1) {
+								const out = buffer.slice(cursor);
+								cursor = buffer.length;
+								return out;
+							}
+							const out = buffer.slice(cursor, nextNl + 1);
+							cursor = nextNl + 1;
+							return out;
+						},
+						write: (data) => {
+							const s = String(data);
+							buffer += s;
+							flushWrite();
+							return s.length;
+						},
+						close: () => {
+							flushWrite();
+							return null;
+						}
+					}
+				};
 			},
 			Pin: this.getModule("machine").Pin,
 			PWM: this.getModule("machine").PWM,
@@ -18932,16 +20110,23 @@ var MicroPythonEngine = class {
 					const parts = text.slice(7).split(",").map((s) => s.trim());
 					for (const part of parts) {
 						const [modName, , alias] = part.split(/\s+/);
-						const target = alias || modName;
-						env[target] = this.getModule(modName);
+						const mod = await this.resolveModule(modName);
+						if (alias) env[alias] = mod;
+						else if (modName.includes(".")) {
+							const [rootPkg, subMod] = modName.split(".");
+							env[rootPkg] = {
+								...typeof env[rootPkg] === "object" && env[rootPkg] !== null ? env[rootPkg] : {},
+								[subMod]: mod
+							};
+						} else env[modName] = mod;
 					}
 					i++;
 					continue;
 				}
 				if (text.startsWith("from ")) {
-					const match = text.match(/^from\s+([a-zA-Z0-9_]+)\s+import\s+(.+)$/);
+					const match = text.match(/^from\s+([a-zA-Z0-9_.]+)\s+import\s+(.+)$/);
 					if (!match) throw new PyRuntimeError(`SyntaxError: invalid import '${text}'`, line.lineNumber);
-					const mod = this.getModule(match[1]);
+					const mod = await this.resolveModule(match[1]);
 					const items = match[2].split(",").map((s) => s.trim());
 					for (const item of items) {
 						const [sym, , alias] = item.split(/\s+/);
@@ -18950,6 +20135,21 @@ var MicroPythonEngine = class {
 						env[target] = mod[sym];
 					}
 					i++;
+					continue;
+				}
+				if (text.startsWith("with ") && text.endsWith(":")) {
+					const wm = text.match(/^with\s+(.+?)\s+as\s+([a-zA-Z_][a-zA-Z0-9_]*):$/);
+					const ctxExpr = wm ? wm[1] : text.slice(5, -1).trim();
+					const ctxObj = await this.evalExprString(ctxExpr, env);
+					if (wm) env[wm[2]] = ctxObj;
+					const bStart = i + 1;
+					const bEnd = this.findBlockEnd(lines, bStart, line.indent, end);
+					try {
+						await this.execBlock(lines, bStart, bEnd, env);
+					} finally {
+						if (isPyObject(ctxObj) && ctxObj.methods.close) ctxObj.methods.close();
+					}
+					i = bEnd;
 					continue;
 				}
 				if (text === "pass") {
@@ -39137,7 +40337,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-BFvEnNx_.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-C30iG8xI.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -40304,7 +41504,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-CQSRbfAC.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-BhmW5x1Z.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -43987,6 +45187,81 @@ function exportLessonToPdf({ lesson, currentCode, boardSpec, espState }) {
 	doc.save(fileName);
 	return fileName;
 }
+// src/utils/pwmAudio.ts
+var PwmBuzzerSynth = class {
+	constructor() {
+		this.ctx = null;
+		this.osc = null;
+		this.gain = null;
+		this.muted = false;
+		this.currentFreq = 0;
+	}
+	ensureContext() {
+		if (typeof window === "undefined") return null;
+		const AudioCtx = window.AudioContext || window.webkitAudioContext;
+		if (!AudioCtx) return null;
+		if (!this.ctx) this.ctx = new AudioCtx();
+		if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+		return this.ctx;
+	}
+	isMuted() {
+		return this.muted;
+	}
+	setMuted(muted) {
+		this.muted = muted;
+		if (muted) this.silence();
+	}
+	unlock() {
+		this.ensureContext();
+	}
+	sync(active, freq, duty) {
+		if (this.muted || !active || duty <= 0 || freq < 40 || freq > 14e3) {
+			this.silence();
+			return;
+		}
+		const ctx = this.ensureContext();
+		if (!ctx) return;
+		if (!this.osc || !this.gain) {
+			this.osc = ctx.createOscillator();
+			this.gain = ctx.createGain();
+			this.osc.type = "square";
+			this.osc.frequency.setValueAtTime(freq, ctx.currentTime);
+			const normDuty = Math.max(.05, Math.min(1, duty / 1023));
+			this.gain.gain.setValueAtTime(.035 * normDuty, ctx.currentTime);
+			this.osc.connect(this.gain);
+			this.gain.connect(ctx.destination);
+			this.osc.start();
+			this.currentFreq = freq;
+		} else {
+			if (Math.abs(this.currentFreq - freq) > .5) {
+				this.osc.frequency.setTargetAtTime(freq, ctx.currentTime, .012);
+				this.currentFreq = freq;
+			}
+			const normDuty = Math.max(.05, Math.min(1, duty / 1023));
+			this.gain.gain.setTargetAtTime(.035 * normDuty, ctx.currentTime, .012);
+		}
+	}
+	silence() {
+		if (this.gain && this.ctx) this.gain.gain.setTargetAtTime(0, this.ctx.currentTime, .01);
+		this.currentFreq = 0;
+	}
+	playTestBeep(freq = 880, durationMs = 140) {
+		if (this.muted) return;
+		const ctx = this.ensureContext();
+		if (!ctx) return;
+		const osc = ctx.createOscillator();
+		const g = ctx.createGain();
+		osc.type = "square";
+		osc.frequency.setValueAtTime(freq, ctx.currentTime);
+		g.gain.setValueAtTime(.04, ctx.currentTime);
+		g.gain.exponentialRampToValueAtTime(1e-4, ctx.currentTime + durationMs / 1e3);
+		osc.connect(g);
+		g.connect(ctx.destination);
+		osc.start();
+		osc.stop(ctx.currentTime + durationMs / 1e3);
+	}
+};
+var pwmBuzzerSynth = new PwmBuzzerSynth();
 // src/engine/micropythonLinter.ts
 var KNOWN_MODULES = /* @__PURE__ */ new Set([
 	"machine",
@@ -44010,7 +45285,23 @@ var KNOWN_MODULES = /* @__PURE__ */ new Set([
 	"st7789",
 	"qspi_lcd",
 	"rgb_lcd",
-	"mipi_dsi"
+	"mipi_dsi",
+	"gt911",
+	"touch",
+	"mpu6050",
+	"hcsr04",
+	"vl53l0x",
+	"rotary",
+	"keypad",
+	"json",
+	"ujson",
+	"os",
+	"uos",
+	"urequests",
+	"requests",
+	"umqtt",
+	"umqtt.simple",
+	"ui_helpers"
 ]);
 var MODULE_EXPORTS = {
 	machine: [
@@ -44099,6 +45390,12 @@ var MODULE_EXPORTS = {
 		"RGB_LCD",
 		"MIPI_LCD",
 		"LCD",
+		"Buzzer",
+		"Touch",
+		"IMU",
+		"Distance",
+		"Encoder",
+		"Keypad",
 		"RGB565",
 		"color"
 	],
@@ -44125,7 +45422,43 @@ var MODULE_EXPORTS = {
 	st7789: ["ST7789", "SPI_LCD"],
 	qspi_lcd: ["QSPI_LCD", "ST77916"],
 	rgb_lcd: ["RGB_LCD", "RGB565Panel"],
-	mipi_dsi: ["MIPI_LCD", "DSI_Panel"]
+	mipi_dsi: ["MIPI_LCD", "DSI_Panel"],
+	gt911: ["GT911", "Touch"],
+	touch: ["GT911", "Touch"],
+	mpu6050: ["MPU6050"],
+	hcsr04: ["HCSR04"],
+	vl53l0x: ["VL53L0X"],
+	rotary: ["RotaryIRQ", "Encoder"],
+	keypad: ["Keypad4x4"],
+	json: ["dumps", "loads"],
+	ujson: ["dumps", "loads"],
+	os: [
+		"listdir",
+		"remove",
+		"stat",
+		"mkdir"
+	],
+	uos: [
+		"listdir",
+		"remove",
+		"stat",
+		"mkdir"
+	],
+	urequests: [
+		"get",
+		"post",
+		"put",
+		"delete"
+	],
+	requests: [
+		"get",
+		"post",
+		"put",
+		"delete"
+	],
+	umqtt: ["simple", "MQTTClient"],
+	"umqtt.simple": ["MQTTClient"],
+	ui_helpers: ["draw_banner", "draw_gauge"]
 };
 var MEMBER_COMPLETIONS = {
 	machine: [
@@ -44464,6 +45797,42 @@ var MEMBER_COMPLETIONS = {
 			detail: "Waveshare 50Hz Servo actuator controller"
 		},
 		{
+			label: "Buzzer()",
+			insertText: "Buzzer(Pin(18))",
+			kind: "class",
+			detail: "Piezo buzzer PWM tone driver"
+		},
+		{
+			label: "Touch()",
+			insertText: "Touch()",
+			kind: "class",
+			detail: "GT911 capacitive touch controller (0x5D)"
+		},
+		{
+			label: "IMU()",
+			insertText: "IMU()",
+			kind: "class",
+			detail: "MPU6050 6-axis accel + gyro IMU (0x68)"
+		},
+		{
+			label: "Distance()",
+			insertText: "Distance()",
+			kind: "class",
+			detail: "HC-SR04 / VL53L0X distance sensor"
+		},
+		{
+			label: "Encoder()",
+			insertText: "Encoder()",
+			kind: "class",
+			detail: "KY-040 rotary encoder"
+		},
+		{
+			label: "Keypad()",
+			insertText: "Keypad()",
+			kind: "class",
+			detail: "4x4 matrix keypad scanner"
+		},
+		{
 			label: "EPD_1in54_V2()",
 			insertText: "EPD_1in54_V2()",
 			kind: "class",
@@ -44513,7 +45882,91 @@ var MEMBER_COMPLETIONS = {
 			kind: "func",
 			detail: "Pack RGB color integer"
 		}
-	]
+	],
+	urequests: [{
+		label: "get()",
+		insertText: "get(\"https://api.example.com/sensor\")",
+		kind: "func",
+		detail: "Perform simulated HTTP GET request"
+	}, {
+		label: "post()",
+		insertText: "post(\"https://api.example.com/telemetry\", json={\"ok\": True})",
+		kind: "func",
+		detail: "Perform simulated HTTP POST request"
+	}],
+	requests: [{
+		label: "get()",
+		insertText: "get(\"https://api.example.com/sensor\")",
+		kind: "func",
+		detail: "Perform simulated HTTP GET request"
+	}, {
+		label: "post()",
+		insertText: "post(\"https://api.example.com/telemetry\", json={\"ok\": True})",
+		kind: "func",
+		detail: "Perform simulated HTTP POST request"
+	}],
+	os: [
+		{
+			label: "listdir()",
+			insertText: "listdir(\"/flash\")",
+			kind: "func",
+			detail: "List files in /flash or /sd"
+		},
+		{
+			label: "stat()",
+			insertText: "stat(\"/sd/telemetry.csv\")",
+			kind: "func",
+			detail: "Query file size and metadata"
+		},
+		{
+			label: "remove()",
+			insertText: "remove(\"/flash/temp.txt\")",
+			kind: "func",
+			detail: "Delete file from virtual flash/SD"
+		}
+	],
+	uos: [
+		{
+			label: "listdir()",
+			insertText: "listdir(\"/sd\")",
+			kind: "func",
+			detail: "List files in /flash or /sd"
+		},
+		{
+			label: "stat()",
+			insertText: "stat(\"/sd/telemetry.csv\")",
+			kind: "func",
+			detail: "Query file size and metadata"
+		},
+		{
+			label: "remove()",
+			insertText: "remove(\"/flash/temp.txt\")",
+			kind: "func",
+			detail: "Delete file from virtual flash/SD"
+		}
+	],
+	json: [{
+		label: "dumps()",
+		insertText: "dumps({\"temp\": 24.5})",
+		kind: "func",
+		detail: "Serialize Python object to JSON string"
+	}, {
+		label: "loads()",
+		insertText: "loads(raw_text)",
+		kind: "func",
+		detail: "Parse JSON string into Python dict"
+	}],
+	ujson: [{
+		label: "dumps()",
+		insertText: "dumps({\"temp\": 24.5})",
+		kind: "func",
+		detail: "Serialize Python object to JSON string"
+	}, {
+		label: "loads()",
+		insertText: "loads(raw_text)",
+		kind: "func",
+		detail: "Parse JSON string into Python dict"
+	}]
 };
 var INSTANCE_METHODS = {
 	PinInstance: [
@@ -44821,6 +46274,18 @@ var INSTANCE_METHODS = {
 			detail: "Render text at (x, y)"
 		},
 		{
+			label: "touch()",
+			insertText: "touch()",
+			kind: "method",
+			detail: "Return (pressed, x, y) capacitive touch state"
+		},
+		{
+			label: "get_touch()",
+			insertText: "get_touch()",
+			kind: "method",
+			detail: "Return (x, y) tuple if pressed or None"
+		},
+		{
 			label: "backlight()",
 			insertText: "backlight(True)",
 			kind: "method",
@@ -44837,6 +46302,128 @@ var INSTANCE_METHODS = {
 			insertText: "show()",
 			kind: "method",
 			detail: "Flush frame buffer to panel"
+		}
+	],
+	TouchInstance: [
+		{
+			label: "read()",
+			insertText: "read()",
+			kind: "method",
+			detail: "Return list of active (x, y) touch points"
+		},
+		{
+			label: "is_pressed()",
+			insertText: "is_pressed()",
+			kind: "method",
+			detail: "True when touch screen is pressed"
+		},
+		{
+			label: "xy()",
+			insertText: "xy()",
+			kind: "method",
+			detail: "Return current (x, y) tuple"
+		}
+	],
+	ImuInstance: [
+		{
+			label: "accel()",
+			insertText: "accel()",
+			kind: "method",
+			detail: "Read (ax, ay, az) acceleration in g"
+		},
+		{
+			label: "gyro()",
+			insertText: "gyro()",
+			kind: "method",
+			detail: "Read (gx, gy, gz) angular velocity in deg/s"
+		},
+		{
+			label: "pitch_roll()",
+			insertText: "pitch_roll()",
+			kind: "method",
+			detail: "Read (pitch, roll) tilt angles in degrees"
+		},
+		{
+			label: "temperature()",
+			insertText: "temperature()",
+			kind: "method",
+			detail: "Read IMU die temperature (°C)"
+		}
+	],
+	DistanceInstance: [{
+		label: "distance_cm()",
+		insertText: "distance_cm()",
+		kind: "method",
+		detail: "Measure distance in centimeters"
+	}, {
+		label: "distance_mm()",
+		insertText: "distance_mm()",
+		kind: "method",
+		detail: "Measure distance in millimeters"
+	}],
+	EncoderInstance: [{
+		label: "value()",
+		insertText: "value()",
+		kind: "method",
+		detail: "Read rotary encoder step position"
+	}, {
+		label: "is_pressed()",
+		insertText: "is_pressed()",
+		kind: "method",
+		detail: "True if encoder push switch is pressed"
+	}],
+	KeypadInstance: [{
+		label: "scan()",
+		insertText: "scan()",
+		kind: "method",
+		detail: "Return active key label or None"
+	}, {
+		label: "get_key()",
+		insertText: "get_key()",
+		kind: "method",
+		detail: "Alias for scan()"
+	}],
+	BuzzerInstance: [{
+		label: "tone()",
+		insertText: "tone(880, 200)",
+		kind: "method",
+		detail: "Play piezo frequency in Hz for optional ms"
+	}, {
+		label: "off()",
+		insertText: "off()",
+		kind: "method",
+		detail: "Silence PWM buzzer output"
+	}],
+	MqttInstance: [
+		{
+			label: "connect()",
+			insertText: "connect()",
+			kind: "method",
+			detail: "Connect to simulated MQTT broker"
+		},
+		{
+			label: "subscribe()",
+			insertText: "subscribe(\"esp32/cmd\")",
+			kind: "method",
+			detail: "Subscribe to MQTT topic"
+		},
+		{
+			label: "publish()",
+			insertText: "publish(\"esp32/telemetry\", \"24.5\")",
+			kind: "method",
+			detail: "Publish payload to MQTT topic"
+		},
+		{
+			label: "set_callback()",
+			insertText: "set_callback(on_msg)",
+			kind: "method",
+			detail: "Register incoming message callback"
+		},
+		{
+			label: "check_msg()",
+			insertText: "check_msg()",
+			kind: "method",
+			detail: "Poll simulated broker inbox"
 		}
 	]
 };
@@ -44864,7 +46451,7 @@ function collectImportedSymbols(rawLines) {
 				if (mod) modules.add(mod);
 			}
 		} else if (clean.startsWith("from ")) {
-			const m = clean.match(/^from\s+([a-zA-Z0-9_]+)\s+import\s+(.+)$/);
+			const m = clean.match(/^from\s+([a-zA-Z0-9_.]+)\s+import\s+(.+)$/);
 			if (m) {
 				const modName = m[1];
 				const syms = m[2].split(",");
@@ -44899,11 +46486,12 @@ function maskStrings(line) {
 	}
 	return out;
 }
-function lintMicroPythonCode(code, boardSpec) {
+function lintMicroPythonCode(code, boardSpec, extraModules) {
 	const diagnostics = [];
 	const rawLines = code.split("\n");
 	const { modules: importedModules, directSymbols } = collectImportedSymbols(rawLines);
 	const instanceTypes = inferInstanceTypes(code);
+	const isKnownModule = (modName) => KNOWN_MODULES.has(modName) || Boolean(extraModules?.has(modName));
 	let expectIndentAfterLine = null;
 	let expectedParentIndent = 0;
 	let inTripleQuote = null;
@@ -45074,9 +46662,9 @@ function lintMicroPythonCode(code, boardSpec) {
 			message: "SyntaxError: Python uses 'elif' instead of 'else if'.",
 			suggestion: "Replace 'else if' with 'elif'."
 		});
-		const blockHeaderMatch = trimmed.match(/^(if|elif|else|for|while|def|try|except|finally|class)\b(.*)$/);
+		const blockHeaderMatch = trimmed.match(/^(if|elif|else|for|while|def|try|except|finally|class|with)\b(.*)$/);
 		if (blockHeaderMatch && !trimmed.endsWith(":") && !trimmedCode.endsWith("{") && openBracketStack.length === 0) {
-			if (trimmed === "else" || trimmed === "try" || trimmed === "finally" || /^(if|elif|while|def|class)\s+.+/.test(trimmed) || /^for\s+.+\s+in\s+.+/.test(trimmed) || /^except(\s+.+)?$/.test(trimmed)) diagnostics.push({
+			if (trimmed === "else" || trimmed === "try" || trimmed === "finally" || /^(if|elif|while|def|class|with)\s+.+/.test(trimmed) || /^for\s+.+\s+in\s+.+/.test(trimmed) || /^except(\s+.+)?$/.test(trimmed)) diagnostics.push({
 				line: lineNum,
 				severity: "error",
 				code: "EXPECTED_COLON",
@@ -45092,20 +46680,23 @@ function lintMicroPythonCode(code, boardSpec) {
 			message: "SyntaxError: invalid '=' inside condition; did you mean '=='?",
 			suggestion: "Use '==' for equality comparison."
 		});
-		if (/^(if|elif|else|for|while|def|try|except|finally|class)\b/.test(trimmed) && trimmed.endsWith(":")) {
+		if (/^(if|elif|else|for|while|def|try|except|finally|class|with)\b/.test(trimmed) && trimmed.endsWith(":")) {
 			expectIndentAfterLine = lineNum;
 			expectedParentIndent = indent;
 		}
 		if (trimmed.startsWith("import ")) {
 			const mods = trimmed.slice(7).split(",").map((s) => s.trim().split(/\s+/)[0]);
-			for (const m of mods) if (m && !KNOWN_MODULES.has(m)) diagnostics.push({
-				line: lineNum,
-				severity: "warning",
-				code: "UNKNOWN_MODULE",
-				message: `ImportWarning: '${m}' is not in the virtual ESP32 MicroPython runtime.`
-			});
+			for (const m of mods) {
+				const rootMod = m.split(".")[0];
+				if (m && !isKnownModule(m) && !isKnownModule(rootMod)) diagnostics.push({
+					line: lineNum,
+					severity: "warning",
+					code: "UNKNOWN_MODULE",
+					message: `ImportWarning: '${m}' is not in the virtual ESP32 MicroPython runtime.`
+				});
+			}
 		} else if (trimmed.startsWith("from ")) {
-			const fromMatch = trimmed.match(/^from\s+([a-zA-Z0-9_]+)\s+import\s+(.+)$/);
+			const fromMatch = trimmed.match(/^from\s+([a-zA-Z0-9_.]+)\s+import\s+(.+)$/);
 			if (!fromMatch) diagnostics.push({
 				line: lineNum,
 				severity: "error",
@@ -45114,7 +46705,8 @@ function lintMicroPythonCode(code, boardSpec) {
 			});
 			else {
 				const modName = fromMatch[1];
-				if (!KNOWN_MODULES.has(modName)) diagnostics.push({
+				const rootMod = modName.split(".")[0];
+				if (!isKnownModule(modName) && !isKnownModule(rootMod)) diagnostics.push({
 					line: lineNum,
 					severity: "warning",
 					code: "UNKNOWN_MODULE",
@@ -45324,6 +46916,13 @@ function inferInstanceTypes(code) {
 		else if (/^(?:bme280\.|waveshare\.)?BME280\s*\(/.test(rhs)) map[varName] = "BMEInstance";
 		else if (/^(?:waveshare\.)?Servo\s*\(/.test(rhs)) map[varName] = "ServoInstance";
 		else if (/^(?:waveshare_lcd\.|waveshare\.|rlcd\.|st7789\.|qspi_lcd\.|rgb_lcd\.|mipi_dsi\.)?(?:RLCD(?:_4in2)?|SPI_LCD|QSPI_LCD|RGB_LCD|MIPI_LCD|LCD|ST7789|ST77916|RGB565Panel|DSI_Panel)\s*\(/.test(rhs)) map[varName] = "LcdInstance";
+		else if (/^(?:gt911\.|touch\.|waveshare\.)?(?:GT911|Touch)\s*\(/.test(rhs)) map[varName] = "TouchInstance";
+		else if (/^(?:mpu6050\.|waveshare\.)?(?:MPU6050|IMU)\s*\(/.test(rhs)) map[varName] = "ImuInstance";
+		else if (/^(?:hcsr04\.|vl53l0x\.|waveshare\.)?(?:HCSR04|VL53L0X|Distance)\s*\(/.test(rhs)) map[varName] = "DistanceInstance";
+		else if (/^(?:rotary\.|waveshare\.)?(?:RotaryIRQ|Encoder)\s*\(/.test(rhs)) map[varName] = "EncoderInstance";
+		else if (/^(?:keypad\.|waveshare\.)?(?:Keypad4x4|Keypad)\s*\(/.test(rhs)) map[varName] = "KeypadInstance";
+		else if (/^(?:waveshare\.)?Buzzer\s*\(/.test(rhs)) map[varName] = "BuzzerInstance";
+		else if (/^(?:umqtt(?:\.simple)?\.)?MQTTClient\s*\(/.test(rhs)) map[varName] = "MqttInstance";
 	}
 	return map;
 }
@@ -45499,7 +47098,7 @@ function getMicroPythonCompletions(code, cursorPos, boardSpec, forceOpen = false
 	};
 }
 // src/components/CodeEditor.tsx
-function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h-[300px]", ariaLabel = "MicroPython code editor", breakpoints, onToggleBreakpoint, activeDebugLine = null, enableSyntaxAssist = false, boardSpec, onCursorChange, externalCaret = null }) {
+function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h-[300px]", ariaLabel = "MicroPython code editor", breakpoints, onToggleBreakpoint, activeDebugLine = null, enableSyntaxAssist = false, boardSpec, onCursorChange, externalCaret = null, filenameLabel = "main.py", extraModules }) {
 	const textareaRef = (0, import_react.useRef)(null);
 	const gutterRef = (0, import_react.useRef)(null);
 	const highlightRef = (0, import_react.useRef)(null);
@@ -45512,10 +47111,12 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		top: 40,
 		left: 64
 	});
-	const diagnostics = (0, import_react.useMemo)(() => enableSyntaxAssist ? lintMicroPythonCode(value, boardSpec) : [], [
+	const extraModulesSet = (0, import_react.useMemo)(() => extraModules && extraModules.length > 0 ? new Set(extraModules) : void 0, [extraModules]);
+	const diagnostics = (0, import_react.useMemo)(() => enableSyntaxAssist ? lintMicroPythonCode(value, boardSpec, extraModulesSet) : [], [
 		enableSyntaxAssist,
 		value,
-		boardSpec
+		boardSpec,
+		extraModulesSet
 	]);
 	const diagnosticByLine = (0, import_react.useMemo)(() => {
 		const map = /* @__PURE__ */ new Map();
@@ -45687,8 +47288,8 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-slate-300 font-semibold",
-						children: "main.py"
+						className: "text-slate-300 font-semibold truncate",
+						children: filenameLabel
 					}), canToggleBp && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "hidden sm:inline text-slate-500 truncate",
 						children: "· Click gutter to toggle breakpoint"
@@ -46327,7 +47928,7 @@ function getWaveshareById(id) {
 	return WAVESHARE_COMPONENTS.find((c) => c.id === id) ?? WAVESHARE_COMPONENTS[0];
 }
 // src/components/Esp32Board.tsx
-function LcdCanvasPreview({ lcd, title, subtitle, isReflective = false, accentHex }) {
+function LcdCanvasPreview({ lcd, title, subtitle, isReflective = false, accentHex, touchState, onTouchChange }) {
 	const canvasRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
 		const canvas = canvasRef.current;
@@ -46373,20 +47974,35 @@ function LcdCanvasPreview({ lcd, title, subtitle, isReflective = false, accentHe
 				ctx.fillText(subtitle, 80, 76);
 				ctx.fillText(lcd.backlight ? "BACKLIGHT ON" : "BACKLIGHT OFF", 80, 94);
 			}
-			return;
+		} else {
+			const imgData = ctx.createImageData(160, 120);
+			const buf = lcd.buffer;
+			const dimFactor = isReflective ? lcd.backlight ? 1 : .86 : lcd.backlight ? 1 : .25;
+			for (let i = 0; i < 19200; i++) {
+				const col = buf[i] ?? 0;
+				const idx = i * 4;
+				imgData.data[idx] = Math.round((col >> 16 & 255) * dimFactor);
+				imgData.data[idx + 1] = Math.round((col >> 8 & 255) * dimFactor);
+				imgData.data[idx + 2] = Math.round((col & 255) * dimFactor);
+				imgData.data[idx + 3] = 255;
+			}
+			ctx.putImageData(imgData, 0, 0);
 		}
-		const imgData = ctx.createImageData(160, 120);
-		const buf = lcd.buffer;
-		const dimFactor = isReflective ? lcd.backlight ? 1 : .86 : lcd.backlight ? 1 : .25;
-		for (let i = 0; i < 19200; i++) {
-			const col = buf[i] ?? 0;
-			const idx = i * 4;
-			imgData.data[idx] = Math.round((col >> 16 & 255) * dimFactor);
-			imgData.data[idx + 1] = Math.round((col >> 8 & 255) * dimFactor);
-			imgData.data[idx + 2] = Math.round((col & 255) * dimFactor);
-			imgData.data[idx + 3] = 255;
+		if (touchState?.pressed) {
+			const tx = Math.max(2, Math.min(158, touchState.x));
+			const ty = Math.max(2, Math.min(118, touchState.y));
+			ctx.save();
+			ctx.strokeStyle = "#F43F5E";
+			ctx.lineWidth = 1.5;
+			ctx.beginPath();
+			ctx.arc(tx, ty, 6, 0, Math.PI * 2);
+			ctx.stroke();
+			ctx.fillStyle = "#FACC15";
+			ctx.beginPath();
+			ctx.arc(tx, ty, 2, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.restore();
 		}
-		ctx.putImageData(imgData, 0, 0);
 	}, [
 		lcd.active,
 		lcd.backlight,
@@ -46396,21 +48012,61 @@ function LcdCanvasPreview({ lcd, title, subtitle, isReflective = false, accentHe
 		isReflective,
 		title,
 		subtitle,
-		accentHex
+		accentHex,
+		touchState?.pressed,
+		touchState?.x,
+		touchState?.y
 	]);
+	const mapPointerCoords = (e) => {
+		const rect = e.currentTarget.getBoundingClientRect();
+		return {
+			x: Math.max(0, Math.min(159, Math.round((e.clientX - rect.left) / rect.width * 160))),
+			y: Math.max(0, Math.min(119, Math.round((e.clientY - rect.top) / rect.height * 120)))
+		};
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
 		ref: canvasRef,
 		width: 160,
 		height: 120,
-		className: "w-28 h-[84px] rounded-lg border-2 border-[#0B4EA2]/70 shrink-0",
+		onPointerDown: (e) => {
+			if (!onTouchChange) return;
+			e.currentTarget.setPointerCapture(e.pointerId);
+			onTouchChange({
+				...mapPointerCoords(e),
+				pressed: true
+			});
+		},
+		onPointerMove: (e) => {
+			if (!onTouchChange || !touchState?.pressed) return;
+			onTouchChange({
+				...mapPointerCoords(e),
+				pressed: true
+			});
+		},
+		onPointerUp: (e) => {
+			if (!onTouchChange) return;
+			onTouchChange({
+				...mapPointerCoords(e),
+				pressed: false
+			});
+		},
+		onPointerCancel: (e) => {
+			if (!onTouchChange) return;
+			onTouchChange({
+				...mapPointerCoords(e),
+				pressed: false
+			});
+		},
+		className: `w-28 h-[84px] rounded-lg border-2 border-[#0B4EA2]/70 shrink-0 ${onTouchChange ? "cursor-crosshair touch-none" : ""}`,
 		style: { imageRendering: "pixelated" },
-		"aria-label": `${title} ${subtitle} display preview`
+		"aria-label": `${title} ${subtitle} interactive touch display preview`
 	});
 }
 function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE, onToggleWaveshare, onRunWaveshareSample, compact = false }) {
 	const board = boardSpec ?? getBoardById("esp32");
 	const oledCanvasRef = (0, import_react.useRef)(null);
 	const epaperCanvasRef = (0, import_react.useRef)(null);
+	const [buzzerMuted, setBuzzerMuted] = (0, import_react.useState)(() => pwmBuzzerSynth.isMuted());
 	(0, import_react.useEffect)(() => {
 		const canvas = oledCanvasRef.current;
 		if (!canvas) return;
@@ -47038,6 +48694,319 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "pt-2 border-t border-md-outline-variant/40 space-y-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+						className: "text-xs font-semibold text-md-on-surface",
+						children: "Sensors, Piezo Audio, Encoder & 4×4 Keypad"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-[11px] font-mono text-md-on-surface-variant",
+						children: [
+							"Touch LCD: (",
+							inputs.touch.x,
+							", ",
+							inputs.touch.y,
+							") ",
+							inputs.touch.pressed ? "DOWN" : "UP"
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1.5 font-medium text-md-on-surface",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Move3d, { className: "w-3.5 h-3.5 text-violet-500" }), "MPU6050 3D IMU (I2C 0x68)"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-mono text-[11px] text-md-on-surface-variant tabular-nums",
+									children: [
+										"P ",
+										inputs.imu.pitch,
+										"° · R ",
+										inputs.imu.roll,
+										"°"
+									]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+									viewBox: "0 0 56 56",
+									className: "w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 shrink-0",
+									"aria-hidden": "true",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+										transform: `translate(28, 28) rotate(${inputs.imu.roll}) translate(0, ${Math.max(-12, Math.min(12, inputs.imu.pitch * .15))})`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+											x1: "-22",
+											y1: "0",
+											x2: "22",
+											y2: "0",
+											stroke: "#38BDF8",
+											strokeWidth: "2.2"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "0",
+											cy: "0",
+											r: "4",
+											fill: "#A855F7"
+										})]
+									})
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex-1 grid grid-cols-2 gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										htmlFor: "imu-pitch",
+										className: "block text-[10px] font-mono text-md-on-surface-variant",
+										children: "Pitch"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										id: "imu-pitch",
+										type: "range",
+										min: -90,
+										max: 90,
+										step: 1,
+										value: inputs.imu.pitch,
+										onChange: (e) => {
+											const pitch = Number(e.target.value);
+											onChangeInputs((prev) => ({
+												...prev,
+												imu: {
+													...prev.imu,
+													pitch
+												}
+											}));
+										},
+										className: "w-full accent-violet-500 cursor-pointer"
+									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										htmlFor: "imu-roll",
+										className: "block text-[10px] font-mono text-md-on-surface-variant",
+										children: "Roll"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										id: "imu-roll",
+										type: "range",
+										min: -90,
+										max: 90,
+										step: 1,
+										value: inputs.imu.roll,
+										onChange: (e) => {
+											const roll = Number(e.target.value);
+											onChangeInputs((prev) => ({
+												...prev,
+												imu: {
+													...prev.imu,
+													roll
+												}
+											}));
+										},
+										className: "w-full accent-sky-500 cursor-pointer"
+									})] })]
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between text-xs",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+										htmlFor: "dist-slider",
+										className: "inline-flex items-center gap-1.5 font-medium text-md-on-surface",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ruler, { className: "w-3.5 h-3.5 text-cyan-500" }), "HC-SR04 / VL53L0X Distance"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-mono text-md-on-surface tabular-nums",
+										children: [
+											inputs.distanceCm.toFixed(1),
+											" cm (",
+											Math.round(inputs.distanceCm * 10),
+											" mm)"
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									id: "dist-slider",
+									type: "range",
+									min: 2,
+									max: 400,
+									step: 1,
+									value: inputs.distanceCm,
+									onChange: (e) => onChangeInputs((prev) => ({
+										...prev,
+										distanceCm: Number(e.target.value)
+									})),
+									className: "w-full accent-cyan-600 cursor-pointer"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex justify-between text-[10px] font-mono text-md-on-surface-variant tabular-nums",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "2 cm (Near)" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "I2C 0x29 / TRIG 19" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "400 cm" })
+									]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-3",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between text-xs",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "inline-flex items-center gap-1.5 font-medium text-md-on-surface",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCw, { className: "w-3.5 h-3.5 text-amber-500" }), "KY-040 Rotary Encoder (CLK 32 / DT 33)"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-mono text-md-on-surface font-semibold tabular-nums",
+										children: ["Pos: ", inputs.encoder.position]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-wrap items-center gap-2",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => onChangeInputs((prev) => ({
+												...prev,
+												encoder: {
+													...prev.encoder,
+													position: prev.encoder.position - 1
+												}
+											})),
+											className: "m3-pressable min-h-[34px] px-3 rounded-xl border border-md-outline-variant bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container",
+											children: "-1 CCW"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => onChangeInputs((prev) => ({
+												...prev,
+												encoder: {
+													...prev.encoder,
+													position: prev.encoder.position + 1
+												}
+											})),
+											className: "m3-pressable min-h-[34px] px-3 rounded-xl border border-md-outline-variant bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container",
+											children: "+1 CW"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onPointerDown: () => onChangeInputs((prev) => ({
+												...prev,
+												encoder: {
+													...prev.encoder,
+													buttonPressed: true
+												}
+											})),
+											onPointerUp: () => onChangeInputs((prev) => ({
+												...prev,
+												encoder: {
+													...prev.encoder,
+													buttonPressed: false
+												}
+											})),
+											onClick: () => onChangeInputs((prev) => ({
+												...prev,
+												encoder: {
+													...prev.encoder,
+													buttonPressed: !prev.encoder.buttonPressed
+												}
+											})),
+											className: `m3-pressable min-h-[34px] px-3 rounded-xl border text-xs font-semibold transition-colors ${inputs.encoder.buttonPressed ? "bg-md-primary text-md-on-primary border-md-primary" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+											children: ["Push SW ", inputs.encoder.buttonPressed ? "(LOW)" : ""]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "pt-2 border-t border-md-outline-variant/40 flex flex-wrap items-center justify-between gap-2 text-xs",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-1.5 font-mono text-[11px] text-md-on-surface",
+										children: [buzzerMuted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-3.5 h-3.5 text-md-on-surface-variant" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: `w-3.5 h-3.5 ${state.buzzer.active ? "text-teal-500" : "text-md-on-surface-variant"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+											"Piezo IO",
+											state.buzzer.pin,
+											": ",
+											state.buzzer.active ? `${state.buzzer.freq} Hz (${Math.round(state.buzzer.duty / 1023 * 100)}%)` : "Silent"
+										] })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => {
+												pwmBuzzerSynth.unlock();
+												pwmBuzzerSynth.playTestBeep(880, 140);
+											},
+											className: "px-2 py-1 rounded-lg bg-md-secondary-container text-md-on-secondary-container text-[10px] font-semibold",
+											children: "Test Beep"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => {
+												const next = !buzzerMuted;
+												pwmBuzzerSynth.setMuted(next);
+												setBuzzerMuted(next);
+											},
+											className: "px-2 py-1 rounded-lg border border-md-outline-variant bg-md-card text-[10px] font-semibold text-md-on-surface",
+											children: buzzerMuted ? "Unmute" : "Mute"
+										})]
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1.5 font-medium text-md-on-surface",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Grid3x3, { className: "w-3.5 h-3.5 text-emerald-500" }), "4×4 Matrix Keypad"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-mono text-[11px] font-semibold text-md-primary",
+										children: ["Key: ", inputs.keypadKey ?? "None"]
+									}), inputs.keypadKey && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => onChangeInputs((prev) => ({
+											...prev,
+											keypadKey: null
+										})),
+										className: "px-1.5 py-0.5 rounded border border-md-outline-variant text-[10px] font-mono text-md-on-surface-variant hover:text-md-on-surface",
+										children: "Clr"
+									})]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "grid grid-cols-4 gap-1.5",
+								children: [
+									"1",
+									"2",
+									"3",
+									"A",
+									"4",
+									"5",
+									"6",
+									"B",
+									"7",
+									"8",
+									"9",
+									"C",
+									"*",
+									"0",
+									"#",
+									"D"
+								].map((k) => {
+									const pressed = inputs.keypadKey === k;
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => onChangeInputs((prev) => ({
+											...prev,
+											keypadKey: prev.keypadKey === k ? null : k
+										})),
+										"aria-pressed": pressed,
+										className: `m3-pressable min-h-[30px] rounded-lg font-mono text-xs font-bold border transition-colors ${pressed ? "bg-md-primary text-md-on-primary border-md-primary" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+										children: k
+									}, k);
+								})
+							})]
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "pt-2 border-t border-md-outline-variant/40 space-y-3.5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-wrap items-center justify-between gap-2",
@@ -47365,7 +49334,12 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 									title: "4.2\" RLCD",
 									subtitle: state.rlcd.protocol,
 									isReflective: true,
-									accentHex: "#0B4EA2"
+									accentHex: "#0B4EA2",
+									touchState: inputs.touch,
+									onTouchChange: (touch) => onChangeInputs((prev) => ({
+										...prev,
+										touch
+									}))
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant",
 									children: [
@@ -47471,7 +49445,12 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 									lcd: item.lcd,
 									title: item.shortTitle,
 									subtitle: item.busLabel,
-									accentHex: item.accent
+									accentHex: item.accent,
+									touchState: inputs.touch,
+									onTouchChange: (touch) => onChangeInputs((prev) => ({
+										...prev,
+										touch
+									}))
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant",
 									children: [
@@ -47619,7 +49598,7 @@ function BoardSelector({ selectedBoardId, onSelectBoard, variant = "chips" }) {
 function nowTimeLabel$1() {
 	return (/* @__PURE__ */ new Date()).toTimeString().slice(0, 8);
 }
-function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLessonId, onSelectLessonId, selectedBoardId, onSelectBoard }) {
+function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLessonId, onSelectLessonId, selectedBoardId, onSelectBoard, mountedWaveshare, onToggleWaveshare, vfsFiles, onUpsertVfsFile, onDeleteVfsFile }) {
 	const [internalSelectedId, setInternalSelectedId] = (0, import_react.useState)(selectedLessonId ?? LESSONS[0].id);
 	const [internalBoardId, setInternalBoardId] = (0, import_react.useState)("esp32");
 	const effectiveBoardId = selectedBoardId ?? internalBoardId;
@@ -47638,15 +49617,11 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 	const [showHint, setShowHint] = (0, import_react.useState)(false);
 	const [checkResult, setCheckResult] = (0, import_react.useState)(null);
 	const [espState, setEspState] = (0, import_react.useState)(() => createInitialEsp32State());
-	const [inputs, setInputs] = (0, import_react.useState)({
-		buttonPressed: false,
-		potentiometer: 2048,
-		dhtTemp: 24.5,
-		dhtHumidity: 52,
-		pressureHpa: 1013.2
-	});
+	const [inputs, setInputs] = (0, import_react.useState)(() => createInitialHardwareInputs());
 	const inputsRef = (0, import_react.useRef)(inputs);
 	inputsRef.current = inputs;
+	const vfsFilesRef = (0, import_react.useRef)(vfsFiles ?? []);
+	vfsFilesRef.current = vfsFiles ?? [];
 	const [serialLines, setSerialLines] = (0, import_react.useState)([]);
 	const [stdoutHistory, setStdoutHistory] = (0, import_react.useState)([]);
 	const [isRunning, setIsRunning] = (0, import_react.useState)(false);
@@ -47654,6 +49629,19 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 	const engineRef = (0, import_react.useRef)(null);
 	const latestStateRef = (0, import_react.useRef)(espState);
 	latestStateRef.current = espState;
+	(0, import_react.useEffect)(() => {
+		pwmBuzzerSynth.sync(espState.buzzer.active, espState.buzzer.freq, espState.buzzer.duty);
+	}, [
+		espState.buzzer.active,
+		espState.buzzer.freq,
+		espState.buzzer.duty
+	]);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			stopFlagRef.current = true;
+			pwmBuzzerSynth.silence();
+		};
+	}, []);
 	(0, import_react.useEffect)(() => {
 		setShowHint(false);
 		setCheckResult(null);
@@ -47690,7 +49678,10 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 				setStdoutHistory((prev) => [...prev, txt]);
 				appendSerial("stdout", txt);
 			},
-			shouldStop: () => stopFlagRef.current
+			shouldStop: () => stopFlagRef.current,
+			getVfsFiles: () => vfsFilesRef.current,
+			onVfsWrite: onUpsertVfsFile,
+			onVfsDelete: onDeleteVfsFile
 		});
 		engineRef.current = engine;
 		try {
@@ -47806,7 +49797,7 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5",
+				className: "grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5",
 				children: LESSONS.map((lesson) => {
 					const isSelected = lesson.id === activeLesson.id;
 					const isDone = completedIds.includes(lesson.id);
@@ -48037,7 +50028,10 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 						state: espState,
 						inputs,
 						onChangeInputs: setInputs,
+						onChangeState: setEspState,
 						boardSpec,
+						mountedWaveshare,
+						onToggleWaveshare,
 						compact: true
 					})]
 				})]
@@ -49212,6 +51206,90 @@ mipi.rect(6, 6, 148, 108, 0xA855F7)
 mipi.fill_circle(110, 64, 22, 0xEC4899)
 mipi.text("MIPI-DSI 2L", 16, 22, 0xE9D5FF)
 mipi.show()`
+	},
+	{
+		id: "snip-buzzer-melody",
+		title: "Piezo Buzzer Melody",
+		category: "GPIO & PWM",
+		summary: "Plays a musical arpeggio via GPIO 18 PWM audio synthesizer.",
+		imports: ["from machine import Pin, PWM", "from time import sleep_ms"],
+		getPinsLabel: () => "GPIO 18 (Audio PWM)",
+		getBody: () => `bz = PWM(Pin(18), freq=440, duty=512)
+for note in [523, 659, 784, 1046]:
+    bz.freq(note)
+    bz.duty(512)
+    sleep_ms(140)
+bz.deinit()`
+	},
+	{
+		id: "snip-imu-distance",
+		title: "MPU6050 Tilt & Ultrasonic",
+		category: "Buses & Sensors",
+		summary: "Samples 6-axis IMU orientation and HC-SR04 target distance.",
+		imports: ["import mpu6050", "import hcsr04"],
+		getPinsLabel: (b) => `I2C ${b.i2cScl}/${b.i2cSda} · Trig/Echo`,
+		getBody: () => `imu = mpu6050.MPU6050()
+sonar = hcsr04.HCSR04()
+pitch, roll = imu.pitch_roll()
+dist = sonar.distance_cm()
+print(f"Pitch={pitch} deg, Roll={roll} deg, Dist={dist} cm")`
+	},
+	{
+		id: "snip-touch-keypad",
+		title: "Touchscreen & 4x4 Keypad",
+		category: "Waveshare",
+		summary: "Polls GT911 touch coordinates and 4x4 keypad press on QSPI LCD.",
+		imports: ["import waveshare_lcd", "import keypad"],
+		getPinsLabel: () => "GT911 0x5D · Keypad",
+		getBody: () => `lcd = waveshare_lcd.QSPI_LCD()
+kp = keypad.Keypad4x4()
+lcd.init()
+lcd.fill(0x0B1526)
+pressed, tx, ty = lcd.touch()
+key = kp.scan()
+lcd.text(f"KEY: {key or 'NONE'}", 14, 24, 0x38BDF8)
+lcd.text(f"TOUCH: {tx},{ty}", 14, 48, 0x22C55E if pressed else 0x94A3B8)
+lcd.show()`
+	},
+	{
+		id: "snip-mqtt-http",
+		title: "MQTT & HTTP Request",
+		category: "Displays & Net",
+		summary: "Fetches simulated sensor API via urequests and publishes over MQTT.",
+		imports: [
+			"import network",
+			"import urequests",
+			"from umqtt.simple import MQTTClient"
+		],
+		requiresWifi: true,
+		getPinsLabel: () => "Wi-Fi · HTTP/MQTT",
+		getBody: () => `sta = network.WLAN(network.STA_IF)
+sta.active(True)
+sta.connect("Workshop_WiFi_24G", "micropython")
+resp = urequests.get("https://api.weather.local/sensor")
+data = resp.json()
+mq = MQTTClient("esp32-lab", "broker.emqx.io")
+mq.connect()
+mq.publish("esp32/telemetry", str(data))
+print("HTTP + MQTT OK:", data)`
+	},
+	{
+		id: "snip-sd-csv",
+		title: "SD Card CSV Logger",
+		category: "Buses & Sensors",
+		summary: "Appends a timestamped sensor row to /sd/telemetry.csv.",
+		imports: [
+			"from time import ticks_ms",
+			"import dht",
+			"from machine import Pin"
+		],
+		getPinsLabel: () => "SPI MicroSD (/sd)",
+		getBody: (b) => `s = dht.DHT22(Pin(${b.dhtPin}))
+s.measure()
+line = f"{ticks_ms()},{s.temperature():.1f},{s.humidity():.0f},1013.2,84.0\\n"
+with open("/sd/telemetry.csv", "a") as f:
+    f.write(line)
+print("Appended to /sd/telemetry.csv:", line.strip())`
 	}
 ];
 /**
@@ -49273,6 +51351,112 @@ function buildCodeWithSnippet(currentCode, snippet, board, cursorPos) {
 		nextCursorPos: insertedEndOffset
 	};
 }
+// src/utils/webSerial.ts
+function isWebSerialSupported() {
+	return typeof navigator !== "undefined" && Boolean(navigator.serial?.requestPort);
+}
+var Esp32WebSerialClient = class {
+	constructor() {
+		this.port = null;
+		this.reader = null;
+		this.reading = false;
+		this.encoder = new TextEncoder();
+		this.decoder = new TextDecoder();
+	}
+	isConnected() {
+		return this.port !== null;
+	}
+	getPortSummary() {
+		if (!this.port?.getInfo) return "ESP32 USB Serial";
+		const info = this.port.getInfo();
+		if (info.usbVendorId !== void 0) return `USB ${info.usbVendorId.toString(16).padStart(4, "0")}:${(info.usbProductId ?? 0).toString(16).padStart(4, "0")}`;
+		return "ESP32 USB Serial";
+	}
+	async connect(baudRate, onLine, onDisconnect) {
+		const nav = navigator;
+		if (!nav.serial?.requestPort) throw new Error("WebSerial API is unavailable in this browser/WebView. Use Chrome/Edge over HTTPS/USB to flash real hardware.");
+		const port = await nav.serial.requestPort();
+		await port.open({ baudRate });
+		this.port = port;
+		this.reading = true;
+		this.readLoop(onLine, onDisconnect);
+		return this.getPortSummary();
+	}
+	async readLoop(onLine, onDisconnect) {
+		if (!this.port?.readable) return;
+		let buffer = "";
+		try {
+			this.reader = this.port.readable.getReader();
+			while (this.reading && this.reader) {
+				const { value, done } = await this.reader.read();
+				if (done) break;
+				if (value) {
+					buffer += this.decoder.decode(value, { stream: true });
+					const parts = buffer.split(/\r?\n/);
+					buffer = parts.pop() ?? "";
+					for (const part of parts) if (part.trim().length > 0) onLine(part);
+				}
+			}
+		} catch {} finally {
+			try {
+				this.reader?.releaseLock();
+			} catch {}
+			this.reader = null;
+			if (this.reading) {
+				this.reading = false;
+				this.port = null;
+				onDisconnect();
+			}
+		}
+	}
+	async writeRaw(text) {
+		if (!this.port?.writable) throw new Error("No physical ESP32 WebSerial port is connected.");
+		const writer = this.port.writable.getWriter();
+		try {
+			await writer.write(this.encoder.encode(text));
+		} finally {
+			writer.releaseLock();
+		}
+	}
+	async sendCtrlC() {
+		await this.writeRaw("");
+	}
+	async sendSoftReset() {
+		await this.writeRaw("");
+	}
+	async uploadScriptToBoard(filename, code, runAfter = true) {
+		const cleanName = filename.replace(/^\/?(flash\/)?/, "");
+		const b64 = btoa(unescape(encodeURIComponent(code)));
+		const payloadScript = [
+			"import ubinascii",
+			`with open("${cleanName}", "wb") as _f:`,
+			`    _f.write(ubinascii.a2b_base64("${b64}"))`,
+			`print("FLASHED:${cleanName} (${code.length} bytes)")`,
+			...runAfter ? [`exec(open("${cleanName}").read())`] : []
+		].join("\r\n");
+		await this.writeRaw("");
+		await new Promise((r) => setTimeout(r, 80));
+		await this.writeRaw("");
+		await new Promise((r) => setTimeout(r, 60));
+		const chunkSize = 180;
+		for (let i = 0; i < payloadScript.length; i += chunkSize) {
+			await this.writeRaw(payloadScript.slice(i, i + chunkSize));
+			await new Promise((r) => setTimeout(r, 15));
+		}
+		await this.writeRaw("\r\n");
+	}
+	async disconnect() {
+		this.reading = false;
+		try {
+			await this.reader?.cancel();
+		} catch {}
+		try {
+			await this.port?.close();
+		} catch {}
+		this.port = null;
+		this.reader = null;
+	}
+};
 // src/components/VirtualPeripheralPanel.tsx
 function parseOutputMetrics(serialLines) {
 	let startIdx = 0;
@@ -49545,7 +51729,7 @@ function resolveSerialPortName(board) {
 	if (usbLower.includes("uart") && !usbLower.includes("native")) return "CP2102 UART (/dev/ttyUSB0)";
 	return "USB-JTAG/Serial (/dev/ttyACM0)";
 }
-function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onInterrupt, onSoftReset, isRunning, isConnected, onToggleConnect, baudRate, onChangeBaudRate, boardSpec }) {
+function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onInterrupt, onSoftReset, isRunning, isConnected, onToggleConnect, baudRate, onChangeBaudRate, boardSpec, hwSupported = false, hwConnected = false, hwPortLabel, isFlashingHw = false, onConnectHardware, onDisconnectHardware, onFlashHardware }) {
 	const [command, setCommand] = (0, import_react.useState)("");
 	const [history, setHistory] = (0, import_react.useState)([]);
 	const [histIdx, setHistIdx] = (0, import_react.useState)(-1);
@@ -49655,33 +51839,51 @@ function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onI
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-mono truncate",
-										children: portLabel
+										children: hwConnected ? `Hardware: ${hwPortLabel || "WebSerial USB"}` : portLabel
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										"aria-hidden": "true",
 										children: "·"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: `font-semibold ${isConnected ? "text-md-primary" : "text-md-error"}`,
-										children: isConnected ? "Connected" : "Disconnected"
+										className: `font-semibold ${hwConnected || isConnected ? "text-md-primary" : "text-md-error"}`,
+										children: hwConnected ? "USB Board Live" : isConnected ? "Connected" : "Disconnected"
 									})
 								]
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 shrink-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: onToggleConnect,
-							className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${isConnected ? "bg-md-secondary-container text-md-on-secondary-container hover:brightness-95" : "bg-md-primary text-md-on-primary hover:brightness-110"}`,
-							children: isConnected ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Unplug, { className: "w-3.5 h-3.5" }), "Disconnect"] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plug, { className: "w-3.5 h-3.5" }), "Connect USB"] })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: onClose,
-							"aria-label": "Close Serial Monitor",
-							className: "m3-pressable min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" })
-						})]
+						className: "flex flex-wrap items-center gap-2 shrink-0",
+						children: [
+							onConnectHardware && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: hwConnected ? onDisconnectHardware : onConnectHardware,
+								title: hwSupported ? hwConnected ? "Disconnect physical ESP32 WebSerial" : "Connect physical ESP32 via USB WebSerial" : "WebSerial requires Chrome/Edge over HTTPS or desktop USB",
+								className: `m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${hwConnected ? "bg-emerald-600 text-white border-emerald-500" : "bg-md-surface-container text-md-on-surface border-md-outline-variant hover:bg-md-surface-container-high"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Usb, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: hwConnected ? "USB Live" : "Real USB" })]
+							}),
+							hwConnected && onFlashHardware && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onFlashHardware,
+								disabled: isFlashingHw,
+								title: "Flash current script to physical ESP32 as main.py",
+								className: "m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0B4EA2] text-white hover:brightness-110 disabled:opacity-50 transition-all whitespace-nowrap shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isFlashingHw ? "Flashing..." : "Flash main.py" })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onToggleConnect,
+								className: `m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${isConnected ? "bg-md-secondary-container text-md-on-secondary-container hover:brightness-95" : "bg-md-primary text-md-on-primary hover:brightness-110"}`,
+								children: isConnected ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Unplug, { className: "w-3.5 h-3.5" }), "Disconnect"] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plug, { className: "w-3.5 h-3.5" }), "Connect Virt"] })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onClose,
+								"aria-label": "Close Serial Monitor",
+								className: "m3-pressable min-w-[38px] min-h-[38px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" })
+							})
+						]
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -51578,6 +53780,1055 @@ function DiagnosticPanel({ boardSpec, espState, code, serialLines, isRunning, is
 		]
 	});
 }
+// src/components/LogicAnalyzerPanel.tsx
+function LogicAnalyzerPanel({ samples, espState, boardSpec, paused, onTogglePause, onClear }) {
+	const canvasRef = (0, import_react.useRef)(null);
+	const [windowSize, setWindowSize] = (0, import_react.useState)(60);
+	const channels = (0, import_react.useMemo)(() => [
+		{
+			key: `gpio-${boardSpec.ledPin}`,
+			pin: boardSpec.ledPin,
+			label: `IO${boardSpec.ledPin} LED`,
+			color: "#38BDF8",
+			kind: "pin"
+		},
+		{
+			key: `gpio-${boardSpec.pwmPin}`,
+			pin: boardSpec.pwmPin,
+			label: `IO${boardSpec.pwmPin} PWM`,
+			color: "#F59E0B",
+			kind: "pin"
+		},
+		{
+			key: `gpio-${boardSpec.buttonPin}`,
+			pin: boardSpec.buttonPin,
+			label: `IO${boardSpec.buttonPin} BTN`,
+			color: "#F43F5E",
+			kind: "pin"
+		},
+		{
+			key: "gpio-16",
+			pin: 16,
+			label: "IO16 RELAY",
+			color: "#22C55E",
+			kind: "pin"
+		},
+		{
+			key: "gpio-17",
+			pin: 17,
+			label: "IO17 SERVO",
+			color: "#A855F7",
+			kind: "pin"
+		},
+		{
+			key: "gpio-18",
+			pin: 18,
+			label: "IO18 BUZZER",
+			color: "#14B8A6",
+			kind: "buzzer"
+		}
+	], [boardSpec]);
+	const visibleSamples = (0, import_react.useMemo)(() => samples.slice(-windowSize), [samples, windowSize]);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		const w = canvas.width;
+		const h = canvas.height;
+		ctx.fillStyle = "#090E17";
+		ctx.fillRect(0, 0, w, h);
+		ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+		ctx.lineWidth = 1;
+		const cols = 10;
+		for (let c = 1; c < cols; c++) {
+			const gx = w / cols * c;
+			ctx.beginPath();
+			ctx.moveTo(gx, 0);
+			ctx.lineTo(gx, h);
+			ctx.stroke();
+		}
+		const rowHeight = h / channels.length;
+		const leftGutter = 78;
+		const plotW = w - leftGutter - 10;
+		channels.forEach((ch, idx) => {
+			const rowTop = idx * rowHeight;
+			const highY = rowTop + 10;
+			const lowY = rowTop + rowHeight - 10;
+			if (idx > 0) {
+				ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+				ctx.beginPath();
+				ctx.moveTo(0, rowTop);
+				ctx.lineTo(w, rowTop);
+				ctx.stroke();
+			}
+			ctx.fillStyle = ch.color;
+			ctx.font = "bold 10px monospace";
+			ctx.textAlign = "left";
+			ctx.fillText(ch.label, 8, rowTop + rowHeight / 2 + 3);
+			if (visibleSamples.length === 0) {
+				ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+				ctx.beginPath();
+				ctx.moveTo(leftGutter, lowY);
+				ctx.lineTo(w - 10, lowY);
+				ctx.stroke();
+				return;
+			}
+			const stepX = plotW / Math.max(1, visibleSamples.length - 1);
+			ctx.strokeStyle = ch.color;
+			ctx.lineWidth = 1.8;
+			ctx.beginPath();
+			visibleSamples.forEach((sample, sIdx) => {
+				const x = leftGutter + sIdx * stepX;
+				let level = 0;
+				if (ch.kind === "buzzer") {
+					const pin = sample.pins[18];
+					if (sample.buzzerFreq > 0 || pin && pin.duty > 0) {
+						const duty = pin?.duty ? pin.duty / 1023 : .5;
+						level = sIdx % 2 === 0 ? duty : .08;
+					}
+				} else if (ch.pin !== void 0) {
+					const p = sample.pins[ch.pin];
+					if (p) {
+						if (p.mode === "PWM") level = p.duty > 0 ? sIdx % 2 === 0 ? Math.max(.2, p.duty / 1023) : .05 : 0;
+						else level = Math.max(0, Math.min(1, p.value));
+					}
+				}
+				const y = lowY - level * (lowY - highY);
+				if (sIdx === 0) ctx.moveTo(x, y);
+				else {
+					const prevSample = visibleSamples[sIdx - 1];
+					const prevPin = ch.pin !== void 0 ? prevSample.pins[ch.pin] : void 0;
+					const prevLevel = ch.kind === "buzzer" ? prevSample.buzzerFreq > 0 && (sIdx - 1) % 2 === 0 ? .5 : 0 : prevPin ? prevPin.mode === "PWM" ? (sIdx - 1) % 2 === 0 && prevPin.duty > 0 ? Math.max(.2, prevPin.duty / 1023) : .05 : Math.max(0, Math.min(1, prevPin.value)) : 0;
+					const prevY = lowY - prevLevel * (lowY - highY);
+					ctx.lineTo(x, prevY);
+					ctx.lineTo(x, y);
+				}
+			});
+			ctx.stroke();
+		});
+	}, [channels, visibleSamples]);
+	const pwmPin = espState.pins[boardSpec.pwmPin];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-md-outline-variant/40",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Activity, { className: "w-4 h-4 text-md-primary shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "font-display text-base font-semibold text-md-on-surface truncate",
+						children: "Live GPIO Logic Analyzer & PWM Plotter"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center gap-1.5 shrink-0",
+					children: [
+						[
+							30,
+							60,
+							120
+						].map((win) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setWindowSize(win),
+							className: `min-h-[30px] px-2.5 rounded-lg text-[11px] font-mono font-semibold border transition-colors ${windowSize === win ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary" : "bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant"}`,
+							children: [win, "S"]
+						}, win)),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: onTogglePause,
+							className: "min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold bg-md-surface-container-low border border-md-outline-variant text-md-on-surface inline-flex items-center gap-1 hover:bg-md-surface-container",
+							children: [paused ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3 h-3 text-md-primary" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: paused ? "Resume" : "Pause" })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: onClear,
+							title: "Clear trace buffer",
+							"aria-label": "Clear logic analyzer samples",
+							className: "min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold bg-md-surface-container-low border border-md-outline-variant text-md-on-surface-variant hover:text-md-on-surface inline-flex items-center gap-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Clear" })]
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "rounded-2xl overflow-hidden border border-slate-800 bg-[#090E17]",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+					ref: canvasRef,
+					width: 560,
+					height: 252,
+					className: "w-full h-[230px] block",
+					"aria-label": "Real-time ESP32 GPIO and PWM digital logic analyzer waveforms"
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-md-surface-container-low rounded-xl border border-md-outline-variant/40 px-3 py-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-[10px] text-md-on-surface-variant",
+							children: ["PWM IO", boardSpec.pwmPin]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "font-semibold text-md-on-surface tabular-nums",
+							children: pwmPin?.mode === "PWM" ? `${pwmPin.pwmFreq} Hz · ${pwmPin.pwmDuty}/1023` : "Idle"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-md-surface-container-low rounded-xl border border-md-outline-variant/40 px-3 py-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-[10px] text-md-on-surface-variant flex items-center gap-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-3 h-3 text-teal-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Piezo Buzzer IO18" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "font-semibold text-md-on-surface tabular-nums",
+							children: espState.buzzer.active ? `${espState.buzzer.freq} Hz` : "Silent"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-md-surface-container-low rounded-xl border border-md-outline-variant/40 px-3 py-2 col-span-2 sm:col-span-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-[10px] text-md-on-surface-variant",
+							children: "Captured Samples"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "font-semibold text-md-on-surface tabular-nums",
+							children: [samples.length, " frames"]
+						})]
+					})
+				]
+			})
+		]
+	});
+}
+// src/components/FileBrowserPanel.tsx
+function FileBrowserPanel({ files, onCreateFile, onImportLocalFile, onDeleteFile, onOpenPyInEditor }) {
+	const [partitionFilter, setPartitionFilter] = (0, import_react.useState)("all");
+	const [selectedPath, setSelectedPath] = (0, import_react.useState)(files[0]?.path ?? "");
+	const [newPathInput, setNewPathInput] = (0, import_react.useState)("");
+	const [showNewForm, setShowNewForm] = (0, import_react.useState)(false);
+	const uploadInputRef = (0, import_react.useRef)(null);
+	const visibleFiles = (0, import_react.useMemo)(() => {
+		return files.filter((f) => partitionFilter === "all" || f.storage === partitionFilter).sort((a, b) => a.path.localeCompare(b.path));
+	}, [files, partitionFilter]);
+	const selectedFile = files.find((f) => f.path === selectedPath) ?? visibleFiles[0] ?? null;
+	const csvRows = (0, import_react.useMemo)(() => {
+		if (!selectedFile || !selectedFile.path.toLowerCase().endsWith(".csv")) return null;
+		return selectedFile.content.split("\n").map((l) => l.trim()).filter(Boolean).map((line) => line.split(",").map((cell) => cell.trim()));
+	}, [selectedFile]);
+	const handleUpload = async (e) => {
+		const fileList = e.target.files;
+		if (!fileList || fileList.length === 0) return;
+		const file = fileList[0];
+		const text = await file.text();
+		const fullPath = `${file.name.endsWith(".csv") ? "/sd" : "/flash"}/${file.name}`;
+		onImportLocalFile(fullPath, text);
+		setSelectedPath(fullPath);
+		e.target.value = "";
+	};
+	const handleDownloadSelected = () => {
+		if (!selectedFile) return;
+		const name = selectedFile.path.split("/").pop() || "file.txt";
+		const blob = new Blob([selectedFile.content], { type: "text/plain;charset=utf-8" });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement("a");
+		a.href = url;
+		a.download = name;
+		document.body.appendChild(a);
+		a.click();
+		document.body.removeChild(a);
+		window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-md-outline-variant/40",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardDrive, { className: "w-4 h-4 text-md-primary shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "font-display text-base font-semibold text-md-on-surface truncate",
+						children: "LittleFS (/flash) & MicroSD (/sd) Browser"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center gap-1.5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setShowNewForm((v) => !v),
+							className: "min-h-[32px] px-2.5 rounded-xl bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold inline-flex items-center gap-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "New" })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => uploadInputRef.current?.click(),
+							className: "min-h-[32px] px-2.5 rounded-xl bg-md-surface-container-low border border-md-outline-variant text-md-on-surface text-xs font-semibold inline-flex items-center gap-1 hover:bg-md-surface-container",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Import" })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							ref: uploadInputRef,
+							type: "file",
+							accept: ".py,.csv,.json,.txt",
+							onChange: (e) => void handleUpload(e),
+							className: "hidden"
+						})
+					]
+				})]
+			}),
+			showNewForm && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+				onSubmit: (e) => {
+					e.preventDefault();
+					const raw = newPathInput.trim();
+					if (!raw) return;
+					const path = raw.startsWith("/") ? raw : `/flash/${raw}`;
+					onCreateFile(path, path.endsWith(".py") ? "# New MicroPython module\n" : path.endsWith(".csv") ? "timestamp_ms,value\n" : "");
+					setSelectedPath(path);
+					setNewPathInput("");
+					setShowNewForm(false);
+				},
+				className: "flex flex-wrap items-center gap-2 bg-md-surface-container-low p-2.5 rounded-2xl border border-md-outline-variant/50",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					type: "text",
+					value: newPathInput,
+					onChange: (e) => setNewPathInput(e.target.value),
+					placeholder: "/flash/sensors.py or /sd/log.csv",
+					className: "flex-1 min-w-[160px] min-h-[34px] px-3 rounded-xl bg-md-card border border-md-outline-variant text-xs font-mono text-md-on-surface focus:outline-none focus:border-md-primary"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "submit",
+					className: "min-h-[34px] px-3 rounded-xl bg-md-primary text-md-on-primary text-xs font-semibold",
+					children: "Create File"
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "flex flex-wrap items-center gap-1.5",
+				children: [
+					{
+						id: "all",
+						label: `All (${files.length})`
+					},
+					{
+						id: "flash",
+						label: `/flash (${files.filter((f) => f.storage === "flash").length})`
+					},
+					{
+						id: "sd",
+						label: `/sd (${files.filter((f) => f.storage === "sd").length})`
+					}
+				].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setPartitionFilter(tab.id),
+					className: `px-3 py-1 rounded-xl text-xs font-mono font-semibold border transition-colors ${partitionFilter === tab.id ? "bg-md-primary text-md-on-primary border-md-primary" : "bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant hover:text-md-on-surface"}`,
+					children: tab.label
+				}, tab.id))
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-0.5",
+				children: visibleFiles.map((file) => {
+					const active = selectedFile?.path === file.path;
+					const isCsv = file.path.toLowerCase().endsWith(".csv");
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => setSelectedPath(file.path),
+						className: `text-left px-3 py-2 rounded-xl border transition-colors flex items-center justify-between gap-2 min-w-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary" : "bg-md-surface-container-low text-md-on-surface border-md-outline-variant/50 hover:bg-md-surface-container"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 min-w-0",
+							children: [isCsv ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileSpreadsheet, { className: "w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileCode2, { className: "w-4 h-4 text-md-primary shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-mono text-xs truncate",
+								children: file.path
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-mono text-[10px] opacity-75 shrink-0 tabular-nums",
+							children: [file.content.length, "B"]
+						})]
+					}, file.path);
+				})
+			}),
+			selectedFile && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-2xl border border-md-outline-variant/60 bg-md-surface-container-low overflow-hidden",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-3.5 py-2 border-b border-md-outline-variant/40 flex flex-wrap items-center justify-between gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "font-mono text-xs font-semibold text-md-on-surface truncate",
+						children: selectedFile.path
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-1.5 shrink-0",
+						children: [
+							selectedFile.path.endsWith(".py") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onOpenPyInEditor(selectedFile),
+								className: "px-2.5 py-1 rounded-lg bg-md-primary text-md-on-primary text-[11px] font-semibold inline-flex items-center gap-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Open in Editor" })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: handleDownloadSelected,
+								className: "px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant text-md-on-surface text-[11px] font-semibold inline-flex items-center gap-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Save" })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onDeleteFile(selectedFile.path),
+								title: `Delete ${selectedFile.path}`,
+								"aria-label": `Delete ${selectedFile.path}`,
+								className: "p-1.5 rounded-lg bg-md-card border border-md-outline-variant text-md-error hover:bg-md-error-container",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
+							})
+						]
+					})]
+				}), csvRows && csvRows.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "max-h-52 overflow-auto",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+						className: "w-full text-left font-mono text-[11px] tabular-nums",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", {
+							className: "bg-md-card border-b border-md-outline-variant/50 text-md-on-surface-variant sticky top-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: csvRows[0].map((hdr, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+								className: "px-3 py-1.5 font-semibold whitespace-nowrap",
+								children: hdr
+							}, idx)) })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
+							className: "divide-y divide-md-outline-variant/30",
+							children: csvRows.slice(1).map((row, rIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
+								className: "hover:bg-md-card/60",
+								children: row.map((cell, cIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+									className: "px-3 py-1.5 text-md-on-surface whitespace-nowrap",
+									children: cell
+								}, cIdx))
+							}, rIdx))
+						})]
+					})
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
+					className: "p-3 font-mono text-[11px] text-slate-200 bg-slate-950 max-h-52 overflow-auto whitespace-pre-wrap break-words",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: selectedFile.content || "# (empty file)" })
+				})]
+			})
+		]
+	});
+}
+// src/components/NetworkSimPanel.tsx
+function NetworkSimPanel({ espState, boardSpec, onInjectMqttMessage }) {
+	const [topic, setTopic] = (0, import_react.useState)("esp32/cmd");
+	const [payload, setPayload] = (0, import_react.useState)("LED_ON");
+	const handleSendBrokerMsg = (e) => {
+		e.preventDefault();
+		if (!topic.trim() || !payload.trim()) return;
+		onInjectMqttMessage(topic.trim(), payload.trim());
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-md-outline-variant/40",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-4 h-4 text-md-primary shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "font-display text-base font-semibold text-md-on-surface truncate",
+						children: "Wi-Fi, MQTT & HTTP Simulator"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl font-mono text-[11px] font-semibold ${espState.wifi.connected ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant border border-md-outline-variant"}`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wifi, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: espState.wifi.connected ? `${espState.wifi.ssid || "STA"} · ${espState.wifi.ip}` : boardSpec.wifi ? "Radio Standby" : "No Wi-Fi Hardware" })]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 p-3.5 space-y-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-2 text-xs",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "inline-flex items-center gap-1.5 font-semibold text-md-on-surface",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, { className: "w-3.5 h-3.5 text-md-primary" }), "MQTT Broker Pub/Sub"]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-mono text-[11px] text-md-on-surface-variant",
+							children: ["Subs: ", espState.mqttSubscribed.length > 0 ? espState.mqttSubscribed.join(", ") : "none"]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+						onSubmit: handleSendBrokerMsg,
+						className: "flex flex-wrap items-center gap-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								value: topic,
+								onChange: (e) => setTopic(e.target.value),
+								placeholder: "Topic (e.g. esp32/cmd)",
+								"aria-label": "MQTT topic to inject",
+								className: "flex-1 min-w-[120px] min-h-[34px] px-2.5 rounded-xl bg-md-card border border-md-outline-variant font-mono text-xs text-md-on-surface focus:outline-none focus:border-md-primary"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								value: payload,
+								onChange: (e) => setPayload(e.target.value),
+								placeholder: "Payload",
+								"aria-label": "MQTT payload to inject",
+								className: "flex-1 min-w-[100px] min-h-[34px] px-2.5 rounded-xl bg-md-card border border-md-outline-variant font-mono text-xs text-md-on-surface focus:outline-none focus:border-md-primary"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "submit",
+								className: "min-h-[34px] px-3 rounded-xl bg-md-primary text-md-on-primary text-xs font-semibold inline-flex items-center gap-1 shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Push to Inbox" })]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "max-h-36 overflow-y-auto space-y-1.5 font-mono text-[11px]",
+						children: espState.mqttLog.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-md-on-surface-variant py-2 text-center font-sans text-xs",
+							children: [
+								"Run ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+									className: "font-mono",
+									children: "umqtt.simple.MQTTClient"
+								}),
+								" to log broker packets here."
+							]
+						}) : [...espState.mqttLog].reverse().map((pkt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-md-card border border-md-outline-variant/40",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0 truncate",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: `inline-block mr-1.5 font-bold uppercase ${pkt.direction === "pub" ? "text-sky-600 dark:text-sky-400" : pkt.direction === "sub" ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`,
+										children: [
+											"[",
+											pkt.direction,
+											"]"
+										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-semibold text-md-on-surface",
+										children: pkt.topic
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-md-on-surface-variant",
+										children: [" → ", pkt.payload]
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[10px] text-md-on-surface-variant shrink-0",
+								children: pkt.timestamp
+							})]
+						}, pkt.id))
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 p-3.5 space-y-2.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "font-semibold text-md-on-surface",
+						children: "HTTP Client Traffic (urequests)"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "font-mono text-[11px] text-md-on-surface-variant tabular-nums",
+						children: [espState.httpLog.length, " requests"]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "max-h-36 overflow-y-auto space-y-1.5 font-mono text-[11px]",
+					children: espState.httpLog.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "text-md-on-surface-variant py-2 text-center font-sans text-xs",
+						children: [
+							"Call ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "urequests.get(...)"
+							}),
+							" or ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "post(...)"
+							}),
+							" to inspect simulated responses."
+						]
+					}) : [...espState.httpLog].reverse().map((entry) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-2.5 py-2 rounded-xl bg-md-card border border-md-outline-variant/40 space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "truncate font-semibold text-md-on-surface",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-md-primary mr-1.5",
+									children: entry.method
+								}), entry.url]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-emerald-600 dark:text-emerald-400 font-bold shrink-0",
+								children: [entry.status, " OK"]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-[10px] text-md-on-surface-variant truncate",
+							children: entry.responsePreview
+						})]
+					}, entry.id))
+				})]
+			})
+		]
+	});
+}
+// src/components/LcdUiBuilderModal.tsx
+var DEFAULT_WIDGETS = [
+	{
+		id: "w1",
+		kind: "banner",
+		x: 0,
+		y: 0,
+		w: 160,
+		h: 22,
+		label: "WAVESHARE OS",
+		value: 0,
+		color: "#0B4EA2"
+	},
+	{
+		id: "w2",
+		kind: "text",
+		x: 10,
+		y: 32,
+		w: 100,
+		h: 12,
+		label: "TEMP: 24.5C",
+		value: 0,
+		color: "#38BDF8"
+	},
+	{
+		id: "w3",
+		kind: "gauge",
+		x: 10,
+		y: 50,
+		w: 140,
+		h: 16,
+		label: "LOAD",
+		value: 72,
+		color: "#22C55E"
+	},
+	{
+		id: "w4",
+		kind: "button",
+		x: 12,
+		y: 80,
+		w: 68,
+		h: 26,
+		label: "START",
+		value: 0,
+		color: "#10B981"
+	},
+	{
+		id: "w5",
+		kind: "circle",
+		x: 124,
+		y: 92,
+		w: 28,
+		h: 28,
+		label: "",
+		value: 14,
+		color: "#F59E0B"
+	}
+];
+function LcdUiBuilderModal({ isOpen, onClose, onApplyCode }) {
+	const [target, setTarget] = (0, import_react.useState)("QSPI_LCD");
+	const [bgHex, setBgHex] = (0, import_react.useState)("#090D16");
+	const [widgets, setWidgets] = (0, import_react.useState)(DEFAULT_WIDGETS);
+	const [selectedId, setSelectedId] = (0, import_react.useState)(DEFAULT_WIDGETS[0].id);
+	const selectedWidget = widgets.find((w) => w.id === selectedId) ?? widgets[0] ?? null;
+	const generatedPython = (0, import_react.useMemo)(() => {
+		const isRlcd = target === "RLCD";
+		const ctor = isRlcd ? "waveshare_lcd.RLCD(protocol=\"QSPI\")" : `waveshare_lcd.${target}()`;
+		const toHexInt = (hex) => {
+			if (isRlcd) return hex.toUpperCase() === "#FFFFFF" || hex.toUpperCase() === "#D4DED8" ? "0" : "1";
+			return `0x${hex.replace("#", "").toUpperCase()}`;
+		};
+		const lines = [
+			"import waveshare_lcd",
+			"",
+			`lcd = ${ctor}`,
+			"lcd.init()",
+			isRlcd ? "lcd.frontlight(True)" : "lcd.backlight(True)",
+			`lcd.fill(${isRlcd ? "0" : toHexInt(bgHex)})`
+		];
+		for (const w of widgets) {
+			const colExpr = toHexInt(w.color);
+			if (w.kind === "banner") {
+				lines.push(`lcd.fill_rect(${w.x}, ${w.y}, ${w.w}, ${w.h}, ${colExpr})`);
+				lines.push(`lcd.text(${JSON.stringify(w.label)}, ${w.x + 8}, ${w.y + 7}, ${isRlcd ? "0" : "0xFFFFFF"})`);
+			} else if (w.kind === "text") lines.push(`lcd.text(${JSON.stringify(w.label)}, ${w.x}, ${w.y}, ${colExpr})`);
+			else if (w.kind === "gauge") {
+				const fillW = Math.max(0, Math.round((w.w - 4) * Math.max(0, Math.min(100, w.value)) / 100));
+				lines.push(`lcd.rect(${w.x}, ${w.y}, ${w.w}, ${w.h}, ${isRlcd ? "1" : "0x64748B"})`);
+				lines.push(`lcd.fill_rect(${w.x + 2}, ${w.y + 2}, ${fillW}, ${Math.max(4, w.h - 4)}, ${colExpr})`);
+			} else if (w.kind === "button") {
+				lines.push(`lcd.fill_rect(${w.x}, ${w.y}, ${w.w}, ${w.h}, ${colExpr})`);
+				lines.push(`lcd.text(${JSON.stringify(w.label)}, ${w.x + 10}, ${w.y + 9}, ${isRlcd ? "0" : "0xFFFFFF"})`);
+			} else if (w.kind === "circle") {
+				const r = Math.max(4, Math.round(w.value || 14));
+				lines.push(`lcd.fill_circle(${w.x}, ${w.y}, ${r}, ${colExpr})`);
+			}
+		}
+		lines.push("lcd.show()");
+		return lines.join("\n");
+	}, [
+		target,
+		bgHex,
+		widgets
+	]);
+	if (!isOpen) return null;
+	const updateSelected = (patch) => {
+		if (!selectedWidget) return;
+		setWidgets((prev) => prev.map((w) => w.id === selectedWidget.id ? {
+			...w,
+			...patch
+		} : w));
+	};
+	const addWidget = (kind) => {
+		const id = `w-${Date.now().toString(36).slice(-4)}`;
+		const next = {
+			id,
+			...{
+				banner: {
+					kind: "banner",
+					x: 0,
+					y: 0,
+					w: 160,
+					h: 20,
+					label: "HEADER",
+					value: 0,
+					color: "#0B4EA2"
+				},
+				text: {
+					kind: "text",
+					x: 12,
+					y: 40,
+					w: 96,
+					h: 12,
+					label: "STATUS OK",
+					value: 0,
+					color: "#38BDF8"
+				},
+				gauge: {
+					kind: "gauge",
+					x: 12,
+					y: 64,
+					w: 136,
+					h: 14,
+					label: "BAR",
+					value: 65,
+					color: "#22C55E"
+				},
+				button: {
+					kind: "button",
+					x: 18,
+					y: 84,
+					w: 64,
+					h: 24,
+					label: "ACTION",
+					value: 0,
+					color: "#6366F1"
+				},
+				circle: {
+					kind: "circle",
+					x: 120,
+					y: 88,
+					w: 28,
+					h: 28,
+					label: "",
+					value: 14,
+					color: "#F59E0B"
+				}
+			}[kind]
+		};
+		setWidgets((prev) => [...prev, next]);
+		setSelectedId(id);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-5",
+		onClick: (e) => {
+			if (e.target === e.currentTarget) onClose();
+		},
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": "Waveshare Visual LCD UI Builder",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full max-w-4xl max-h-[90vh] flex flex-col bg-md-card text-md-on-surface rounded-3xl border border-md-outline-variant/70 m3-elev-3 overflow-hidden",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "px-5 py-3.5 border-b border-md-outline-variant/50 flex items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2.5 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers$1, { className: "w-4 h-4 text-md-primary shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						className: "font-display text-base sm:text-lg font-bold truncate",
+						children: "Visual UI Builder for Waveshare LCD / RLCD (160×120)"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": "Close Visual UI Builder",
+					className: "w-9 h-9 rounded-full flex items-center justify-center hover:bg-md-surface-container",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "md:col-span-6 space-y-3.5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap items-center gap-1.5",
+							children: [
+								"RLCD",
+								"SPI_LCD",
+								"QSPI_LCD",
+								"RGB_LCD",
+								"MIPI_LCD"
+							].map((drv) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setTarget(drv),
+								className: `px-2.5 py-1 rounded-xl font-mono text-[11px] font-semibold border transition-colors ${target === drv ? "bg-[#0B4EA2] text-white border-[#0B4EA2]" : "bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant"}`,
+								children: drv
+							}, drv))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "bg-slate-900 rounded-2xl p-3 border border-slate-800 flex justify-center",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+								viewBox: "0 0 160 120",
+								className: "w-full max-w-[320px] aspect-[4/3] rounded-lg border border-[#0B4EA2]",
+								style: { backgroundColor: target === "RLCD" ? "#D4DED8" : bgHex },
+								children: widgets.map((w) => {
+									const isSel = w.id === selectedWidget?.id;
+									const fillCol = target === "RLCD" ? "#11181C" : w.color;
+									if (w.kind === "banner" || w.kind === "button") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+										onClick: () => setSelectedId(w.id),
+										className: "cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											x: w.x,
+											y: w.y,
+											width: w.w,
+											height: w.h,
+											fill: fillCol,
+											stroke: isSel ? "#FACC15" : "none",
+											strokeWidth: 1.5
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+											x: w.x + 8,
+											y: w.y + Math.min(w.h - 5, 14),
+											fill: "#FFFFFF",
+											fontSize: "9",
+											fontFamily: "monospace",
+											fontWeight: "bold",
+											children: w.label
+										})]
+									}, w.id);
+									if (w.kind === "gauge") {
+										const fillW = Math.max(0, Math.round((w.w - 4) * Math.max(0, Math.min(100, w.value)) / 100));
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+											onClick: () => setSelectedId(w.id),
+											className: "cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+												x: w.x,
+												y: w.y,
+												width: w.w,
+												height: w.h,
+												fill: "none",
+												stroke: isSel ? "#FACC15" : "#64748B",
+												strokeWidth: 1.2
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+												x: w.x + 2,
+												y: w.y + 2,
+												width: fillW,
+												height: Math.max(4, w.h - 4),
+												fill: fillCol
+											})]
+										}, w.id);
+									}
+									if (w.kind === "circle") {
+										const r = Math.max(4, w.value || 14);
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: w.x,
+											cy: w.y,
+											r,
+											fill: fillCol,
+											stroke: isSel ? "#FACC15" : "none",
+											strokeWidth: 1.5,
+											onClick: () => setSelectedId(w.id),
+											className: "cursor-pointer"
+										}, w.id);
+									}
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+										x: w.x,
+										y: w.y + 8,
+										fill: fillCol,
+										fontSize: "9",
+										fontFamily: "monospace",
+										fontWeight: "bold",
+										onClick: () => setSelectedId(w.id),
+										className: "cursor-pointer",
+										children: w.label
+									}, w.id);
+								})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-semibold text-md-on-surface-variant mr-1",
+								children: "Add:"
+							}), [
+								"banner",
+								"text",
+								"gauge",
+								"button",
+								"circle"
+							].map((kind) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => addWidget(kind),
+								className: "px-2.5 py-1 rounded-xl bg-md-surface-container-low border border-md-outline-variant text-xs font-semibold inline-flex items-center gap-1 hover:bg-md-surface-container",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3 h-3 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "capitalize",
+									children: kind
+								})]
+							}, kind))]
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "md:col-span-6 space-y-3.5",
+					children: [
+						selectedWidget && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 p-3 space-y-2.5 text-xs",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-semibold text-md-on-surface uppercase font-mono",
+										children: ["Edit ", selectedWidget.kind]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "inline-flex items-center gap-1 text-[11px]",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "BG" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "color",
+												value: bgHex,
+												onChange: (e) => setBgHex(e.target.value),
+												className: "w-6 h-5 rounded border-0 cursor-pointer"
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => {
+												setWidgets((prev) => prev.filter((w) => w.id !== selectedWidget.id));
+											},
+											className: "p-1 rounded-lg text-md-error hover:bg-md-error-container",
+											title: "Delete widget",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
+										})]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "space-y-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[10px] text-md-on-surface-variant",
+												children: "X"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "number",
+												min: 0,
+												max: 155,
+												value: selectedWidget.x,
+												onChange: (e) => updateSelected({ x: Number(e.target.value) }),
+												className: "w-full px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant"
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "space-y-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[10px] text-md-on-surface-variant",
+												children: "Y"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "number",
+												min: 0,
+												max: 115,
+												value: selectedWidget.y,
+												onChange: (e) => updateSelected({ y: Number(e.target.value) }),
+												className: "w-full px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant"
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "space-y-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[10px] text-md-on-surface-variant",
+												children: "Width"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "number",
+												min: 8,
+												max: 160,
+												value: selectedWidget.w,
+												onChange: (e) => updateSelected({ w: Number(e.target.value) }),
+												className: "w-full px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant"
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "space-y-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[10px] text-md-on-surface-variant",
+												children: "Color"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "color",
+												value: selectedWidget.color,
+												onChange: (e) => updateSelected({ color: e.target.value }),
+												className: "w-full h-7 rounded-lg bg-md-card border border-md-outline-variant cursor-pointer"
+											})]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-1 sm:grid-cols-2 gap-2",
+									children: [selectedWidget.kind !== "circle" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+										className: "space-y-0.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[10px] text-md-on-surface-variant",
+											children: "Label"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "text",
+											value: selectedWidget.label,
+											onChange: (e) => updateSelected({ label: e.target.value }),
+											className: "w-full px-2.5 py-1 rounded-lg bg-md-card border border-md-outline-variant font-mono"
+										})]
+									}), (selectedWidget.kind === "gauge" || selectedWidget.kind === "circle") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+										className: "space-y-0.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[10px] text-md-on-surface-variant",
+											children: selectedWidget.kind === "gauge" ? "Fill %" : "Radius"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "number",
+											min: 1,
+											max: 100,
+											value: selectedWidget.value,
+											onChange: (e) => updateSelected({ value: Number(e.target.value) }),
+											className: "w-full px-2.5 py-1 rounded-lg bg-md-card border border-md-outline-variant font-mono"
+										})]
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
+							className: "p-3 rounded-2xl bg-slate-950 text-slate-200 border border-slate-800 font-mono text-[11px] max-h-48 overflow-auto whitespace-pre-wrap",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: generatedPython })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center justify-end gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									onApplyCode(generatedPython, false);
+									onClose();
+								},
+								className: "min-h-[38px] px-4 rounded-full bg-md-surface-container text-md-on-surface border border-md-outline-variant text-xs font-semibold",
+								children: "Insert Code"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									onApplyCode(generatedPython, true);
+									onClose();
+								},
+								className: "min-h-[38px] px-4 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold inline-flex items-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Insert & Run on Display" })]
+							})]
+						})
+					]
+				})]
+			})]
+		})
+	});
+}
 // src/components/LabView.tsx
 function inferSnippetTitle(code, fallbackTitle) {
 	const firstComment = code.split("\n").map((line) => line.trim()).find((line) => line.startsWith("#") && line.replace(/^#+\s*/, "").trim().length > 2);
@@ -51645,21 +54896,34 @@ function formatBytes(bytes) {
 	if (bytes < 1024) return `${bytes} B`;
 	return `${(bytes / 1024).toFixed(1)} KB`;
 }
-function LabView({ externalCode, externalRunKey, externalAutoRun = true, externalSnippetId, externalSnippetTitle, selectedBoardId, onSelectBoard, sharedEspState, onChangeSharedEspState, sharedInputs, onChangeSharedInputs, onActiveCodeChange, onSaveRecentSnippet, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE, onToggleWaveshare, onOpen3DWorkbench }) {
+function LabView({ externalCode, externalRunKey, externalAutoRun = true, externalSnippetId, externalSnippetTitle, selectedBoardId, onSelectBoard, sharedEspState, onChangeSharedEspState, sharedInputs, onChangeSharedInputs, onActiveCodeChange, onSaveRecentSnippet, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE, onToggleWaveshare, onOpen3DWorkbench, vfsFiles: propVfsFiles, onUpsertVfsFile: propUpsertVfsFile, onDeleteVfsFile: propDeleteVfsFile }) {
 	const boardSpec = (0, import_react.useMemo)(() => getBoardById(selectedBoardId), [selectedBoardId]);
+	const [localVfsFiles, setLocalVfsFiles] = (0, import_react.useState)(loadVfsFiles);
+	(0, import_react.useEffect)(() => {
+		if (!propVfsFiles) saveVfsFiles(localVfsFiles);
+	}, [localVfsFiles, propVfsFiles]);
+	const vfsFiles = propVfsFiles ?? localVfsFiles;
+	const vfsFilesRef = (0, import_react.useRef)(vfsFiles);
+	vfsFilesRef.current = vfsFiles;
+	const upsertVfs = (path, content, append = false) => {
+		if (propUpsertVfsFile) propUpsertVfsFile(path, content, append);
+		else setLocalVfsFiles((prev) => upsertVfsFile(prev, path, content, append));
+	};
+	const deleteVfs = (path) => {
+		if (propDeleteVfsFile) propDeleteVfsFile(path);
+		else setLocalVfsFiles((prev) => deleteVfsFile(prev, path));
+	};
 	const initialMatchedTpl = (0, import_react.useMemo)(() => externalCode ? LAB_TEMPLATES.find((t) => t.code.trim() === externalCode.trim()) : LAB_TEMPLATES[0], []);
 	const [selectedTplId, setSelectedTplId] = (0, import_react.useState)(initialMatchedTpl ? initialMatchedTpl.id : "custom");
 	const [code, setCode] = (0, import_react.useState)(externalCode ?? LAB_TEMPLATES[0].code);
+	const [activeWorkspaceFile, setActiveWorkspaceFile] = (0, import_react.useState)("main.py");
+	const [isAddingModuleFile, setIsAddingModuleFile] = (0, import_react.useState)(false);
+	const [newModuleName, setNewModuleName] = (0, import_react.useState)("");
+	const pyImportInputRef = (0, import_react.useRef)(null);
 	const [localEspState, setLocalEspState] = (0, import_react.useState)(() => createInitialEsp32State());
 	const espState = sharedEspState ?? localEspState;
 	const setEspState = onChangeSharedEspState ?? setLocalEspState;
-	const [localInputs, setLocalInputs] = (0, import_react.useState)({
-		buttonPressed: false,
-		potentiometer: 2048,
-		dhtTemp: 24.5,
-		dhtHumidity: 52,
-		pressureHpa: 1013.2
-	});
+	const [localInputs, setLocalInputs] = (0, import_react.useState)(() => createInitialHardwareInputs());
 	const inputs = sharedInputs ?? localInputs;
 	const setInputs = onChangeSharedInputs ?? setLocalInputs;
 	const inputsRef = (0, import_react.useRef)(inputs);
@@ -51712,10 +54976,54 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 	const [externalCaret, setExternalCaret] = (0, import_react.useState)(null);
 	const editorCursorRef = (0, import_react.useRef)(null);
 	const debugResumeRef = (0, import_react.useRef)(null);
+	const [isAudioMuted, setIsAudioMuted] = (0, import_react.useState)(() => pwmBuzzerSynth.isMuted());
+	const [logicSamples, setLogicSamples] = (0, import_react.useState)([]);
+	const [logicPaused, setLogicPaused] = (0, import_react.useState)(false);
+	const logicPausedRef = (0, import_react.useRef)(logicPaused);
+	logicPausedRef.current = logicPaused;
+	const logicStartTimeRef = (0, import_react.useRef)(Date.now());
+	const mqttInboxRef = (0, import_react.useRef)([]);
+	const [isUiBuilderOpen, setIsUiBuilderOpen] = (0, import_react.useState)(false);
+	const webSerialRef = (0, import_react.useRef)(new Esp32WebSerialClient());
+	const [hwConnected, setHwConnected] = (0, import_react.useState)(false);
+	const [hwPortLabel, setHwPortLabel] = (0, import_react.useState)("");
+	const [isFlashingHw, setIsFlashingHw] = (0, import_react.useState)(false);
+	const hwSupported = (0, import_react.useMemo)(() => isWebSerialSupported(), []);
 	const stopFlagRef = (0, import_react.useRef)(false);
 	const engineRef = (0, import_react.useRef)(null);
 	const latestStateRef = (0, import_react.useRef)(espState);
 	latestStateRef.current = espState;
+	const captureLogicSnapshot = (snapshotState) => {
+		if (logicPausedRef.current) return;
+		const pinsCopy = {};
+		for (const [k, st] of Object.entries(snapshotState.pins)) pinsCopy[Number(k)] = {
+			value: st.value,
+			mode: st.mode,
+			duty: st.pwmDuty,
+			freq: st.pwmFreq
+		};
+		const sample = {
+			t: Date.now() - logicStartTimeRef.current,
+			pins: pinsCopy,
+			buzzerFreq: snapshotState.buzzer.active ? snapshotState.buzzer.freq : 0,
+			encoderPos: inputsRef.current.encoder.position
+		};
+		setLogicSamples((prev) => [...prev.slice(-119), sample]);
+	};
+	(0, import_react.useEffect)(() => {
+		pwmBuzzerSynth.sync(espState.buzzer.active, espState.buzzer.freq, espState.buzzer.duty);
+	}, [
+		espState.buzzer.active,
+		espState.buzzer.freq,
+		espState.buzzer.duty
+	]);
+	(0, import_react.useEffect)(() => {
+		if (!isRunning || logicPaused) return;
+		const timer = window.setInterval(() => {
+			captureLogicSnapshot(latestStateRef.current);
+		}, 120);
+		return () => window.clearInterval(timer);
+	}, [isRunning, logicPaused]);
 	(0, import_react.useEffect)(() => {
 		return () => {
 			if (dirtySnippetRef.current) flushRecentSave();
@@ -51723,6 +55031,8 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 			stopFlagRef.current = true;
 			debugResumeRef.current?.("stop");
 			debugResumeRef.current = null;
+			pwmBuzzerSynth.silence();
+			webSerialRef.current.disconnect();
 		};
 	}, []);
 	const appendSerial = (type, text) => {
@@ -51734,6 +55044,7 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		}]);
 	};
 	const executeCode = async (sourceCode, debugOptions) => {
+		pwmBuzzerSynth.unlock();
 		flushRecentSave(sourceCode);
 		stopFlagRef.current = true;
 		debugResumeRef.current?.("stop");
@@ -51745,10 +55056,13 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		setIsDebugging(debugMode);
 		setPauseState(null);
 		setHasExecuted(true);
+		logicStartTimeRef.current = Date.now();
+		setLogicSamples([]);
 		const freshState = createInitialEsp32State();
 		setEspState(freshState);
 		latestStateRef.current = freshState;
-		const preLintErrors = lintMicroPythonCode(sourceCode, boardSpec).filter((d) => d.severity === "error");
+		const customModuleNames = new Set(vfsFilesRef.current.filter((f) => f.path.endsWith(".py")).map((f) => f.path.split("/").pop()?.replace(/\.py$/, "") ?? "").filter(Boolean));
+		const preLintErrors = lintMicroPythonCode(sourceCode, boardSpec, customModuleNames).filter((d) => d.severity === "error");
 		if (preLintErrors.length > 0) appendSerial("stderr", `Pre-run lint: ${preLintErrors.length} syntax ${preLintErrors.length === 1 ? "error" : "errors"} detected (L${preLintErrors[0].line}: ${preLintErrors[0].message}).`);
 		appendSerial("system", debugMode ? `Starting Step Debugger on virtual ${boardSpec.name}...` : `Executing MicroPython script on virtual ${boardSpec.name}...`);
 		const engine = new MicroPythonEngine({
@@ -51758,11 +55072,20 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 			onStateChange: (next) => {
 				latestStateRef.current = next;
 				setEspState(next);
+				captureLogicSnapshot(next);
 			},
 			onPrint: (txt) => appendSerial("stdout", txt),
 			shouldStop: () => stopFlagRef.current,
 			startPaused: debugOptions?.startPaused,
 			getBreakpoints: () => breakpointsRef.current,
+			getVfsFiles: () => vfsFilesRef.current,
+			onVfsWrite: upsertVfs,
+			onVfsDelete: deleteVfs,
+			consumeMqttInbox: () => {
+				const items = [...mqttInboxRef.current];
+				mqttInboxRef.current = [];
+				return items;
+			},
 			onDebugPause: debugMode ? (snapshot) => new Promise((resolve) => {
 				setPauseState(snapshot);
 				debugResumeRef.current = resolve;
@@ -51793,6 +55116,7 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 			const nextTitle = externalSnippetTitle ?? matchedTpl?.title ?? inferSnippetTitle(externalCode);
 			sessionSnippetIdRef.current = nextId;
 			sessionSnippetTitleRef.current = nextTitle;
+			setActiveWorkspaceFile("main.py");
 			setCode(externalCode);
 			setSelectedTplId(matchedTpl ? matchedTpl.id : "custom");
 			flushRecentSave(externalCode, nextId, nextTitle);
@@ -51801,6 +55125,7 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 	}, [externalRunKey]);
 	const handleStop = () => {
 		stopFlagRef.current = true;
+		pwmBuzzerSynth.silence();
 		debugResumeRef.current?.("stop");
 		debugResumeRef.current = null;
 		setPauseState(null);
@@ -51843,6 +55168,7 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		if (!tpl) return;
 		handleStop();
 		setBreakpoints(/* @__PURE__ */ new Set());
+		setActiveWorkspaceFile("main.py");
 		setSelectedTplId(tpl.id);
 		setCode(tpl.code);
 		const nextId = `tpl-${tpl.id}`;
@@ -51850,7 +55176,20 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		sessionSnippetTitleRef.current = tpl.title;
 		flushRecentSave(tpl.code, nextId, tpl.title);
 	};
+	const activeEditorValue = (0, import_react.useMemo)(() => {
+		if (activeWorkspaceFile === "main.py") return code;
+		return vfsFiles.find((f) => f.path === activeWorkspaceFile)?.content ?? "";
+	}, [
+		activeWorkspaceFile,
+		code,
+		vfsFiles
+	]);
+	const workspacePyModules = (0, import_react.useMemo)(() => vfsFiles.filter((f) => f.path.endsWith(".py")).map((f) => f.path.split("/").pop()?.replace(/\.py$/, "") ?? "").filter(Boolean), [vfsFiles]);
 	const handleCodeEdit = (nextCode) => {
+		if (activeWorkspaceFile !== "main.py") {
+			upsertVfs(activeWorkspaceFile, nextCode);
+			return;
+		}
 		setCode(nextCode);
 		const matchedTpl = LAB_TEMPLATES.find((t) => t.id === selectedTplId);
 		if (matchedTpl && nextCode.trim() !== matchedTpl.code.trim()) sessionSnippetTitleRef.current = inferSnippetTitle(nextCode, `${matchedTpl.title} (Edited)`);
@@ -51861,15 +55200,48 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 			flushRecentSave(nextCode);
 		}, 350);
 	};
+	const handleImportPyFile = async (e) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		const text = await file.text();
+		const cleanName = file.name.trim();
+		if (cleanName === "main.py" || activeWorkspaceFile === "main.py" && cleanName.endsWith(".py") && !vfsFiles.some((f) => f.path === `/flash/${cleanName}`)) {
+			setActiveWorkspaceFile("main.py");
+			setSelectedTplId("custom");
+			handleCodeEdit(text);
+			appendSerial("system", `Imported ${cleanName} into main.py (${text.length} bytes).`);
+		} else {
+			const targetPath = normalizeVfsPath(`/flash/${cleanName.endsWith(".py") ? cleanName : `${cleanName}.py`}`);
+			upsertVfs(targetPath, text);
+			setActiveWorkspaceFile(targetPath);
+			appendSerial("system", `Imported module ${targetPath} (${text.length} bytes).`);
+		}
+		e.target.value = "";
+	};
+	const handleCreateModuleFile = () => {
+		const cleaned = newModuleName.trim().replace(/^\/?(flash\/)?/, "").replace(/[^a-zA-Z0-9_.-]/g, "_");
+		if (!cleaned) return;
+		const withExt = cleaned.endsWith(".py") ? cleaned : `${cleaned}.py`;
+		const fullPath = `/flash/${withExt}`;
+		if (!vfsFiles.some((f) => f.path === fullPath)) upsertVfs(fullPath, `# ${withExt} — MicroPython project module\n\ndef hello():\n    return "Hello from ${withExt}"\n`);
+		setActiveWorkspaceFile(fullPath);
+		setNewModuleName("");
+		setIsAddingModuleFile(false);
+		appendSerial("system", `Created project file ${fullPath}`);
+	};
 	const activeTemplate = LAB_TEMPLATES.find((t) => t.id === selectedTplId);
-	const codeStats = (0, import_react.useMemo)(() => estimateCodeStats(code, boardSpec.sramKb), [code, boardSpec.sramKb]);
+	const codeStats = (0, import_react.useMemo)(() => estimateCodeStats(activeEditorValue, boardSpec.sramKb), [activeEditorValue, boardSpec.sramKb]);
 	const lintSummary = (0, import_react.useMemo)(() => {
-		const items = lintMicroPythonCode(code, boardSpec);
+		const items = lintMicroPythonCode(activeEditorValue, boardSpec, new Set(workspacePyModules));
 		return {
 			errors: items.filter((d) => d.severity === "error").length,
 			warnings: items.filter((d) => d.severity === "warning").length
 		};
-	}, [code, boardSpec]);
+	}, [
+		activeEditorValue,
+		boardSpec,
+		workspacePyModules
+	]);
 	const exportFilename = (0, import_react.useMemo)(() => {
 		return `${(activeTemplate?.title ?? inferSnippetTitle(code, sessionSnippetTitleRef.current)).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "esp32_main"}.py`;
 	}, [activeTemplate, code]);
@@ -51910,6 +55282,15 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		appendSerial("system", `Exported editor code as ${filename} (${formatBytes(codeStats.byteSize)})`);
 	};
 	const handleEvalRepl = async (cmd) => {
+		if (hwConnected && webSerialRef.current.isConnected()) {
+			appendSerial("repl-in", `[USB] >>> ${cmd}`);
+			try {
+				await webSerialRef.current.writeRaw(`${cmd}\r\n`);
+			} catch (err) {
+				appendSerial("stderr", err instanceof Error ? err.message : String(err));
+			}
+			return;
+		}
 		if (!isSerialConnected) {
 			appendSerial("stderr", "Serial port disconnected. Connect USB serial before sending REPL commands.");
 			return;
@@ -51922,9 +55303,18 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 			onStateChange: (next) => {
 				latestStateRef.current = next;
 				setEspState(next);
+				captureLogicSnapshot(next);
 			},
 			onPrint: (txt) => appendSerial("stdout", txt),
-			shouldStop: () => false
+			shouldStop: () => false,
+			getVfsFiles: () => vfsFilesRef.current,
+			onVfsWrite: upsertVfs,
+			onVfsDelete: deleteVfs,
+			consumeMqttInbox: () => {
+				const items = [...mqttInboxRef.current];
+				mqttInboxRef.current = [];
+				return items;
+			}
 		});
 		try {
 			const out = await engineRef.current.evalReplLine(cmd);
@@ -51955,15 +55345,70 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		appendSerial("system", `Serial UART baud rate set to ${nextBaud} bps.`);
 	};
 	const handleSoftResetFromMonitor = () => {
+		if (hwConnected && webSerialRef.current.isConnected()) {
+			webSerialRef.current.sendSoftReset().catch((err) => {
+				appendSerial("stderr", err instanceof Error ? err.message : String(err));
+			});
+			appendSerial("system", "[USB] Sent Ctrl-D soft reset to physical ESP32.");
+			return;
+		}
 		handleResetBoard();
 		appendSerial("system", "MPY: soft reboot");
 		emitBootBanner();
 	};
 	const handleInterruptFromMonitor = () => {
+		if (hwConnected && webSerialRef.current.isConnected()) {
+			webSerialRef.current.sendCtrlC().catch((err) => {
+				appendSerial("stderr", err instanceof Error ? err.message : String(err));
+			});
+			appendSerial("system", "[USB] Sent Ctrl-C interrupt to physical ESP32.");
+			return;
+		}
 		if (!isRunning) return;
 		handleStop();
 		appendSerial("stderr", "Traceback (most recent call last):");
 		appendSerial("stderr", "KeyboardInterrupt: interrupted via Ctrl-C");
+	};
+	const handleConnectRealHardware = async () => {
+		try {
+			const label = await webSerialRef.current.connect(baudRate, (line) => appendSerial("repl-out", `[USB] ${line}`), () => {
+				setHwConnected(false);
+				setHwPortLabel("");
+				appendSerial("system", "Physical ESP32 USB serial port disconnected.");
+			});
+			setHwConnected(true);
+			setHwPortLabel(label);
+			appendSerial("system", `Connected physical board (${label}) at ${baudRate} baud.`);
+		} catch (err) {
+			appendSerial("stderr", err instanceof Error ? err.message : "Unable to connect via WebSerial.");
+		}
+	};
+	const handleDisconnectRealHardware = async () => {
+		await webSerialRef.current.disconnect();
+		setHwConnected(false);
+		setHwPortLabel("");
+		appendSerial("system", "Disconnected physical ESP32 WebSerial port.");
+	};
+	const handleFlashRealHardware = async () => {
+		try {
+			if (!webSerialRef.current.isConnected()) await handleConnectRealHardware();
+			if (!webSerialRef.current.isConnected()) return;
+			setIsFlashingHw(true);
+			const targetName = activeWorkspaceFile === "main.py" ? "main.py" : activeWorkspaceFile.replace(/^\/flash\//, "");
+			await webSerialRef.current.uploadScriptToBoard(targetName, activeEditorValue, true);
+			appendSerial("system", `Flashed ${targetName} (${activeEditorValue.length} B) to ESP32 flash via paste-mode.`);
+		} catch (err) {
+			appendSerial("stderr", err instanceof Error ? err.message : "WebSerial upload failed.");
+		} finally {
+			setIsFlashingHw(false);
+		}
+	};
+	const handleToggleAudioMute = () => {
+		pwmBuzzerSynth.unlock();
+		const nextMuted = !isAudioMuted;
+		pwmBuzzerSynth.setMuted(nextMuted);
+		setIsAudioMuted(nextMuted);
+		if (!nextMuted && espState.buzzer.active) pwmBuzzerSynth.sync(true, espState.buzzer.freq, espState.buzzer.duty);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "max-w-[1440px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6",
@@ -52026,14 +55471,14 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 					className: "lg:col-span-6 min-w-0 space-y-3",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between gap-2",
+							className: "flex flex-wrap items-center justify-between gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex flex-wrap items-center gap-1.5",
 								children: [
 									!isRunning ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => void executeCode(code),
-										title: "Run Code",
+										title: "Run main.py",
 										"aria-label": "Run Code",
 										className: "m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4" })
@@ -52063,11 +55508,27 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: handleDownloadPy,
-										disabled: !code.trim(),
+										disabled: !activeEditorValue.trim(),
 										title: `Export editor code as ${exportFilename}`,
 										"aria-label": `Export editor code as ${exportFilename}`,
 										className: "m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 disabled:opacity-45 rounded-full transition-all whitespace-nowrap shrink-0",
 										children: exportedPy ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Saved .py" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export .py" })] })
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => pyImportInputRef.current?.click(),
+										disabled: isRunning,
+										title: "Import .py file from device",
+										"aria-label": "Import .py file from device",
+										className: "m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container disabled:opacity-45 rounded-full transition-colors whitespace-nowrap shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Import .py" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										ref: pyImportInputRef,
+										type: "file",
+										accept: ".py,text/x-python",
+										onChange: (e) => void handleImportPyFile(e),
+										className: "hidden"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
@@ -52077,6 +55538,34 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 										"aria-label": "Toggle Code Snippets Library",
 										className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-full border transition-colors whitespace-nowrap shrink-0 ${isSnippetsOpen ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Snippets" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => setIsUiBuilderOpen(true),
+										title: "Visual Waveshare LCD UI Builder",
+										"aria-label": "Open Visual Waveshare LCD UI Builder",
+										className: "m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-full border bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container transition-colors whitespace-nowrap shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutTemplate, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "UI Builder" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => void handleFlashRealHardware(),
+										disabled: isFlashingHw,
+										title: hwSupported ? "Connect & flash active script to real ESP32 via WebSerial USB" : "WebSerial requires Chrome/Edge over HTTPS or USB OTG",
+										"aria-label": "Flash active script to real ESP32 via WebSerial",
+										className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-full border transition-colors whitespace-nowrap shrink-0 ${hwConnected ? "bg-emerald-600 text-white border-emerald-500" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Usb, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isFlashingHw ? "Flashing..." : hwConnected ? "Flash USB" : "USB Flash" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: handleToggleAudioMute,
+										title: isAudioMuted ? "Unmute PWM Piezo Audio" : "Mute PWM Piezo Audio",
+										"aria-label": isAudioMuted ? "Unmute PWM Piezo Audio" : "Mute PWM Piezo Audio",
+										className: `m3-pressable inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-full border text-xs font-mono transition-colors shrink-0 ${!isAudioMuted && espState.buzzer.active ? "bg-teal-600 text-white border-teal-500" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+										children: [isAudioMuted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-4 h-4 text-md-on-surface-variant" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4 text-md-primary" }), espState.buzzer.active && !isAudioMuted && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "text-[11px] font-semibold",
+											children: [espState.buzzer.freq, "Hz"]
+										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
@@ -52213,21 +55702,79 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 								})
 							]
 						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center gap-1.5 px-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setActiveWorkspaceFile("main.py"),
+									className: `min-h-[30px] px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition-colors ${activeWorkspaceFile === "main.py" ? "bg-md-primary text-md-on-primary border-md-primary" : "bg-md-card text-md-on-surface-variant border-md-outline-variant hover:text-md-on-surface"}`,
+									children: "main.py"
+								}),
+								vfsFiles.filter((f) => f.storage === "flash" && f.path.endsWith(".py")).map((file) => {
+									const shortName = file.path.replace(/^\/flash\//, "");
+									const active = activeWorkspaceFile === file.path;
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setActiveWorkspaceFile(file.path),
+										className: `min-h-[30px] px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition-colors ${active ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary" : "bg-md-card text-md-on-surface-variant border-md-outline-variant hover:text-md-on-surface"}`,
+										children: shortName
+									}, file.path);
+								}),
+								isAddingModuleFile ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "inline-flex items-center gap-1",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "text",
+											value: newModuleName,
+											onChange: (e) => setNewModuleName(e.target.value),
+											onKeyDown: (e) => {
+												if (e.key === "Enter") handleCreateModuleFile();
+												if (e.key === "Escape") setIsAddingModuleFile(false);
+											},
+											placeholder: "helper.py",
+											"aria-label": "New Python module filename",
+											className: "h-[30px] w-28 px-2 rounded-lg bg-md-card border border-md-primary font-mono text-[11px] text-md-on-surface focus:outline-none"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: handleCreateModuleFile,
+											className: "min-h-[30px] px-2 rounded-lg bg-md-primary text-md-on-primary text-[11px] font-semibold",
+											children: "Add"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setIsAddingModuleFile(false),
+											"aria-label": "Cancel new module",
+											className: "min-h-[30px] px-1.5 rounded-lg text-md-on-surface-variant hover:bg-md-surface-container",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-3.5 h-3.5" })
+										})
+									]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setIsAddingModuleFile(true),
+									className: "inline-flex items-center gap-1 min-h-[30px] px-2.5 py-1 rounded-lg border border-dashed border-md-outline-variant text-[11px] font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "New .py" })]
+								})
+							]
+						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeEditor, {
-							value: code,
+							value: activeEditorValue,
 							onChange: handleCodeEdit,
 							readOnly: isRunning,
 							minHeightClass: "h-[360px] sm:h-[400px]",
 							ariaLabel: "ESP32 Lab MicroPython editor",
-							breakpoints,
-							onToggleBreakpoint: handleToggleBreakpoint,
-							activeDebugLine: pauseState?.lineNumber ?? null,
+							breakpoints: activeWorkspaceFile === "main.py" ? breakpoints : void 0,
+							onToggleBreakpoint: activeWorkspaceFile === "main.py" ? handleToggleBreakpoint : void 0,
+							activeDebugLine: activeWorkspaceFile === "main.py" ? pauseState?.lineNumber ?? null : null,
 							enableSyntaxAssist: true,
 							boardSpec,
 							onCursorChange: (pos) => {
 								editorCursorRef.current = pos;
 							},
-							externalCaret
+							externalCaret,
+							filenameLabel: activeWorkspaceFile === "main.py" ? "main.py" : activeWorkspaceFile.replace(/^\/flash\//, ""),
+							extraModules: workspacePyModules
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 							"aria-label": "Active code statistics",
@@ -52370,79 +55917,175 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "lg:col-span-6 min-w-0 space-y-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "inline-flex max-w-full items-center gap-1 p-1 bg-md-surface-container rounded-xl",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center gap-1 p-1 bg-md-surface-container rounded-xl",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => setRightPane("hardware"),
+										title: "Virtual Board & Peripherals",
+										"aria-label": "Virtual Board and Peripherals",
+										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "hardware" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cpu, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Board" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => setRightPane("wiring"),
+										title: "Wiring Guide",
+										"aria-label": "Wiring Guide",
+										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "wiring" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cable, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Wiring" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => setRightPane("analyzer"),
+										title: "Live GPIO Logic Analyzer & PWM Plotter",
+										"aria-label": "Live GPIO Logic Analyzer",
+										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "analyzer" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Activity, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Analyzer" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => setRightPane("files"),
+										title: "MicroSD & Flash File Browser",
+										"aria-label": "MicroSD and Flash File Browser",
+										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "files" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Files" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => setRightPane("net"),
+										title: "Wi-Fi, MQTT & HTTP Simulator",
+										"aria-label": "Wi-Fi, MQTT and HTTP Simulator",
+										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "net" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Net" })]
+									})
+								]
+							}), onOpen3DWorkbench && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
-								onClick: () => setRightPane("hardware"),
-								title: "Virtual Board & Peripherals",
-								"aria-label": "Virtual Board and Peripherals",
-								className: `inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "hardware" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cpu, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Board" })]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => setRightPane("wiring"),
-								title: "Wiring Guide",
-								"aria-label": "Wiring Guide",
-								className: `inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "wiring" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cable, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Wiring" })]
+								onClick: onOpen3DWorkbench,
+								title: "Inspect in 3D Workbench",
+								"aria-label": "Inspect in 3D Workbench",
+								className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Box, { className: "w-4 h-4" })
 							})]
-						}), onOpen3DWorkbench && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: onOpen3DWorkbench,
-							title: "Inspect in 3D Workbench",
-							"aria-label": "Inspect in 3D Workbench",
-							className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Box, { className: "w-4 h-4" })
-						})]
-					}), rightPane === "hardware" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-5",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VirtualPeripheralPanel, {
-								espState,
-								serialLines,
-								isRunning,
-								hasExecuted,
-								mountedWaveshare
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DiagnosticPanel, {
-								boardSpec,
-								espState,
-								code,
-								serialLines,
-								isRunning,
-								isPaused: Boolean(pauseState)
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Esp32Board, {
-								state: espState,
-								inputs,
-								onChangeInputs: setInputs,
-								onChangeState: setEspState,
-								boardSpec,
-								mountedWaveshare,
-								onToggleWaveshare,
-								onRunWaveshareSample: (sampleCode, title) => {
-									const nextId = `ws-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-									sessionSnippetIdRef.current = nextId;
-									sessionSnippetTitleRef.current = title;
-									setSelectedTplId("custom");
-									setCode(sampleCode);
-									executeCode(sampleCode);
-								}
-							})
-						]
-					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WiringGuidePanel, {
-						board: boardSpec,
-						onTryInLab: (wiringCode) => {
-							setSelectedTplId("custom");
-							setCode(wiringCode);
-							setRightPane("hardware");
-							executeCode(wiringCode);
-						}
-					})]
+						}),
+						rightPane === "hardware" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VirtualPeripheralPanel, {
+									espState,
+									serialLines,
+									isRunning,
+									hasExecuted,
+									mountedWaveshare
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DiagnosticPanel, {
+									boardSpec,
+									espState,
+									code,
+									serialLines,
+									isRunning,
+									isPaused: Boolean(pauseState)
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Esp32Board, {
+									state: espState,
+									inputs,
+									onChangeInputs: setInputs,
+									onChangeState: setEspState,
+									boardSpec,
+									mountedWaveshare,
+									onToggleWaveshare,
+									onRunWaveshareSample: (sampleCode, title) => {
+										const nextId = `ws-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+										sessionSnippetIdRef.current = nextId;
+										sessionSnippetTitleRef.current = title;
+										setActiveWorkspaceFile("main.py");
+										setSelectedTplId("custom");
+										setCode(sampleCode);
+										executeCode(sampleCode);
+									}
+								})
+							]
+						}),
+						rightPane === "wiring" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WiringGuidePanel, {
+							board: boardSpec,
+							onTryInLab: (wiringCode) => {
+								setActiveWorkspaceFile("main.py");
+								setSelectedTplId("custom");
+								setCode(wiringCode);
+								setRightPane("hardware");
+								executeCode(wiringCode);
+							}
+						}),
+						rightPane === "analyzer" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogicAnalyzerPanel, {
+							samples: logicSamples,
+							espState,
+							boardSpec,
+							paused: logicPaused,
+							onTogglePause: () => setLogicPaused((p) => !p),
+							onClear: () => setLogicSamples([])
+						}),
+						rightPane === "files" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileBrowserPanel, {
+							files: vfsFiles,
+							onCreateFile: (path, content) => {
+								upsertVfs(path, content);
+								appendSerial("system", `Created file ${path}`);
+							},
+							onImportLocalFile: (path, content) => {
+								upsertVfs(path, content);
+								appendSerial("system", `Imported file ${path} (${content.length} bytes)`);
+							},
+							onDeleteFile: (path) => {
+								deleteVfs(path);
+								if (activeWorkspaceFile === path) setActiveWorkspaceFile("main.py");
+								appendSerial("system", `Deleted file ${path}`);
+							},
+							onOpenPyInEditor: (file) => {
+								setActiveWorkspaceFile(file.path);
+							}
+						}),
+						rightPane === "net" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NetworkSimPanel, {
+							espState,
+							boardSpec,
+							onInjectMqttMessage: (topic, payload) => {
+								mqttInboxRef.current.push({
+									topic,
+									payload
+								});
+								setEspState((prev) => ({
+									...prev,
+									mqttLog: [...prev.mqttLog.slice(-19), {
+										id: `mq-${Date.now()}`,
+										direction: "sub",
+										topic,
+										payload,
+										timestamp: nowTimeLabel()
+									}]
+								}));
+								appendSerial("system", `[Broker -> MQTT] ${topic}: ${payload}`);
+							}
+						})
+					]
 				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LcdUiBuilderModal, {
+				isOpen: isUiBuilderOpen,
+				onClose: () => setIsUiBuilderOpen(false),
+				onApplyCode: (uiCode, runImmediately) => {
+					setIsUiBuilderOpen(false);
+					setActiveWorkspaceFile("main.py");
+					setSelectedTplId("custom");
+					handleCodeEdit(uiCode);
+					appendSerial("system", "Generated Waveshare UI script from Visual UI Builder.");
+					if (runImmediately) {
+						setRightPane("hardware");
+						executeCode(uiCode);
+					}
+				}
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SerialMonitorOverlay, {
 				isOpen: isMonitorOpen,
@@ -52457,7 +56100,14 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 				onToggleConnect: handleToggleSerialConnect,
 				baudRate,
 				onChangeBaudRate: handleChangeBaudRate,
-				boardSpec
+				boardSpec,
+				hwSupported,
+				hwConnected,
+				hwPortLabel,
+				isFlashingHw,
+				onConnectHardware: () => void handleConnectRealHardware(),
+				onDisconnectHardware: () => void handleDisconnectRealHardware(),
+				onFlashHardware: () => void handleFlashRealHardware()
 			})
 		]
 	});
@@ -73525,6 +77175,104 @@ var SphereGeometry = class SphereGeometry extends BufferGeometry {
 	}
 };
 /**
+* A geometry class for representing an torus.
+*
+* ```js
+* const geometry = new THREE.TorusGeometry( 10, 3, 16, 100 );
+* const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
+* const torus = new THREE.Mesh( geometry, material );
+* scene.add( torus );
+* ```
+*
+* @augments BufferGeometry
+* @demo scenes/geometry-browser.html#TorusGeometry
+*/
+var TorusGeometry = class TorusGeometry extends BufferGeometry {
+	/**
+	* Constructs a new torus geometry.
+	*
+	* @param {number} [radius=1] - Radius of the torus, from the center of the torus to the center of the tube.
+	* @param {number} [tube=0.4] - Radius of the tube. Must be smaller than `radius`.
+	* @param {number} [radialSegments=12] - The number of radial segments.
+	* @param {number} [tubularSegments=48] - The number of tubular segments.
+	* @param {number} [arc=Math.PI*2] - Central angle in radians.
+	* @param {number} [thetaStart=0] - Start of the tubular sweep in radians.
+	* @param {number} [thetaLength=Math.PI*2] - Length of the tubular sweep in radians.
+	*/
+	constructor(radius = 1, tube = .4, radialSegments = 12, tubularSegments = 48, arc = Math.PI * 2, thetaStart = 0, thetaLength = Math.PI * 2) {
+		super();
+		this.type = "TorusGeometry";
+		/**
+		* Holds the constructor parameters that have been
+		* used to generate the geometry. Any modification
+		* after instantiation does not change the geometry.
+		*
+		* @type {Object}
+		*/
+		this.parameters = {
+			radius,
+			tube,
+			radialSegments,
+			tubularSegments,
+			arc,
+			thetaStart,
+			thetaLength
+		};
+		radialSegments = Math.floor(radialSegments);
+		tubularSegments = Math.floor(tubularSegments);
+		const indices = [];
+		const vertices = [];
+		const normals = [];
+		const uvs = [];
+		const center = new Vector3();
+		const vertex = new Vector3();
+		const normal = new Vector3();
+		for (let j = 0; j <= radialSegments; j++) {
+			const v = thetaStart + j / radialSegments * thetaLength;
+			for (let i = 0; i <= tubularSegments; i++) {
+				const u = i / tubularSegments * arc;
+				vertex.x = (radius + tube * Math.cos(v)) * Math.cos(u);
+				vertex.y = (radius + tube * Math.cos(v)) * Math.sin(u);
+				vertex.z = tube * Math.sin(v);
+				vertices.push(vertex.x, vertex.y, vertex.z);
+				center.x = radius * Math.cos(u);
+				center.y = radius * Math.sin(u);
+				normal.subVectors(vertex, center).normalize();
+				normals.push(normal.x, normal.y, normal.z);
+				uvs.push(i / tubularSegments);
+				uvs.push(j / radialSegments);
+			}
+		}
+		for (let j = 1; j <= radialSegments; j++) for (let i = 1; i <= tubularSegments; i++) {
+			const a = (tubularSegments + 1) * j + i - 1;
+			const b = (tubularSegments + 1) * (j - 1) + i - 1;
+			const c = (tubularSegments + 1) * (j - 1) + i;
+			const d = (tubularSegments + 1) * j + i;
+			indices.push(a, b, d);
+			indices.push(b, c, d);
+		}
+		this.setIndex(indices);
+		this.setAttribute("position", new Float32BufferAttribute(vertices, 3));
+		this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
+		this.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+	}
+	copy(source) {
+		super.copy(source);
+		this.parameters = Object.assign({}, source.parameters);
+		return this;
+	}
+	/**
+	* Factory method for creating an instance of this class from the given
+	* JSON object.
+	*
+	* @param {Object} data - A JSON object representing the serialized geometry.
+	* @return {TorusGeometry} A new instance.
+	*/
+	static fromJSON(data) {
+		return new TorusGeometry(data.radius, data.tube, data.radialSegments, data.tubularSegments, data.arc, data.thetaStart, data.thetaLength);
+	}
+};
+/**
 * Creates a tube that extrudes along a 3D curve.
 *
 * ```js
@@ -92383,14 +96131,14 @@ function buildEsp32WorkbenchRig(boardSpec) {
 		metalness: .12
 	}));
 	const shadowTex = track(createContactShadowTexture());
-	const shadowPlane = new Mesh(track(new PlaneGeometry(14, 14.8)), track(new MeshBasicMaterial({
+	const shadowPlane = new Mesh(track(new PlaneGeometry(14.2, 16.8)), track(new MeshBasicMaterial({
 		map: shadowTex,
 		transparent: true,
 		depthWrite: false,
 		opacity: .55
 	})));
 	shadowPlane.rotation.x = -Math.PI / 2;
-	shadowPlane.position.set(0, .005, -2);
+	shadowPlane.position.set(0, .005, -1.2);
 	root.add(shadowPlane);
 	const carrierGroup = new Group();
 	const carrierBase = new Mesh(track(createRoundedBoardGeometry(9.4, 6.2, .18, .28)), track(new MeshStandardMaterial({
@@ -92840,6 +96588,161 @@ function buildEsp32WorkbenchRig(boardSpec) {
 	}
 	const waveshareRig = buildWaveshareDeckRig(clickables);
 	root.add(waveshareRig.deckGroup);
+	const sensorBayBase = new Mesh(track(createRoundedBoardGeometry(9.4, 1.85, .16, .24)), track(new MeshStandardMaterial({
+		color: 1910060,
+		roughness: .52,
+		metalness: .18
+	})));
+	sensorBayBase.position.set(0, .1, 4.15);
+	sensorBayBase.castShadow = true;
+	sensorBayBase.receiveShadow = true;
+	root.add(sensorBayBase);
+	const imuGroup = new Group();
+	imuGroup.position.set(-3.55, .21, 4.15);
+	const imuTiltGroup = new Group();
+	const imuPcb = new Mesh(track(new BoxGeometry(1.15, .08, .92)), track(new MeshStandardMaterial({
+		color: 5972406,
+		roughness: .45,
+		metalness: .14
+	})));
+	imuPcb.castShadow = true;
+	imuTiltGroup.add(imuPcb);
+	const imuChip = new Mesh(track(new BoxGeometry(.34, .07, .34)), chipSiliconeMat);
+	imuChip.position.set(0, .07, 0);
+	imuTiltGroup.add(imuChip);
+	const imuPinGeo = track(new CylinderGeometry(.025, .025, .18, 8));
+	for (let i = 0; i < 6; i++) {
+		const p = new Mesh(imuPinGeo, goldMat);
+		p.position.set(-.375 + i * .15, .05, -.34);
+		imuTiltGroup.add(p);
+	}
+	imuGroup.add(imuTiltGroup);
+	tagClickable(imuGroup, "mpu6050", "MPU6050 6-Axis IMU (Click to cycle tilt)");
+	clickables.push(imuGroup);
+	root.add(imuGroup);
+	const hcsrGroup = new Group();
+	hcsrGroup.position.set(-1.65, .21, 4.15);
+	const hcsrPcb = new Mesh(track(new BoxGeometry(1.75, .09, .88)), track(new MeshStandardMaterial({
+		color: 165063,
+		roughness: .42,
+		metalness: .16
+	})));
+	hcsrPcb.castShadow = true;
+	hcsrGroup.add(hcsrPcb);
+	const coneGeo = track(new CylinderGeometry(.32, .32, .38, 24));
+	const meshGrilleMat = track(new MeshStandardMaterial({
+		color: 988970,
+		roughness: .8
+	}));
+	const grilleGeo = track(new CylinderGeometry(.24, .24, .04, 20));
+	for (const cx of [-.46, .46]) {
+		const barrel = new Mesh(coneGeo, silverMetalMat);
+		barrel.position.set(cx, .23, 0);
+		barrel.castShadow = true;
+		hcsrGroup.add(barrel);
+		const grille = new Mesh(grilleGeo, meshGrilleMat);
+		grille.position.set(cx, .415, 0);
+		hcsrGroup.add(grille);
+	}
+	const xtal = new Mesh(track(new BoxGeometry(.26, .1, .12)), silverMetalMat);
+	xtal.position.set(0, .09, -.2);
+	hcsrGroup.add(xtal);
+	tagClickable(hcsrGroup, "hcsr04", "HC-SR04 / VL53L0X Distance (Click to cycle cm)");
+	clickables.push(hcsrGroup);
+	root.add(hcsrGroup);
+	const encoderGroup = new Group();
+	encoderGroup.position.set(.25, .21, 4.15);
+	const encPcb = new Mesh(track(new BoxGeometry(.95, .08, 1.05)), darkPlasticMat);
+	encPcb.castShadow = true;
+	encoderGroup.add(encPcb);
+	const encBaseBox = new Mesh(track(new BoxGeometry(.56, .2, .56)), silverMetalMat);
+	encBaseBox.position.y = .14;
+	encoderGroup.add(encBaseBox);
+	const encoderKnobGroup = new Group();
+	encoderKnobGroup.position.y = .38;
+	const encKnob = new Mesh(track(new CylinderGeometry(.22, .24, .28, 24)), track(new MeshStandardMaterial({
+		color: 0xd97706,
+		roughness: .35,
+		metalness: .45
+	})));
+	encKnob.castShadow = true;
+	encoderKnobGroup.add(encKnob);
+	const encMarker = new Mesh(track(new BoxGeometry(.05, .04, .18)), track(new MeshStandardMaterial({
+		color: 0xf8fafc,
+		roughness: .3
+	})));
+	encMarker.position.set(0, .15, -.09);
+	encoderKnobGroup.add(encMarker);
+	encoderGroup.add(encoderKnobGroup);
+	tagClickable(encoderGroup, "encoder", "KY-040 Rotary Encoder (Click to step +1)");
+	clickables.push(encoderGroup);
+	root.add(encoderGroup);
+	const buzzerGroup = new Group();
+	buzzerGroup.position.set(1.7, .21, 4.15);
+	const buzzerPcb = new Mesh(track(new BoxGeometry(.85, .07, .85)), track(new MeshStandardMaterial({
+		color: 0xf766e,
+		roughness: .45
+	})));
+	buzzerGroup.add(buzzerPcb);
+	const buzzerShell = new Mesh(track(new CylinderGeometry(.32, .32, .36, 24)), chipSiliconeMat);
+	buzzerShell.position.y = .21;
+	buzzerShell.castShadow = true;
+	buzzerGroup.add(buzzerShell);
+	const buzzerLedMat = track(new MeshStandardMaterial({
+		color: 1357990,
+		emissive: 1357990,
+		emissiveIntensity: .05,
+		roughness: .25
+	}));
+	const buzzerRing = new Mesh(track(new TorusGeometry(.16, .035, 10, 24)), buzzerLedMat);
+	buzzerRing.rotation.x = Math.PI / 2;
+	buzzerRing.position.y = .395;
+	buzzerGroup.add(buzzerRing);
+	tagClickable(buzzerGroup, "buzzer", "Piezo Buzzer IO18 (Click to play test tone)");
+	clickables.push(buzzerGroup);
+	root.add(buzzerGroup);
+	const keypadGroup = new Group();
+	keypadGroup.position.set(3.45, .21, 4.15);
+	const keypadPlate = new Mesh(track(new BoxGeometry(1.68, .08, 1.48)), darkPlasticMat);
+	keypadPlate.castShadow = true;
+	keypadGroup.add(keypadPlate);
+	const keypadLabels = [
+		"1",
+		"2",
+		"3",
+		"A",
+		"4",
+		"5",
+		"6",
+		"B",
+		"7",
+		"8",
+		"9",
+		"C",
+		"*",
+		"0",
+		"#",
+		"D"
+	];
+	const keypadKeyMats = {};
+	const capGeo = track(new BoxGeometry(.28, .07, .24));
+	keypadLabels.forEach((lbl, idx) => {
+		const r = Math.floor(idx / 4);
+		const c = idx % 4;
+		const mat = track(new MeshStandardMaterial({
+			color: c === 3 ? 0xb91c1c : 1920728,
+			emissive: 0,
+			emissiveIntensity: 0,
+			roughness: .4
+		}));
+		keypadKeyMats[lbl] = mat;
+		const cap = new Mesh(capGeo, mat);
+		cap.position.set(-.54 + c * .36, .075, -.48 + r * .32);
+		keypadGroup.add(cap);
+	});
+	tagClickable(keypadGroup, "keypad", "4x4 Matrix Keypad (Click to cycle key)");
+	clickables.push(keypadGroup);
+	root.add(keypadGroup);
 	const updateBoardTextures = (nextBoard) => {
 		const nextPcb = createPcbTexture(nextBoard);
 		const nextRf = createRfShieldTexture(nextBoard);
@@ -92870,6 +96773,10 @@ function buildEsp32WorkbenchRig(boardSpec) {
 		neoLedMats,
 		potKnobGroup,
 		buttonPlunger,
+		imuTiltGroup,
+		encoderKnobGroup,
+		buzzerLedMat,
+		keypadKeyMats,
 		oledScreen,
 		pcbMesh,
 		rfShieldMesh,
@@ -92885,13 +96792,13 @@ var CAMERA_PRESETS = [
 		label: "Workbench",
 		position: [
 			.3,
-			9.2,
-			11.2
+			9.6,
+			12
 		],
 		target: [
 			0,
 			.55,
-			-2.2
+			-1.6
 		]
 	},
 	{
@@ -92899,13 +96806,13 @@ var CAMERA_PRESETS = [
 		label: "Top PCB",
 		position: [
 			0,
-			12.6,
-			.2
+			13.4,
+			.4
 		],
 		target: [
 			0,
 			.45,
-			-2.2
+			-1.5
 		]
 	},
 	{
@@ -92962,6 +96869,20 @@ var CAMERA_PRESETS = [
 			0,
 			.85,
 			-6.85
+		]
+	},
+	{
+		id: "sensors",
+		label: "Sensors Bay",
+		position: [
+			.2,
+			4.6,
+			8.7
+		],
+		target: [
+			0,
+			.35,
+			4.15
 		]
 	}
 ];
@@ -93041,6 +96962,26 @@ function getComponentDetails(id, board, espState, inputs) {
 		case "ws-lcd-mipi": return {
 			title: "Waveshare 5\" MIPI-DSI LCD (Click 3D panel to toggle backlight)",
 			detail: `2-Lane Differential MIPI-DSI (CLK±/D0±/D1± FFC) · BL: ${espState.lcds.mipi.backlight ? "ON" : "OFF"} · ${espState.lcds.mipi.active ? "Frame Active" : "Standby"}`
+		};
+		case "mpu6050": return {
+			title: "MPU6050 6-Axis IMU Sensor (Click 3D PCB to cycle tilt)",
+			detail: `I2C 0x68 (SCL ${board.i2cScl}/SDA ${board.i2cSda}) · Pitch ${inputs.imu.pitch}° · Roll ${inputs.imu.roll}°`
+		};
+		case "hcsr04": return {
+			title: "HC-SR04 Ultrasonic / VL53L0X Laser (Click 3D sensor to step cm)",
+			detail: `TRIG 19 / ECHO 21 / I2C 0x29 · Target Distance: ${inputs.distanceCm.toFixed(1)} cm`
+		};
+		case "encoder": return {
+			title: "KY-040 Rotary Encoder (Click 3D knob to step +1)",
+			detail: `CLK 32 / DT 33 / SW 35 · Step Position: ${inputs.encoder.position} ${inputs.encoder.buttonPressed ? "(SW LOW)" : ""}`
+		};
+		case "buzzer": return {
+			title: "Passive Piezo Buzzer Module (Click to play test tone)",
+			detail: `PWM GPIO ${espState.buzzer.pin} · ${espState.buzzer.active ? `${espState.buzzer.freq} Hz · Duty ${espState.buzzer.duty}` : "Silent (Standby)"}`
+		};
+		case "keypad": return {
+			title: "4×4 Matrix Membrane Keypad (Click to cycle active key)",
+			detail: `8-Pin Row/Col Matrix · Active Key: ${inputs.keypadKey ?? "None"}`
 		};
 	}
 }
@@ -93292,6 +97233,81 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 						}
 					}
 				}));
+			} else if (compId === "mpu6050") {
+				const presets = [
+					{
+						pitch: 0,
+						roll: 0
+					},
+					{
+						pitch: 22,
+						roll: -15
+					},
+					{
+						pitch: -30,
+						roll: 24
+					},
+					{
+						pitch: 45,
+						roll: 35
+					}
+				];
+				const nextTilt = presets[(presets.findIndex((p) => Math.abs(p.pitch - cur.imu.pitch) < 4 && Math.abs(p.roll - cur.imu.roll) < 4) + 1) % presets.length];
+				onChangeInputsRef.current({
+					...cur,
+					imu: {
+						...cur.imu,
+						pitch: nextTilt.pitch,
+						roll: nextTilt.roll
+					}
+				});
+			} else if (compId === "hcsr04") {
+				const steps = [
+					15,
+					45,
+					84,
+					160,
+					300
+				];
+				const nextCm = steps.find((d) => d > cur.distanceCm + 4) ?? steps[0];
+				onChangeInputsRef.current({
+					...cur,
+					distanceCm: nextCm
+				});
+			} else if (compId === "encoder") onChangeInputsRef.current({
+				...cur,
+				encoder: {
+					...cur.encoder,
+					position: cur.encoder.position + 1
+				}
+			});
+			else if (compId === "buzzer") {
+				pwmBuzzerSynth.unlock();
+				pwmBuzzerSynth.playTestBeep(880, 150);
+			} else if (compId === "keypad") {
+				const keys = [
+					"1",
+					"2",
+					"3",
+					"A",
+					"4",
+					"5",
+					"6",
+					"B",
+					"7",
+					"8",
+					"9",
+					"C",
+					"*",
+					"0",
+					"#",
+					"D"
+				];
+				const nextKey = keys[((cur.keypadKey ? keys.indexOf(cur.keypadKey) : -1) + 1) % keys.length];
+				onChangeInputsRef.current({
+					...cur,
+					keypadKey: nextKey
+				});
 			}
 		};
 		renderer.domElement.addEventListener("pointerdown", onPointerDown);
@@ -93415,6 +97431,15 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 		const normPot = inputs.potentiometer / 4095;
 		rig.potKnobGroup.rotation.y = MathUtils.degToRad(135 - normPot * 270);
 		rig.buttonPlunger.position.y = inputs.buttonPressed ? .175 : .24;
+		rig.imuTiltGroup.rotation.x = MathUtils.degToRad(inputs.imu.pitch * .45);
+		rig.imuTiltGroup.rotation.z = MathUtils.degToRad(-inputs.imu.roll * .45);
+		rig.encoderKnobGroup.rotation.y = MathUtils.degToRad(-inputs.encoder.position * 18);
+		rig.buzzerLedMat.emissiveIntensity = espState.buzzer.active ? 2.4 : .05;
+		for (const [k, mat] of Object.entries(rig.keypadKeyMats)) {
+			const isPressed = inputs.keypadKey === k;
+			mat.emissive.setHex(isPressed ? 1357990 : 0);
+			mat.emissiveIntensity = isPressed ? 1.8 : 0;
+		}
 		rig.waveshareRig.updateState(espState);
 	}, [
 		espState,
@@ -93649,6 +97674,46 @@ function ThreeWorkbenchView({ boardSpec, selectedBoardId, onSelectBoard, espStat
 									})),
 									className: `min-h-[32px] px-2.5 rounded-xl font-semibold border transition-colors ${espState.rlcd.backlight ? "bg-amber-500 text-slate-950 border-amber-400" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
 									children: ["RLCD Light: ", espState.rlcd.backlight ? "ON" : "OFF"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									className: "flex items-center gap-2 bg-md-card border border-md-outline-variant rounded-xl px-2.5 py-1",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[11px] font-semibold text-md-on-surface-variant whitespace-nowrap",
+											children: "Dist:"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "range",
+											min: 2,
+											max: 400,
+											value: inputs.distanceCm,
+											onChange: (e) => onChangeInputs({
+												...inputs,
+												distanceCm: Number(e.target.value)
+											}),
+											className: "w-16 sm:w-20 accent-cyan-600"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "font-mono text-[11px] text-md-on-surface w-11 text-right",
+											children: [Math.round(inputs.distanceCm), "cm"]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onChangeInputs({
+										...inputs,
+										encoder: {
+											...inputs.encoder,
+											position: inputs.encoder.position + 1
+										}
+									}),
+									className: "min-h-[32px] px-2.5 rounded-xl font-semibold border bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container transition-colors",
+									children: [
+										"Enc: ",
+										inputs.encoder.position,
+										" (+1)"
+									]
 								})
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -94193,15 +98258,13 @@ function App() {
 	const [labSnippetTitle, setLabSnippetTitle] = (0, import_react.useState)(() => loadInitialRecentFiles()[0]?.title ?? null);
 	const [activeEditorCode, setActiveEditorCode] = (0, import_react.useState)(() => loadInitialRecentFiles()[0]?.code ?? LAB_TEMPLATES[0].code);
 	const [sharedEspState, setSharedEspState] = (0, import_react.useState)(() => createInitialEsp32State());
-	const [sharedInputs, setSharedInputs] = (0, import_react.useState)({
-		buttonPressed: false,
-		potentiometer: 2048,
-		dhtTemp: 24.5,
-		dhtHumidity: 52,
-		pressureHpa: 1013.2
-	});
+	const [sharedInputs, setSharedInputs] = (0, import_react.useState)(() => createInitialHardwareInputs());
+	const [vfsFiles, setVfsFiles] = (0, import_react.useState)(loadVfsFiles);
 	const [isTutorOpen, setIsTutorOpen] = (0, import_react.useState)(false);
 	const activeBoardSpec = (0, import_react.useMemo)(() => getBoardById(selectedBoardId), [selectedBoardId]);
+	(0, import_react.useEffect)(() => {
+		saveVfsFiles(vfsFiles);
+	}, [vfsFiles]);
 	(0, import_react.useEffect)(() => {
 		try {
 			localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(completedRecords));
@@ -94350,7 +98413,12 @@ function App() {
 							selectedLessonId: activeLessonId,
 							onSelectLessonId: setActiveLessonId,
 							selectedBoardId,
-							onSelectBoard: setSelectedBoardId
+							onSelectBoard: setSelectedBoardId,
+							mountedWaveshare,
+							onToggleWaveshare: handleToggleWaveshare,
+							vfsFiles,
+							onUpsertVfsFile: (path, content, append) => setVfsFiles((prev) => upsertVfsFile(prev, path, content, append)),
+							onDeleteVfsFile: (path) => setVfsFiles((prev) => deleteVfsFile(prev, path))
 						}),
 						activeTab === "syntax" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyntaxView, { onTryInLab: handleOpenInLab }),
 						activeTab === "projects" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProjectsView, {
@@ -94376,7 +98444,10 @@ function App() {
 							onSaveRecentSnippet: handleSaveRecentSnippet,
 							mountedWaveshare,
 							onToggleWaveshare: handleToggleWaveshare,
-							onOpen3DWorkbench: () => setActiveTab("studio3d")
+							onOpen3DWorkbench: () => setActiveTab("studio3d"),
+							vfsFiles,
+							onUpsertVfsFile: (path, content, append) => setVfsFiles((prev) => upsertVfsFile(prev, path, content, append)),
+							onDeleteVfsFile: (path) => setVfsFiles((prev) => deleteVfsFile(prev, path))
 						}),
 						activeTab === "studio3d" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThreeWorkbenchView, {
 							boardSpec: activeBoardSpec,

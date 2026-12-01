@@ -1,5 +1,41 @@
-import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
-import { Play, Square, RotateCcw, Download, Check, Terminal, Cpu, Cable, Bug, Box, Layers, FileCode2, HardDrive, Gauge, AlertCircle, AlertTriangle, Code2, Plus, X } from 'lucide-react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
+import {
+  Play,
+  Square,
+  RotateCcw,
+  Download,
+  Upload,
+  Check,
+  Terminal,
+  Cpu,
+  Cable,
+  Bug,
+  Box,
+  Layers,
+  FileCode2,
+  HardDrive,
+  Gauge,
+  AlertCircle,
+  AlertTriangle,
+  Code2,
+  Plus,
+  X,
+  Activity,
+  FolderOpen,
+  Globe,
+  Volume2,
+  VolumeX,
+  Usb,
+  LayoutTemplate,
+} from 'lucide-react';
 import { LAB_TEMPLATES } from '../data/labTemplates';
 import {
   CODE_SNIPPETS,
@@ -12,15 +48,30 @@ import { DEFAULT_MOUNTED_WAVESHARE } from '../data/waveshareComponents';
 import { lintMicroPythonCode } from '../engine/micropythonLinter';
 import {
   createInitialEsp32State,
+  createInitialHardwareInputs,
   MicroPythonEngine,
   type DebugResumeAction,
 } from '../engine/micropythonInterpreter';
+import {
+  deleteVfsFile,
+  loadVfsFiles,
+  normalizeVfsPath,
+  saveVfsFiles,
+  upsertVfsFile,
+} from '../engine/virtualFs';
+import { pwmBuzzerSynth } from '../utils/pwmAudio';
+import {
+  Esp32WebSerialClient,
+  isWebSerialSupported,
+} from '../utils/webSerial';
 import type {
   DebugPauseState,
   Esp32BoardId,
   Esp32State,
   HardwareInputs,
+  LogicSample,
   SerialLine,
+  VfsFile,
   WaveshareComponentId,
 } from '../types/micropython';
 import { CodeEditor } from './CodeEditor';
@@ -32,6 +83,10 @@ import { SerialMonitorOverlay } from './SerialMonitorOverlay';
 import { WiringGuidePanel } from './WiringGuidePanel';
 import { StepDebuggerPanel } from './StepDebuggerPanel';
 import { DiagnosticPanel } from './DiagnosticPanel';
+import { LogicAnalyzerPanel } from './LogicAnalyzerPanel';
+import { FileBrowserPanel } from './FileBrowserPanel';
+import { NetworkSimPanel } from './NetworkSimPanel';
+import { LcdUiBuilderModal } from './LcdUiBuilderModal';
 
 interface LabViewProps {
   externalCode: string | null;
@@ -55,6 +110,9 @@ interface LabViewProps {
   mountedWaveshare?: WaveshareComponentId[];
   onToggleWaveshare?: (id: WaveshareComponentId) => void;
   onOpen3DWorkbench?: () => void;
+  vfsFiles?: VfsFile[];
+  onUpsertVfsFile?: (path: string, content: string, append?: boolean) => void;
+  onDeleteVfsFile?: (path: string) => void;
 }
 
 function inferSnippetTitle(code: string, fallbackTitle?: string | null): string {
@@ -165,8 +223,37 @@ export function LabView({
   mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE,
   onToggleWaveshare,
   onOpen3DWorkbench,
+  vfsFiles: propVfsFiles,
+  onUpsertVfsFile: propUpsertVfsFile,
+  onDeleteVfsFile: propDeleteVfsFile,
 }: LabViewProps) {
   const boardSpec = useMemo(() => getBoardById(selectedBoardId), [selectedBoardId]);
+
+  const [localVfsFiles, setLocalVfsFiles] = useState<VfsFile[]>(loadVfsFiles);
+  useEffect(() => {
+    if (!propVfsFiles) {
+      saveVfsFiles(localVfsFiles);
+    }
+  }, [localVfsFiles, propVfsFiles]);
+
+  const vfsFiles = propVfsFiles ?? localVfsFiles;
+  const vfsFilesRef = useRef<VfsFile[]>(vfsFiles);
+  vfsFilesRef.current = vfsFiles;
+
+  const upsertVfs = (path: string, content: string, append = false) => {
+    if (propUpsertVfsFile) {
+      propUpsertVfsFile(path, content, append);
+    } else {
+      setLocalVfsFiles((prev) => upsertVfsFile(prev, path, content, append));
+    }
+  };
+  const deleteVfs = (path: string) => {
+    if (propDeleteVfsFile) {
+      propDeleteVfsFile(path);
+    } else {
+      setLocalVfsFiles((prev) => deleteVfsFile(prev, path));
+    }
+  };
 
   const initialMatchedTpl = useMemo(
     () =>
@@ -181,17 +268,18 @@ export function LabView({
     initialMatchedTpl ? initialMatchedTpl.id : 'custom'
   );
   const [code, setCode] = useState<string>(externalCode ?? LAB_TEMPLATES[0].code);
+  const [activeWorkspaceFile, setActiveWorkspaceFile] = useState<string>('main.py');
+  const [isAddingModuleFile, setIsAddingModuleFile] = useState(false);
+  const [newModuleName, setNewModuleName] = useState('');
+  const pyImportInputRef = useRef<HTMLInputElement>(null);
+
   const [localEspState, setLocalEspState] = useState<Esp32State>(() => createInitialEsp32State());
   const espState = sharedEspState ?? localEspState;
   const setEspState = onChangeSharedEspState ?? setLocalEspState;
 
-  const [localInputs, setLocalInputs] = useState<HardwareInputs>({
-    buttonPressed: false,
-    potentiometer: 2048,
-    dhtTemp: 24.5,
-    dhtHumidity: 52,
-    pressureHpa: 1013.2,
-  });
+  const [localInputs, setLocalInputs] = useState<HardwareInputs>(() =>
+    createInitialHardwareInputs()
+  );
   const inputs = sharedInputs ?? localInputs;
   const setInputs = onChangeSharedInputs ?? setLocalInputs;
   const inputsRef = useRef<HardwareInputs>(inputs);
@@ -238,7 +326,9 @@ export function LabView({
   const [isMonitorOpen, setIsMonitorOpen] = useState(false);
   const [isSerialConnected, setIsSerialConnected] = useState(true);
   const [baudRate, setBaudRate] = useState(115200);
-  const [rightPane, setRightPane] = useState<'hardware' | 'wiring'>('hardware');
+  const [rightPane, setRightPane] = useState<
+    'hardware' | 'wiring' | 'analyzer' | 'files' | 'net'
+  >('hardware');
   const [breakpoints, setBreakpoints] = useState<Set<number>>(() => new Set());
   const breakpointsRef = useRef<Set<number>>(breakpoints);
   breakpointsRef.current = breakpoints;
@@ -254,10 +344,63 @@ export function LabView({
   const editorCursorRef = useRef<number | null>(null);
   const debugResumeRef = useRef<((action: DebugResumeAction) => void) | null>(null);
 
+  // Audio PWM buzzer state
+  const [isAudioMuted, setIsAudioMuted] = useState<boolean>(() => pwmBuzzerSynth.isMuted());
+
+  // Live Logic Analyzer state
+  const [logicSamples, setLogicSamples] = useState<LogicSample[]>([]);
+  const [logicPaused, setLogicPaused] = useState(false);
+  const logicPausedRef = useRef(logicPaused);
+  logicPausedRef.current = logicPaused;
+  const logicStartTimeRef = useRef<number>(Date.now());
+
+  // MQTT incoming queue & Visual UI Builder
+  const mqttInboxRef = useRef<Array<{ topic: string; payload: string }>>([]);
+  const [isUiBuilderOpen, setIsUiBuilderOpen] = useState(false);
+
+  // WebSerial real hardware connection
+  const webSerialRef = useRef<Esp32WebSerialClient>(new Esp32WebSerialClient());
+  const [hwConnected, setHwConnected] = useState(false);
+  const [hwPortLabel, setHwPortLabel] = useState('');
+  const [isFlashingHw, setIsFlashingHw] = useState(false);
+  const hwSupported = useMemo(() => isWebSerialSupported(), []);
+
   const stopFlagRef = useRef(false);
   const engineRef = useRef<MicroPythonEngine | null>(null);
   const latestStateRef = useRef<Esp32State>(espState);
   latestStateRef.current = espState;
+
+  const captureLogicSnapshot = (snapshotState: Esp32State) => {
+    if (logicPausedRef.current) return;
+    const pinsCopy: LogicSample['pins'] = {};
+    for (const [k, st] of Object.entries(snapshotState.pins)) {
+      pinsCopy[Number(k)] = {
+        value: st.value,
+        mode: st.mode,
+        duty: st.pwmDuty,
+        freq: st.pwmFreq,
+      };
+    }
+    const sample: LogicSample = {
+      t: Date.now() - logicStartTimeRef.current,
+      pins: pinsCopy,
+      buzzerFreq: snapshotState.buzzer.active ? snapshotState.buzzer.freq : 0,
+      encoderPos: inputsRef.current.encoder.position,
+    };
+    setLogicSamples((prev) => [...prev.slice(-119), sample]);
+  };
+
+  useEffect(() => {
+    pwmBuzzerSynth.sync(espState.buzzer.active, espState.buzzer.freq, espState.buzzer.duty);
+  }, [espState.buzzer.active, espState.buzzer.freq, espState.buzzer.duty]);
+
+  useEffect(() => {
+    if (!isRunning || logicPaused) return;
+    const timer = window.setInterval(() => {
+      captureLogicSnapshot(latestStateRef.current);
+    }, 120);
+    return () => window.clearInterval(timer);
+  }, [isRunning, logicPaused]);
 
   useEffect(() => {
     return () => {
@@ -269,6 +412,8 @@ export function LabView({
       stopFlagRef.current = true;
       debugResumeRef.current?.('stop');
       debugResumeRef.current = null;
+      pwmBuzzerSynth.silence();
+      void webSerialRef.current.disconnect();
     };
   }, []);
 
@@ -288,6 +433,7 @@ export function LabView({
     sourceCode: string,
     debugOptions?: { debugMode?: boolean; startPaused?: boolean }
   ) => {
+    pwmBuzzerSynth.unlock();
     flushRecentSave(sourceCode);
     stopFlagRef.current = true;
     debugResumeRef.current?.('stop');
@@ -300,14 +446,25 @@ export function LabView({
     setIsDebugging(debugMode);
     setPauseState(null);
     setHasExecuted(true);
+    logicStartTimeRef.current = Date.now();
+    setLogicSamples([]);
 
     const freshState = createInitialEsp32State();
     setEspState(freshState);
     latestStateRef.current = freshState;
 
-    const preLintErrors = lintMicroPythonCode(sourceCode, boardSpec).filter(
-      (d) => d.severity === 'error'
+    const customModuleNames = new Set(
+      vfsFilesRef.current
+        .filter((f) => f.path.endsWith('.py'))
+        .map((f) => f.path.split('/').pop()?.replace(/\.py$/, '') ?? '')
+        .filter(Boolean)
     );
+
+    const preLintErrors = lintMicroPythonCode(
+      sourceCode,
+      boardSpec,
+      customModuleNames
+    ).filter((d) => d.severity === 'error');
     if (preLintErrors.length > 0) {
       appendSerial(
         'stderr',
@@ -329,11 +486,20 @@ export function LabView({
       onStateChange: (next) => {
         latestStateRef.current = next;
         setEspState(next);
+        captureLogicSnapshot(next);
       },
       onPrint: (txt) => appendSerial('stdout', txt),
       shouldStop: () => stopFlagRef.current,
       startPaused: debugOptions?.startPaused,
       getBreakpoints: () => breakpointsRef.current,
+      getVfsFiles: () => vfsFilesRef.current,
+      onVfsWrite: upsertVfs,
+      onVfsDelete: deleteVfs,
+      consumeMqttInbox: () => {
+        const items = [...mqttInboxRef.current];
+        mqttInboxRef.current = [];
+        return items;
+      },
       onDebugPause: debugMode
         ? (snapshot) =>
             new Promise<DebugResumeAction>((resolve) => {
@@ -374,6 +540,7 @@ export function LabView({
         externalSnippetTitle ?? matchedTpl?.title ?? inferSnippetTitle(externalCode);
       sessionSnippetIdRef.current = nextId;
       sessionSnippetTitleRef.current = nextTitle;
+      setActiveWorkspaceFile('main.py');
       setCode(externalCode);
       setSelectedTplId(matchedTpl ? matchedTpl.id : 'custom');
       flushRecentSave(externalCode, nextId, nextTitle);
@@ -386,6 +553,7 @@ export function LabView({
 
   const handleStop = () => {
     stopFlagRef.current = true;
+    pwmBuzzerSynth.silence();
     debugResumeRef.current?.('stop');
     debugResumeRef.current = null;
     setPauseState(null);
@@ -434,6 +602,7 @@ export function LabView({
     if (!tpl) return;
     handleStop();
     setBreakpoints(new Set());
+    setActiveWorkspaceFile('main.py');
     setSelectedTplId(tpl.id);
     setCode(tpl.code);
     const nextId = `tpl-${tpl.id}`;
@@ -442,7 +611,25 @@ export function LabView({
     flushRecentSave(tpl.code, nextId, tpl.title);
   };
 
+  const activeEditorValue = useMemo(() => {
+    if (activeWorkspaceFile === 'main.py') return code;
+    return vfsFiles.find((f) => f.path === activeWorkspaceFile)?.content ?? '';
+  }, [activeWorkspaceFile, code, vfsFiles]);
+
+  const workspacePyModules = useMemo(
+    () =>
+      vfsFiles
+        .filter((f) => f.path.endsWith('.py'))
+        .map((f) => f.path.split('/').pop()?.replace(/\.py$/, '') ?? '')
+        .filter(Boolean),
+    [vfsFiles]
+  );
+
   const handleCodeEdit = (nextCode: string) => {
+    if (activeWorkspaceFile !== 'main.py') {
+      upsertVfs(activeWorkspaceFile, nextCode);
+      return;
+    }
     setCode(nextCode);
     const matchedTpl = LAB_TEMPLATES.find((t) => t.id === selectedTplId);
     if (matchedTpl && nextCode.trim() !== matchedTpl.code.trim()) {
@@ -457,18 +644,61 @@ export function LabView({
     }, 350);
   };
 
+  const handleImportPyFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const cleanName = file.name.trim();
+    if (cleanName === 'main.py' || activeWorkspaceFile === 'main.py' && cleanName.endsWith('.py') && !vfsFiles.some((f) => f.path === `/flash/${cleanName}`)) {
+      setActiveWorkspaceFile('main.py');
+      setSelectedTplId('custom');
+      handleCodeEdit(text);
+      appendSerial('system', `Imported ${cleanName} into main.py (${text.length} bytes).`);
+    } else {
+      const targetPath = normalizeVfsPath(`/flash/${cleanName.endsWith('.py') ? cleanName : `${cleanName}.py`}`);
+      upsertVfs(targetPath, text);
+      setActiveWorkspaceFile(targetPath);
+      appendSerial('system', `Imported module ${targetPath} (${text.length} bytes).`);
+    }
+    e.target.value = '';
+  };
+
+  const handleCreateModuleFile = () => {
+    const cleaned = newModuleName
+      .trim()
+      .replace(/^\/?(flash\/)?/, '')
+      .replace(/[^a-zA-Z0-9_.-]/g, '_');
+    if (!cleaned) return;
+    const withExt = cleaned.endsWith('.py') ? cleaned : `${cleaned}.py`;
+    const fullPath = `/flash/${withExt}`;
+    if (!vfsFiles.some((f) => f.path === fullPath)) {
+      upsertVfs(
+        fullPath,
+        `# ${withExt} — MicroPython project module\n\ndef hello():\n    return "Hello from ${withExt}"\n`
+      );
+    }
+    setActiveWorkspaceFile(fullPath);
+    setNewModuleName('');
+    setIsAddingModuleFile(false);
+    appendSerial('system', `Created project file ${fullPath}`);
+  };
+
   const activeTemplate = LAB_TEMPLATES.find((t) => t.id === selectedTplId);
   const codeStats = useMemo(
-    () => estimateCodeStats(code, boardSpec.sramKb),
-    [code, boardSpec.sramKb]
+    () => estimateCodeStats(activeEditorValue, boardSpec.sramKb),
+    [activeEditorValue, boardSpec.sramKb]
   );
   const lintSummary = useMemo(() => {
-    const items = lintMicroPythonCode(code, boardSpec);
+    const items = lintMicroPythonCode(
+      activeEditorValue,
+      boardSpec,
+      new Set(workspacePyModules)
+    );
     return {
       errors: items.filter((d) => d.severity === 'error').length,
       warnings: items.filter((d) => d.severity === 'warning').length,
     };
-  }, [code, boardSpec]);
+  }, [activeEditorValue, boardSpec, workspacePyModules]);
 
   const exportFilename = useMemo(() => {
     const rawTitle =
@@ -526,6 +756,16 @@ export function LabView({
   };
 
   const handleEvalRepl = async (cmd: string) => {
+    if (hwConnected && webSerialRef.current.isConnected()) {
+      appendSerial('repl-in', `[USB] >>> ${cmd}`);
+      try {
+        await webSerialRef.current.writeRaw(`${cmd}\r\n`);
+      } catch (err) {
+        appendSerial('stderr', err instanceof Error ? err.message : String(err));
+      }
+      return;
+    }
+
     if (!isSerialConnected) {
       appendSerial('stderr', 'Serial port disconnected. Connect USB serial before sending REPL commands.');
       return;
@@ -539,9 +779,18 @@ export function LabView({
         onStateChange: (next) => {
           latestStateRef.current = next;
           setEspState(next);
+          captureLogicSnapshot(next);
         },
         onPrint: (txt) => appendSerial('stdout', txt),
         shouldStop: () => false,
+        getVfsFiles: () => vfsFilesRef.current,
+        onVfsWrite: upsertVfs,
+        onVfsDelete: deleteVfs,
+        consumeMqttInbox: () => {
+          const items = [...mqttInboxRef.current];
+          mqttInboxRef.current = [];
+          return items;
+        },
       });
     }
     try {
@@ -577,16 +826,92 @@ export function LabView({
   };
 
   const handleSoftResetFromMonitor = () => {
+    if (hwConnected && webSerialRef.current.isConnected()) {
+      void webSerialRef.current.sendSoftReset().catch((err) => {
+        appendSerial('stderr', err instanceof Error ? err.message : String(err));
+      });
+      appendSerial('system', '[USB] Sent Ctrl-D soft reset to physical ESP32.');
+      return;
+    }
     handleResetBoard();
     appendSerial('system', 'MPY: soft reboot');
     emitBootBanner();
   };
 
   const handleInterruptFromMonitor = () => {
+    if (hwConnected && webSerialRef.current.isConnected()) {
+      void webSerialRef.current.sendCtrlC().catch((err) => {
+        appendSerial('stderr', err instanceof Error ? err.message : String(err));
+      });
+      appendSerial('system', '[USB] Sent Ctrl-C interrupt to physical ESP32.');
+      return;
+    }
     if (!isRunning) return;
     handleStop();
     appendSerial('stderr', 'Traceback (most recent call last):');
     appendSerial('stderr', 'KeyboardInterrupt: interrupted via Ctrl-C');
+  };
+
+  const handleConnectRealHardware = async () => {
+    try {
+      const label = await webSerialRef.current.connect(
+        baudRate,
+        (line) => appendSerial('repl-out', `[USB] ${line}`),
+        () => {
+          setHwConnected(false);
+          setHwPortLabel('');
+          appendSerial('system', 'Physical ESP32 USB serial port disconnected.');
+        }
+      );
+      setHwConnected(true);
+      setHwPortLabel(label);
+      appendSerial('system', `Connected physical board (${label}) at ${baudRate} baud.`);
+    } catch (err) {
+      appendSerial(
+        'stderr',
+        err instanceof Error ? err.message : 'Unable to connect via WebSerial.'
+      );
+    }
+  };
+
+  const handleDisconnectRealHardware = async () => {
+    await webSerialRef.current.disconnect();
+    setHwConnected(false);
+    setHwPortLabel('');
+    appendSerial('system', 'Disconnected physical ESP32 WebSerial port.');
+  };
+
+  const handleFlashRealHardware = async () => {
+    try {
+      if (!webSerialRef.current.isConnected()) {
+        await handleConnectRealHardware();
+      }
+      if (!webSerialRef.current.isConnected()) return;
+      setIsFlashingHw(true);
+      const targetName =
+        activeWorkspaceFile === 'main.py'
+          ? 'main.py'
+          : activeWorkspaceFile.replace(/^\/flash\//, '');
+      await webSerialRef.current.uploadScriptToBoard(targetName, activeEditorValue, true);
+      appendSerial('system', `Flashed ${targetName} (${activeEditorValue.length} B) to ESP32 flash via paste-mode.`);
+    } catch (err) {
+      appendSerial(
+        'stderr',
+        err instanceof Error ? err.message : 'WebSerial upload failed.'
+      );
+    } finally {
+      setIsFlashingHw(false);
+    }
+  };
+
+  const handleToggleAudioMute = () => {
+    pwmBuzzerSynth.unlock();
+    const nextMuted = !isAudioMuted;
+    pwmBuzzerSynth.setMuted(nextMuted);
+    setIsAudioMuted(nextMuted);
+    if (!nextMuted && espState.buzzer.active) {
+      pwmBuzzerSynth.sync(true, espState.buzzer.freq, espState.buzzer.duty);
+    }
   };
 
   return (
@@ -644,14 +969,14 @@ export function LabView({
       {/* Two-Column Workbench */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-6 min-w-0 space-y-3">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {!isRunning ? (
                 <>
                   <button
                     type="button"
                     onClick={() => void executeCode(code)}
-                    title="Run Code"
+                    title="Run main.py"
                     aria-label="Run Code"
                     className="m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0"
                   >
@@ -692,7 +1017,7 @@ export function LabView({
               <button
                 type="button"
                 onClick={handleDownloadPy}
-                disabled={!code.trim()}
+                disabled={!activeEditorValue.trim()}
                 title={`Export editor code as ${exportFilename}`}
                 aria-label={`Export editor code as ${exportFilename}`}
                 className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 disabled:opacity-45 rounded-full transition-all whitespace-nowrap shrink-0"
@@ -712,6 +1037,25 @@ export function LabView({
 
               <button
                 type="button"
+                onClick={() => pyImportInputRef.current?.click()}
+                disabled={isRunning}
+                title="Import .py file from device"
+                aria-label="Import .py file from device"
+                className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container disabled:opacity-45 rounded-full transition-colors whitespace-nowrap shrink-0"
+              >
+                <Upload className="w-3.5 h-3.5 text-md-primary" />
+                <span>Import .py</span>
+              </button>
+              <input
+                ref={pyImportInputRef}
+                type="file"
+                accept=".py,text/x-python"
+                onChange={(e) => void handleImportPyFile(e)}
+                className="hidden"
+              />
+
+              <button
+                type="button"
                 onClick={() => setIsSnippetsOpen((v) => !v)}
                 aria-expanded={isSnippetsOpen}
                 title="Code Snippets Library"
@@ -724,6 +1068,58 @@ export function LabView({
               >
                 <Code2 className="w-3.5 h-3.5 text-md-primary" />
                 <span>Snippets</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsUiBuilderOpen(true)}
+                title="Visual Waveshare LCD UI Builder"
+                aria-label="Open Visual Waveshare LCD UI Builder"
+                className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-full border bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container transition-colors whitespace-nowrap shrink-0"
+              >
+                <LayoutTemplate className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400" />
+                <span>UI Builder</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleFlashRealHardware()}
+                disabled={isFlashingHw}
+                title={
+                  hwSupported
+                    ? 'Connect & flash active script to real ESP32 via WebSerial USB'
+                    : 'WebSerial requires Chrome/Edge over HTTPS or USB OTG'
+                }
+                aria-label="Flash active script to real ESP32 via WebSerial"
+                className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-full border transition-colors whitespace-nowrap shrink-0 ${
+                  hwConnected
+                    ? 'bg-emerald-600 text-white border-emerald-500'
+                    : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                }`}
+              >
+                <Usb className="w-3.5 h-3.5" />
+                <span>{isFlashingHw ? 'Flashing...' : hwConnected ? 'Flash USB' : 'USB Flash'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleToggleAudioMute}
+                title={isAudioMuted ? 'Unmute PWM Piezo Audio' : 'Mute PWM Piezo Audio'}
+                aria-label={isAudioMuted ? 'Unmute PWM Piezo Audio' : 'Mute PWM Piezo Audio'}
+                className={`m3-pressable inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-full border text-xs font-mono transition-colors shrink-0 ${
+                  !isAudioMuted && espState.buzzer.active
+                    ? 'bg-teal-600 text-white border-teal-500'
+                    : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                }`}
+              >
+                {isAudioMuted ? (
+                  <VolumeX className="w-4 h-4 text-md-on-surface-variant" />
+                ) : (
+                  <Volume2 className="w-4 h-4 text-md-primary" />
+                )}
+                {espState.buzzer.active && !isAudioMuted && (
+                  <span className="text-[11px] font-semibold">{espState.buzzer.freq}Hz</span>
+                )}
               </button>
 
               <button
@@ -889,21 +1285,107 @@ export function LabView({
             </section>
           )}
 
+          {/* Multi-file MicroPython Project Workspace Strip */}
+          <div className="flex flex-wrap items-center gap-1.5 px-1">
+            <button
+              type="button"
+              onClick={() => setActiveWorkspaceFile('main.py')}
+              className={`min-h-[30px] px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition-colors ${
+                activeWorkspaceFile === 'main.py'
+                  ? 'bg-md-primary text-md-on-primary border-md-primary'
+                  : 'bg-md-card text-md-on-surface-variant border-md-outline-variant hover:text-md-on-surface'
+              }`}
+            >
+              main.py
+            </button>
+            {vfsFiles
+              .filter((f) => f.storage === 'flash' && f.path.endsWith('.py'))
+              .map((file) => {
+                const shortName = file.path.replace(/^\/flash\//, '');
+                const active = activeWorkspaceFile === file.path;
+                return (
+                  <button
+                    key={file.path}
+                    type="button"
+                    onClick={() => setActiveWorkspaceFile(file.path)}
+                    className={`min-h-[30px] px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition-colors ${
+                      active
+                        ? 'bg-md-secondary-container text-md-on-secondary-container border-md-primary'
+                        : 'bg-md-card text-md-on-surface-variant border-md-outline-variant hover:text-md-on-surface'
+                    }`}
+                  >
+                    {shortName}
+                  </button>
+                );
+              })}
+
+            {isAddingModuleFile ? (
+              <div className="inline-flex items-center gap-1">
+                <input
+                  type="text"
+                  value={newModuleName}
+                  onChange={(e) => setNewModuleName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') handleCreateModuleFile();
+                    if (e.key === 'Escape') setIsAddingModuleFile(false);
+                  }}
+                  placeholder="helper.py"
+                  aria-label="New Python module filename"
+                  className="h-[30px] w-28 px-2 rounded-lg bg-md-card border border-md-primary font-mono text-[11px] text-md-on-surface focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleCreateModuleFile}
+                  className="min-h-[30px] px-2 rounded-lg bg-md-primary text-md-on-primary text-[11px] font-semibold"
+                >
+                  Add
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsAddingModuleFile(false)}
+                  aria-label="Cancel new module"
+                  className="min-h-[30px] px-1.5 rounded-lg text-md-on-surface-variant hover:bg-md-surface-container"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsAddingModuleFile(true)}
+                className="inline-flex items-center gap-1 min-h-[30px] px-2.5 py-1 rounded-lg border border-dashed border-md-outline-variant text-[11px] font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container"
+              >
+                <Plus className="w-3 h-3" />
+                <span>New .py</span>
+              </button>
+            )}
+          </div>
+
           <CodeEditor
-            value={code}
+            value={activeEditorValue}
             onChange={handleCodeEdit}
             readOnly={isRunning}
             minHeightClass="h-[360px] sm:h-[400px]"
             ariaLabel="ESP32 Lab MicroPython editor"
-            breakpoints={breakpoints}
-            onToggleBreakpoint={handleToggleBreakpoint}
-            activeDebugLine={pauseState?.lineNumber ?? null}
+            breakpoints={activeWorkspaceFile === 'main.py' ? breakpoints : undefined}
+            onToggleBreakpoint={
+              activeWorkspaceFile === 'main.py' ? handleToggleBreakpoint : undefined
+            }
+            activeDebugLine={
+              activeWorkspaceFile === 'main.py' ? (pauseState?.lineNumber ?? null) : null
+            }
             enableSyntaxAssist
             boardSpec={boardSpec}
             onCursorChange={(pos) => {
               editorCursorRef.current = pos;
             }}
             externalCaret={externalCaret}
+            filenameLabel={
+              activeWorkspaceFile === 'main.py'
+                ? 'main.py'
+                : activeWorkspaceFile.replace(/^\/flash\//, '')
+            }
+            extraModules={workspacePyModules}
           />
 
           {/* Compact Real-Time Code & Memory Info Panel */}
@@ -1021,15 +1503,15 @@ export function LabView({
         </div>
 
         <div className="lg:col-span-6 min-w-0 space-y-4">
-          {/* Segmented Switch: Live Hardware vs Wiring Guide */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex max-w-full items-center gap-1 p-1 bg-md-surface-container rounded-xl">
+          {/* Segmented Switch: Hardware, Wiring, Logic Analyzer, VFS Files, Wi-Fi/MQTT Net */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-md-surface-container rounded-xl">
               <button
                 type="button"
                 onClick={() => setRightPane('hardware')}
                 title="Virtual Board & Peripherals"
                 aria-label="Virtual Board and Peripherals"
-                className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   rightPane === 'hardware'
                     ? 'bg-md-card text-md-on-surface m3-elev-1'
                     : 'text-md-on-surface-variant hover:text-md-on-surface'
@@ -1043,7 +1525,7 @@ export function LabView({
                 onClick={() => setRightPane('wiring')}
                 title="Wiring Guide"
                 aria-label="Wiring Guide"
-                className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   rightPane === 'wiring'
                     ? 'bg-md-card text-md-on-surface m3-elev-1'
                     : 'text-md-on-surface-variant hover:text-md-on-surface'
@@ -1051,6 +1533,48 @@ export function LabView({
               >
                 <Cable className="w-3.5 h-3.5 text-md-primary" />
                 <span>Wiring</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRightPane('analyzer')}
+                title="Live GPIO Logic Analyzer & PWM Plotter"
+                aria-label="Live GPIO Logic Analyzer"
+                className={`inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  rightPane === 'analyzer'
+                    ? 'bg-md-card text-md-on-surface m3-elev-1'
+                    : 'text-md-on-surface-variant hover:text-md-on-surface'
+                }`}
+              >
+                <Activity className="w-3.5 h-3.5 text-md-primary" />
+                <span>Analyzer</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRightPane('files')}
+                title="MicroSD & Flash File Browser"
+                aria-label="MicroSD and Flash File Browser"
+                className={`inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  rightPane === 'files'
+                    ? 'bg-md-card text-md-on-surface m3-elev-1'
+                    : 'text-md-on-surface-variant hover:text-md-on-surface'
+                }`}
+              >
+                <FolderOpen className="w-3.5 h-3.5 text-md-primary" />
+                <span>Files</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRightPane('net')}
+                title="Wi-Fi, MQTT & HTTP Simulator"
+                aria-label="Wi-Fi, MQTT and HTTP Simulator"
+                className={`inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  rightPane === 'net'
+                    ? 'bg-md-card text-md-on-surface m3-elev-1'
+                    : 'text-md-on-surface-variant hover:text-md-on-surface'
+                }`}
+              >
+                <Globe className="w-3.5 h-3.5 text-md-primary" />
+                <span>Net</span>
               </button>
             </div>
 
@@ -1067,7 +1591,7 @@ export function LabView({
             )}
           </div>
 
-          {rightPane === 'hardware' ? (
+          {rightPane === 'hardware' && (
             <div className="space-y-5">
               <VirtualPeripheralPanel
                 espState={espState}
@@ -1096,16 +1620,20 @@ export function LabView({
                   const nextId = `ws-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
                   sessionSnippetIdRef.current = nextId;
                   sessionSnippetTitleRef.current = title;
+                  setActiveWorkspaceFile('main.py');
                   setSelectedTplId('custom');
                   setCode(sampleCode);
                   void executeCode(sampleCode);
                 }}
               />
             </div>
-          ) : (
+          )}
+
+          {rightPane === 'wiring' && (
             <WiringGuidePanel
               board={boardSpec}
               onTryInLab={(wiringCode) => {
+                setActiveWorkspaceFile('main.py');
                 setSelectedTplId('custom');
                 setCode(wiringCode);
                 setRightPane('hardware');
@@ -1113,8 +1641,83 @@ export function LabView({
               }}
             />
           )}
+
+          {rightPane === 'analyzer' && (
+            <LogicAnalyzerPanel
+              samples={logicSamples}
+              espState={espState}
+              boardSpec={boardSpec}
+              paused={logicPaused}
+              onTogglePause={() => setLogicPaused((p) => !p)}
+              onClear={() => setLogicSamples([])}
+            />
+          )}
+
+          {rightPane === 'files' && (
+            <FileBrowserPanel
+              files={vfsFiles}
+              onCreateFile={(path, content) => {
+                upsertVfs(path, content);
+                appendSerial('system', `Created file ${path}`);
+              }}
+              onImportLocalFile={(path, content) => {
+                upsertVfs(path, content);
+                appendSerial('system', `Imported file ${path} (${content.length} bytes)`);
+              }}
+              onDeleteFile={(path) => {
+                deleteVfs(path);
+                if (activeWorkspaceFile === path) {
+                  setActiveWorkspaceFile('main.py');
+                }
+                appendSerial('system', `Deleted file ${path}`);
+              }}
+              onOpenPyInEditor={(file) => {
+                setActiveWorkspaceFile(file.path);
+              }}
+            />
+          )}
+
+          {rightPane === 'net' && (
+            <NetworkSimPanel
+              espState={espState}
+              boardSpec={boardSpec}
+              onInjectMqttMessage={(topic, payload) => {
+                mqttInboxRef.current.push({ topic, payload });
+                setEspState((prev) => ({
+                  ...prev,
+                  mqttLog: [
+                    ...prev.mqttLog.slice(-19),
+                    {
+                      id: `mq-${Date.now()}`,
+                      direction: 'sub',
+                      topic,
+                      payload,
+                      timestamp: nowTimeLabel(),
+                    },
+                  ],
+                }));
+                appendSerial('system', `[Broker -> MQTT] ${topic}: ${payload}`);
+              }}
+            />
+          )}
         </div>
       </div>
+
+      <LcdUiBuilderModal
+        isOpen={isUiBuilderOpen}
+        onClose={() => setIsUiBuilderOpen(false)}
+        onApplyCode={(uiCode, runImmediately) => {
+          setIsUiBuilderOpen(false);
+          setActiveWorkspaceFile('main.py');
+          setSelectedTplId('custom');
+          handleCodeEdit(uiCode);
+          appendSerial('system', 'Generated Waveshare UI script from Visual UI Builder.');
+          if (runImmediately) {
+            setRightPane('hardware');
+            void executeCode(uiCode);
+          }
+        }}
+      />
 
       <SerialMonitorOverlay
         isOpen={isMonitorOpen}
@@ -1130,6 +1733,13 @@ export function LabView({
         baudRate={baudRate}
         onChangeBaudRate={handleChangeBaudRate}
         boardSpec={boardSpec}
+        hwSupported={hwSupported}
+        hwConnected={hwConnected}
+        hwPortLabel={hwPortLabel}
+        isFlashingHw={isFlashingHw}
+        onConnectHardware={() => void handleConnectRealHardware()}
+        onDisconnectHardware={() => void handleDisconnectRealHardware()}
+        onFlashHardware={() => void handleFlashRealHardware()}
       />
     </div>
   );

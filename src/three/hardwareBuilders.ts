@@ -15,6 +15,11 @@ export type InspectableComponentId =
   | 'neopixels'
   | 'potentiometer'
   | 'button'
+  | 'mpu6050'
+  | 'hcsr04'
+  | 'encoder'
+  | 'buzzer'
+  | 'keypad'
   | WaveshareComponentId;
 
 export interface WorkbenchRig {
@@ -27,6 +32,10 @@ export interface WorkbenchRig {
   neoLedMats: THREE.MeshStandardMaterial[];
   potKnobGroup: THREE.Group;
   buttonPlunger: THREE.Mesh;
+  imuTiltGroup: THREE.Group;
+  encoderKnobGroup: THREE.Group;
+  buzzerLedMat: THREE.MeshStandardMaterial;
+  keypadKeyMats: Record<string, THREE.MeshStandardMaterial>;
   oledScreen: OledCanvasScreen;
   pcbMesh: THREE.Mesh;
   rfShieldMesh: THREE.Mesh;
@@ -108,10 +117,10 @@ export function buildEsp32WorkbenchRig(boardSpec: Esp32BoardSpec): WorkbenchRig 
     })
   );
 
-  // Soft contact shadow under assembly (covers ESP32 carrier + rear Waveshare deck & Tier-3 displays)
+  // Soft contact shadow under assembly (covers front sensor bay, ESP32 carrier & rear Waveshare deck)
   const shadowTex = track(createContactShadowTexture());
   const shadowPlane = new THREE.Mesh(
-    track(new THREE.PlaneGeometry(14.0, 14.8)),
+    track(new THREE.PlaneGeometry(14.2, 16.8)),
     track(
       new THREE.MeshBasicMaterial({
         map: shadowTex,
@@ -122,7 +131,7 @@ export function buildEsp32WorkbenchRig(boardSpec: Esp32BoardSpec): WorkbenchRig 
     )
   );
   shadowPlane.rotation.x = -Math.PI / 2;
-  shadowPlane.position.set(0, 0.005, -2.0);
+  shadowPlane.position.set(0, 0.005, -1.2);
   root.add(shadowPlane);
 
   // 1. Half-size Solderless Breadboard & Peripheral Carrier Plate
@@ -575,9 +584,182 @@ export function buildEsp32WorkbenchRig(boardSpec: Esp32BoardSpec): WorkbenchRig 
     root.add(wire);
   }
 
-  // 9. Rear Waveshare Brand Expansion Deck (e-Paper, BME280, Relay, Servo)
+  // 9. Rear Waveshare Brand Expansion Deck (e-Paper, BME280, Relay, Servo, RLCD, LCDs)
   const waveshareRig = buildWaveshareDeckRig(clickables);
   root.add(waveshareRig.deckGroup);
+
+  // 10. Front Sensor & Actuator Expansion Bay (Z = +4.15)
+  const sensorBayBase = new THREE.Mesh(
+    track(createRoundedBoardGeometry(9.4, 1.85, 0.16, 0.24)),
+    track(
+      new THREE.MeshStandardMaterial({
+        color: 0x1d252c,
+        roughness: 0.52,
+        metalness: 0.18,
+      })
+    )
+  );
+  sensorBayBase.position.set(0, 0.1, 4.15);
+  sensorBayBase.castShadow = true;
+  sensorBayBase.receiveShadow = true;
+  root.add(sensorBayBase);
+
+  // 10a. MPU6050 3D IMU Sensor Module
+  const imuGroup = new THREE.Group();
+  imuGroup.position.set(-3.55, 0.21, 4.15);
+  const imuTiltGroup = new THREE.Group();
+  const imuPcb = new THREE.Mesh(
+    track(new THREE.BoxGeometry(1.15, 0.08, 0.92)),
+    track(new THREE.MeshStandardMaterial({ color: 0x5b21b6, roughness: 0.45, metalness: 0.14 }))
+  );
+  imuPcb.castShadow = true;
+  imuTiltGroup.add(imuPcb);
+  const imuChip = new THREE.Mesh(track(new THREE.BoxGeometry(0.34, 0.07, 0.34)), chipSiliconeMat);
+  imuChip.position.set(0, 0.07, 0);
+  imuTiltGroup.add(imuChip);
+  const imuPinGeo = track(new THREE.CylinderGeometry(0.025, 0.025, 0.18, 8));
+  for (let i = 0; i < 6; i++) {
+    const p = new THREE.Mesh(imuPinGeo, goldMat);
+    p.position.set(-0.375 + i * 0.15, 0.05, -0.34);
+    imuTiltGroup.add(p);
+  }
+  imuGroup.add(imuTiltGroup);
+  tagClickable(imuGroup, 'mpu6050', 'MPU6050 6-Axis IMU (Click to cycle tilt)');
+  clickables.push(imuGroup);
+  root.add(imuGroup);
+
+  // 10b. HC-SR04 Ultrasonic & ToF Distance Sensor
+  const hcsrGroup = new THREE.Group();
+  hcsrGroup.position.set(-1.65, 0.21, 4.15);
+  const hcsrPcb = new THREE.Mesh(
+    track(new THREE.BoxGeometry(1.75, 0.09, 0.88)),
+    track(new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.42, metalness: 0.16 }))
+  );
+  hcsrPcb.castShadow = true;
+  hcsrGroup.add(hcsrPcb);
+  const coneGeo = track(new THREE.CylinderGeometry(0.32, 0.32, 0.38, 24));
+  const meshGrilleMat = track(new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 }));
+  const grilleGeo = track(new THREE.CylinderGeometry(0.24, 0.24, 0.04, 20));
+  for (const cx of [-0.46, 0.46]) {
+    const barrel = new THREE.Mesh(coneGeo, silverMetalMat);
+    barrel.position.set(cx, 0.23, 0);
+    barrel.castShadow = true;
+    hcsrGroup.add(barrel);
+    const grille = new THREE.Mesh(grilleGeo, meshGrilleMat);
+    grille.position.set(cx, 0.415, 0);
+    hcsrGroup.add(grille);
+  }
+  const xtal = new THREE.Mesh(track(new THREE.BoxGeometry(0.26, 0.1, 0.12)), silverMetalMat);
+  xtal.position.set(0, 0.09, -0.2);
+  hcsrGroup.add(xtal);
+  tagClickable(hcsrGroup, 'hcsr04', 'HC-SR04 / VL53L0X Distance (Click to cycle cm)');
+  clickables.push(hcsrGroup);
+  root.add(hcsrGroup);
+
+  // 10c. KY-040 Rotary Encoder Module
+  const encoderGroup = new THREE.Group();
+  encoderGroup.position.set(0.25, 0.21, 4.15);
+  const encPcb = new THREE.Mesh(
+    track(new THREE.BoxGeometry(0.95, 0.08, 1.05)),
+    darkPlasticMat
+  );
+  encPcb.castShadow = true;
+  encoderGroup.add(encPcb);
+  const encBaseBox = new THREE.Mesh(track(new THREE.BoxGeometry(0.56, 0.2, 0.56)), silverMetalMat);
+  encBaseBox.position.y = 0.14;
+  encoderGroup.add(encBaseBox);
+  const encoderKnobGroup = new THREE.Group();
+  encoderKnobGroup.position.y = 0.38;
+  const encKnob = new THREE.Mesh(
+    track(new THREE.CylinderGeometry(0.22, 0.24, 0.28, 24)),
+    track(new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.45 }))
+  );
+  encKnob.castShadow = true;
+  encoderKnobGroup.add(encKnob);
+  const encMarker = new THREE.Mesh(
+    track(new THREE.BoxGeometry(0.05, 0.04, 0.18)),
+    track(new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }))
+  );
+  encMarker.position.set(0, 0.15, -0.09);
+  encoderKnobGroup.add(encMarker);
+  encoderGroup.add(encoderKnobGroup);
+  tagClickable(encoderGroup, 'encoder', 'KY-040 Rotary Encoder (Click to step +1)');
+  clickables.push(encoderGroup);
+  root.add(encoderGroup);
+
+  // 10d. Passive PWM Piezo Buzzer (GPIO 18)
+  const buzzerGroup = new THREE.Group();
+  buzzerGroup.position.set(1.7, 0.21, 4.15);
+  const buzzerPcb = new THREE.Mesh(
+    track(new THREE.BoxGeometry(0.85, 0.07, 0.85)),
+    track(new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.45 }))
+  );
+  buzzerGroup.add(buzzerPcb);
+  const buzzerShell = new THREE.Mesh(
+    track(new THREE.CylinderGeometry(0.32, 0.32, 0.36, 24)),
+    chipSiliconeMat
+  );
+  buzzerShell.position.y = 0.21;
+  buzzerShell.castShadow = true;
+  buzzerGroup.add(buzzerShell);
+  const buzzerLedMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x14b8a6,
+      emissive: 0x14b8a6,
+      emissiveIntensity: 0.05,
+      roughness: 0.25,
+    })
+  );
+  const buzzerRing = new THREE.Mesh(
+    track(new THREE.TorusGeometry(0.16, 0.035, 10, 24)),
+    buzzerLedMat
+  );
+  buzzerRing.rotation.x = Math.PI / 2;
+  buzzerRing.position.y = 0.395;
+  buzzerGroup.add(buzzerRing);
+  tagClickable(buzzerGroup, 'buzzer', 'Piezo Buzzer IO18 (Click to play test tone)');
+  clickables.push(buzzerGroup);
+  root.add(buzzerGroup);
+
+  // 10e. 4x4 Matrix Membrane Keypad
+  const keypadGroup = new THREE.Group();
+  keypadGroup.position.set(3.45, 0.21, 4.15);
+  const keypadPlate = new THREE.Mesh(
+    track(new THREE.BoxGeometry(1.68, 0.08, 1.48)),
+    darkPlasticMat
+  );
+  keypadPlate.castShadow = true;
+  keypadGroup.add(keypadPlate);
+
+  const keypadLabels = [
+    '1', '2', '3', 'A',
+    '4', '5', '6', 'B',
+    '7', '8', '9', 'C',
+    '*', '0', '#', 'D',
+  ];
+  const keypadKeyMats: Record<string, THREE.MeshStandardMaterial> = {};
+  const capGeo = track(new THREE.BoxGeometry(0.28, 0.07, 0.24));
+  keypadLabels.forEach((lbl, idx) => {
+    const r = Math.floor(idx / 4);
+    const c = idx % 4;
+    const isLetter = c === 3;
+    const baseCol = isLetter ? 0xb91c1c : 0x1d4ed8;
+    const mat = track(
+      new THREE.MeshStandardMaterial({
+        color: baseCol,
+        emissive: 0x000000,
+        emissiveIntensity: 0,
+        roughness: 0.4,
+      })
+    );
+    keypadKeyMats[lbl] = mat;
+    const cap = new THREE.Mesh(capGeo, mat);
+    cap.position.set(-0.54 + c * 0.36, 0.075, -0.48 + r * 0.32);
+    keypadGroup.add(cap);
+  });
+  tagClickable(keypadGroup, 'keypad', '4x4 Matrix Keypad (Click to cycle key)');
+  clickables.push(keypadGroup);
+  root.add(keypadGroup);
 
   const updateBoardTextures = (nextBoard: Esp32BoardSpec) => {
     const nextPcb = createPcbTexture(nextBoard);
@@ -613,6 +795,10 @@ export function buildEsp32WorkbenchRig(boardSpec: Esp32BoardSpec): WorkbenchRig 
     neoLedMats,
     potKnobGroup,
     buttonPlunger,
+    imuTiltGroup,
+    encoderKnobGroup,
+    buzzerLedMat,
+    keypadKeyMats,
     oledScreen,
     pcbMesh,
     rfShieldMesh,

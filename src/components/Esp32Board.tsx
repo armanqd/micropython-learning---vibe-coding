@@ -1,4 +1,11 @@
-import { useEffect, useRef, type Dispatch, type SetStateAction } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type PointerEvent as ReactPointerEvent,
+  type SetStateAction,
+} from 'react';
 import {
   Wifi,
   Thermometer,
@@ -12,7 +19,14 @@ import {
   Layers,
   Monitor,
   Sun,
+  Ruler,
+  RotateCw,
+  Volume2,
+  VolumeX,
+  Grid3x3,
+  Move3d,
 } from 'lucide-react';
+import { pwmBuzzerSynth } from '../utils/pwmAudio';
 import {
   EPAPER_HEIGHT,
   EPAPER_WIDTH,
@@ -40,6 +54,8 @@ interface LcdCanvasPreviewProps {
   subtitle: string;
   isReflective?: boolean;
   accentHex: string;
+  touchState?: HardwareInputs['touch'];
+  onTouchChange?: (touch: HardwareInputs['touch']) => void;
 }
 
 function LcdCanvasPreview({
@@ -48,6 +64,8 @@ function LcdCanvasPreview({
   subtitle,
   isReflective = false,
   accentHex,
+  touchState,
+  onTouchChange,
 }: LcdCanvasPreviewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -96,31 +114,89 @@ function LcdCanvasPreview({
         ctx.fillText(subtitle, LCD_WIDTH / 2, 76);
         ctx.fillText(lcd.backlight ? 'BACKLIGHT ON' : 'BACKLIGHT OFF', LCD_WIDTH / 2, 94);
       }
-      return;
+    } else {
+      const imgData = ctx.createImageData(LCD_WIDTH, LCD_HEIGHT);
+      const buf = lcd.buffer;
+      const dimFactor = isReflective ? (lcd.backlight ? 1.0 : 0.86) : lcd.backlight ? 1.0 : 0.25;
+      for (let i = 0; i < LCD_WIDTH * LCD_HEIGHT; i++) {
+        const col = buf[i] ?? 0;
+        const idx = i * 4;
+        imgData.data[idx] = Math.round(((col >> 16) & 0xff) * dimFactor);
+        imgData.data[idx + 1] = Math.round(((col >> 8) & 0xff) * dimFactor);
+        imgData.data[idx + 2] = Math.round((col & 0xff) * dimFactor);
+        imgData.data[idx + 3] = 255;
+      }
+      ctx.putImageData(imgData, 0, 0);
     }
 
-    const imgData = ctx.createImageData(LCD_WIDTH, LCD_HEIGHT);
-    const buf = lcd.buffer;
-    const dimFactor = isReflective ? (lcd.backlight ? 1.0 : 0.86) : lcd.backlight ? 1.0 : 0.25;
-    for (let i = 0; i < LCD_WIDTH * LCD_HEIGHT; i++) {
-      const col = buf[i] ?? 0;
-      const idx = i * 4;
-      imgData.data[idx] = Math.round(((col >> 16) & 0xff) * dimFactor);
-      imgData.data[idx + 1] = Math.round(((col >> 8) & 0xff) * dimFactor);
-      imgData.data[idx + 2] = Math.round((col & 0xff) * dimFactor);
-      imgData.data[idx + 3] = 255;
+    if (touchState?.pressed) {
+      const tx = Math.max(2, Math.min(LCD_WIDTH - 2, touchState.x));
+      const ty = Math.max(2, Math.min(LCD_HEIGHT - 2, touchState.y));
+      ctx.save();
+      ctx.strokeStyle = '#F43F5E';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(tx, ty, 6, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(tx, ty, 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
-    ctx.putImageData(imgData, 0, 0);
-  }, [lcd.active, lcd.backlight, lcd.buffer, lcd.protocol, lcd.revision, isReflective, title, subtitle, accentHex]);
+  }, [
+    lcd.active,
+    lcd.backlight,
+    lcd.buffer,
+    lcd.protocol,
+    lcd.revision,
+    isReflective,
+    title,
+    subtitle,
+    accentHex,
+    touchState?.pressed,
+    touchState?.x,
+    touchState?.y,
+  ]);
+
+  const mapPointerCoords = (e: ReactPointerEvent<HTMLCanvasElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(LCD_WIDTH - 1, Math.round(((e.clientX - rect.left) / rect.width) * LCD_WIDTH)));
+    const y = Math.max(0, Math.min(LCD_HEIGHT - 1, Math.round(((e.clientY - rect.top) / rect.height) * LCD_HEIGHT)));
+    return { x, y };
+  };
 
   return (
     <canvas
       ref={canvasRef}
       width={LCD_WIDTH}
       height={LCD_HEIGHT}
-      className="w-28 h-[84px] rounded-lg border-2 border-[#0B4EA2]/70 shrink-0"
+      onPointerDown={(e) => {
+        if (!onTouchChange) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const pt = mapPointerCoords(e);
+        onTouchChange({ ...pt, pressed: true });
+      }}
+      onPointerMove={(e) => {
+        if (!onTouchChange || !touchState?.pressed) return;
+        const pt = mapPointerCoords(e);
+        onTouchChange({ ...pt, pressed: true });
+      }}
+      onPointerUp={(e) => {
+        if (!onTouchChange) return;
+        const pt = mapPointerCoords(e);
+        onTouchChange({ ...pt, pressed: false });
+      }}
+      onPointerCancel={(e) => {
+        if (!onTouchChange) return;
+        const pt = mapPointerCoords(e);
+        onTouchChange({ ...pt, pressed: false });
+      }}
+      className={`w-28 h-[84px] rounded-lg border-2 border-[#0B4EA2]/70 shrink-0 ${
+        onTouchChange ? 'cursor-crosshair touch-none' : ''
+      }`}
       style={{ imageRendering: 'pixelated' }}
-      aria-label={`${title} ${subtitle} display preview`}
+      aria-label={`${title} ${subtitle} interactive touch display preview`}
     />
   );
 }
@@ -151,6 +227,7 @@ export function Esp32Board({
   const board = boardSpec ?? getBoardById('esp32');
   const oledCanvasRef = useRef<HTMLCanvasElement>(null);
   const epaperCanvasRef = useRef<HTMLCanvasElement>(null);
+  const [buzzerMuted, setBuzzerMuted] = useState(() => pwmBuzzerSynth.isMuted());
 
   useEffect(() => {
     const canvas = oledCanvasRef.current;
@@ -692,6 +769,269 @@ export function Esp32Board({
         </div>
       </div>
 
+      {/* Sensors, Audio Buzzer, Rotary Encoder & 4x4 Matrix Keypad */}
+      <div className="pt-2 border-t border-md-outline-variant/40 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h4 className="text-xs font-semibold text-md-on-surface">
+            Sensors, Piezo Audio, Encoder &amp; 4×4 Keypad
+          </h4>
+          <span className="text-[11px] font-mono text-md-on-surface-variant">
+            Touch LCD: ({inputs.touch.x}, {inputs.touch.y}) {inputs.touch.pressed ? 'DOWN' : 'UP'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {/* MPU6050 3D IMU */}
+          <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="inline-flex items-center gap-1.5 font-medium text-md-on-surface">
+                <Move3d className="w-3.5 h-3.5 text-violet-500" />
+                MPU6050 3D IMU (I2C 0x68)
+              </span>
+              <span className="font-mono text-[11px] text-md-on-surface-variant tabular-nums">
+                P {inputs.imu.pitch}° · R {inputs.imu.roll}°
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <svg viewBox="0 0 56 56" className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 shrink-0" aria-hidden="true">
+                <g transform={`translate(28, 28) rotate(${inputs.imu.roll}) translate(0, ${Math.max(-12, Math.min(12, inputs.imu.pitch * 0.15))})`}>
+                  <line x1="-22" y1="0" x2="22" y2="0" stroke="#38BDF8" strokeWidth="2.2" />
+                  <circle cx="0" cy="0" r="4" fill="#A855F7" />
+                </g>
+              </svg>
+              <div className="flex-1 grid grid-cols-2 gap-2">
+                <div>
+                  <label htmlFor="imu-pitch" className="block text-[10px] font-mono text-md-on-surface-variant">
+                    Pitch
+                  </label>
+                  <input
+                    id="imu-pitch"
+                    type="range"
+                    min={-90}
+                    max={90}
+                    step={1}
+                    value={inputs.imu.pitch}
+                    onChange={(e) => {
+                      const pitch = Number(e.target.value);
+                      onChangeInputs((prev) => ({
+                        ...prev,
+                        imu: { ...prev.imu, pitch },
+                      }));
+                    }}
+                    className="w-full accent-violet-500 cursor-pointer"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="imu-roll" className="block text-[10px] font-mono text-md-on-surface-variant">
+                    Roll
+                  </label>
+                  <input
+                    id="imu-roll"
+                    type="range"
+                    min={-90}
+                    max={90}
+                    step={1}
+                    value={inputs.imu.roll}
+                    onChange={(e) => {
+                      const roll = Number(e.target.value);
+                      onChangeInputs((prev) => ({
+                        ...prev,
+                        imu: { ...prev.imu, roll },
+                      }));
+                    }}
+                    className="w-full accent-sky-500 cursor-pointer"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Ultrasonic HC-SR04 / Laser VL53L0X Distance */}
+          <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <label htmlFor="dist-slider" className="inline-flex items-center gap-1.5 font-medium text-md-on-surface">
+                <Ruler className="w-3.5 h-3.5 text-cyan-500" />
+                HC-SR04 / VL53L0X Distance
+              </label>
+              <span className="font-mono text-md-on-surface tabular-nums">
+                {inputs.distanceCm.toFixed(1)} cm ({Math.round(inputs.distanceCm * 10)} mm)
+              </span>
+            </div>
+            <input
+              id="dist-slider"
+              type="range"
+              min={2}
+              max={400}
+              step={1}
+              value={inputs.distanceCm}
+              onChange={(e) =>
+                onChangeInputs((prev) => ({ ...prev, distanceCm: Number(e.target.value) }))
+              }
+              className="w-full accent-cyan-600 cursor-pointer"
+            />
+            <div className="flex justify-between text-[10px] font-mono text-md-on-surface-variant tabular-nums">
+              <span>2 cm (Near)</span>
+              <span>I2C 0x29 / TRIG 19</span>
+              <span>400 cm</span>
+            </div>
+          </div>
+
+          {/* Rotary Encoder & Piezo Buzzer */}
+          <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="inline-flex items-center gap-1.5 font-medium text-md-on-surface">
+                <RotateCw className="w-3.5 h-3.5 text-amber-500" />
+                KY-040 Rotary Encoder (CLK 32 / DT 33)
+              </span>
+              <span className="font-mono text-md-on-surface font-semibold tabular-nums">
+                Pos: {inputs.encoder.position}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  onChangeInputs((prev) => ({
+                    ...prev,
+                    encoder: { ...prev.encoder, position: prev.encoder.position - 1 },
+                  }))
+                }
+                className="m3-pressable min-h-[34px] px-3 rounded-xl border border-md-outline-variant bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container"
+              >
+                -1 CCW
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onChangeInputs((prev) => ({
+                    ...prev,
+                    encoder: { ...prev.encoder, position: prev.encoder.position + 1 },
+                  }))
+                }
+                className="m3-pressable min-h-[34px] px-3 rounded-xl border border-md-outline-variant bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container"
+              >
+                +1 CW
+              </button>
+              <button
+                type="button"
+                onPointerDown={() =>
+                  onChangeInputs((prev) => ({
+                    ...prev,
+                    encoder: { ...prev.encoder, buttonPressed: true },
+                  }))
+                }
+                onPointerUp={() =>
+                  onChangeInputs((prev) => ({
+                    ...prev,
+                    encoder: { ...prev.encoder, buttonPressed: false },
+                  }))
+                }
+                onClick={() =>
+                  onChangeInputs((prev) => ({
+                    ...prev,
+                    encoder: { ...prev.encoder, buttonPressed: !prev.encoder.buttonPressed },
+                  }))
+                }
+                className={`m3-pressable min-h-[34px] px-3 rounded-xl border text-xs font-semibold transition-colors ${
+                  inputs.encoder.buttonPressed
+                    ? 'bg-md-primary text-md-on-primary border-md-primary'
+                    : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                }`}
+              >
+                Push SW {inputs.encoder.buttonPressed ? '(LOW)' : ''}
+              </button>
+            </div>
+
+            <div className="pt-2 border-t border-md-outline-variant/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-1.5 font-mono text-[11px] text-md-on-surface">
+                {buzzerMuted ? (
+                  <VolumeX className="w-3.5 h-3.5 text-md-on-surface-variant" />
+                ) : (
+                  <Volume2 className={`w-3.5 h-3.5 ${state.buzzer.active ? 'text-teal-500' : 'text-md-on-surface-variant'}`} />
+                )}
+                <span>
+                  Piezo IO{state.buzzer.pin}: {state.buzzer.active ? `${state.buzzer.freq} Hz (${Math.round((state.buzzer.duty / 1023) * 100)}%)` : 'Silent'}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    pwmBuzzerSynth.unlock();
+                    pwmBuzzerSynth.playTestBeep(880, 140);
+                  }}
+                  className="px-2 py-1 rounded-lg bg-md-secondary-container text-md-on-secondary-container text-[10px] font-semibold"
+                >
+                  Test Beep
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !buzzerMuted;
+                    pwmBuzzerSynth.setMuted(next);
+                    setBuzzerMuted(next);
+                  }}
+                  className="px-2 py-1 rounded-lg border border-md-outline-variant bg-md-card text-[10px] font-semibold text-md-on-surface"
+                >
+                  {buzzerMuted ? 'Unmute' : 'Mute'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* 4x4 Matrix Keypad */}
+          <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="inline-flex items-center gap-1.5 font-medium text-md-on-surface">
+                <Grid3x3 className="w-3.5 h-3.5 text-emerald-500" />
+                4×4 Matrix Keypad
+              </span>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[11px] font-semibold text-md-primary">
+                  Key: {inputs.keypadKey ?? 'None'}
+                </span>
+                {inputs.keypadKey && (
+                  <button
+                    type="button"
+                    onClick={() => onChangeInputs((prev) => ({ ...prev, keypadKey: null }))}
+                    className="px-1.5 py-0.5 rounded border border-md-outline-variant text-[10px] font-mono text-md-on-surface-variant hover:text-md-on-surface"
+                  >
+                    Clr
+                  </button>
+                )}
+              </div>
+            </div>
+            <div className="grid grid-cols-4 gap-1.5">
+              {['1', '2', '3', 'A', '4', '5', '6', 'B', '7', '8', '9', 'C', '*', '0', '#', 'D'].map(
+                (k) => {
+                  const pressed = inputs.keypadKey === k;
+                  return (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() =>
+                        onChangeInputs((prev) => ({
+                          ...prev,
+                          keypadKey: prev.keypadKey === k ? null : k,
+                        }))
+                      }
+                      aria-pressed={pressed}
+                      className={`m3-pressable min-h-[30px] rounded-lg font-mono text-xs font-bold border transition-colors ${
+                        pressed
+                          ? 'bg-md-primary text-md-on-primary border-md-primary'
+                          : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                      }`}
+                    >
+                      {k}
+                    </button>
+                  );
+                }
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Waveshare Brand ESP32 Expansion Bay */}
       <div className="pt-2 border-t border-md-outline-variant/40 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1010,6 +1350,10 @@ export function Esp32Board({
                     subtitle={state.rlcd.protocol}
                     isReflective
                     accentHex="#0B4EA2"
+                    touchState={inputs.touch}
+                    onTouchChange={(touch) =>
+                      onChangeInputs((prev) => ({ ...prev, touch }))
+                    }
                   />
                   <div className="min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant">
                     <div className="font-mono font-semibold text-md-on-surface truncate">
@@ -1129,6 +1473,10 @@ export function Esp32Board({
                       title={item.shortTitle}
                       subtitle={item.busLabel}
                       accentHex={item.accent}
+                      touchState={inputs.touch}
+                      onTouchChange={(touch) =>
+                        onChangeInputs((prev) => ({ ...prev, touch }))
+                      }
                     />
                     <div className="min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant">
                       <div className="font-mono font-semibold text-md-on-surface truncate">

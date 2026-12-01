@@ -20,6 +20,7 @@ import type {
 } from '../types/micropython';
 import { BoardSelector } from './BoardSelector';
 import { WAVESHARE_COMPONENTS } from '../data/waveshareComponents';
+import { pwmBuzzerSynth } from '../utils/pwmAudio';
 import { createWorkbenchMatTextures } from '../three/textures';
 import {
   buildEsp32WorkbenchRig,
@@ -48,12 +49,13 @@ interface CameraPreset {
 }
 
 const CAMERA_PRESETS: CameraPreset[] = [
-  { id: 'iso', label: 'Workbench', position: [0.3, 9.2, 11.2], target: [0.0, 0.55, -2.2] },
-  { id: 'top', label: 'Top PCB', position: [0.0, 12.6, 0.2], target: [0.0, 0.45, -2.2] },
+  { id: 'iso', label: 'Workbench', position: [0.3, 9.6, 12.0], target: [0.0, 0.55, -1.6] },
+  { id: 'top', label: 'Top PCB', position: [0.0, 13.4, 0.4], target: [0.0, 0.45, -1.5] },
   { id: 'esp', label: 'ESP32 Close', position: [-2.4, 3.8, 4.3], target: [-2.25, 0.55, 0.05] },
   { id: 'oled', label: 'OLED & LEDs', position: [2.3, 3.4, 3.9], target: [2.05, 0.65, -0.35] },
   { id: 'waveshare', label: 'Waveshare', position: [0.25, 4.55, 0.15], target: [0.0, 0.55, -4.3] },
   { id: 'displays', label: 'Displays', position: [0.0, 5.1, -1.4], target: [0.0, 0.85, -6.85] },
+  { id: 'sensors', label: 'Sensors Bay', position: [0.2, 4.6, 8.7], target: [0.0, 0.35, 4.15] },
 ];
 
 function detectSoftwareGl(renderer: THREE.WebGLRenderer): boolean {
@@ -160,6 +162,31 @@ function getComponentDetails(
       return {
         title: 'Waveshare 5" MIPI-DSI LCD (Click 3D panel to toggle backlight)',
         detail: `2-Lane Differential MIPI-DSI (CLK±/D0±/D1± FFC) · BL: ${espState.lcds.mipi.backlight ? 'ON' : 'OFF'} · ${espState.lcds.mipi.active ? 'Frame Active' : 'Standby'}`,
+      };
+    case 'mpu6050':
+      return {
+        title: 'MPU6050 6-Axis IMU Sensor (Click 3D PCB to cycle tilt)',
+        detail: `I2C 0x68 (SCL ${board.i2cScl}/SDA ${board.i2cSda}) · Pitch ${inputs.imu.pitch}° · Roll ${inputs.imu.roll}°`,
+      };
+    case 'hcsr04':
+      return {
+        title: 'HC-SR04 Ultrasonic / VL53L0X Laser (Click 3D sensor to step cm)',
+        detail: `TRIG 19 / ECHO 21 / I2C 0x29 · Target Distance: ${inputs.distanceCm.toFixed(1)} cm`,
+      };
+    case 'encoder':
+      return {
+        title: 'KY-040 Rotary Encoder (Click 3D knob to step +1)',
+        detail: `CLK 32 / DT 33 / SW 35 · Step Position: ${inputs.encoder.position} ${inputs.encoder.buttonPressed ? '(SW LOW)' : ''}`,
+      };
+    case 'buzzer':
+      return {
+        title: 'Passive Piezo Buzzer Module (Click to play test tone)',
+        detail: `PWM GPIO ${espState.buzzer.pin} · ${espState.buzzer.active ? `${espState.buzzer.freq} Hz · Duty ${espState.buzzer.duty}` : 'Silent (Standby)'}`,
+      };
+    case 'keypad':
+      return {
+        title: '4×4 Matrix Membrane Keypad (Click to cycle active key)',
+        detail: `8-Pin Row/Col Matrix · Active Key: ${inputs.keypadKey ?? 'None'}`,
       };
   }
 }
@@ -445,6 +472,38 @@ export function ThreeWorkbenchView({
             },
           },
         }));
+      } else if (compId === 'mpu6050') {
+        const presets = [
+          { pitch: 0, roll: 0 },
+          { pitch: 22, roll: -15 },
+          { pitch: -30, roll: 24 },
+          { pitch: 45, roll: 35 },
+        ];
+        const idx = presets.findIndex(
+          (p) => Math.abs(p.pitch - cur.imu.pitch) < 4 && Math.abs(p.roll - cur.imu.roll) < 4
+        );
+        const nextTilt = presets[(idx + 1) % presets.length];
+        onChangeInputsRef.current({
+          ...cur,
+          imu: { ...cur.imu, pitch: nextTilt.pitch, roll: nextTilt.roll },
+        });
+      } else if (compId === 'hcsr04') {
+        const steps = [15, 45, 84, 160, 300];
+        const nextCm = steps.find((d) => d > cur.distanceCm + 4) ?? steps[0];
+        onChangeInputsRef.current({ ...cur, distanceCm: nextCm });
+      } else if (compId === 'encoder') {
+        onChangeInputsRef.current({
+          ...cur,
+          encoder: { ...cur.encoder, position: cur.encoder.position + 1 },
+        });
+      } else if (compId === 'buzzer') {
+        pwmBuzzerSynth.unlock();
+        pwmBuzzerSynth.playTestBeep(880, 150);
+      } else if (compId === 'keypad') {
+        const keys = ['1', '2', '3', 'A', '4', '5', '6', 'B', '7', '8', '9', 'C', '*', '0', '#', 'D'];
+        const curIdx = cur.keypadKey ? keys.indexOf(cur.keypadKey) : -1;
+        const nextKey = keys[(curIdx + 1) % keys.length];
+        onChangeInputsRef.current({ ...cur, keypadKey: nextKey });
       }
     };
 
@@ -608,7 +667,18 @@ export function ThreeWorkbenchView({
     // 5. Tactile button plunger height
     rig.buttonPlunger.position.y = inputs.buttonPressed ? 0.175 : 0.24;
 
-    // 6. Waveshare Expansion Deck live updates
+    // 6. Front Sensor Bay live states (MPU6050 tilt, KY-040 knob, Buzzer LED ring, 4x4 Keypad highlight)
+    rig.imuTiltGroup.rotation.x = THREE.MathUtils.degToRad(inputs.imu.pitch * 0.45);
+    rig.imuTiltGroup.rotation.z = THREE.MathUtils.degToRad(-inputs.imu.roll * 0.45);
+    rig.encoderKnobGroup.rotation.y = THREE.MathUtils.degToRad(-inputs.encoder.position * 18);
+    rig.buzzerLedMat.emissiveIntensity = espState.buzzer.active ? 2.4 : 0.05;
+    for (const [k, mat] of Object.entries(rig.keypadKeyMats)) {
+      const isPressed = inputs.keypadKey === k;
+      mat.emissive.setHex(isPressed ? 0x14b8a6 : 0x000000);
+      mat.emissiveIntensity = isPressed ? 1.8 : 0;
+    }
+
+    // 7. Waveshare Expansion Deck live updates
     rig.waveshareRig.updateState(espState);
   }, [espState, inputs, boardSpec]);
 
@@ -860,6 +930,38 @@ export function ThreeWorkbenchView({
                     RLCD Light: {espState.rlcd.backlight ? 'ON' : 'OFF'}
                   </button>
                 )}
+
+                <label className="flex items-center gap-2 bg-md-card border border-md-outline-variant rounded-xl px-2.5 py-1">
+                  <span className="text-[11px] font-semibold text-md-on-surface-variant whitespace-nowrap">
+                    Dist:
+                  </span>
+                  <input
+                    type="range"
+                    min={2}
+                    max={400}
+                    value={inputs.distanceCm}
+                    onChange={(e) =>
+                      onChangeInputs({ ...inputs, distanceCm: Number(e.target.value) })
+                    }
+                    className="w-16 sm:w-20 accent-cyan-600"
+                  />
+                  <span className="font-mono text-[11px] text-md-on-surface w-11 text-right">
+                    {Math.round(inputs.distanceCm)}cm
+                  </span>
+                </label>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onChangeInputs({
+                      ...inputs,
+                      encoder: { ...inputs.encoder, position: inputs.encoder.position + 1 },
+                    })
+                  }
+                  className="min-h-[32px] px-2.5 rounded-xl font-semibold border bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container transition-colors"
+                >
+                  Enc: {inputs.encoder.position} (+1)
+                </button>
               </div>
 
               {/* Waveshare Deck Mount Toggles */}
