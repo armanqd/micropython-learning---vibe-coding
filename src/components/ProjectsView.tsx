@@ -147,7 +147,7 @@ export function ProjectsView({
         {/* Search + Filter Controls */}
         <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-md-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -159,7 +159,7 @@ export function ProjectsView({
               }}
               placeholder="Search projects or saved Lab files by title..."
               aria-label="Search projects or saved Lab files by title"
-              className="w-full min-h-[42px] pl-10 pr-11 py-2 rounded-full bg-md-card border border-md-outline-variant text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:border-md-primary transition-colors"
+              className="w-full min-h-[46px] pl-11 pr-11 py-2 rounded-full bg-md-surface-container-high text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-primary transition-colors"
             />
             {searchQuery.trim().length > 0 && (
               <button
@@ -167,14 +167,14 @@ export function ProjectsView({
                 onClick={() => setSearchQuery('')}
                 title="Clear search"
                 aria-label="Clear search"
-                className="m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors"
+                className="m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-highest transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-md-surface-container rounded-xl self-start">
+          <div className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-md-surface-container-high rounded-full self-start max-w-full">
             {DIFFICULTIES.map((diff) => {
               const active = selectedDifficulty === diff;
               return (
@@ -182,7 +182,7 @@ export function ProjectsView({
                   key={diff}
                   type="button"
                   onClick={() => setSelectedDifficulty(diff)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[36px] px-3.5 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-md-card text-md-on-surface m3-elev-1'
                       : 'text-md-on-surface-variant hover:text-md-on-surface'
@@ -195,7 +195,7 @@ export function ProjectsView({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
             return (
@@ -203,10 +203,10 @@ export function ProjectsView({
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap shrink-0 ${
+                className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container'
-                    : 'bg-md-card text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container'
+                    ? 'bg-md-secondary-container text-md-on-secondary-container'
+                    : 'bg-md-surface-container-low text-md-on-surface-variant border border-md-outline-variant/60 hover:bg-md-surface-container hover:text-md-on-surface'
                 }`}
               >
                 {active && <Check className="w-3.5 h-3.5" />}
@@ -219,7 +219,7 @@ export function ProjectsView({
 
       {/* Saved Lab Files matching search */}
       {filteredRecentFiles.length > 0 && (
-        <section className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-3">
+        <section className="bg-md-card rounded-[24px] border border-md-outline-variant/50 p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-display text-sm font-semibold text-md-on-surface">
               Saved Lab Projects
@@ -235,7 +235,7 @@ export function ProjectsView({
               return (
                 <div
                   key={file.id}
-                  className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 px-3.5 py-3 flex items-center justify-between gap-2.5 min-w-0"
+                  className="bg-md-surface-container-low rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2.5 min-w-0"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className="w-8 h-8 rounded-xl bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center shrink-0">

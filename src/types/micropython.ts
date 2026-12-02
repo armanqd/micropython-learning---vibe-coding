@@ -222,6 +222,7 @@ export interface Lesson {
   id: string;
   number: string;
   track:
+    | 'First Steps'
     | 'MicroPython Syntax'
     | 'ESP32 Digital & Analog'
     | 'Sensors, Displays & Wi-Fi'
@@ -241,15 +242,44 @@ export interface Lesson {
   }) => LessonCheckResult;
 }
 
+export type SyntaxCategory =
+  | 'Keywords & Flow'
+  | 'Data Types & Operators'
+  | 'Built-in Functions'
+  | 'machine Module'
+  | 'Timing & System'
+  | 'Sensors & Displays'
+  | 'Networking';
+
+export type SyntaxPartOfSpeech =
+  | 'Keyword'
+  | 'Statement'
+  | 'Operator'
+  | 'Data Type'
+  | 'Built-in Function'
+  | 'Module'
+  | 'Class / Driver';
+
+export interface SyntaxParamDoc {
+  name: string;
+  meaning: string;
+}
+
 export interface SyntaxEntry {
   id: string;
-  category: 'Core Syntax' | 'machine Module' | 'Timing & System' | 'Sensors & Displays' | 'Networking';
+  headword: string;
+  partOfSpeech: SyntaxPartOfSpeech;
+  category: SyntaxCategory;
   title: string;
   signature: string;
   summary: string;
   pythonDiff?: string;
+  params?: SyntaxParamDoc[];
+  returns?: string;
   code: string;
+  runnable?: boolean;
   notes: string[];
+  seeAlso?: string[];
 }
 
 export type PinCapabilityFilter =

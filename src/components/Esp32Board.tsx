@@ -25,6 +25,8 @@ import {
   VolumeX,
   Grid3x3,
   Move3d,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import { pwmBuzzerSynth } from '../utils/pwmAudio';
 import {
@@ -56,6 +58,7 @@ interface LcdCanvasPreviewProps {
   accentHex: string;
   touchState?: HardwareInputs['touch'];
   onTouchChange?: (touch: HardwareInputs['touch']) => void;
+  zoomed?: boolean;
 }
 
 function LcdCanvasPreview({
@@ -66,6 +69,7 @@ function LcdCanvasPreview({
   accentHex,
   touchState,
   onTouchChange,
+  zoomed = false,
 }: LcdCanvasPreviewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -192,7 +196,9 @@ function LcdCanvasPreview({
         const pt = mapPointerCoords(e);
         onTouchChange({ ...pt, pressed: false });
       }}
-      className={`w-28 h-[84px] rounded-lg border-2 border-[#0B4EA2]/70 shrink-0 ${
+      className={`rounded-xl border-2 border-[#0B4EA2]/70 shrink-0 transition-all ${
+        zoomed ? 'w-full max-w-[300px] aspect-[4/3]' : 'w-28 h-[84px]'
+      } ${
         onTouchChange ? 'cursor-crosshair touch-none' : ''
       }`}
       style={{ imageRendering: 'pixelated' }}
@@ -211,6 +217,9 @@ interface Esp32BoardProps {
   onToggleWaveshare?: (id: WaveshareComponentId) => void;
   onRunWaveshareSample?: (code: string, title: string) => void;
   compact?: boolean;
+  highlightedPins?: number[];
+  selectedPin?: number | null;
+  onSelectPin?: (pin: number) => void;
 }
 
 export function Esp32Board({
@@ -223,11 +232,16 @@ export function Esp32Board({
   onToggleWaveshare,
   onRunWaveshareSample,
   compact = false,
+  highlightedPins = [],
+  selectedPin = null,
+  onSelectPin,
 }: Esp32BoardProps) {
   const board = boardSpec ?? getBoardById('esp32');
   const oledCanvasRef = useRef<HTMLCanvasElement>(null);
   const epaperCanvasRef = useRef<HTMLCanvasElement>(null);
   const [buzzerMuted, setBuzzerMuted] = useState(() => pwmBuzzerSynth.isMuted());
+  const [wsZoomMode, setWsZoomMode] = useState<'compact' | 'zoomed'>('compact');
+  const [zoomedDisplayId, setZoomedDisplayId] = useState<string | null>(null);
 
   useEffect(() => {
     const canvas = oledCanvasRef.current;
@@ -321,9 +335,18 @@ export function Esp32Board({
       .join(' · ') || 'No RF Radio';
 
   const mountedSet = new Set(mountedWaveshare);
+  const linkedPinSet = new Set<number>([
+    ...highlightedPins,
+    ...(selectedPin !== null ? [selectedPin] : []),
+  ]);
+  const isPinLinked = (pin: number) => linkedPinSet.has(pin);
+  const pinRingClass = (pins: number[]) =>
+    pins.some((p) => linkedPinSet.has(p))
+      ? 'ring-2 ring-md-primary bg-md-primary-container/20'
+      : '';
 
   return (
-    <div className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-5">
+    <div className="bg-md-card rounded-[24px] border border-md-outline-variant/50 p-4 sm:p-5 space-y-5">
       {/* Header row */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-md-outline-variant/40">
         <div className="flex items-center gap-2.5">
@@ -344,13 +367,22 @@ export function Esp32Board({
       {/* Top Hardware Schematic: Active ESP32 PCB + OLED Display */}
       <div className={`grid gap-4 ${compact ? 'grid-cols-1' : 'grid-cols-1 xl:grid-cols-12'}`}>
         <div
-          className={`${compact ? '' : 'xl:col-span-6'} bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 flex flex-col justify-between gap-3`}
+          className={`${compact ? '' : 'xl:col-span-6'} bg-md-surface-container-low rounded-2xl p-3.5 flex flex-col justify-between gap-3 transition-shadow ${pinRingClass([board.ledPin])}`}
         >
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-md-on-surface">{board.name} DevKit</span>
-            <span className="font-mono text-md-on-surface-variant tabular-nums">
+            <button
+              type="button"
+              onClick={() => onSelectPin?.(board.ledPin)}
+              title="Highlight this GPIO pin in code"
+              className={`font-mono tabular-nums rounded-md px-1.5 py-0.5 transition-colors ${
+                isPinLinked(board.ledPin)
+                  ? 'bg-md-primary text-md-on-primary font-semibold'
+                  : 'text-md-on-surface-variant hover:text-md-on-surface'
+              }`}
+            >
               LED IO{board.ledPin}: {onboardLedOn ? 'HIGH (3.3V)' : 'LOW (0V)'}
-            </span>
+            </button>
           </div>
 
           <div className="flex items-center justify-center py-1">
@@ -557,13 +589,18 @@ export function Esp32Board({
 
         {/* SSD1306 128x64 I2C OLED */}
         <div
-          className={`${compact ? '' : 'xl:col-span-6'} bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 flex flex-col justify-between gap-3`}
+          className={`${compact ? '' : 'xl:col-span-6'} bg-md-surface-container-low rounded-2xl p-3.5 flex flex-col justify-between gap-3 transition-shadow ${pinRingClass([board.i2cScl, board.i2cSda, board.neoPixelPin])}`}
         >
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-md-on-surface">SSD1306 OLED (128×64 I2C)</span>
-            <span className="font-mono text-md-on-surface-variant">
+            <button
+              type="button"
+              onClick={() => onSelectPin?.(board.i2cScl)}
+              title="Highlight I2C GPIO pins in code"
+              className="font-mono text-md-on-surface-variant hover:text-md-primary transition-colors"
+            >
               {state.oledActive ? '0x3C · ACTIVE' : `SCL ${board.i2cScl} / SDA ${board.i2cSda}`}
-            </span>
+            </button>
           </div>
 
           <div className="flex items-center justify-center bg-slate-900 rounded-xl p-3 border border-slate-800">
@@ -609,11 +646,15 @@ export function Esp32Board({
 
       {/* Interactive Breadboard Inputs & PWM Output */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2.5">
+        <div className={`bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([board.buttonPin])}`}>
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-md-on-surface">
+            <button
+              type="button"
+              onClick={() => onSelectPin?.(board.buttonPin)}
+              className="font-medium text-md-on-surface hover:text-md-primary transition-colors text-left"
+            >
               Pushbutton (GPIO {board.buttonPin})
-            </span>
+            </button>
             <span className="font-mono text-md-on-surface-variant tabular-nums">
               {inputs.buttonPressed ? 'PRESSED · 0' : 'RELEASED · 1'}
             </span>
@@ -624,10 +665,10 @@ export function Esp32Board({
               onPointerDown={() => onChangeInputs((prev) => ({ ...prev, buttonPressed: true }))}
               onPointerUp={() => onChangeInputs((prev) => ({ ...prev, buttonPressed: false }))}
               onPointerLeave={() => onChangeInputs((prev) => ({ ...prev, buttonPressed: false }))}
-              className={`m3-pressable flex-1 min-h-[44px] py-2 px-3 rounded-full text-xs font-semibold border transition-colors ${
+              className={`m3-pressable flex-1 min-h-[44px] py-2 px-3 rounded-full text-xs font-semibold transition-colors ${
                 inputs.buttonPressed
-                  ? 'bg-md-primary text-md-on-primary border-md-primary'
-                  : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                  ? 'bg-md-primary text-md-on-primary'
+                  : 'bg-md-card text-md-on-surface hover:bg-md-surface-container-high'
               }`}
             >
               Hold to Press
@@ -644,11 +685,15 @@ export function Esp32Board({
           </div>
         </div>
 
-        <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2.5">
+        <div className={`bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([board.pwmPin])}`}>
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-md-on-surface">
+            <button
+              type="button"
+              onClick={() => onSelectPin?.(board.pwmPin)}
+              className="font-medium text-md-on-surface hover:text-md-primary transition-colors text-left"
+            >
               External PWM LED (GPIO {board.pwmPin})
-            </span>
+            </button>
             <span className="font-mono text-md-on-surface-variant tabular-nums">
               {pin5?.mode === 'PWM' ? `${pin5.pwmFreq} Hz · ${pwmPct}%` : `${pwmPct}%`}
             </span>
@@ -681,15 +726,16 @@ export function Esp32Board({
           </div>
         </div>
 
-        <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
+        <div className={`bg-md-surface-container-low rounded-2xl p-3.5 space-y-2 transition-shadow ${pinRingClass([board.adcPin])}`}>
           <div className="flex items-center justify-between text-xs">
-            <label
-              htmlFor="pot-slider"
-              className="inline-flex items-center gap-1.5 font-medium text-md-on-surface"
+            <button
+              type="button"
+              onClick={() => onSelectPin?.(board.adcPin)}
+              className="inline-flex items-center gap-1.5 font-medium text-md-on-surface hover:text-md-primary transition-colors text-left"
             >
               <Sliders className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
               Potentiometer (GPIO {board.adcPin})
-            </label>
+            </button>
             <span className="font-mono text-md-on-surface tabular-nums">
               {inputs.potentiometer} · {potVolts} V
             </span>
@@ -713,11 +759,15 @@ export function Esp32Board({
           </div>
         </div>
 
-        <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
+        <div className={`bg-md-surface-container-low rounded-2xl p-3.5 space-y-2 transition-shadow ${pinRingClass([board.dhtPin])}`}>
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-md-on-surface">
+            <button
+              type="button"
+              onClick={() => onSelectPin?.(board.dhtPin)}
+              className="font-medium text-md-on-surface hover:text-md-primary transition-colors text-left"
+            >
               DHT22 Sensor (GPIO {board.dhtPin})
-            </span>
+            </button>
             <span className="font-mono text-md-on-surface-variant tabular-nums">
               {inputs.dhtTemp.toFixed(1)} °C · {inputs.dhtHumidity.toFixed(0)}% RH
             </span>
@@ -782,7 +832,7 @@ export function Esp32Board({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {/* MPU6050 3D IMU */}
-          <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
+          <div className="bg-md-surface-container-low rounded-2xl p-3.5 space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="inline-flex items-center gap-1.5 font-medium text-md-on-surface">
                 <Move3d className="w-3.5 h-3.5 text-violet-500" />
@@ -847,7 +897,7 @@ export function Esp32Board({
           </div>
 
           {/* Ultrasonic HC-SR04 / Laser VL53L0X Distance */}
-          <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
+          <div className="bg-md-surface-container-low rounded-2xl p-3.5 space-y-2">
             <div className="flex items-center justify-between text-xs">
               <label htmlFor="dist-slider" className="inline-flex items-center gap-1.5 font-medium text-md-on-surface">
                 <Ruler className="w-3.5 h-3.5 text-cyan-500" />
@@ -877,7 +927,7 @@ export function Esp32Board({
           </div>
 
           {/* Rotary Encoder & Piezo Buzzer */}
-          <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-3">
+          <div className="bg-md-surface-container-low rounded-2xl p-3.5 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="inline-flex items-center gap-1.5 font-medium text-md-on-surface">
                 <RotateCw className="w-3.5 h-3.5 text-amber-500" />
@@ -896,7 +946,7 @@ export function Esp32Board({
                     encoder: { ...prev.encoder, position: prev.encoder.position - 1 },
                   }))
                 }
-                className="m3-pressable min-h-[34px] px-3 rounded-xl border border-md-outline-variant bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container"
+                className="m3-pressable min-h-[38px] px-3 rounded-xl bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container-high transition-colors"
               >
                 -1 CCW
               </button>
@@ -908,7 +958,7 @@ export function Esp32Board({
                     encoder: { ...prev.encoder, position: prev.encoder.position + 1 },
                   }))
                 }
-                className="m3-pressable min-h-[34px] px-3 rounded-xl border border-md-outline-variant bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container"
+                className="m3-pressable min-h-[38px] px-3 rounded-xl bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container-high transition-colors"
               >
                 +1 CW
               </button>
@@ -932,10 +982,10 @@ export function Esp32Board({
                     encoder: { ...prev.encoder, buttonPressed: !prev.encoder.buttonPressed },
                   }))
                 }
-                className={`m3-pressable min-h-[34px] px-3 rounded-xl border text-xs font-semibold transition-colors ${
+                className={`m3-pressable min-h-[38px] px-3 rounded-xl text-xs font-semibold transition-colors ${
                   inputs.encoder.buttonPressed
-                    ? 'bg-md-primary text-md-on-primary border-md-primary'
-                    : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                    ? 'bg-md-primary text-md-on-primary'
+                    : 'bg-md-card text-md-on-surface hover:bg-md-surface-container-high'
                 }`}
               >
                 Push SW {inputs.encoder.buttonPressed ? '(LOW)' : ''}
@@ -960,7 +1010,7 @@ export function Esp32Board({
                     pwmBuzzerSynth.unlock();
                     pwmBuzzerSynth.playTestBeep(880, 140);
                   }}
-                  className="px-2 py-1 rounded-lg bg-md-secondary-container text-md-on-secondary-container text-[10px] font-semibold"
+                  className="m3-pressable min-h-[34px] px-3 rounded-full bg-md-secondary-container text-md-on-secondary-container text-[11px] font-semibold"
                 >
                   Test Beep
                 </button>
@@ -971,7 +1021,7 @@ export function Esp32Board({
                     pwmBuzzerSynth.setMuted(next);
                     setBuzzerMuted(next);
                   }}
-                  className="px-2 py-1 rounded-lg border border-md-outline-variant bg-md-card text-[10px] font-semibold text-md-on-surface"
+                  className="m3-pressable min-h-[34px] px-3 rounded-full bg-md-card text-[11px] font-semibold text-md-on-surface hover:bg-md-surface-container-high"
                 >
                   {buzzerMuted ? 'Unmute' : 'Mute'}
                 </button>
@@ -980,7 +1030,7 @@ export function Esp32Board({
           </div>
 
           {/* 4x4 Matrix Keypad */}
-          <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2">
+          <div className="bg-md-surface-container-low rounded-2xl p-3.5 space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="inline-flex items-center gap-1.5 font-medium text-md-on-surface">
                 <Grid3x3 className="w-3.5 h-3.5 text-emerald-500" />
@@ -994,7 +1044,7 @@ export function Esp32Board({
                   <button
                     type="button"
                     onClick={() => onChangeInputs((prev) => ({ ...prev, keypadKey: null }))}
-                    className="px-1.5 py-0.5 rounded border border-md-outline-variant text-[10px] font-mono text-md-on-surface-variant hover:text-md-on-surface"
+                    className="min-h-[28px] px-2 rounded-lg bg-md-card text-[11px] font-mono text-md-on-surface-variant hover:text-md-on-surface"
                   >
                     Clr
                   </button>
@@ -1016,10 +1066,10 @@ export function Esp32Board({
                         }))
                       }
                       aria-pressed={pressed}
-                      className={`m3-pressable min-h-[30px] rounded-lg font-mono text-xs font-bold border transition-colors ${
+                      className={`m3-pressable min-h-[36px] rounded-xl font-mono text-xs font-bold transition-colors ${
                         pressed
-                          ? 'bg-md-primary text-md-on-primary border-md-primary'
-                          : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                          ? 'bg-md-primary text-md-on-primary'
+                          : 'bg-md-card text-md-on-surface hover:bg-md-surface-container-high'
                       }`}
                     >
                       {k}
@@ -1034,18 +1084,54 @@ export function Esp32Board({
 
       {/* Waveshare Brand ESP32 Expansion Bay */}
       <div className="pt-2 border-t border-md-outline-variant/40 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#0B4EA2] text-white text-[10px] font-bold tracking-wider uppercase shrink-0">
-              WAVESHARE
-            </span>
-            <h4 className="text-xs font-semibold text-md-on-surface truncate">
-              ESP32 Expansion Modules (Synced with 3D Board)
-            </h4>
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="space-y-0.5 min-w-0">
+              <div className="text-[11px] font-bold tracking-wider uppercase text-[#0B4EA2] dark:text-sky-400">
+                Waveshare Expansion
+              </div>
+              <h4 className="text-xs font-semibold text-md-on-surface truncate">
+                ESP32 Modules · Synced with 3D Board
+              </h4>
+            </div>
+
+            {mountedWaveshare.length > 0 && (
+              <div className="inline-flex items-center gap-0.5 p-1 rounded-full bg-md-surface-container-high shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWsZoomMode('compact');
+                    setZoomedDisplayId(null);
+                  }}
+                  className={`px-2.5 min-h-[30px] rounded-full text-[11px] font-semibold transition-colors ${
+                    wsZoomMode === 'compact' && !zoomedDisplayId
+                      ? 'bg-md-card text-md-on-surface m3-elev-1'
+                      : 'text-md-on-surface-variant hover:text-md-on-surface'
+                  }`}
+                >
+                  Compact
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWsZoomMode('zoomed');
+                    setZoomedDisplayId(null);
+                  }}
+                  className={`inline-flex items-center gap-1 px-2.5 min-h-[30px] rounded-full text-[11px] font-semibold transition-colors ${
+                    wsZoomMode === 'zoomed' || zoomedDisplayId
+                      ? 'bg-md-card text-md-on-surface m3-elev-1'
+                      : 'text-md-on-surface-variant hover:text-md-on-surface'
+                  }`}
+                >
+                  <ZoomIn className="w-3 h-3 text-[#0B4EA2] dark:text-sky-400" />
+                  <span>Zoom</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {onToggleWaveshare && (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
               {WAVESHARE_COMPONENTS.map((ws) => {
                 const active = mountedSet.has(ws.id);
                 return (
@@ -1054,10 +1140,10 @@ export function Esp32Board({
                     type="button"
                     onClick={() => onToggleWaveshare(ws.id)}
                     aria-pressed={active}
-                    className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors whitespace-nowrap ${
+                    className={`m3-pressable min-h-[36px] px-3 py-1 rounded-xl text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#0B4EA2] text-white border-[#0B4EA2]'
-                        : 'bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant/70 hover:text-md-on-surface'
+                        ? 'bg-[#0B4EA2] text-white'
+                        : 'bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface'
                     }`}
                   >
                     {ws.shortName}
@@ -1069,56 +1155,78 @@ export function Esp32Board({
         </div>
 
         {mountedWaveshare.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-md-outline-variant p-4 text-center text-xs text-md-on-surface-variant">
+          <div className="rounded-2xl bg-md-surface-container-low p-4 text-center text-xs text-md-on-surface-variant">
             No Waveshare expansion modules mounted. Toggle modules above to add them to the Lab &amp; 3D Board.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {mountedSet.has('ws-epaper') && (
-              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <div className="min-w-0 flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
-                    <span className="font-semibold text-md-on-surface truncate">
-                      Waveshare 1.54&quot; e-Paper V2
-                    </span>
-                  </div>
-                  {onRunWaveshareSample && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const spec = WAVESHARE_COMPONENTS.find((w) => w.id === 'ws-epaper')!;
-                        onRunWaveshareSample(spec.sampleCode(board), spec.name);
-                      }}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0"
-                    >
-                      <Play className="w-2.5 h-2.5" />
-                      Demo
-                    </button>
-                  )}
-                </div>
-                <div className="flex items-center gap-3">
-                  <canvas
-                    ref={epaperCanvasRef}
-                    width={EPAPER_WIDTH}
-                    height={EPAPER_HEIGHT}
-                    className="w-24 h-24 rounded-lg border-2 border-[#0B4EA2]/70 bg-[#F3EFE4] shrink-0"
-                    style={{ imageRendering: 'pixelated' }}
-                    aria-label="Waveshare 1.54 inch e-Paper display preview"
-                  />
-                  <div className="min-w-0 space-y-1 text-[11px] text-md-on-surface-variant">
-                    <div className="font-mono font-semibold text-md-on-surface">
-                      {state.epaperActive ? 'IMAGE LATCHED' : 'SPI STANDBY'}
+          <div
+            className={`grid gap-3.5 ${
+              wsZoomMode === 'zoomed' || zoomedDisplayId ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'
+            }`}
+          >
+            {mountedSet.has('ws-epaper') && (() => {
+              const isZoomed = wsZoomMode === 'zoomed' || zoomedDisplayId === 'ws-epaper';
+              return (
+                <div className={`bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([15, 27, 26])}`}>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0 flex items-center gap-1.5">
+                      <Layers className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
+                      <span className="font-semibold text-md-on-surface truncate">
+                        Waveshare 1.54&quot; e-Paper V2
+                      </span>
                     </div>
-                    <div className="font-mono text-[10px]">200×200 B/W/Red Ink</div>
-                    <div className="font-mono text-[10px]">CS 15 · DC 27 · RST 26</div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setZoomedDisplayId((prev) => (prev === 'ws-epaper' ? null : 'ws-epaper'))
+                        }
+                        title={isZoomed ? 'Compact preview' : 'Zoom display preview'}
+                        aria-label={isZoomed ? 'Compact e-Paper preview' : 'Zoom e-Paper preview'}
+                        className="m3-pressable w-8 h-8 rounded-full bg-md-card text-md-on-surface-variant hover:text-md-on-surface inline-flex items-center justify-center"
+                      >
+                        {isZoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
+                      </button>
+                      {onRunWaveshareSample && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const spec = WAVESHARE_COMPONENTS.find((w) => w.id === 'ws-epaper')!;
+                            onRunWaveshareSample(spec.sampleCode(board), spec.name);
+                          }}
+                          className="m3-pressable inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-full bg-[#0B4EA2] text-white text-[11px] font-semibold hover:brightness-110 shrink-0"
+                        >
+                          <Play className="w-3 h-3" />
+                          Demo
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className={`flex ${isZoomed ? 'flex-col items-start' : 'items-center'} gap-3`}>
+                    <canvas
+                      ref={epaperCanvasRef}
+                      width={EPAPER_WIDTH}
+                      height={EPAPER_HEIGHT}
+                      className={`rounded-xl border-2 border-[#0B4EA2]/70 bg-[#F3EFE4] shrink-0 transition-all ${
+                        isZoomed ? 'w-full max-w-[260px] aspect-square' : 'w-24 h-24'
+                      }`}
+                      style={{ imageRendering: 'pixelated' }}
+                      aria-label="Waveshare 1.54 inch e-Paper display preview"
+                    />
+                    <div className="min-w-0 space-y-1 text-[11px] text-md-on-surface-variant">
+                      <div className="font-mono font-semibold text-md-on-surface">
+                        {state.epaperActive ? 'IMAGE LATCHED' : 'SPI STANDBY'}
+                      </div>
+                      <div className="font-mono text-[10px]">200×200 B/W/Red Ink</div>
+                      <div className="font-mono text-[10px]">CS 15 · DC 27 · RST 26</div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
 
             {mountedSet.has('ws-bme280') && (
-              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
+              <div className="bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="min-w-0 flex items-center gap-1.5">
                     <Gauge className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
@@ -1131,19 +1239,19 @@ export function Esp32Board({
                   </span>
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]">
-                  <div className="bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40">
+                  <div className="bg-md-card rounded-xl py-1.5 px-1">
                     <div className="text-[9px] text-md-on-surface-variant">TEMP</div>
                     <div className="font-semibold text-md-on-surface tabular-nums">
                       {inputs.dhtTemp.toFixed(1)}°C
                     </div>
                   </div>
-                  <div className="bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40">
+                  <div className="bg-md-card rounded-xl py-1.5 px-1">
                     <div className="text-[9px] text-md-on-surface-variant">HUM</div>
                     <div className="font-semibold text-md-on-surface tabular-nums">
                       {Math.round(inputs.dhtHumidity)}%
                     </div>
                   </div>
-                  <div className="bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40">
+                  <div className="bg-md-card rounded-xl py-1.5 px-1">
                     <div className="text-[9px] text-md-on-surface-variant">PRESS</div>
                     <div className="font-semibold text-md-on-surface tabular-nums">
                       {inputs.pressureHpa.toFixed(0)}hPa
@@ -1178,7 +1286,7 @@ export function Esp32Board({
             )}
 
             {mountedSet.has('ws-relay') && (
-              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
+              <div className={`bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([16])}`}>
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="min-w-0 flex items-center gap-1.5">
                     <Zap className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
@@ -1186,16 +1294,20 @@ export function Esp32Board({
                       Waveshare 1-Ch Relay
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-md-on-surface-variant shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onSelectPin?.(16)}
+                    className="font-mono text-[11px] text-md-on-surface-variant hover:text-md-primary shrink-0"
+                  >
                     IN1 GPIO 16
-                  </span>
+                  </button>
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
-                      className="w-9 h-9 rounded-xl border border-md-outline-variant flex items-center justify-center shrink-0 transition-all"
+                      className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all"
                       style={{
-                        backgroundColor: state.relayOn ? '#16A34A' : 'var(--md-surface-container)',
+                        backgroundColor: state.relayOn ? '#16A34A' : 'var(--md-surface-container-high)',
                         boxShadow: state.relayOn ? '0 0 14px rgba(34,197,94,0.55)' : 'none',
                       }}
                     >
@@ -1233,10 +1345,10 @@ export function Esp32Board({
                         },
                       }))
                     }
-                    className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition-colors shrink-0 ${
+                    className={`m3-pressable min-h-[38px] px-3.5 rounded-full text-xs font-semibold transition-colors shrink-0 ${
                       state.relayOn
-                        ? 'bg-emerald-600 text-white border-emerald-500'
-                        : 'bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container'
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-md-card text-md-on-surface hover:bg-md-surface-container-high'
                     }`}
                   >
                     {state.relayOn ? 'Switch OFF' : 'Switch ON'}
@@ -1246,7 +1358,7 @@ export function Esp32Board({
             )}
 
             {mountedSet.has('ws-servo') && (
-              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
+              <div className={`bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([17])}`}>
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="min-w-0 flex items-center gap-1.5">
                     <Compass className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
@@ -1254,9 +1366,13 @@ export function Esp32Board({
                       Waveshare Servo Driver
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-md-on-surface-variant tabular-nums shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onSelectPin?.(17)}
+                    className="font-mono text-[11px] text-md-on-surface-variant hover:text-md-primary tabular-nums shrink-0"
+                  >
                     IO17 · {state.servoAngle}°
-                  </span>
+                  </button>
                 </div>
                 <div className="flex items-center gap-3">
                   <svg viewBox="0 0 64 40" className="w-16 h-10 shrink-0" aria-hidden="true">
@@ -1320,88 +1436,105 @@ export function Esp32Board({
               </div>
             )}
 
-            {mountedSet.has('ws-rlcd') && (
-              <div className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <div className="min-w-0 flex items-center gap-1.5">
-                    <Sun className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
-                    <span className="font-semibold text-md-on-surface truncate">
-                      Waveshare 4.2&quot; RLCD
-                    </span>
-                  </div>
-                  {onRunWaveshareSample && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const spec = WAVESHARE_COMPONENTS.find((w) => w.id === 'ws-rlcd')!;
-                        onRunWaveshareSample(spec.sampleCode(board), spec.name);
-                      }}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0"
-                    >
-                      <Play className="w-2.5 h-2.5" />
-                      Demo
-                    </button>
-                  )}
-                </div>
-                <div className="flex items-center gap-3">
-                  <LcdCanvasPreview
-                    lcd={state.rlcd}
-                    title='4.2" RLCD'
-                    subtitle={state.rlcd.protocol}
-                    isReflective
-                    accentHex="#0B4EA2"
-                    touchState={inputs.touch}
-                    onTouchChange={(touch) =>
-                      onChangeInputs((prev) => ({ ...prev, touch }))
-                    }
-                  />
-                  <div className="min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant">
-                    <div className="font-mono font-semibold text-md-on-surface truncate">
-                      {state.rlcd.active ? `${state.rlcd.protocol} ACTIVE` : `${state.rlcd.protocol} STANDBY`}
+            {mountedSet.has('ws-rlcd') && (() => {
+              const isZoomed = wsZoomMode === 'zoomed' || zoomedDisplayId === 'ws-rlcd';
+              return (
+                <div className="bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0 flex items-center gap-1.5">
+                      <Sun className="w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" />
+                      <span className="font-semibold text-md-on-surface truncate">
+                        Waveshare 4.2&quot; RLCD
+                      </span>
                     </div>
-                    <div className="font-mono text-[10px] truncate">Sunlight Reflective LCD</div>
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
                         onClick={() =>
-                          onChangeState?.((prev) => ({
-                            ...prev,
-                            rlcd: {
-                              ...prev.rlcd,
-                              protocol: prev.rlcd.protocol === 'SPI' ? 'QSPI' : 'SPI',
-                              revision: prev.rlcd.revision + 1,
-                            },
-                          }))
+                          setZoomedDisplayId((prev) => (prev === 'ws-rlcd' ? null : 'ws-rlcd'))
                         }
-                        className="px-2 py-0.5 rounded-md border border-md-outline-variant bg-md-card text-[10px] font-mono font-semibold text-md-on-surface hover:bg-md-surface-container"
+                        title={isZoomed ? 'Compact preview' : 'Zoom interactive touch preview'}
+                        aria-label={isZoomed ? 'Compact RLCD preview' : 'Zoom RLCD preview'}
+                        className="m3-pressable w-8 h-8 rounded-full bg-md-card text-md-on-surface-variant hover:text-md-on-surface inline-flex items-center justify-center"
                       >
-                        Bus: {state.rlcd.protocol}
+                        {isZoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onChangeState?.((prev) => ({
-                            ...prev,
-                            rlcd: {
-                              ...prev.rlcd,
-                              backlight: !prev.rlcd.backlight,
-                              revision: prev.rlcd.revision + 1,
-                            },
-                          }))
-                        }
-                        className={`px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold transition-colors ${
-                          state.rlcd.backlight
-                            ? 'bg-amber-500 text-slate-950 border-amber-400'
-                            : 'bg-md-card text-md-on-surface-variant border-md-outline-variant'
-                        }`}
-                      >
-                        Light: {state.rlcd.backlight ? 'ON' : 'OFF'}
-                      </button>
+                      {onRunWaveshareSample && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const spec = WAVESHARE_COMPONENTS.find((w) => w.id === 'ws-rlcd')!;
+                            onRunWaveshareSample(spec.sampleCode(board), spec.name);
+                          }}
+                          className="m3-pressable inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-full bg-[#0B4EA2] text-white text-[11px] font-semibold hover:brightness-110 shrink-0"
+                        >
+                          <Play className="w-3 h-3" />
+                          Demo
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className={`flex ${isZoomed ? 'flex-col items-start' : 'items-center'} gap-3`}>
+                    <LcdCanvasPreview
+                      lcd={state.rlcd}
+                      title='4.2" RLCD'
+                      subtitle={state.rlcd.protocol}
+                      isReflective
+                      accentHex="#0B4EA2"
+                      touchState={inputs.touch}
+                      zoomed={isZoomed}
+                      onTouchChange={(touch) =>
+                        onChangeInputs((prev) => ({ ...prev, touch }))
+                      }
+                    />
+                    <div className="min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant">
+                      <div className="font-mono font-semibold text-md-on-surface truncate">
+                        {state.rlcd.active ? `${state.rlcd.protocol} ACTIVE` : `${state.rlcd.protocol} STANDBY`}
+                      </div>
+                      <div className="font-mono text-[10px] truncate">Sunlight Reflective LCD</div>
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onChangeState?.((prev) => ({
+                              ...prev,
+                              rlcd: {
+                                ...prev.rlcd,
+                                protocol: prev.rlcd.protocol === 'SPI' ? 'QSPI' : 'SPI',
+                                revision: prev.rlcd.revision + 1,
+                              },
+                            }))
+                          }
+                          className="m3-pressable min-h-[30px] px-2.5 rounded-lg bg-md-card text-[10px] font-mono font-semibold text-md-on-surface hover:bg-md-surface-container-high"
+                        >
+                          Bus: {state.rlcd.protocol}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onChangeState?.((prev) => ({
+                              ...prev,
+                              rlcd: {
+                                ...prev.rlcd,
+                                backlight: !prev.rlcd.backlight,
+                                revision: prev.rlcd.revision + 1,
+                              },
+                            }))
+                          }
+                          className={`m3-pressable min-h-[30px] px-2.5 rounded-lg text-[10px] font-mono font-semibold transition-colors ${
+                            state.rlcd.backlight
+                              ? 'bg-amber-500 text-slate-950'
+                              : 'bg-md-card text-md-on-surface-variant'
+                          }`}
+                        >
+                          Light: {state.rlcd.backlight ? 'ON' : 'OFF'}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
 
             {([
               {
@@ -1440,11 +1573,13 @@ export function Esp32Board({
                 accent: '#7C3AED',
                 lcd: state.lcds.mipi,
               },
-            ]).map((item) =>
-              mountedSet.has(item.id) ? (
+            ]).map((item) => {
+              if (!mountedSet.has(item.id)) return null;
+              const isZoomed = wsZoomMode === 'zoomed' || zoomedDisplayId === item.id;
+              return (
                 <div
                   key={item.id}
-                  className="bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5"
+                  className="bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <div className="min-w-0 flex items-center gap-1.5">
@@ -1453,27 +1588,41 @@ export function Esp32Board({
                         {item.title}
                       </span>
                     </div>
-                    {onRunWaveshareSample && (
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
-                        onClick={() => {
-                          const spec = WAVESHARE_COMPONENTS.find((w) => w.id === item.id)!;
-                          onRunWaveshareSample(spec.sampleCode(board), spec.name);
-                        }}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0"
+                        onClick={() =>
+                          setZoomedDisplayId((prev) => (prev === item.id ? null : item.id))
+                        }
+                        title={isZoomed ? 'Compact preview' : 'Zoom interactive touch preview'}
+                        aria-label={isZoomed ? `Compact ${item.shortTitle} preview` : `Zoom ${item.shortTitle} preview`}
+                        className="m3-pressable w-8 h-8 rounded-full bg-md-card text-md-on-surface-variant hover:text-md-on-surface inline-flex items-center justify-center"
                       >
-                        <Play className="w-2.5 h-2.5" />
-                        Demo
+                        {isZoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
                       </button>
-                    )}
+                      {onRunWaveshareSample && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const spec = WAVESHARE_COMPONENTS.find((w) => w.id === item.id)!;
+                            onRunWaveshareSample(spec.sampleCode(board), spec.name);
+                          }}
+                          className="m3-pressable inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-full bg-[#0B4EA2] text-white text-[11px] font-semibold hover:brightness-110 shrink-0"
+                        >
+                          <Play className="w-3 h-3" />
+                          Demo
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className={`flex ${isZoomed ? 'flex-col items-start' : 'items-center'} gap-3`}>
                     <LcdCanvasPreview
                       lcd={item.lcd}
                       title={item.shortTitle}
                       subtitle={item.busLabel}
                       accentHex={item.accent}
                       touchState={inputs.touch}
+                      zoomed={isZoomed}
                       onTouchChange={(touch) =>
                         onChangeInputs((prev) => ({ ...prev, touch }))
                       }
@@ -1498,10 +1647,10 @@ export function Esp32Board({
                             },
                           }))
                         }
-                        className={`px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold transition-colors ${
+                        className={`m3-pressable min-h-[30px] px-2.5 rounded-lg text-[10px] font-mono font-semibold transition-colors ${
                           item.lcd.backlight
-                            ? 'bg-sky-600 text-white border-sky-500'
-                            : 'bg-md-card text-md-on-surface-variant border-md-outline-variant'
+                            ? 'bg-sky-600 text-white'
+                            : 'bg-md-card text-md-on-surface-variant'
                         }`}
                       >
                         BL: {item.lcd.backlight ? 'ON' : 'OFF'}
@@ -1509,8 +1658,8 @@ export function Esp32Board({
                     </div>
                   </div>
                 </div>
-              ) : null
-            )}
+              );
+            })}
           </div>
         )}
       </div>
@@ -1539,24 +1688,36 @@ export function Esp32Board({
                 </tr>
               </thead>
               <tbody className="divide-y divide-md-outline-variant/30 bg-md-card">
-                {activePins.map((p) => (
-                  <tr key={p.pin}>
-                    <td className="py-2 px-3 font-semibold text-md-on-surface">GPIO {p.pin}</td>
-                    <td className="py-2 px-3 text-md-on-surface-variant">{p.mode}</td>
-                    <td className="py-2 px-3 text-md-on-surface-variant">{p.pull}</td>
-                    <td className="py-2 px-3 text-md-on-surface">
-                      {p.mode === 'PWM'
-                        ? `${p.pwmFreq} Hz · duty ${p.pwmDuty}`
-                        : p.mode === 'ADC'
-                          ? `${Math.round(p.value * 4095)} / 4095`
-                          : p.mode === 'I2C'
-                            ? 'SCL/SDA Bus'
-                            : p.value > 0
-                              ? 'HIGH (1)'
-                              : 'LOW (0)'}
-                    </td>
-                  </tr>
-                ))}
+                {activePins.map((p) => {
+                  const linked = isPinLinked(p.pin);
+                  return (
+                    <tr
+                      key={p.pin}
+                      onClick={() => onSelectPin?.(p.pin)}
+                      title="Click to highlight references in MicroPython code"
+                      className={`cursor-pointer transition-colors ${
+                        linked
+                          ? 'bg-md-primary-container/50 text-md-on-primary-container'
+                          : 'hover:bg-md-surface-container-low'
+                      }`}
+                    >
+                      <td className="py-2 px-3 font-semibold text-md-on-surface">GPIO {p.pin}</td>
+                      <td className="py-2 px-3 text-md-on-surface-variant">{p.mode}</td>
+                      <td className="py-2 px-3 text-md-on-surface-variant">{p.pull}</td>
+                      <td className="py-2 px-3 text-md-on-surface">
+                        {p.mode === 'PWM'
+                          ? `${p.pwmFreq} Hz · duty ${p.pwmDuty}`
+                          : p.mode === 'ADC'
+                            ? `${Math.round(p.value * 4095)} / 4095`
+                            : p.mode === 'I2C'
+                              ? 'SCL/SDA Bus'
+                              : p.value > 0
+                                ? 'HIGH (1)'
+                                : 'LOW (0)'}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

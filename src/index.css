@@ -4,9 +4,11 @@
 :root {
   --md-surface: #FBFDF9;
   --md-card: #FFFFFF;
+  --md-surface-container-lowest: #FFFFFF;
   --md-surface-container-low: #F2F5F0;
   --md-surface-container: #ECEFE9;
   --md-surface-container-high: #E4E8E1;
+  --md-surface-container-highest: #DCE1DA;
   --md-on-surface: #191C1A;
   --md-on-surface-variant: #404944;
   --md-outline: #707974;
@@ -31,9 +33,11 @@
 .dark {
   --md-surface: #111412;
   --md-card: #191D1A;
+  --md-surface-container-lowest: #0C0F0D;
   --md-surface-container-low: #1D221F;
   --md-surface-container: #232825;
   --md-surface-container-high: #2C322E;
+  --md-surface-container-highest: #353C37;
   --md-on-surface: #E2E5E1;
   --md-on-surface-variant: #BFC9C2;
   --md-outline: #89938D;
@@ -146,9 +150,11 @@
   --color-md-on-tertiary-container: var(--md-on-tertiary-container);
   --color-md-surface: var(--md-surface);
   --color-md-card: var(--md-card);
+  --color-md-surface-container-lowest: var(--md-surface-container-lowest);
   --color-md-surface-container-low: var(--md-surface-container-low);
   --color-md-surface-container: var(--md-surface-container);
   --color-md-surface-container-high: var(--md-surface-container-high);
+  --color-md-surface-container-highest: var(--md-surface-container-highest);
   --color-md-on-surface: var(--md-on-surface);
   --color-md-on-surface-variant: var(--md-on-surface-variant);
   --color-md-outline: var(--md-outline);
@@ -202,6 +208,15 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .m3-elev-1 {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px 1px rgba(0, 0, 0, 0.05);
 }
@@ -211,15 +226,30 @@
 }
 
 .m3-elev-3 {
-  box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 4px 12px 3px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.14);
 }
 
 .m3-pressable {
-  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms cubic-bezier(0.2, 0, 0, 1), box-shadow 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .m3-pressable:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+@keyframes m3-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.m3-sheet-enter {
+  animation: m3-sheet-up 220ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -58,20 +58,24 @@ export function PWAInstallButton() {
         }}
         title="Install Android APK / App"
         aria-label="Install Android APK or WebAPK"
-        className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0"
+        className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface transition-colors shrink-0"
       >
-        <Smartphone className="w-4 h-4" />
+        <Smartphone className="w-[18px] h-[18px]" />
       </button>
 
       {showGuide && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-[2px] p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="install-dialog-title"
+          onClick={() => setShowGuide(false)}
         >
-          <div className="w-full sm:max-w-lg bg-md-surface rounded-t-3xl sm:rounded-3xl p-6 pb-safe m3-elev-3 border border-md-outline-variant/60 space-y-4">
-            <div className="w-10 h-1 bg-md-outline-variant rounded-full mx-auto sm:hidden" />
+          <div
+            className="m3-sheet-enter w-full sm:max-w-lg bg-md-surface-container-low rounded-t-[28px] sm:rounded-[28px] p-6 pb-safe m3-elev-3 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-8 h-1 bg-md-outline/40 rounded-full mx-auto sm:hidden" />
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <h2 id="install-dialog-title" className="font-display text-lg font-bold text-md-on-surface">
@@ -85,18 +89,18 @@ export function PWAInstallButton() {
                 type="button"
                 onClick={() => setShowGuide(false)}
                 aria-label="Close install instructions"
-                className="min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors"
+                className="min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Mode Switcher */}
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-md-surface-container rounded-2xl">
+            {/* M3 Segmented Mode Switcher */}
+            <div className="grid grid-cols-2 gap-1 p-1 bg-md-surface-container-highest rounded-full">
               <button
                 type="button"
                 onClick={() => setActiveMode('apk')}
-                className={`inline-flex items-center justify-center gap-1.5 min-h-[38px] rounded-xl text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-full text-xs font-semibold transition-colors ${
                   activeMode === 'apk'
                     ? 'bg-md-card text-md-on-surface m3-elev-1'
                     : 'text-md-on-surface-variant hover:text-md-on-surface'
@@ -108,7 +112,7 @@ export function PWAInstallButton() {
               <button
                 type="button"
                 onClick={() => setActiveMode('webapk')}
-                className={`inline-flex items-center justify-center gap-1.5 min-h-[38px] rounded-xl text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-full text-xs font-semibold transition-colors ${
                   activeMode === 'webapk'
                     ? 'bg-md-card text-md-on-surface m3-elev-1'
                     : 'text-md-on-surface-variant hover:text-md-on-surface'
@@ -121,10 +125,10 @@ export function PWAInstallButton() {
 
             {activeMode === 'apk' ? (
               <div className="space-y-3">
-                <div className="bg-md-surface-container-low rounded-2xl p-4 space-y-2 border border-md-outline-variant/50 text-xs">
+                <div className="bg-md-surface-container rounded-2xl p-4 space-y-2 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold text-md-on-surface">Capacitor Android Project</span>
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded-lg bg-md-secondary-container text-md-on-secondary-container">
+                    <span className="font-mono text-[11px] font-semibold text-md-primary">
                       com.micropylab.esp32
                     </span>
                   </div>

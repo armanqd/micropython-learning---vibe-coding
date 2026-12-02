@@ -105,7 +105,7 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
       </div>
 
       {/* Selected Board Architecture Summary Strip */}
-      <section className="bg-md-surface-container-low rounded-3xl border border-md-outline-variant/50 p-5 space-y-3">
+      <section className="bg-md-surface-container-low rounded-[24px] p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-semibold text-md-on-surface">
             {board.name} Silicon &amp; Bus Profile
@@ -116,23 +116,23 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
         </div>
         <p className="text-sm text-md-on-surface-variant leading-relaxed">{board.highlights}</p>
         <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-1">
-          <div className="bg-md-card rounded-2xl border border-md-outline-variant/40 p-3">
+          <div className="bg-md-card rounded-2xl p-3.5">
             <dt className="text-md-on-surface-variant mb-0.5">CPU Architecture</dt>
             <dd className="font-mono font-semibold text-md-on-surface">
               {board.architecture} ({board.cores})
             </dd>
           </div>
-          <div className="bg-md-card rounded-2xl border border-md-outline-variant/40 p-3">
+          <div className="bg-md-card rounded-2xl p-3.5">
             <dt className="text-md-on-surface-variant mb-0.5">Wireless Radios</dt>
             <dd className="font-mono font-semibold text-md-on-surface">
               {wirelessTags.length > 0 ? wirelessTags.join(' · ') : 'None (Wired MCU)'}
             </dd>
           </div>
-          <div className="bg-md-card rounded-2xl border border-md-outline-variant/40 p-3">
+          <div className="bg-md-card rounded-2xl p-3.5">
             <dt className="text-md-on-surface-variant mb-0.5">USB / Host Interface</dt>
             <dd className="font-mono font-semibold text-md-on-surface">{board.usb}</dd>
           </div>
-          <div className="bg-md-card rounded-2xl border border-md-outline-variant/40 p-3">
+          <div className="bg-md-card rounded-2xl p-3.5">
             <dt className="text-md-on-surface-variant mb-0.5">Default Lab Mapping</dt>
             <dd className="font-mono font-semibold text-md-on-surface tabular-nums">
               LED IO{board.ledPin} · I2C {board.i2cScl}/{board.i2cSda} · ADC IO{board.adcPin}
@@ -142,7 +142,7 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
       </section>
 
       {/* Material 3 Filter Chips */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
         {FILTERS.map((f) => {
           const active = filter === f.id;
           return (
@@ -150,10 +150,10 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap shrink-0 ${
+              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${
                 active
-                  ? 'bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container'
-                  : 'bg-md-card text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container'
+                  ? 'bg-md-secondary-container text-md-on-secondary-container'
+                  : 'bg-md-surface-container-low text-md-on-surface-variant border border-md-outline-variant/60 hover:bg-md-surface-container hover:text-md-on-surface'
               }`}
             >
               {active && <Check className="w-3.5 h-3.5" />}
@@ -265,25 +265,25 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
             <p className="text-sm font-medium text-md-on-surface">{selectedPin.role}</p>
 
             <dl className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40">
+              <div className="p-3.5 bg-md-surface-container-low rounded-2xl">
                 <dt className="text-md-on-surface-variant mb-1">GPIO Number</dt>
                 <dd className="font-mono font-semibold text-md-on-surface tabular-nums">
                   {selectedPin.gpio !== null ? `GPIO ${selectedPin.gpio}` : 'Power / Control'}
                 </dd>
               </div>
-              <div className="p-3.5 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40">
+              <div className="p-3.5 bg-md-surface-container-low rounded-2xl">
                 <dt className="text-md-on-surface-variant mb-1">PWM Output</dt>
                 <dd className="font-mono font-semibold text-md-on-surface">
                   {selectedPin.pwm ? 'Supported' : 'Not Supported'}
                 </dd>
               </div>
-              <div className="p-3.5 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40">
+              <div className="p-3.5 bg-md-surface-container-low rounded-2xl">
                 <dt className="text-md-on-surface-variant mb-1">ADC Channel</dt>
                 <dd className="font-mono font-semibold text-md-on-surface">
                   {selectedPin.adc ?? 'None'}
                 </dd>
               </div>
-              <div className="p-3.5 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40">
+              <div className="p-3.5 bg-md-surface-container-low rounded-2xl">
                 <dt className="text-md-on-surface-variant mb-1">Touch / RTC</dt>
                 <dd className="font-mono font-semibold text-md-on-surface">
                   {selectedPin.touch || selectedPin.rtc
@@ -294,12 +294,12 @@ export function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }: Pino
             </dl>
 
             <div
-              className={`p-4 rounded-2xl border text-xs leading-relaxed flex items-start gap-2.5 ${
+              className={`p-4 rounded-2xl text-xs leading-relaxed flex items-start gap-2.5 ${
                 selectedPin.flashPin
-                  ? 'bg-md-error-container border-md-error/30 text-md-on-error-container'
+                  ? 'bg-md-error-container text-md-on-error-container'
                   : selectedPin.strapping || selectedPin.inputOnly
-                    ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-200'
-                    : 'bg-md-secondary-container/60 border-md-primary/25 text-md-on-secondary-container'
+                    ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200'
+                    : 'bg-md-secondary-container/70 text-md-on-secondary-container'
               }`}
             >
               {selectedPin.flashPin || selectedPin.strapping || selectedPin.inputOnly ? (

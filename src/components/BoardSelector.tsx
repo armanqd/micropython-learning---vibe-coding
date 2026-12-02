@@ -15,7 +15,7 @@ export function BoardSelector({
 }: BoardSelectorProps) {
   if (variant === 'select') {
     return (
-      <div className="inline-flex max-w-full min-w-0 items-center gap-2 bg-md-surface-container rounded-full px-3.5 py-1.5 border border-md-outline-variant/60 min-h-[40px]">
+      <div className="inline-flex max-w-full min-w-0 items-center gap-2 bg-md-surface-container-high/80 hover:bg-md-surface-container-high rounded-full px-3.5 py-1.5 min-h-[40px] transition-colors">
         <Cpu className="w-4 h-4 text-md-primary shrink-0" />
         <label htmlFor="esp-board-select" className="sr-only">
           Select ESP32 Board
@@ -37,7 +37,11 @@ export function BoardSelector({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="ESP32 Board Family">
+    <div
+      className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5"
+      role="group"
+      aria-label="ESP32 Board Family"
+    >
       {ESP32_BOARDS.map((board) => {
         const active = board.id === selectedBoardId;
         return (
@@ -45,10 +49,11 @@ export function BoardSelector({
             key={board.id}
             type="button"
             onClick={() => onSelectBoard(board.id)}
-            className={`m3-pressable min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            aria-pressed={active}
+            className={`m3-pressable min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
               active
-                ? 'bg-md-primary text-md-on-primary border-md-primary m3-elev-1'
-                : 'bg-md-card text-md-on-surface-variant border-md-outline-variant/70 hover:bg-md-surface-container hover:text-md-on-surface'
+                ? 'bg-md-secondary-container text-md-on-secondary-container'
+                : 'bg-md-surface-container-low text-md-on-surface-variant border border-md-outline-variant/60 hover:bg-md-surface-container hover:text-md-on-surface'
             }`}
           >
             {board.name}

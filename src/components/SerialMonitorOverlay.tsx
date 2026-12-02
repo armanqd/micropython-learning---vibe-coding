@@ -14,6 +14,7 @@ import {
   Usb,
   UploadCloud,
 } from 'lucide-react';
+import { showSnackbar } from '../utils/snackbar';
 import type { Esp32BoardSpec, SerialLine } from '../types/micropython';
 
 type LogFilter = 'all' | 'stdout' | 'repl' | 'stderr' | 'system';
@@ -144,6 +145,7 @@ export function SerialMonitorOverlay({
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    showSnackbar({ message: `Exported ${boardSpec.id}_serial_log.txt`, tone: 'success' });
   };
 
   const filterTabs: Array<{ id: LogFilter; label: string }> = [
@@ -156,7 +158,7 @@ export function SerialMonitorOverlay({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-[2px] p-0 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -164,13 +166,13 @@ export function SerialMonitorOverlay({
       aria-modal="true"
       aria-labelledby="serial-monitor-title"
     >
-      <div className="w-full sm:max-w-5xl h-[90vh] sm:h-[84vh] pb-safe flex flex-col bg-md-card text-md-on-surface rounded-t-3xl sm:rounded-3xl border border-md-outline-variant/70 m3-elev-3 overflow-hidden">
-        <div className="w-10 h-1.5 bg-md-outline-variant rounded-full mx-auto mt-2.5 sm:hidden shrink-0" />
+      <div className="m3-sheet-enter w-full sm:max-w-5xl h-[92dvh] sm:h-[84vh] pb-safe flex flex-col bg-md-surface-container-low text-md-on-surface rounded-t-[28px] sm:rounded-[28px] m3-elev-3 overflow-hidden">
+        <div className="w-8 h-1 bg-md-outline/40 rounded-full mx-auto mt-2.5 sm:hidden shrink-0" />
 
         {/* Overlay Header: Port Identity, Connection Action, Close */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-md-outline-variant/60 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 border-b border-md-outline-variant/40 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center shrink-0">
               <Terminal className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -271,9 +273,9 @@ export function SerialMonitorOverlay({
         </div>
 
         {/* Serial Controls & Filter Toolbar */}
-        <div className="px-4 sm:px-6 py-2.5 bg-md-surface-container-low border-b border-md-outline-variant/50 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div className="px-4 sm:px-6 py-2.5 bg-md-surface-container/70 border-b border-md-outline-variant/30 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
           {/* Stream Filter Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-md-surface-container rounded-xl overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1 p-1 bg-md-surface-container-high rounded-full overflow-x-auto no-scrollbar max-w-full">
             {filterTabs.map((tab) => {
               const active = filter === tab.id;
               return (
@@ -281,7 +283,7 @@ export function SerialMonitorOverlay({
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-3 min-h-[34px] rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-md-card text-md-on-surface m3-elev-1'
                       : 'text-md-on-surface-variant hover:text-md-on-surface'
@@ -294,8 +296,8 @@ export function SerialMonitorOverlay({
           </div>
 
           {/* Hardware Line & Terminal Utility Controls */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 bg-md-card border border-md-outline-variant/70 rounded-full px-3 min-h-[36px]">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full py-0.5">
+            <div className="inline-flex items-center gap-1.5 bg-md-card rounded-full px-3 min-h-[36px] shrink-0">
               <label htmlFor="serial-baud-select" className="text-[11px] text-md-on-surface-variant">
                 Baud
               </label>
@@ -318,7 +320,7 @@ export function SerialMonitorOverlay({
               onClick={onSoftReset}
               disabled={!isConnected}
               title="Send Ctrl-D Soft Reboot"
-              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
+              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Soft Reset
@@ -329,7 +331,7 @@ export function SerialMonitorOverlay({
               onClick={onInterrupt}
               disabled={!isConnected || !isRunning}
               title="Send Ctrl-C KeyboardInterrupt"
-              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
+              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
             >
               <OctagonX className="w-3.5 h-3.5 text-md-error" />
               Ctrl-C
@@ -339,10 +341,10 @@ export function SerialMonitorOverlay({
               type="button"
               onClick={() => setShowTimestamps((v) => !v)}
               aria-pressed={showTimestamps}
-              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 showTimestamps
-                  ? 'bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container'
-                  : 'bg-md-card text-md-on-surface-variant border-md-outline-variant/70 hover:bg-md-surface-container'
+                  ? 'bg-md-secondary-container text-md-on-secondary-container'
+                  : 'bg-md-card text-md-on-surface-variant hover:bg-md-surface-container-high'
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
@@ -353,10 +355,10 @@ export function SerialMonitorOverlay({
               type="button"
               onClick={() => setAutoScroll((v) => !v)}
               aria-pressed={autoScroll}
-              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 autoScroll
-                  ? 'bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container'
-                  : 'bg-md-card text-md-on-surface-variant border-md-outline-variant/70 hover:bg-md-surface-container'
+                  ? 'bg-md-secondary-container text-md-on-secondary-container'
+                  : 'bg-md-card text-md-on-surface-variant hover:bg-md-surface-container-high'
               }`}
             >
               <ArrowDownToLine className="w-3.5 h-3.5" />
@@ -367,7 +369,7 @@ export function SerialMonitorOverlay({
               type="button"
               onClick={handleExportLog}
               disabled={filteredLines.length === 0}
-              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
+              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" />
               Export .log
@@ -379,10 +381,10 @@ export function SerialMonitorOverlay({
               disabled={lines.length === 0}
               title="Clear Console"
               aria-label="Clear Console"
-              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
+              className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-md-card text-xs font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              Clear Console
+              Clear
             </button>
           </div>
         </div>

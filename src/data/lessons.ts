@@ -2,12 +2,264 @@ import type { Lesson } from '../types/micropython';
 
 export const LESSONS: Lesson[] = [
   {
-    id: 'lesson-01-syntax',
+    id: 'lesson-00-hello',
     number: '01',
-    track: 'MicroPython Syntax',
-    title: 'Variables, f-Strings & utime Loops',
+    track: 'First Steps',
+    title: 'First Words: print() & Comments',
     summary:
-      'Use MicroPython loops, formatted strings, and millisecond timers to log telemetry without floating-point drift.',
+      'Write your very first MicroPython lines. Send text messages to the Serial Monitor with print() and leave human notes with # comments.',
+    duration: '3 min',
+    concepts: ['print("text")', 'Quotes "..."', '# Comments', 'Serial Monitor'],
+    instructions: [
+      'Click Run first to see how print("My ESP32 is awake!") appears in the Serial Monitor below.',
+      'Lines starting with # are comments—MicroPython skips them so you can write notes for yourself.',
+      'Add a second print("Hello, MicroPython!") line at the bottom, then press Run to complete the lesson.',
+    ],
+    hint: 'Type print("Hello, MicroPython!") on a new line at the bottom without a # in front of it, and make sure both quote marks match.',
+    starterCode: `# Welcome! Lines starting with # are notes for humans.
+# MicroPython skips comments when running your code.
+
+print("My ESP32 is awake!")
+
+# Step 2: Add your own message using print("...") below!
+`,
+    solutionCode: `# Welcome! Lines starting with # are notes for humans.
+# MicroPython skips comments when running your code.
+
+print("My ESP32 is awake!")
+print("Hello, MicroPython!")`,
+    verify: ({ outputs }) => {
+      const nonEmpty = outputs.filter((line) => line.trim().length > 0);
+      if (nonEmpty.length >= 2) {
+        return {
+          passed: true,
+          feedback: `Great start! Printed ${nonEmpty.length} messages to the Serial Monitor.`,
+        };
+      }
+      return {
+        passed: false,
+        feedback: 'Add a second print("...") statement below the comment and press Run.',
+      };
+    },
+  },
+  {
+    id: 'lesson-00-variables',
+    number: '02',
+    track: 'First Steps',
+    title: 'Variables & Simple Math',
+    summary:
+      'Store text and numbers inside named containers called variables, do simple arithmetic (+, -, *, /), and print the result.',
+    duration: '4 min',
+    concepts: ['Variables (x = 5)', 'Strings vs Numbers', '+ - * / Math', 'print(label, value)'],
+    instructions: [
+      'Notice how board_name holds text ("ESP32") and room_temp holds a whole number (24).',
+      'The line total = room_temp + offset adds both variables together and saves the answer in total.',
+      'Add print("Total:", total) on the last line so both the board name and the sum appear.',
+    ],
+    hint: 'You can pass two items into print separated by a comma: print("Total:", total).',
+    starterCode: `# A variable stores a value under a name you choose
+board_name = "ESP32"
+room_temp = 24
+offset = 2
+
+# Add the two numbers and save the answer
+total = room_temp + offset
+
+print("Board:", board_name)
+# Print "Total:" and the total variable below
+`,
+    solutionCode: `# A variable stores a value under a name you choose
+board_name = "ESP32"
+room_temp = 24
+offset = 2
+
+# Add the two numbers and save the answer
+total = room_temp + offset
+
+print("Board:", board_name)
+print("Total:", total)`,
+    verify: ({ outputs }) => {
+      const nonEmpty = outputs.filter((line) => line.trim().length > 0);
+      const hasCalculatedNumber = nonEmpty.some(
+        (line) => /\d+/.test(line) && !line.includes('ESP32')
+      );
+      if (nonEmpty.length >= 2 && hasCalculatedNumber) {
+        return {
+          passed: true,
+          feedback: 'Variables created, added together, and printed cleanly.',
+        };
+      }
+      return {
+        passed: false,
+        feedback: 'Add print("Total:", total) below print("Board:", board_name) and run again.',
+      };
+    },
+  },
+  {
+    id: 'lesson-00-decisions',
+    number: '03',
+    track: 'First Steps',
+    title: 'Making Decisions with if & else',
+    summary:
+      'Teach your microcontroller to choose what to do based on a condition using if, else, colons (:), and 4-space indentation.',
+    duration: '4 min',
+    concepts: ['if / else', 'Colon (:) blocks', '4-space indentation', 'Comparisons (>, <, ==)'],
+    instructions: [
+      'Notice the colon (:) at the end of if temperature > 28: and the 4 spaces before the print() underneath it.',
+      'Add an else: line (no indentation) followed by an indented print("Cool and steady") below it.',
+      'Run the script first with temperature = 25, then try changing temperature to 31 to test both paths.',
+    ],
+    hint: 'Make sure else: starts at the left edge (0 spaces) and the print() beneath it is indented by 4 spaces.',
+    starterCode: `temperature = 25
+
+if temperature > 28:
+    print("Fan ON: too warm!")
+# Add else: below (at the left edge), then indent print(...) by 4 spaces
+`,
+    solutionCode: `temperature = 25
+
+if temperature > 28:
+    print("Fan ON: too warm!")
+else:
+    print("Cool and steady")`,
+    verify: ({ code, outputs }) => {
+      const hasElse = /\belse\s*:/.test(code);
+      if (!hasElse) {
+        return {
+          passed: false,
+          feedback: 'Add an else: branch below the if block so the program handles cooler temperatures too.',
+        };
+      }
+      if (outputs.length === 0) {
+        return {
+          passed: false,
+          feedback: 'Press Run and make sure your chosen branch prints a message.',
+        };
+      }
+      return {
+        passed: true,
+        feedback: `Decision logic verified! Output: "${outputs[0]}"`,
+      };
+    },
+  },
+  {
+    id: 'lesson-00-loops',
+    number: '04',
+    track: 'First Steps',
+    title: 'Counting Loops & Short Pauses',
+    summary:
+      'Repeat steps automatically without copying lines using a for loop, range(), and beginner-friendly millisecond pauses.',
+    duration: '5 min',
+    concepts: ['for step in range()', 'from time import sleep_ms', 'Loop indentation', 'Stop value rule'],
+    instructions: [
+      'from time import sleep_ms brings in a timer function that pauses your code in milliseconds (1000 ms = 1 second).',
+      'range(1, 5) counts 1, 2, 3, 4—remember Python always stops just before the second number!',
+      'Inside the indented for loop, add sleep_ms(150) right under print("Step:", step) and run it.',
+    ],
+    hint: 'Indent sleep_ms(150) with 4 spaces so it runs inside the loop on every step.',
+    starterCode: `from time import sleep_ms
+
+print("Starting countdown...")
+
+# range(1, 5) counts 1, 2, 3, 4 (stops before 5)
+for step in range(1, 5):
+    print("Step:", step)
+    # Add sleep_ms(150) here (indented 4 spaces)
+
+print("Done!")`,
+    solutionCode: `from time import sleep_ms
+
+print("Starting countdown...")
+
+for step in range(1, 5):
+    print("Step:", step)
+    sleep_ms(150)
+
+print("Done!")`,
+    verify: ({ code, outputs }) => {
+      const hasSleep = code.includes('sleep_ms(') || code.includes('sleep(');
+      const hasDone = outputs.some((line) => line.toLowerCase().includes('done'));
+      const stepCount = outputs.filter((line) => line.toLowerCase().includes('step')).length;
+      if (!hasSleep) {
+        return {
+          passed: false,
+          feedback: 'Add sleep_ms(150) inside the for loop so there is a short pause on each step.',
+        };
+      }
+      if (stepCount < 4 || !hasDone) {
+        return {
+          passed: false,
+          feedback: 'Run the script all the way through so all 4 steps and "Done!" print.',
+        };
+      }
+      return {
+        passed: true,
+        feedback: 'Countdown loop and timed pauses verified.',
+      };
+    },
+  },
+  {
+    id: 'lesson-00-functions-lists',
+    number: '05',
+    track: 'First Steps',
+    title: 'Lists & Reusable Functions (def)',
+    summary:
+      'Keep multiple numbers inside a [list] and bundle repeatable instructions into your own def function before working with real GPIO pins.',
+    duration: '5 min',
+    concepts: ['Lists [2, 4, 5]', 'len(pins)', 'def check_pin(p):', 'Looping over lists'],
+    instructions: [
+      'A list uses square brackets [2, 4, 5] to hold several values in order, and len(pins) counts how many items are inside.',
+      'def check_pin(pin_num): teaches MicroPython a brand-new command you can reuse anywhere.',
+      'Inside the for p in pins: loop at the bottom, call check_pin(p) instead of the placeholder print line.',
+    ],
+    hint: 'Replace print("Ready for GPIO", p) inside the for loop with check_pin(p).',
+    starterCode: `# A list holds multiple items inside square brackets [ ]
+pins = [2, 4, 5]
+print("Total pins:", len(pins))
+
+# Define your own reusable command with def
+def check_pin(pin_num):
+    print("Checking GPIO", pin_num)
+
+# Update the loop below to call check_pin(p)
+for p in pins:
+    print("Ready for GPIO", p)`,
+    solutionCode: `pins = [2, 4, 5]
+print("Total pins:", len(pins))
+
+def check_pin(pin_num):
+    print("Checking GPIO", pin_num)
+
+for p in pins:
+    check_pin(p)`,
+    verify: ({ code, outputs }) => {
+      const callsFn = /check_pin\s*\(\s*p\s*\)/.test(code) || outputs.filter((l) => l.includes('Checking GPIO')).length >= 3;
+      const hasTotal = outputs.some((l) => l.includes('Total pins'));
+      if (!code.includes('def ')) {
+        return {
+          passed: false,
+          feedback: 'Keep the def check_pin(pin_num): function definition in your script.',
+        };
+      }
+      if (!hasTotal || !callsFn) {
+        return {
+          passed: false,
+          feedback: 'Call check_pin(p) inside the for p in pins: loop so all 3 pins print "Checking GPIO ...".',
+        };
+      }
+      return {
+        passed: true,
+        feedback: 'List iteration and reusable def function verified. You are ready for ESP32 hardware!',
+      };
+    },
+  },
+  {
+    id: 'lesson-01-syntax',
+    number: '06',
+    track: 'MicroPython Syntax',
+    title: 'f-Strings & utime Millisecond Timers',
+    summary:
+      'Combine f-strings and MicroPython utime.ticks_ms() counters to measure elapsed milliseconds cleanly without floating-point drift.',
     duration: '4 min',
     concepts: ['utime.ticks_ms()', 'utime.sleep_ms()', 'f-string formatting', 'for range() loops'],
     instructions: [
@@ -59,7 +311,7 @@ print("ESP32 Ready")`,
   },
   {
     id: 'lesson-02-blink',
-    number: '02',
+    number: '07',
     track: 'ESP32 Digital & Analog',
     title: 'Blinking the Onboard LED (GPIO 2)',
     summary:
@@ -116,7 +368,7 @@ print("LED left ON:", led.value())`,
   },
   {
     id: 'lesson-03-button',
-    number: '03',
+    number: '08',
     track: 'ESP32 Digital & Analog',
     title: 'Reading a Pushbutton with PULL_UP',
     summary:
@@ -173,7 +425,7 @@ print("Final button state:", btn.value())`,
   },
   {
     id: 'lesson-04-adc',
-    number: '04',
+    number: '09',
     track: 'ESP32 Digital & Analog',
     title: '12-Bit Analog Input (ADC) & Voltage',
     summary:
@@ -222,7 +474,7 @@ for _ in range(8):
   },
   {
     id: 'lesson-05-pwm',
-    number: '05',
+    number: '10',
     track: 'ESP32 Digital & Analog',
     title: 'PWM Dimming & Duty Cycles',
     summary:
@@ -273,7 +525,7 @@ pwm.duty(850)`,
   },
   {
     id: 'lesson-06-dht22',
-    number: '06',
+    number: '11',
     track: 'Sensors, Displays & Wi-Fi',
     title: 'DHT22 Temperature & Humidity Alert',
     summary:
@@ -333,7 +585,7 @@ for i in range(4):
   },
   {
     id: 'lesson-07-oled',
-    number: '07',
+    number: '12',
     track: 'Sensors, Displays & Wi-Fi',
     title: 'I2C Bus & SSD1306 OLED Graphics',
     summary:
@@ -393,7 +645,7 @@ oled.show()`,
   },
   {
     id: 'lesson-08-neopixel-wifi',
-    number: '08',
+    number: '13',
     track: 'Sensors, Displays & Wi-Fi',
     title: 'NeoPixel RGB Strip & Wi-Fi Station',
     summary:
@@ -457,7 +709,7 @@ print("NeoPixel strip updated.")`,
   },
   {
     id: 'lesson-09-waveshare-rlcd',
-    number: '09',
+    number: '14',
     track: 'Waveshare Displays & Sensors',
     title: 'Waveshare 4.2" RLCD & SPI IPS Graphics',
     summary:
@@ -507,7 +759,7 @@ rlcd.show()`,
   },
   {
     id: 'lesson-10-touch-mipi',
-    number: '10',
+    number: '15',
     track: 'Waveshare Displays & Sensors',
     title: 'GT911 Touchscreen & QSPI/MIPI Panel UI',
     summary:
@@ -559,7 +811,7 @@ lcd.show()`,
   },
   {
     id: 'lesson-11-imu-distance',
-    number: '11',
+    number: '16',
     track: 'Waveshare Displays & Sensors',
     title: 'MPU6050 3D IMU Tilt & Ultrasonic Range',
     summary:
@@ -625,7 +877,7 @@ else:
   },
   {
     id: 'lesson-12-buzzer-mqtt',
-    number: '12',
+    number: '17',
     track: 'Waveshare Displays & Sensors',
     title: 'Piezo Buzzer Audio, MQTT & Telemetry CSV',
     summary:

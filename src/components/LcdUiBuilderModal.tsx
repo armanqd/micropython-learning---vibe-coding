@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Layers, Play, Plus, Trash2, X } from 'lucide-react';
+import { showSnackbar } from '../utils/snackbar';
 
 export interface LcdUiWidget {
   id: string;
@@ -109,7 +110,7 @@ export function LcdUiBuilderModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-5"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-[2px] p-0 sm:p-5"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -117,19 +118,22 @@ export function LcdUiBuilderModal({
       aria-modal="true"
       aria-label="Waveshare Visual LCD UI Builder"
     >
-      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col bg-md-card text-md-on-surface rounded-3xl border border-md-outline-variant/70 m3-elev-3 overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-md-outline-variant/50 flex items-center justify-between gap-3">
+      <div className="m3-sheet-enter w-full sm:max-w-4xl max-h-[92dvh] sm:max-h-[90vh] pb-safe flex flex-col bg-md-surface-container-low text-md-on-surface rounded-t-[28px] sm:rounded-[28px] m3-elev-3 overflow-hidden">
+        <div className="w-8 h-1 bg-md-outline/40 rounded-full mx-auto mt-2.5 sm:hidden shrink-0" />
+        <div className="px-5 py-3.5 border-b border-md-outline-variant/40 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <Layers className="w-4 h-4 text-md-primary shrink-0" />
+            <span className="w-9 h-9 rounded-full bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0">
+              <Layers className="w-4 h-4" />
+            </span>
             <h2 className="font-display text-base sm:text-lg font-bold truncate">
-              Visual UI Builder for Waveshare LCD / RLCD (160×120)
+              Visual UI Builder · Waveshare LCD / RLCD
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close Visual UI Builder"
-            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-md-surface-container"
+            className="m3-pressable min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -138,16 +142,16 @@ export function LcdUiBuilderModal({
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5">
           {/* Left: 160x120 interactive preview + widget palette */}
           <div className="md:col-span-6 space-y-3.5">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 py-0.5">
               {(['RLCD', 'SPI_LCD', 'QSPI_LCD', 'RGB_LCD', 'MIPI_LCD'] as const).map((drv) => (
                 <button
                   key={drv}
                   type="button"
                   onClick={() => setTarget(drv)}
-                  className={`px-2.5 py-1 rounded-xl font-mono text-[11px] font-semibold border transition-colors ${
+                  className={`m3-pressable min-h-[34px] px-3 py-1 rounded-full font-mono text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     target === drv
-                      ? 'bg-[#0B4EA2] text-white border-[#0B4EA2]'
-                      : 'bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant'
+                      ? 'bg-[#0B4EA2] text-white'
+                      : 'bg-md-card text-md-on-surface-variant hover:text-md-on-surface'
                   }`}
                 >
                   {drv}
@@ -261,7 +265,7 @@ export function LcdUiBuilderModal({
                   key={kind}
                   type="button"
                   onClick={() => addWidget(kind)}
-                  className="px-2.5 py-1 rounded-xl bg-md-surface-container-low border border-md-outline-variant text-xs font-semibold inline-flex items-center gap-1 hover:bg-md-surface-container"
+                  className="m3-pressable min-h-[34px] px-3 py-1 rounded-xl bg-md-card text-xs font-semibold inline-flex items-center gap-1 hover:bg-md-surface-container-high"
                 >
                   <Plus className="w-3 h-3 text-md-primary" />
                   <span className="capitalize">{kind}</span>
@@ -273,7 +277,7 @@ export function LcdUiBuilderModal({
           {/* Right: Widget Properties + Generated MicroPython */}
           <div className="md:col-span-6 space-y-3.5">
             {selectedWidget && (
-              <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 p-3 space-y-2.5 text-xs">
+              <div className="bg-md-card rounded-2xl p-3.5 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-md-on-surface uppercase font-mono">
                     Edit {selectedWidget.kind}
@@ -386,9 +390,10 @@ export function LcdUiBuilderModal({
                 type="button"
                 onClick={() => {
                   onApplyCode(generatedPython, false);
+                  showSnackbar({ message: `Inserted ${target} UI code into editor`, tone: 'success' });
                   onClose();
                 }}
-                className="min-h-[38px] px-4 rounded-full bg-md-surface-container text-md-on-surface border border-md-outline-variant text-xs font-semibold"
+                className="m3-pressable min-h-[40px] px-4 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold"
               >
                 Insert Code
               </button>
@@ -396,9 +401,10 @@ export function LcdUiBuilderModal({
                 type="button"
                 onClick={() => {
                   onApplyCode(generatedPython, true);
+                  showSnackbar({ message: `Running UI on ${target} display`, tone: 'success' });
                   onClose();
                 }}
-                className="min-h-[38px] px-4 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold inline-flex items-center gap-1.5"
+                className="m3-pressable min-h-[40px] px-5 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold inline-flex items-center gap-1.5 m3-elev-1"
               >
                 <Play className="w-3.5 h-3.5" />
                 <span>Insert &amp; Run on Display</span>

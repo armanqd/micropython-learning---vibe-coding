@@ -111,7 +111,7 @@ export function StepDebuggerPanel({
 
       {/* Paused Statement Readout */}
       {isPaused && pauseState && (
-        <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 space-y-1">
+        <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 space-y-1">
           <div className="flex items-center justify-between text-[11px] font-medium text-amber-900 dark:text-amber-200">
             <span>Next Statement to Execute</span>
             <span className="font-mono tabular-nums">Line {pauseState.lineNumber}</span>
@@ -160,7 +160,7 @@ export function StepDebuggerPanel({
       {/* Call Stack & Variable Inspector */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
         {/* Call Stack */}
-        <div className="md:col-span-4 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3 space-y-2">
+        <div className="md:col-span-4 bg-md-surface-container-low rounded-2xl p-3.5 space-y-2">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-md-on-surface">
             <Layers className="w-3.5 h-3.5 text-md-primary" />
             Call Stack
@@ -188,7 +188,7 @@ export function StepDebuggerPanel({
         </div>
 
         {/* Variable Inspector */}
-        <div className="md:col-span-8 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3 space-y-2">
+        <div className="md:col-span-8 bg-md-surface-container-low rounded-2xl p-3.5 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="inline-flex items-center gap-1.5 font-semibold text-md-on-surface">
               <Variable className="w-3.5 h-3.5 text-md-primary" />
@@ -210,7 +210,7 @@ export function StepDebuggerPanel({
               No user variables assigned yet — click Step to execute this line.
             </p>
           ) : (
-            <div className="max-h-48 overflow-y-auto rounded-xl border border-md-outline-variant/40 bg-md-card">
+            <div className="max-h-48 overflow-y-auto rounded-xl bg-md-card">
               <table className="w-full text-left text-xs">
                 <thead className="bg-md-surface-container text-md-on-surface-variant border-b border-md-outline-variant/40 sticky top-0">
                   <tr>

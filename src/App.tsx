@@ -16,6 +16,8 @@ import { ProjectsView } from './components/ProjectsView';
 import { ThreeWorkbenchView } from './components/ThreeWorkbenchView';
 import { GeminiChatDrawer } from './components/GeminiChatDrawer';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { SnackbarHost } from './components/SnackbarHost';
+import { showSnackbar } from './utils/snackbar';
 import { LESSONS } from './data/lessons';
 import { LAB_TEMPLATES } from './data/labTemplates';
 import { ESP32_BOARDS, getBoardById } from './data/esp32Boards';
@@ -327,6 +329,11 @@ export default function App() {
       const filtered = prev.filter((r) => r.lessonId !== lessonId);
       return [...filtered, { lessonId, completedAt: timestamp }];
     });
+    const lesson = LESSONS.find((l) => l.id === lessonId);
+    showSnackbar({
+      message: lesson ? `Completed ${lesson.title}` : 'Lesson progress saved',
+      tone: 'success',
+    });
   };
 
   const handleResetProgress = () => {
@@ -470,10 +477,10 @@ export default function App() {
         </div>
       </main>
 
-      {/* Fixed Mobile Bottom Navigation Bar */}
+      {/* Fixed Mobile Material 3 NavigationBar */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-md-surface-container border-t border-md-outline-variant/60 pb-safe"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-md-surface-container border-t border-md-outline-variant/35 pb-safe"
       >
         <div className="grid grid-cols-5 h-16 items-center px-1">
           {MOBILE_BOTTOM_TABS.map((item) => {
@@ -491,16 +498,16 @@ export default function App() {
                 className="m3-pressable flex flex-col items-center justify-center min-h-[48px] py-1 focus-visible:outline-none"
               >
                 <span
-                  className={`w-12 h-7 rounded-full flex items-center justify-center transition-colors ${
+                  className={`w-16 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
                     active
                       ? 'bg-md-secondary-container text-md-on-secondary-container'
                       : 'text-md-on-surface-variant'
                   }`}
                 >
-                  <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.25 : 1.75} />
+                  <Icon className="w-5 h-5" strokeWidth={active ? 2.25 : 1.75} />
                 </span>
                 <span
-                  className={`text-[11px] mt-0.5 leading-tight whitespace-nowrap ${
+                  className={`text-[11px] mt-0.5 leading-tight tracking-[0.01em] whitespace-nowrap ${
                     active
                       ? 'font-semibold text-md-on-surface'
                       : 'font-medium text-md-on-surface-variant'
@@ -523,6 +530,7 @@ export default function App() {
       />
 
       <OfflineIndicator />
+      <SnackbarHost />
 
       {activeTab !== 'studio3d' && (
         <footer className="hidden lg:block border-t border-md-outline-variant/50 bg-md-surface-container-low mt-8">

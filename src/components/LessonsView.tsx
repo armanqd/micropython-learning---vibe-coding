@@ -5,6 +5,7 @@ import {
   RotateCcw,
   CheckCircle2,
   Lightbulb,
+  ChevronLeft,
   ChevronRight,
   AlertCircle,
   FileDown,
@@ -24,6 +25,7 @@ import type {
   Esp32BoardId,
   Esp32State,
   HardwareInputs,
+  Lesson,
   LessonCheckResult,
   SerialLine,
   VfsFile,
@@ -88,6 +90,7 @@ export function LessonsView({
   const [codeMap, setCodeMap] = useState<Record<string, string>>(() =>
     Object.fromEntries(LESSONS.map((l) => [l.id, l.starterCode]))
   );
+  const [trackFilter, setTrackFilter] = useState<'All' | Lesson['track']>('All');
   const [showHint, setShowHint] = useState(false);
   const [checkResult, setCheckResult] = useState<LessonCheckResult | null>(null);
 
@@ -121,7 +124,10 @@ export function LessonsView({
   useEffect(() => {
     setShowHint(false);
     setCheckResult(null);
-  }, [activeLesson.id]);
+    setTrackFilter((current) =>
+      current !== 'All' && activeLesson.track !== current ? 'All' : current
+    );
+  }, [activeLesson.id, activeLesson.track]);
 
   const appendSerial = (type: SerialLine['type'], text: string) => {
     setSerialLines((prev) => [
@@ -239,8 +245,19 @@ export function LessonsView({
   };
 
   const currentIdx = LESSONS.findIndex((l) => l.id === activeLesson.id);
+  const prevLesson = currentIdx > 0 ? LESSONS[currentIdx - 1] : null;
   const nextLesson = currentIdx >= 0 && currentIdx < LESSONS.length - 1 ? LESSONS[currentIdx + 1] : null;
   const completedCount = completedIds.length;
+  const trackOptions: Array<'All' | Lesson['track']> = [
+    'All',
+    'First Steps',
+    'MicroPython Syntax',
+    'ESP32 Digital & Analog',
+    'Sensors, Displays & Wi-Fi',
+    'Waveshare Displays & Sensors',
+  ];
+  const visibleLessons =
+    trackFilter === 'All' ? LESSONS : LESSONS.filter((l) => l.track === trackFilter);
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
@@ -250,7 +267,7 @@ export function LessonsView({
           <div className="flex items-center gap-2 text-xs font-medium text-md-on-surface-variant">
             <span>Guided Curriculum</span>
             <span aria-hidden="true">·</span>
-            <span>MicroPython &amp; ESP32</span>
+            <span>Beginner to Hardware</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">{completedCount} of {LESSONS.length} completed</span>
           </div>
@@ -276,9 +293,49 @@ export function LessonsView({
         </div>
       </div>
 
-      {/* Horizontal Touch-Friendly Lesson Selector */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
-        {LESSONS.map((lesson) => {
+      {/* Track Filter Rail */}
+      <div
+        role="tablist"
+        aria-label="Filter lessons by track"
+        className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 -mx-4 px-4 sm:mx-0 sm:px-0"
+      >
+        {trackOptions.map((track) => {
+          const active = trackFilter === track;
+          const count =
+            track === 'All'
+              ? LESSONS.length
+              : LESSONS.filter((l) => l.track === track).length;
+          return (
+            <button
+              key={track}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => {
+                setTrackFilter(track);
+                if (track !== 'All') {
+                  const firstInTrack = LESSONS.find((l) => l.track === track);
+                  if (firstInTrack && activeLesson.track !== track) {
+                    setSelectedId(firstInTrack.id);
+                  }
+                }
+              }}
+              className={`m3-pressable shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+                active
+                  ? 'bg-md-secondary-container text-md-on-secondary-container font-semibold'
+                  : 'bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface'
+              }`}
+            >
+              <span>{track === 'All' ? 'All Tracks' : track}</span>
+              <span className="font-mono text-[11px] opacity-75 tabular-nums">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Horizontal Touch-Friendly Lesson Selector (Snap Rail on Mobile, Grid on Desktop) */}
+      <div className="flex flex-nowrap overflow-x-auto no-scrollbar snap-x snap-mandatory gap-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5 sm:grid sm:grid-cols-4 lg:grid-cols-6">
+        {visibleLessons.map((lesson) => {
           const isSelected = lesson.id === activeLesson.id;
           const isDone = completedIds.includes(lesson.id);
           return (
@@ -286,10 +343,11 @@ export function LessonsView({
               key={lesson.id}
               type="button"
               onClick={() => setSelectedId(lesson.id)}
-              className={`m3-pressable text-left p-3 rounded-2xl border transition-colors min-h-[72px] ${
+              aria-pressed={isSelected}
+              className={`m3-pressable w-[156px] sm:w-auto shrink-0 snap-start text-left p-3.5 rounded-2xl transition-colors min-h-[76px] ${
                 isSelected
-                  ? 'bg-md-primary text-md-on-primary border-md-primary m3-elev-1'
-                  : 'bg-md-surface-container-low text-md-on-surface border-md-outline-variant/50 hover:bg-md-surface-container'
+                  ? 'bg-md-primary text-md-on-primary m3-elev-1'
+                  : 'bg-md-surface-container-low text-md-on-surface hover:bg-md-surface-container'
               }`}
             >
               <div className="flex items-center justify-between gap-1 text-[11px] font-mono tabular-nums mb-1">
@@ -317,7 +375,7 @@ export function LessonsView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 min-w-0 space-y-4">
           {/* M3 Outlined Lesson Card */}
-          <div className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-5 sm:p-6 space-y-4">
+          <div className="bg-md-card rounded-[24px] border border-md-outline-variant/50 p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-xs text-md-on-surface-variant">
@@ -333,10 +391,30 @@ export function LessonsView({
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
+                  disabled={!prevLesson}
+                  onClick={() => prevLesson && setSelectedId(prevLesson.id)}
+                  title={prevLesson ? `Previous: ${prevLesson.title}` : 'At first lesson'}
+                  aria-label={prevLesson ? `Previous lesson: ${prevLesson.title}` : 'At first lesson'}
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high disabled:opacity-40 rounded-full transition-colors shrink-0"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  disabled={!nextLesson}
+                  onClick={() => nextLesson && setSelectedId(nextLesson.id)}
+                  title={nextLesson ? `Next: ${nextLesson.title}` : 'At last lesson'}
+                  aria-label={nextLesson ? `Next lesson: ${nextLesson.title}` : 'At last lesson'}
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high disabled:opacity-40 rounded-full transition-colors shrink-0"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
                   onClick={handleExportPdf}
                   title="Export Lesson PDF"
                   aria-label="Export lesson as offline PDF"
-                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high border border-md-outline-variant/70 rounded-full transition-colors shrink-0"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high rounded-full transition-colors shrink-0"
                 >
                   <FileDown className="w-4 h-4 text-md-primary" />
                 </button>
@@ -378,7 +456,7 @@ export function LessonsView({
             </div>
 
             {showHint && (
-              <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+              <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
                 <span className="font-semibold">Hint: </span>
                 {activeLesson.hint}
               </div>
@@ -386,10 +464,10 @@ export function LessonsView({
 
             {checkResult && (
               <div
-                className={`flex items-center justify-between gap-3 p-4 rounded-2xl border text-xs ${
+                className={`flex items-center justify-between gap-3 p-4 rounded-2xl text-xs ${
                   checkResult.passed
-                    ? 'bg-md-secondary-container/60 border-md-primary/30 text-md-on-secondary-container'
-                    : 'bg-md-error-container border-md-error/30 text-md-on-error-container'
+                    ? 'bg-md-secondary-container/75 text-md-on-secondary-container'
+                    : 'bg-md-error-container text-md-on-error-container'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -409,7 +487,7 @@ export function LessonsView({
                   <button
                     type="button"
                     onClick={() => setSelectedId(nextLesson.id)}
-                    className="m3-pressable inline-flex items-center gap-1 min-h-[36px] px-4 py-1.5 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full transition-all whitespace-nowrap shrink-0"
+                    className="m3-pressable inline-flex items-center gap-1 min-h-[38px] px-4 py-1.5 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full transition-all whitespace-nowrap shrink-0"
                   >
                     Next Lesson
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -429,9 +507,10 @@ export function LessonsView({
                     onClick={handleRun}
                     title="Run & Verify"
                     aria-label="Run and Verify code"
-                    className="m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0"
+                    className="m3-pressable inline-flex items-center gap-2 min-h-[42px] px-4 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-2xl m3-elev-1 transition-all shrink-0"
                   >
                     <Play className="w-4 h-4" />
+                    <span>Run</span>
                   </button>
                 ) : (
                   <button
@@ -439,9 +518,10 @@ export function LessonsView({
                     onClick={handleStop}
                     title="Stop Script"
                     aria-label="Stop Script"
-                    className="m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-white bg-md-error hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0"
+                    className="m3-pressable inline-flex items-center gap-2 min-h-[42px] px-4 text-xs font-semibold text-white bg-md-error hover:brightness-110 rounded-2xl m3-elev-1 transition-all shrink-0"
                   >
                     <Square className="w-4 h-4" />
+                    <span>Stop</span>
                   </button>
                 )}
 
@@ -463,10 +543,10 @@ export function LessonsView({
                   title={showHint ? 'Hide Hint' : 'Show Hint'}
                   aria-label={showHint ? 'Hide Hint' : 'Show Hint'}
                   aria-pressed={showHint}
-                  className={`m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full border transition-colors shrink-0 ${
+                  className={`m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full transition-colors shrink-0 ${
                     showHint
-                      ? 'bg-amber-100 dark:bg-amber-950/60 border-amber-400 text-amber-700 dark:text-amber-300'
-                      : 'bg-md-card border-md-outline-variant text-amber-600 dark:text-amber-400 hover:bg-md-surface-container'
+                      ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                      : 'bg-md-surface-container text-amber-600 dark:text-amber-400 hover:bg-md-surface-container-high'
                   }`}
                 >
                   <Lightbulb className="w-4 h-4" />
@@ -481,7 +561,7 @@ export function LessonsView({
                   }
                   title="Load Solution"
                   aria-label="Load Solution Code"
-                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high rounded-full transition-colors shrink-0"
                 >
                   <Code2 className="w-4 h-4 text-md-primary" />
                 </button>
@@ -496,7 +576,7 @@ export function LessonsView({
                   }}
                   title="Reset Starter Code"
                   aria-label="Reset lesson starter code"
-                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface-variant bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface-variant bg-md-surface-container hover:bg-md-surface-container-high rounded-full transition-colors shrink-0"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
@@ -510,6 +590,9 @@ export function LessonsView({
               }
               minHeightClass="h-[280px] sm:h-[300px]"
               ariaLabel={`Code editor for ${activeLesson.title}`}
+              enableSyntaxAssist
+              boardSpec={boardSpec}
+              filenameLabel={`lesson_${activeLesson.number}.py`}
             />
 
             <SerialRepl

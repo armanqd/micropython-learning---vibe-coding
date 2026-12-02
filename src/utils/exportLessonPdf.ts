@@ -25,16 +25,21 @@ function getLessonDiagramSpec(
   note: string;
 } {
   switch (lesson.id) {
+    case 'lesson-00-hello':
+    case 'lesson-00-variables':
+    case 'lesson-00-decisions':
+    case 'lesson-00-loops':
+    case 'lesson-00-functions-lists':
     case 'lesson-01-syntax':
       return {
-        title: `USB Serial Telemetry Setup (${board.name})`,
+        title: `USB Serial Console Setup (${board.name})`,
         componentName: 'Host Serial Terminal (115200 baud)',
         connections: [
           { boardPin: board.usb.split(' ')[0], componentPin: 'USB-CDC / UART TX', wireLabel: 'Serial stdout', color: [16, 185, 129] },
           { boardPin: '3.3V / 5V', componentPin: 'USB Bus Power', wireLabel: 'VBUS Supply', color: [239, 68, 68] },
           { boardPin: 'GND', componentPin: 'Host Ground', wireLabel: 'Common GND', color: [100, 116, 139] },
         ],
-        note: 'Connect via USB to stream print() and utime.ticks_ms() output to the Serial Monitor.',
+        note: 'No extra wiring needed: connect via USB to stream print() output directly to the Serial Monitor.',
       };
     case 'lesson-02-blink':
       return {

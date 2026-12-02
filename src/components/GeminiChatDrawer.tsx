@@ -11,6 +11,7 @@ import {
   Cpu,
   Code2,
 } from 'lucide-react';
+import { showSnackbar } from '../utils/snackbar';
 import type {
   ChatMessage,
   ChatTaskProfile,
@@ -200,6 +201,7 @@ export function GeminiChatDrawer({
     try {
       await navigator.clipboard.writeText(code);
       setCopiedId(id);
+      showSnackbar({ message: 'Copied MicroPython snippet', tone: 'success' });
       setTimeout(() => setCopiedId(null), 1600);
     } catch {
       // Ignore clipboard failures
@@ -216,27 +218,27 @@ export function GeminiChatDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/45"
+      className="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end bg-black/45 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="gemini-tutor-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div
-        className="flex-1"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <aside className="w-full max-w-lg h-full pt-safe pb-safe bg-md-surface border-l border-md-outline-variant flex flex-col m3-elev-4">
+      <aside className="m3-sheet-enter w-full sm:max-w-lg h-[90dvh] sm:h-full sm:pt-safe pb-safe bg-md-surface-container-low rounded-t-[28px] sm:rounded-l-[28px] sm:rounded-tr-none flex flex-col m3-elev-3 overflow-hidden">
+        <div className="w-8 h-1 bg-md-outline/40 rounded-full mx-auto mt-2.5 sm:hidden shrink-0" />
+
         {/* Header */}
-        <div className="px-4 py-3.5 bg-md-surface-container-low border-b border-md-outline-variant/60 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-2xl bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0">
-              <Sparkles className="w-4.5 h-4.5" />
+        <div className="px-4 sm:px-5 py-3.5 border-b border-md-outline-variant/40 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-full bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0">
+              <Sparkles className="w-[18px] h-[18px]" />
             </div>
             <div className="min-w-0">
               <h2
                 id="gemini-tutor-title"
-                className="font-display text-sm font-bold text-md-on-surface truncate"
+                className="font-display text-base font-bold text-md-on-surface truncate"
               >
                 ESP32 AI Tutor &amp; Debugger
               </h2>
@@ -247,14 +249,17 @@ export function GeminiChatDrawer({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             {messages.length > 0 && (
               <button
                 type="button"
-                onClick={() => setMessages([])}
+                onClick={() => {
+                  setMessages([]);
+                  showSnackbar({ message: 'Cleared tutor history', tone: 'default' });
+                }}
                 title="Clear conversation history"
                 aria-label="Clear conversation history"
-                className="min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors"
+                className="m3-pressable min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -263,7 +268,7 @@ export function GeminiChatDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close AI Tutor"
-              className="min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors"
+              className="m3-pressable min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -271,7 +276,7 @@ export function GeminiChatDrawer({
         </div>
 
         {/* Role + Model Routing Controls */}
-        <div className="px-4 py-2.5 bg-md-surface-container-lowest border-b border-md-outline-variant/40 space-y-2">
+        <div className="px-4 sm:px-5 py-2.5 bg-md-surface-container/60 border-b border-md-outline-variant/30 space-y-2 shrink-0">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             {ROLE_OPTIONS.map((r) => (
               <button
@@ -279,10 +284,10 @@ export function GeminiChatDrawer({
                 type="button"
                 title={r.desc}
                 onClick={() => setTutorRole(r.id)}
-                className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition-colors border ${
+                className={`m3-pressable min-h-[36px] px-3.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors shrink-0 ${
                   tutorRole === r.id
-                    ? 'bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container'
-                    : 'bg-md-card text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container'
+                    ? 'bg-md-secondary-container text-md-on-secondary-container'
+                    : 'bg-md-surface-container-high/70 text-md-on-surface-variant hover:text-md-on-surface'
                 }`}
               >
                 {r.label}
@@ -295,7 +300,7 @@ export function GeminiChatDrawer({
               aria-label="Select reasoning depth"
               value={profile}
               onChange={(e) => setProfile(e.target.value as ChatTaskProfile)}
-              className="text-[11px] font-medium bg-md-card text-md-on-surface border border-md-outline-variant rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-md-primary"
+              className="text-[11px] font-medium bg-md-surface-container-high text-md-on-surface rounded-full px-3 min-h-[34px] focus:outline-none focus:ring-2 focus:ring-md-primary"
             >
               {PROFILE_OPTIONS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -308,10 +313,10 @@ export function GeminiChatDrawer({
               type="button"
               onClick={() => setIncludeLabContext((v) => !v)}
               aria-pressed={includeLabContext}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-medium border transition-colors ${
+              className={`m3-pressable inline-flex items-center gap-1.5 px-3 min-h-[34px] rounded-full text-[11px] font-semibold transition-colors ${
                 includeLabContext
-                  ? 'bg-md-primary-container/60 text-md-on-primary-container border-md-primary/40'
-                  : 'bg-md-card text-md-on-surface-variant border-md-outline-variant'
+                  ? 'bg-md-primary-container text-md-on-primary-container'
+                  : 'bg-md-surface-container-high text-md-on-surface-variant'
               }`}
             >
               <Code2 className="w-3 h-3" />
@@ -321,10 +326,10 @@ export function GeminiChatDrawer({
         </div>
 
         {/* Scrollable Multi-Turn Thread */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-md-surface/40">
           {messages.length === 0 ? (
-            <div className="space-y-4 py-4">
-              <div className="bg-md-surface-container-low rounded-2xl p-4 border border-md-outline-variant/50 space-y-2">
+            <div className="space-y-4 py-2">
+              <div className="bg-md-card rounded-[24px] p-4 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-md-on-surface">
                   <Bot className="w-4 h-4 text-md-primary" />
                   Ready to help with {boardSpec.name}
@@ -335,7 +340,7 @@ export function GeminiChatDrawer({
               </div>
 
               <div className="space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant">
+                <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant">
                   Quick Prompts
                 </p>
                 {starterPrompts.map((prompt) => (
@@ -343,7 +348,7 @@ export function GeminiChatDrawer({
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
-                    className="w-full text-left p-3 rounded-2xl bg-md-card border border-md-outline-variant/70 hover:bg-md-surface-container text-xs text-md-on-surface transition-colors"
+                    className="m3-pressable w-full text-left p-3.5 rounded-2xl bg-md-card hover:bg-md-surface-container text-xs text-md-on-surface transition-colors"
                   >
                     {prompt}
                   </button>
@@ -360,12 +365,12 @@ export function GeminiChatDrawer({
                   className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                    className={`max-w-[92%] rounded-[20px] px-4 py-3 text-xs leading-relaxed ${
                       isUser
-                        ? 'bg-md-primary text-md-on-primary rounded-br-sm'
+                        ? 'bg-md-primary text-md-on-primary rounded-br-md'
                         : msg.error
-                          ? 'bg-red-500/10 text-red-600 dark:text-red-300 border border-red-500/30 rounded-bl-sm'
-                          : 'bg-md-surface-container text-md-on-surface border border-md-outline-variant/60 rounded-bl-sm'
+                          ? 'bg-md-error-container text-md-on-error-container rounded-bl-md'
+                          : 'bg-md-card text-md-on-surface rounded-bl-md'
                     }`}
                   >
                     <div className="space-y-2.5">
@@ -430,7 +435,7 @@ export function GeminiChatDrawer({
 
           {isLoading && (
             <div className="flex items-start">
-              <div className="rounded-2xl rounded-bl-sm bg-md-surface-container border border-md-outline-variant/60 px-3.5 py-2.5 text-xs text-md-on-surface-variant">
+              <div className="rounded-[20px] rounded-bl-md bg-md-card px-4 py-2.5 text-xs text-md-on-surface-variant">
                 Thinking with {PROFILE_OPTIONS.find((p) => p.id === profile)?.label}...
               </div>
             </div>
@@ -444,7 +449,7 @@ export function GeminiChatDrawer({
             e.preventDefault();
             void sendMessage();
           }}
-          className="p-3 bg-md-surface-container-low border-t border-md-outline-variant/60 flex items-end gap-2"
+          className="p-3 sm:p-4 bg-md-surface-container border-t border-md-outline-variant/30 flex items-end gap-2 shrink-0"
         >
           <textarea
             rows={2}
@@ -457,7 +462,7 @@ export function GeminiChatDrawer({
               }
             }}
             placeholder={`Ask about ${boardSpec.name} pins, syntax, or debug code...`}
-            className="flex-1 resize-none rounded-2xl bg-md-card border border-md-outline-variant px-3.5 py-2.5 text-xs text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-primary"
+            className="flex-1 resize-none rounded-2xl bg-md-card px-3.5 py-2.5 text-xs text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-primary"
           />
           <button
             type="submit"

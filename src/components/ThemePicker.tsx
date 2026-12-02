@@ -38,43 +38,47 @@ export function ThemePicker({
         aria-expanded={open}
         aria-label="Choose app theme"
         title="Appearance & Theme"
-        className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-md-surface-container text-md-on-surface border border-md-outline-variant/60 hover:bg-md-surface-container-high transition-colors shrink-0"
+        className={`m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full transition-colors shrink-0 ${
+          open
+            ? 'bg-md-secondary-container text-md-on-secondary-container'
+            : 'text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface'
+        }`}
       >
-        <Palette className="w-4 h-4 text-md-primary" />
+        <Palette className="w-[18px] h-[18px]" />
       </button>
 
       {open && (
         <>
           <div
-            className="fixed inset-0 z-40"
+            className="fixed inset-0 z-40 bg-black/35 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none"
             onClick={() => setOpen(false)}
             aria-hidden="true"
           />
           <div
             role="dialog"
             aria-label="Material You Theme Settings"
-            className="fixed sm:absolute bottom-0 sm:bottom-auto sm:top-12 right-0 left-0 sm:left-auto z-50 w-full sm:w-80 bg-md-card text-md-on-surface rounded-t-3xl sm:rounded-3xl border border-md-outline-variant/60 p-5 pb-safe m3-elev-3 space-y-4"
+            className="m3-sheet-enter fixed sm:absolute bottom-0 sm:bottom-auto sm:top-12 right-0 left-0 sm:left-auto z-50 w-full sm:w-80 bg-md-surface-container-low text-md-on-surface rounded-t-[28px] sm:rounded-[28px] p-5 pb-safe m3-elev-3 space-y-5"
           >
-            <div className="w-10 h-1 bg-md-outline-variant rounded-full mx-auto sm:hidden" />
+            <div className="w-8 h-1 bg-md-outline/40 rounded-full mx-auto sm:hidden" />
 
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-bold text-md-on-surface">
+              <h2 className="font-display text-base font-semibold text-md-on-surface">
                 Appearance &amp; Theme
               </h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close theme menu"
-                className="min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors"
+                className="min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Mode Segmented Buttons */}
+            {/* M3 Connected Segmented Buttons */}
             <div className="space-y-2">
               <div className="text-xs font-medium text-md-on-surface-variant">Display Mode</div>
-              <div className="grid grid-cols-3 gap-1.5 p-1 bg-md-surface-container rounded-full">
+              <div className="grid grid-cols-3 gap-1 p-1 bg-md-surface-container-highest rounded-full">
                 {MODES.map((m) => {
                   const Icon = m.icon;
                   const active = mode === m.id;
@@ -83,9 +87,10 @@ export function ThemePicker({
                       key={m.id}
                       type="button"
                       onClick={() => onChangeMode(m.id)}
-                      className={`m3-pressable min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
+                      aria-pressed={active}
+                      className={`m3-pressable min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
                         active
-                          ? 'bg-md-primary text-md-on-primary m3-elev-1'
+                          ? 'bg-md-card text-md-on-surface m3-elev-1'
                           : 'text-md-on-surface-variant hover:text-md-on-surface'
                       }`}
                     >
@@ -98,7 +103,7 @@ export function ThemePicker({
             </div>
 
             {/* Material You Seed Color */}
-            <div className="space-y-2">
+            <div className="space-y-2 pb-1">
               <div className="text-xs font-medium text-md-on-surface-variant">Material You Color</div>
               <div className="grid grid-cols-2 gap-2">
                 {PALETTES.map((p) => {
@@ -108,17 +113,18 @@ export function ThemePicker({
                       key={p.id}
                       type="button"
                       onClick={() => onChangePalette(p.id)}
-                      className={`m3-pressable min-h-[42px] px-3 py-2 rounded-2xl border text-left flex items-center gap-2.5 text-xs font-semibold transition-colors ${
+                      aria-pressed={active}
+                      className={`m3-pressable min-h-[44px] px-3.5 py-2 rounded-2xl text-left flex items-center gap-2.5 text-xs font-semibold transition-colors ${
                         active
-                          ? 'bg-md-secondary-container text-md-on-secondary-container border-md-primary'
-                          : 'bg-md-surface-container-low text-md-on-surface border-md-outline-variant/50 hover:bg-md-surface-container'
+                          ? 'bg-md-secondary-container text-md-on-secondary-container'
+                          : 'bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high'
                       }`}
                     >
                       <span
-                        className="w-4 h-4 rounded-full shrink-0 flex items-center justify-center text-white"
+                        className="w-5 h-5 rounded-full shrink-0 flex items-center justify-center text-white"
                         style={{ backgroundColor: p.swatch }}
                       >
-                        {active && <Check className="w-2.5 h-2.5" />}
+                        {active && <Check className="w-3 h-3" />}
                       </span>
                       <span className="truncate">{p.label}</span>
                     </button>

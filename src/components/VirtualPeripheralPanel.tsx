@@ -153,7 +153,7 @@ export function VirtualPeripheralPanel({
 
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch">
         {/* Simulated LED State */}
-        <div className="sm:col-span-5 bg-md-card rounded-2xl border border-md-outline-variant/50 p-4 flex flex-col justify-between gap-3">
+        <div className="sm:col-span-5 bg-md-card rounded-2xl p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between text-xs text-md-on-surface-variant">
             <span className="font-medium text-md-on-surface">Simulated LED</span>
             <span className="font-mono">{hasPwm ? 'IO5' : 'IO2'}</span>
@@ -193,7 +193,7 @@ export function VirtualPeripheralPanel({
         </div>
 
         {/* Sensor Readouts */}
-        <div className="sm:col-span-7 bg-md-card rounded-2xl border border-md-outline-variant/50 p-4 flex flex-col justify-between gap-3">
+        <div className="sm:col-span-7 bg-md-card rounded-2xl p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-md-on-surface">Sensor Readout</span>
             <span className="font-mono text-md-on-surface-variant">DHT22 · BME280 · ADC1</span>
@@ -242,9 +242,9 @@ export function VirtualPeripheralPanel({
 
       {/* Waveshare Mounted Status Summary */}
       {mountedWaveshare.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 bg-md-card rounded-2xl border border-[#0B4EA2]/30 px-3.5 py-2 text-[11px] font-mono">
-          <span className="px-1.5 py-0.5 rounded bg-[#0B4EA2] text-white font-sans text-[10px] font-bold tracking-wider">
-            WAVESHARE
+        <div className="flex flex-wrap items-center gap-2.5 bg-md-card rounded-2xl px-3.5 py-2.5 text-[11px] font-mono">
+          <span className="text-[#0B4EA2] dark:text-sky-400 font-sans text-[10px] font-bold uppercase tracking-wider">
+            Waveshare
           </span>
           {mountedSet.has('ws-epaper') && (
             <span className="text-md-on-surface">
@@ -293,7 +293,7 @@ export function VirtualPeripheralPanel({
       )}
 
       {/* Latest Execution Output Bar */}
-      <div className="bg-md-card rounded-2xl border border-md-outline-variant/50 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
+      <div className="bg-md-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
         <span className="font-medium text-md-on-surface-variant shrink-0">Latest Output</span>
         <span className="font-mono text-md-on-surface truncate">
           {parsed.latestStdout ?? (hasExecuted ? 'No print output emitted.' : 'Run code to inspect live LED and sensor output.')}

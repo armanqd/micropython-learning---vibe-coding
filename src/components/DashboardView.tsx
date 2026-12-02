@@ -29,6 +29,7 @@ interface DashboardViewProps {
 }
 
 const TRACKS: Lesson['track'][] = [
+  'First Steps',
   'MicroPython Syntax',
   'ESP32 Digital & Analog',
   'Sensors, Displays & Wi-Fi',
@@ -224,7 +225,7 @@ export function DashboardView({
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="relative flex-1 max-w-xl">
-            <Search className="w-4 h-4 text-md-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -236,7 +237,7 @@ export function DashboardView({
               }}
               placeholder="Search lessons or recent projects by title..."
               aria-label="Search lessons or recent projects by title"
-              className="w-full min-h-[42px] pl-10 pr-11 py-2 rounded-full bg-md-card border border-md-outline-variant text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:border-md-primary transition-colors"
+              className="w-full min-h-[46px] pl-11 pr-11 py-2 rounded-full bg-md-surface-container-high text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-primary transition-colors"
             />
             {isSearching && (
               <button
@@ -244,7 +245,7 @@ export function DashboardView({
                 onClick={() => setSearchQuery('')}
                 title="Clear search"
                 aria-label="Clear search"
-                className="m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors"
+                className="m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-highest transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -368,7 +369,7 @@ export function DashboardView({
 
       {/* Top Row: M3 Filled Tonal Summary Card + M3 Outlined Track Card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <section className="lg:col-span-5 bg-md-surface-container-low rounded-3xl p-6 flex flex-col justify-between gap-6 border border-md-outline-variant/40">
+        <section className="lg:col-span-5 bg-md-surface-container-low rounded-[24px] p-6 flex flex-col justify-between gap-6">
           <div className="space-y-1">
             <h2 className="font-display text-lg font-semibold text-md-on-surface">
               Overall Course Completion
@@ -443,7 +444,7 @@ export function DashboardView({
           </div>
         </section>
 
-        <section className="lg:col-span-7 bg-md-card rounded-3xl border border-md-outline-variant/60 p-6 flex flex-col justify-between gap-5">
+        <section className="lg:col-span-7 bg-md-card rounded-[24px] border border-md-outline-variant/50 p-6 flex flex-col justify-between gap-5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-display text-lg font-semibold text-md-on-surface">
               Progress by Learning Track
@@ -508,7 +509,7 @@ export function DashboardView({
       </div>
 
       {/* Recent Files (Last 3 Lab Snippets) */}
-      <section className="bg-md-card rounded-3xl border border-md-outline-variant/60 overflow-hidden">
+      <section className="bg-md-card rounded-[24px] border border-md-outline-variant/50 overflow-hidden">
         <div className="px-6 py-4 border-b border-md-outline-variant/40 flex items-center justify-between gap-2">
           <div className="space-y-0.5 min-w-0">
             <h2 className="font-display text-lg font-semibold text-md-on-surface">
@@ -528,7 +529,7 @@ export function DashboardView({
                 onClick={onClearRecentFiles}
                 title="Clear recent files"
                 aria-label="Clear recent files"
-                className="m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors shrink-0"
+                className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors shrink-0"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -567,7 +568,7 @@ export function DashboardView({
               return (
                 <div
                   key={file.id}
-                  className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 p-4 flex flex-col justify-between gap-3 min-w-0 hover:border-md-primary/50 transition-colors"
+                  className="bg-md-surface-container-low rounded-2xl p-4 flex flex-col justify-between gap-3 min-w-0 hover:bg-md-surface-container transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="flex items-start gap-2.5 min-w-0">
@@ -595,7 +596,7 @@ export function DashboardView({
                     </button>
                   </div>
 
-                  <pre className="bg-slate-950 text-slate-200 rounded-xl border border-slate-800 px-3 py-2.5 font-mono text-[11px] leading-relaxed overflow-hidden whitespace-pre-wrap break-all">
+                  <pre className="bg-slate-950 text-slate-200 rounded-xl px-3 py-2.5 font-mono text-[11px] leading-relaxed overflow-hidden whitespace-pre-wrap break-all">
                     <code>{snippetPreviewLines(file.code)}</code>
                   </pre>
                 </div>

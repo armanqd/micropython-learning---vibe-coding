@@ -6,7 +6,16 @@ import {
   type KeyboardEvent,
   type SyntheticEvent,
 } from 'react';
-import { AlertCircle, AlertTriangle, CheckCircle2, Sparkles } from 'lucide-react';
+import {
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle2,
+  Redo2,
+  Sparkles,
+  Undo2,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 import {
   getMicroPythonCompletions,
   lintMicroPythonCode,
@@ -14,6 +23,32 @@ import {
   type SyntaxDiagnostic,
 } from '../engine/micropythonLinter';
 import type { Esp32BoardSpec } from '../types/micropython';
+
+const EDITOR_FONT_STORAGE_KEY = 'micropy_lab_editor_font_v1';
+
+function loadEditorFontSize(): number {
+  try {
+    const raw = Number(localStorage.getItem(EDITOR_FONT_STORAGE_KEY));
+    if (Number.isFinite(raw) && raw >= 11 && raw <= 18) return Math.round(raw);
+  } catch {
+    // Ignore storage failures
+  }
+  return 13;
+}
+
+export function extractPinsFromCodeLine(lineText: string): number[] {
+  const pins = new Set<number>();
+  const pattern =
+    /\b(?:Pin|GPIO|IO)\s*\(?\s*(\d{1,2})\b|\b(?:scl|sda|sck|mosi|miso|cs|dc|rst|bl|trig|echo|tx|rx|clk|dt|sw)\s*=\s*(?:Pin\s*\()?\s*(\d{1,2})\b/gi;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(lineText)) !== null) {
+    const num = Number(match[1] ?? match[2]);
+    if (Number.isInteger(num) && num >= 0 && num <= 48) {
+      pins.add(num);
+    }
+  }
+  return Array.from(pins);
+}
 
 interface CodeEditorProps {
   value: string;
@@ -27,10 +62,35 @@ interface CodeEditorProps {
   enableSyntaxAssist?: boolean;
   boardSpec?: Esp32BoardSpec;
   onCursorChange?: (pos: number) => void;
+  onCursorPinsChange?: (pins: number[]) => void;
+  highlightedPin?: number | null;
+  externalJumpPin?: { pin: number; key: number } | null;
   externalCaret?: { pos: number; key: number } | null;
   filenameLabel?: string;
   extraModules?: string[];
+  showAccessoryBar?: boolean;
 }
+
+interface AccessoryToken {
+  label: string;
+  insert: string;
+  pairClose?: string;
+  caretOffset?: number;
+  title: string;
+}
+
+const ACCESSORY_TOKENS: AccessoryToken[] = [
+  { label: 'Tab', insert: '    ', title: 'Insert 4 spaces indent' },
+  { label: '()', insert: '(', pairClose: ')', title: 'Insert parentheses' },
+  { label: ':', insert: ':', title: 'Insert colon' },
+  { label: '=', insert: ' = ', title: 'Insert assignment' },
+  { label: '_', insert: '_', title: 'Insert underscore' },
+  { label: '[]', insert: '[', pairClose: ']', title: 'Insert brackets' },
+  { label: "''", insert: "'", pairClose: "'", title: 'Insert string quotes' },
+  { label: '#', insert: '# ', title: 'Insert comment' },
+  { label: 'Pin()', insert: 'Pin(', pairClose: ')', title: 'Insert machine Pin call' },
+  { label: 'sleep()', insert: 'sleep(', pairClose: ')', title: 'Insert sleep call' },
+];
 
 export function CodeEditor({
   value,
@@ -44,14 +104,21 @@ export function CodeEditor({
   enableSyntaxAssist = false,
   boardSpec,
   onCursorChange,
+  onCursorPinsChange,
+  highlightedPin = null,
+  externalJumpPin = null,
   externalCaret = null,
   filenameLabel = 'main.py',
   extraModules,
+  showAccessoryBar = true,
 }: CodeEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const gutterRef = useRef<HTMLDivElement>(null);
   const highlightRef = useRef<HTMLDivElement>(null);
   const lines = value.split('\n');
+
+  const [fontSize, setFontSize] = useState<number>(loadEditorFontSize);
+  const lineHeightPx = Math.round(fontSize * 1.75);
 
   const [completions, setCompletions] = useState<AutocompleteItem[]>([]);
   const [replaceStart, setReplaceStart] = useState(0);
@@ -61,6 +128,58 @@ export function CodeEditor({
     top: 40,
     left: 64,
   });
+
+  // Clean edit history for touch Undo/Redo bar
+  const undoStackRef = useRef<string[]>([]);
+  const redoStackRef = useRef<string[]>([]);
+  const lastCommittedValueRef = useRef<string>(value);
+  const [, setHistoryTick] = useState(0);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(EDITOR_FONT_STORAGE_KEY, String(fontSize));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [fontSize]);
+
+  useEffect(() => {
+    if (value !== lastCommittedValueRef.current) {
+      undoStackRef.current = [];
+      redoStackRef.current = [];
+      lastCommittedValueRef.current = value;
+      setHistoryTick((t) => t + 1);
+    }
+  }, [value]);
+
+  const commitInternalChange = (nextValue: string) => {
+    if (nextValue === value) return;
+    undoStackRef.current = [...undoStackRef.current.slice(-59), value];
+    redoStackRef.current = [];
+    lastCommittedValueRef.current = nextValue;
+    setHistoryTick((t) => t + 1);
+    onChange(nextValue);
+  };
+
+  const handleUndo = () => {
+    if (readOnly || undoStackRef.current.length === 0) return;
+    const prev = undoStackRef.current[undoStackRef.current.length - 1];
+    undoStackRef.current = undoStackRef.current.slice(0, -1);
+    redoStackRef.current = [...redoStackRef.current.slice(-59), value];
+    lastCommittedValueRef.current = prev;
+    setHistoryTick((t) => t + 1);
+    onChange(prev);
+  };
+
+  const handleRedo = () => {
+    if (readOnly || redoStackRef.current.length === 0) return;
+    const next = redoStackRef.current[redoStackRef.current.length - 1];
+    redoStackRef.current = redoStackRef.current.slice(0, -1);
+    undoStackRef.current = [...undoStackRef.current.slice(-59), value];
+    lastCommittedValueRef.current = next;
+    setHistoryTick((t) => t + 1);
+    onChange(next);
+  };
 
   const extraModulesSet = useMemo(
     () => (extraModules && extraModules.length > 0 ? new Set(extraModules) : undefined),
@@ -95,6 +214,32 @@ export function CodeEditor({
     };
   }, [value, cursorPos]);
 
+  const cursorLineText = lines[cursorLine - 1] ?? '';
+  const cursorLinePins = useMemo(
+    () => extractPinsFromCodeLine(cursorLineText),
+    [cursorLineText]
+  );
+
+  const lastEmittedPinsKeyRef = useRef('');
+  useEffect(() => {
+    const key = cursorLinePins.join(',');
+    if (key !== lastEmittedPinsKeyRef.current) {
+      lastEmittedPinsKeyRef.current = key;
+      onCursorPinsChange?.(cursorLinePins);
+    }
+  }, [cursorLinePins, onCursorPinsChange]);
+
+  const highlightedPinLines = useMemo(() => {
+    const set = new Set<number>();
+    if (highlightedPin === null || highlightedPin === undefined) return set;
+    lines.forEach((lineText, idx) => {
+      if (extractPinsFromCodeLine(lineText).includes(highlightedPin)) {
+        set.add(idx + 1);
+      }
+    });
+    return set;
+  }, [lines, highlightedPin]);
+
   const activeLineDiagnostic = diagnosticByLine.get(cursorLine);
 
   const syncScroll = () => {
@@ -115,9 +260,9 @@ export function CodeEditor({
     const rowIdx = linesBefore.length - 1;
     const colIdx = linesBefore[linesBefore.length - 1].length;
     const scrollTop = el ? el.scrollTop : 0;
-    const rawTop = 14 + (rowIdx + 1) * 24 - scrollTop;
+    const rawTop = 14 + (rowIdx + 1) * lineHeightPx - scrollTop;
     const top = Math.max(32, Math.min(rawTop, 210));
-    const left = Math.max(56, Math.min(64 + colIdx * 7.8, 240));
+    const left = Math.max(56, Math.min(64 + colIdx * (fontSize * 0.6), 240));
     setPopupCoords({ top, left });
   };
 
@@ -141,12 +286,13 @@ export function CodeEditor({
     const endPos = el ? el.selectionEnd : cursorPos;
     const next = value.slice(0, replaceStart) + item.insertText + value.slice(endPos);
     const nextCaret = replaceStart + item.insertText.length;
-    onChange(next);
+    commitInternalChange(next);
     setCompletions([]);
     requestAnimationFrame(() => {
       if (textareaRef.current) {
         textareaRef.current.focus();
         textareaRef.current.selectionStart = textareaRef.current.selectionEnd = nextCaret;
+        setCursorPos(nextCaret);
       }
     });
   };
@@ -158,7 +304,9 @@ export function CodeEditor({
     const charOffset = targetLines.reduce((sum, l) => sum + l.length + 1, 0);
     el.focus();
     el.selectionStart = el.selectionEnd = charOffset;
-    el.scrollTop = Math.max(0, (lineNumber - 4) * 24);
+    setCursorPos(charOffset);
+    onCursorChange?.(charOffset);
+    el.scrollTop = Math.max(0, (lineNumber - 4) * lineHeightPx);
     syncScroll();
   };
 
@@ -173,14 +321,25 @@ export function CodeEditor({
       setCursorPos(clamped);
       onCursorChange?.(clamped);
       const lineIdx = el.value.slice(0, clamped).split('\n').length;
-      el.scrollTop = Math.max(0, (lineIdx - 6) * 24);
+      el.scrollTop = Math.max(0, (lineIdx - 6) * lineHeightPx);
       syncScroll();
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [externalCaret?.key]);
 
+  useEffect(() => {
+    if (!externalJumpPin || externalJumpPin.key <= 0) return;
+    const firstMatchIdx = lines.findIndex((lineText) =>
+      extractPinsFromCodeLine(lineText).includes(externalJumpPin.pin)
+    );
+    if (firstMatchIdx >= 0) {
+      jumpToLine(firstMatchIdx + 1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalJumpPin?.key]);
+
   const handleChange = (nextValue: string, pos: number) => {
-    onChange(nextValue);
+    commitInternalChange(nextValue);
     setCursorPos(pos);
     onCursorChange?.(pos);
     refreshAutocomplete(nextValue, pos, false);
@@ -192,8 +351,53 @@ export function CodeEditor({
     onCursorChange?.(pos);
   };
 
+  const handleAccessoryInsert = (token: AccessoryToken) => {
+    if (readOnly) return;
+    const el = textareaRef.current;
+    const start = el ? el.selectionStart : cursorPos;
+    const end = el ? el.selectionEnd : cursorPos;
+    const selected = value.slice(start, end);
+
+    let next: string;
+    let nextCaret: number;
+
+    if (token.pairClose) {
+      if (selected.length > 0) {
+        next = value.slice(0, start) + token.insert + selected + token.pairClose + value.slice(end);
+        nextCaret = start + token.insert.length + selected.length + token.pairClose.length;
+      } else {
+        next = value.slice(0, start) + token.insert + token.pairClose + value.slice(end);
+        nextCaret = start + token.insert.length;
+      }
+    } else {
+      next = value.slice(0, start) + token.insert + value.slice(end);
+      nextCaret = start + token.insert.length;
+    }
+
+    commitInternalChange(next);
+    requestAnimationFrame(() => {
+      if (textareaRef.current) {
+        textareaRef.current.focus();
+        textareaRef.current.selectionStart = textareaRef.current.selectionEnd = nextCaret;
+        setCursorPos(nextCaret);
+        onCursorChange?.(nextCaret);
+      }
+    });
+  };
+
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (readOnly) return;
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+      e.preventDefault();
+      handleUndo();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) {
+      e.preventDefault();
+      handleRedo();
+      return;
+    }
 
     if (enableSyntaxAssist && e.ctrlKey && e.code === 'Space') {
       e.preventDefault();
@@ -232,9 +436,10 @@ export function CodeEditor({
     if (e.key === 'Tab') {
       e.preventDefault();
       const next = value.slice(0, start) + '    ' + value.slice(end);
-      onChange(next);
+      commitInternalChange(next);
       requestAnimationFrame(() => {
         el.selectionStart = el.selectionEnd = start + 4;
+        setCursorPos(start + 4);
       });
       return;
     }
@@ -249,37 +454,73 @@ export function CodeEditor({
         indent += '    ';
       }
       const next = before + '\n' + indent + value.slice(end);
-      onChange(next);
+      commitInternalChange(next);
       setCompletions([]);
       requestAnimationFrame(() => {
         const pos = start + 1 + indent.length;
         el.selectionStart = el.selectionEnd = pos;
+        setCursorPos(pos);
       });
     }
   };
 
   const canToggleBp = Boolean(onToggleBreakpoint);
   const gutterWidthClass = lines.length >= 100 ? 'w-16' : 'w-14';
+  const canUndo = undoStackRef.current.length > 0;
+  const canRedo = redoStackRef.current.length > 0;
 
   return (
     <div className="space-y-2">
-      <div className="bg-slate-950 text-slate-100 rounded-xl border border-slate-800 overflow-hidden">
-        {/* Editor Line & Cursor Reference Header */}
-        <div className="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px] font-mono text-slate-400">
+      <div className="bg-slate-950 text-slate-100 rounded-2xl border border-slate-800 overflow-hidden">
+        {/* Editor Line, GPIO Link & Font Zoom Header */}
+        <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px] font-mono text-slate-400">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-slate-300 font-semibold truncate">{filenameLabel}</span>
+            <span className="text-slate-200 font-semibold truncate">{filenameLabel}</span>
+            {cursorLinePins.length > 0 && (
+              <span className="hidden xs:inline-flex items-center gap-1 text-[10px] text-emerald-300 font-semibold truncate">
+                · {cursorLinePins.map((p) => `IO${p}`).join(', ')}
+              </span>
+            )}
             {canToggleBp && (
-              <span className="hidden sm:inline text-slate-500 truncate">
-                · Click gutter to toggle breakpoint
+              <span className="hidden md:inline text-slate-500 truncate">
+                · Tap line # for breakpoint
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2.5 shrink-0 tabular-nums">
-            <span className="text-slate-300">
+
+          <div className="flex items-center gap-1.5 shrink-0 tabular-nums">
+            <span className="text-slate-300 hidden sm:inline">
               Ln {cursorLine}, Col {cursorCol}
             </span>
+            <span className="text-slate-300 sm:hidden">
+              L{cursorLine}:{cursorCol}
+            </span>
             <span className="text-slate-600" aria-hidden="true">·</span>
-            <span>{lines.length}L</span>
+            <div className="inline-flex items-center gap-0.5 bg-slate-800/80 rounded-lg p-0.5">
+              <button
+                type="button"
+                onClick={() => setFontSize((s) => Math.max(11, s - 1))}
+                disabled={fontSize <= 11}
+                title="Decrease editor font size"
+                aria-label="Decrease editor font size"
+                className="w-7 h-6 rounded-md inline-flex items-center justify-center text-slate-300 hover:bg-slate-700 disabled:opacity-35 transition-colors"
+              >
+                <ZoomOut className="w-3.5 h-3.5" />
+              </button>
+              <span className="px-1 text-[10px] text-slate-300 min-w-[26px] text-center">
+                {fontSize}
+              </span>
+              <button
+                type="button"
+                onClick={() => setFontSize((s) => Math.min(18, s + 1))}
+                disabled={fontSize >= 18}
+                title="Increase editor font size"
+                aria-label="Increase editor font size"
+                className="w-7 h-6 rounded-md inline-flex items-center justify-center text-slate-300 hover:bg-slate-700 disabled:opacity-35 transition-colors"
+              >
+                <ZoomIn className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -288,32 +529,37 @@ export function CodeEditor({
           <div
             ref={gutterRef}
             aria-label="Line numbers"
-            className={`${gutterWidthClass} shrink-0 pt-3.5 pb-7 text-right text-xs leading-6 font-mono text-slate-500 bg-slate-900/90 border-r border-slate-800 select-none overflow-hidden tabular-nums`}
+            style={{ fontSize: `${Math.max(11, fontSize - 1)}px`, lineHeight: `${lineHeightPx}px` }}
+            className={`${gutterWidthClass} shrink-0 pt-3.5 pb-7 text-right font-mono text-slate-500 bg-slate-900/90 border-r border-slate-800 select-none overflow-hidden tabular-nums`}
           >
             {lines.map((_, idx) => {
               const lineNum = idx + 1;
               const hasBp = breakpoints?.has(lineNum) ?? false;
               const isCurrent = activeDebugLine === lineNum;
               const isCursorLine = cursorLine === lineNum && !isCurrent;
+              const isPinLinked = highlightedPinLines.has(lineNum);
               const diag = diagnosticByLine.get(lineNum);
               const diagTitle = diag ? `${diag.message}` : undefined;
+
+              const rowTone = isCurrent
+                ? 'bg-amber-500/25 text-amber-300 font-bold'
+                : diag?.severity === 'error'
+                  ? 'bg-rose-500/15 text-rose-300 font-semibold'
+                  : diag?.severity === 'warning'
+                    ? 'text-amber-300'
+                    : isPinLinked
+                      ? 'bg-emerald-500/20 text-emerald-300 font-semibold'
+                      : isCursorLine
+                        ? 'bg-slate-800/70 text-slate-200 font-semibold'
+                        : '';
 
               if (!canToggleBp) {
                 return (
                   <div
                     key={idx}
                     title={diagTitle}
-                    className={`px-2.5 h-6 flex items-center justify-end gap-1 ${
-                      isCurrent
-                        ? 'bg-amber-500/25 text-amber-300 font-bold'
-                        : diag?.severity === 'error'
-                          ? 'bg-rose-500/15 text-rose-300 font-semibold'
-                          : diag?.severity === 'warning'
-                            ? 'text-amber-300'
-                            : isCursorLine
-                              ? 'bg-slate-800/70 text-slate-200 font-semibold'
-                              : ''
-                    }`}
+                    style={{ height: `${lineHeightPx}px`, lineHeight: `${lineHeightPx}px` }}
+                    className={`px-2.5 flex items-center justify-end gap-1 ${rowTone}`}
                   >
                     {diag && (
                       <span className="text-[10px]">
@@ -343,17 +589,8 @@ export function CodeEditor({
                       : `Set breakpoint on line ${lineNum}`
                   }
                   aria-pressed={hasBp}
-                  className={`w-full px-2 h-6 flex items-center justify-between gap-1 text-right hover:bg-slate-800/80 transition-colors ${
-                    isCurrent
-                      ? 'bg-amber-500/25 text-amber-300 font-bold'
-                      : diag?.severity === 'error'
-                        ? 'bg-rose-500/15 text-rose-300 font-semibold'
-                        : diag?.severity === 'warning'
-                          ? 'text-amber-300'
-                          : isCursorLine
-                            ? 'bg-slate-800/70 text-slate-200 font-semibold'
-                            : ''
-                  }`}
+                  style={{ height: `${lineHeightPx}px`, lineHeight: `${lineHeightPx}px` }}
+                  className={`w-full px-2 flex items-center justify-between gap-1 text-right hover:bg-slate-800/80 transition-colors ${rowTone}`}
                 >
                   <span className="w-3.5 flex items-center justify-center shrink-0">
                     {hasBp ? (
@@ -392,22 +629,26 @@ export function CodeEditor({
                 const hasBp = breakpoints?.has(lineNum) ?? false;
                 const isCurrent = activeDebugLine === lineNum;
                 const isCursorLine = cursorLine === lineNum && !isCurrent;
+                const isPinLinked = highlightedPinLines.has(lineNum);
                 const diag = diagnosticByLine.get(lineNum);
                 return (
                   <div
                     key={idx}
-                    className={`h-6 w-full ${
+                    style={{ height: `${lineHeightPx}px` }}
+                    className={`w-full ${
                       isCurrent
                         ? 'bg-amber-400/20 border-y border-amber-400/40'
                         : diag?.severity === 'error'
                           ? 'bg-rose-500/20 border-l-2 border-rose-500 border-b border-rose-500/45'
                           : diag?.severity === 'warning'
                             ? 'bg-amber-500/12 border-l-2 border-amber-400'
-                            : hasBp
-                              ? 'bg-rose-500/10'
-                              : isCursorLine
-                                ? 'bg-slate-800/35'
-                                : ''
+                            : isPinLinked
+                              ? 'bg-emerald-500/16 border-y border-emerald-400/35'
+                              : hasBp
+                                ? 'bg-rose-500/10'
+                                : isCursorLine
+                                  ? 'bg-slate-800/35'
+                                  : ''
                     }`}
                   />
                 );
@@ -431,66 +672,115 @@ export function CodeEditor({
               autoCapitalize="off"
               autoComplete="off"
               autoCorrect="off"
-              className="code-input relative z-10 w-full h-full resize-none bg-transparent pt-3.5 pb-7 px-4 text-[13px] leading-6 font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none overflow-auto whitespace-pre"
+              style={{ fontSize: `${fontSize}px`, lineHeight: `${lineHeightPx}px` }}
+              className="code-input relative z-10 w-full h-full resize-none bg-transparent pt-3.5 pb-7 px-4 font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none overflow-auto whitespace-pre"
             />
 
-          {/* Auto-complete Suggestion Popup */}
-          {enableSyntaxAssist && completions.length > 0 && (
-            <div
-              role="listbox"
-              aria-label="MicroPython auto-complete suggestions"
-              style={{ top: `${popupCoords.top}px`, left: `${popupCoords.left}px` }}
-              className="absolute z-30 w-72 max-w-[calc(100%-16px)] bg-slate-900 border border-slate-700 rounded-xl m3-elev-3 overflow-hidden"
-            >
-              <div className="px-2.5 py-1 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between text-[10px] text-slate-400">
-                <span className="inline-flex items-center gap-1 font-medium text-emerald-300">
-                  <Sparkles className="w-3 h-3" />
-                  ESP32 Suggestions
-                </span>
-                <span>Tab / Enter</span>
+            {/* Auto-complete Suggestion Popup */}
+            {enableSyntaxAssist && completions.length > 0 && (
+              <div
+                role="listbox"
+                aria-label="MicroPython auto-complete suggestions"
+                style={{ top: `${popupCoords.top}px`, left: `${popupCoords.left}px` }}
+                className="absolute z-30 w-72 max-w-[calc(100%-16px)] bg-slate-900 border border-slate-700 rounded-xl m3-elev-3 overflow-hidden"
+              >
+                <div className="px-2.5 py-1 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between text-[10px] text-slate-400">
+                  <span className="inline-flex items-center gap-1 font-medium text-emerald-300">
+                    <Sparkles className="w-3 h-3" />
+                    ESP32 Suggestions
+                  </span>
+                  <span>Tab / Enter</span>
+                </div>
+                <ul className="max-h-52 overflow-y-auto divide-y divide-slate-800/70">
+                  {completions.map((item, idx) => {
+                    const active = idx === selectedCompletionIdx;
+                    return (
+                      <li key={`${item.label}-${idx}`}>
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected={active}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            applyCompletion(item);
+                          }}
+                          className={`w-full text-left px-3 py-2 flex flex-col gap-0.5 transition-colors ${
+                            active
+                              ? 'bg-emerald-950/90 text-white'
+                              : 'hover:bg-slate-800/70 text-slate-200'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-mono font-semibold text-emerald-300 truncate">
+                              {item.label}
+                            </span>
+                            <span className="font-mono text-[10px] text-slate-400 shrink-0">
+                              {item.kind}
+                            </span>
+                          </div>
+                          <span className="text-[11px] text-slate-400 truncate">
+                            {item.detail}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-              <ul className="max-h-52 overflow-y-auto divide-y divide-slate-800/70">
-                {completions.map((item, idx) => {
-                  const active = idx === selectedCompletionIdx;
-                  return (
-                    <li key={`${item.label}-${idx}`}>
-                      <button
-                        type="button"
-                        role="option"
-                        aria-selected={active}
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          applyCompletion(item);
-                        }}
-                        className={`w-full text-left px-3 py-2 flex flex-col gap-0.5 transition-colors ${
-                          active ? 'bg-emerald-950/90 text-white' : 'hover:bg-slate-800/70 text-slate-200'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-mono font-semibold text-emerald-300 truncate">
-                            {item.label}
-                          </span>
-                          <span className="font-mono text-[10px] text-slate-400 shrink-0">
-                            {item.kind}
-                          </span>
-                        </div>
-                        <span className="text-[11px] text-slate-400 truncate">
-                          {item.detail}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
+            )}
           </div>
         </div>
+
+        {/* Touch MicroPython Accessory Keyboard Bar (Tab, Symbols, Undo/Redo) */}
+        {showAccessoryBar && !readOnly && (
+          <div
+            aria-label="Touch MicroPython coding accessory bar"
+            className="flex items-center gap-1 px-2 py-1.5 bg-slate-900 border-t border-slate-800 overflow-x-auto no-scrollbar"
+          >
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={handleUndo}
+              disabled={!canUndo}
+              title="Undo edit"
+              aria-label="Undo edit"
+              className="m3-pressable min-w-[34px] min-h-[34px] rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-30 inline-flex items-center justify-center shrink-0"
+            >
+              <Undo2 className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={handleRedo}
+              disabled={!canRedo}
+              title="Redo edit"
+              aria-label="Redo edit"
+              className="m3-pressable min-w-[34px] min-h-[34px] rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-30 inline-flex items-center justify-center shrink-0 mr-1"
+            >
+              <Redo2 className="w-3.5 h-3.5" />
+            </button>
+
+            <span className="w-px h-5 bg-slate-700 shrink-0 mr-1" aria-hidden="true" />
+
+            {ACCESSORY_TOKENS.map((tok) => (
+              <button
+                key={tok.label}
+                type="button"
+                title={tok.title}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => handleAccessoryInsert(tok)}
+                className="m3-pressable min-h-[34px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+              >
+                {tok.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Real-time Syntax & Board Diagnostics Bar */}
       {enableSyntaxAssist && (
-        <div className="bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 px-3.5 py-2.5 space-y-2">
+        <div className="bg-md-surface-container-low rounded-2xl px-3.5 py-2.5 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 min-w-0">
               {errorCount === 0 && warningCount === 0 ? (
@@ -529,10 +819,10 @@ export function CodeEditor({
 
           {activeLineDiagnostic && (
             <div
-              className={`px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-2 border ${
+              className={`px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-2 ${
                 activeLineDiagnostic.severity === 'error'
-                  ? 'bg-md-error-container/50 border-md-error/30 text-md-on-error-container'
-                  : 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-400/30 text-amber-950 dark:text-amber-200'
+                  ? 'bg-md-error-container/60 text-md-on-error-container'
+                  : 'bg-amber-50/90 dark:bg-amber-950/50 text-amber-950 dark:text-amber-200'
               }`}
             >
               {activeLineDiagnostic.severity === 'error' ? (

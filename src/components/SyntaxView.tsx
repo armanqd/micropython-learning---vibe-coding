@@ -1,15 +1,35 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, Play, Copy, Check, X, RotateCcw } from 'lucide-react';
+import {
+  Bookmark,
+  BookOpen,
+  Check,
+  ChevronRight,
+  Copy,
+  Play,
+  RotateCcw,
+  Search,
+  Square,
+  X,
+} from 'lucide-react';
 import { SYNTAX_LIBRARY } from '../data/syntaxLibrary';
-import type { SyntaxEntry } from '../types/micropython';
+import {
+  createInitialEsp32State,
+  createInitialHardwareInputs,
+  MicroPythonEngine,
+} from '../engine/micropythonInterpreter';
+import type { SyntaxCategory, SyntaxEntry } from '../types/micropython';
 
 interface SyntaxViewProps {
   onTryInLab: (code: string) => void;
 }
 
-const CATEGORIES: Array<'All' | SyntaxEntry['category']> = [
+const BOOKMARK_STORAGE_KEY = 'micropy_lab_syntax_bookmarks_v1';
+
+const CATEGORIES: Array<'All' | SyntaxCategory> = [
   'All',
-  'Core Syntax',
+  'Keywords & Flow',
+  'Data Types & Operators',
+  'Built-in Functions',
   'machine Module',
   'Timing & System',
   'Sensors & Displays',
@@ -17,18 +37,37 @@ const CATEGORIES: Array<'All' | SyntaxEntry['category']> = [
 ];
 
 const QUICK_SEARCH_TERMS = [
+  'print',
+  'if',
+  'for',
+  'while',
+  'def',
+  'list',
+  'dict',
   'Pin',
   'PWM',
   'ADC',
   'I2C',
-  'SPI',
-  'UART',
-  'Timer',
   'ticks_ms',
-  'OLED',
-  'NeoPixel',
-  'WLAN',
+  'waveshare',
 ];
+
+function getBucketLetter(headword: string): string {
+  const first = headword.trim().charAt(0).toUpperCase();
+  if (first >= 'A' && first <= 'Z') return first;
+  return '#';
+}
+
+function loadSavedIds(): string[] {
+  try {
+    const raw = localStorage.getItem(BOOKMARK_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
 
 function highlightMatch(text: string, tokens: string[]) {
   if (tokens.length === 0) return text;
@@ -51,12 +90,32 @@ function highlightMatch(text: string, tokens: string[]) {
 }
 
 export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
-  const [category, setCategory] = useState<'All' | SyntaxEntry['category']>('All');
+  const [category, setCategory] = useState<'All' | SyntaxCategory>('All');
+  const [letterFilter, setLetterFilter] = useState<string>('All');
+  const [onlySaved, setOnlySaved] = useState(false);
   const [query, setQuery] = useState('');
+  const [savedIds, setSavedIds] = useState<string[]>(() => loadSavedIds());
+  const [selectedId, setSelectedId] = useState<string>(SYNTAX_LIBRARY[0]?.id ?? '');
+  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Press '/' anywhere outside an input to focus the Syntax search bar
+  const [isRunningPreview, setIsRunningPreview] = useState(false);
+  const [previewOutputs, setPreviewOutputs] = useState<string[]>([]);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const [hasRunPreview, setHasRunPreview] = useState(false);
+
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const stopFlagRef = useRef(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(savedIds));
+    } catch {
+      // Ignore storage failures
+    }
+  }, [savedIds]);
+
+  // Press '/' anywhere outside an input to focus the dictionary search bar
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
@@ -67,11 +126,44 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
       ) {
         e.preventDefault();
         searchInputRef.current?.focus();
+      } else if (e.key === 'Escape' && mobileDetailOpen) {
+        setMobileDetailOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileDetailOpen]);
+
+  useEffect(() => {
+    return () => {
+      stopFlagRef.current = true;
+    };
   }, []);
+
+  const sortedLibrary = useMemo(() => {
+    return [...SYNTAX_LIBRARY].sort((a, b) => {
+      const ba = getBucketLetter(a.headword);
+      const bb = getBucketLetter(b.headword);
+      if (ba === '#' && bb !== '#') return -1;
+      if (ba !== '#' && bb === '#') return 1;
+      return a.headword.localeCompare(b.headword);
+    });
+  }, []);
+
+  const availableLetters = useMemo(() => {
+    const set = new Set<string>();
+    for (const entry of sortedLibrary) {
+      if (category !== 'All' && entry.category !== category) continue;
+      if (onlySaved && !savedIds.includes(entry.id)) continue;
+      set.add(getBucketLetter(entry.headword));
+    }
+    const letters = Array.from(set).sort((a, b) => {
+      if (a === '#') return -1;
+      if (b === '#') return 1;
+      return a.localeCompare(b);
+    });
+    return ['All', ...letters];
+  }, [sortedLibrary, category, onlySaved, savedIds]);
 
   const searchTokens = useMemo(
     () =>
@@ -84,10 +176,14 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
   );
 
   const filtered = useMemo(() => {
-    return SYNTAX_LIBRARY.filter((entry) => {
+    return sortedLibrary.filter((entry) => {
       if (category !== 'All' && entry.category !== category) return false;
+      if (onlySaved && !savedIds.includes(entry.id)) return false;
+      if (letterFilter !== 'All' && getBucketLetter(entry.headword) !== letterFilter) return false;
       if (searchTokens.length === 0) return true;
       const haystack = [
+        entry.headword,
+        entry.partOfSpeech,
         entry.title,
         entry.category,
         entry.signature,
@@ -95,12 +191,76 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
         entry.pythonDiff ?? '',
         entry.code,
         ...entry.notes,
+        ...(entry.params?.map((p) => `${p.name} ${p.meaning}`) ?? []),
       ]
         .join('\n')
         .toLowerCase();
       return searchTokens.every((token) => haystack.includes(token));
     });
-  }, [category, searchTokens]);
+  }, [sortedLibrary, category, onlySaved, savedIds, letterFilter, searchTokens]);
+
+  const groupedEntries = useMemo(() => {
+    const groups: Array<{ letter: string; items: SyntaxEntry[] }> = [];
+    for (const entry of filtered) {
+      const letter = getBucketLetter(entry.headword);
+      const last = groups[groups.length - 1];
+      if (!last || last.letter !== letter) {
+        groups.push({ letter, items: [entry] });
+      } else {
+        last.items.push(entry);
+      }
+    }
+    return groups;
+  }, [filtered]);
+
+  const activeEntry = useMemo(
+    () =>
+      filtered.find((e) => e.id === selectedId) ??
+      filtered[0] ??
+      SYNTAX_LIBRARY.find((e) => e.id === selectedId) ??
+      SYNTAX_LIBRARY[0],
+    [filtered, selectedId]
+  );
+
+  // Reset preview output when changing selected entry
+  useEffect(() => {
+    stopFlagRef.current = true;
+    setIsRunningPreview(false);
+    setPreviewOutputs([]);
+    setPreviewError(null);
+    setHasRunPreview(false);
+  }, [activeEntry.id]);
+
+  // Reset letter filter if unavailable after category change
+  useEffect(() => {
+    if (letterFilter !== 'All' && !availableLetters.includes(letterFilter)) {
+      setLetterFilter('All');
+    }
+  }, [availableLetters, letterFilter]);
+
+  const toggleSaved = (id: string) => {
+    setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const handleSelectEntry = (id: string, openMobileSheet = true) => {
+    setSelectedId(id);
+    if (openMobileSheet) {
+      setMobileDetailOpen(true);
+    }
+  };
+
+  const handleJumpSeeAlso = (targetId: string) => {
+    const target = SYNTAX_LIBRARY.find((e) => e.id === targetId);
+    if (!target) return;
+    // Ensure target won't be hidden by active filters
+    if (category !== 'All' && target.category !== category) setCategory('All');
+    if (letterFilter !== 'All' && getBucketLetter(target.headword) !== letterFilter) {
+      setLetterFilter('All');
+    }
+    if (onlySaved && !savedIds.includes(target.id)) setOnlySaved(false);
+    if (query.trim() !== '') setQuery('');
+    setSelectedId(target.id);
+  };
 
   const handleCopy = async (id: string, text: string) => {
     let copied = false;
@@ -112,7 +272,6 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
     } catch {
       // Fallback below
     }
-
     if (!copied) {
       try {
         const el = document.createElement('textarea');
@@ -128,11 +287,270 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
         copied = false;
       }
     }
-
     if (copied) {
       setCopiedId(id);
       setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1800);
     }
+  };
+
+  const handleRunPreview = async (entry: SyntaxEntry) => {
+    if (entry.runnable === false || isRunningPreview) return;
+    stopFlagRef.current = false;
+    setIsRunningPreview(true);
+    setPreviewOutputs([]);
+    setPreviewError(null);
+    setHasRunPreview(true);
+
+    const freshState = createInitialEsp32State();
+    const engine = new MicroPythonEngine({
+      initialState: freshState,
+      getInputs: () => createInitialHardwareInputs(),
+      onStateChange: () => {
+        // Preview runs headless inside dictionary
+      },
+      onPrint: (txt) => {
+        setPreviewOutputs((prev) => [...prev, txt]);
+      },
+      shouldStop: () => stopFlagRef.current,
+    });
+
+    try {
+      await engine.runScript(entry.code);
+    } catch (err) {
+      setPreviewError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setIsRunningPreview(false);
+    }
+  };
+
+  const handleResetFilters = () => {
+    setQuery('');
+    setCategory('All');
+    setLetterFilter('All');
+    setOnlySaved(false);
+  };
+
+  const hasActiveFilters =
+    query.trim() !== '' || category !== 'All' || letterFilter !== 'All' || onlySaved;
+
+  const renderDefinitionBody = (entry: SyntaxEntry, isMobileSheet = false) => {
+    const isSaved = savedIds.includes(entry.id);
+    const seeAlsoEntries = (entry.seeAlso ?? [])
+      .map((id) => SYNTAX_LIBRARY.find((e) => e.id === id))
+      .filter((item): item is SyntaxEntry => Boolean(item));
+
+    return (
+      <div className="space-y-5">
+        {/* Headword Header */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-md-on-surface-variant">
+              <span>{entry.partOfSpeech}</span>
+              <span aria-hidden="true">·</span>
+              <span>{entry.category}</span>
+            </div>
+            <h2 className="font-mono text-xl sm:text-2xl font-bold text-md-on-surface break-words">
+              {highlightMatch(entry.headword, searchTokens)}
+            </h2>
+            <p className="text-sm font-medium text-md-on-surface-variant">
+              {highlightMatch(entry.title, searchTokens)}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => toggleSaved(entry.id)}
+              aria-pressed={isSaved}
+              aria-label={isSaved ? `Remove ${entry.headword} from saved` : `Bookmark ${entry.headword}`}
+              title={isSaved ? 'Saved to bookmarks' : 'Bookmark entry'}
+              className={`m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full transition-colors ${
+                isSaved
+                  ? 'bg-md-secondary-container text-md-primary'
+                  : 'bg-md-surface-container text-md-on-surface-variant hover:bg-md-surface-container-high'
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
+            </button>
+
+            {!isMobileSheet && (
+              <button
+                type="button"
+                onClick={() => onTryInLab(entry.code)}
+                className="m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all whitespace-nowrap shrink-0"
+              >
+                <Play className="w-3.5 h-3.5" />
+                <span>Try in Lab</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Syntax Pattern Box */}
+        <div className="flex items-center justify-between gap-2 font-mono text-xs text-md-on-tertiary-container bg-md-tertiary-container/50 rounded-2xl pl-4 pr-2 py-2.5">
+          <pre className="min-w-0 overflow-x-auto whitespace-pre-wrap leading-relaxed">
+            {highlightMatch(entry.signature, searchTokens)}
+          </pre>
+          <button
+            type="button"
+            onClick={() => void handleCopy(`sig-${entry.id}`, entry.signature)}
+            aria-label={`Copy ${entry.headword} syntax pattern`}
+            title={copiedId === `sig-${entry.id}` ? 'Copied!' : 'Copy syntax pattern'}
+            className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-xl bg-md-card/90 hover:bg-md-card text-md-on-surface transition-colors shrink-0"
+          >
+            {copiedId === `sig-${entry.id}` ? (
+              <Check className="w-3.5 h-3.5 text-md-primary" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" />
+            )}
+          </button>
+        </div>
+
+        {/* Plain-English Definition */}
+        <div className="space-y-2">
+          <h3 className="text-xs font-semibold text-md-on-surface">Definition</h3>
+          <p className="text-sm text-md-on-surface-variant leading-relaxed">
+            {highlightMatch(entry.summary, searchTokens)}
+          </p>
+          {entry.returns && (
+            <p className="text-xs text-md-on-surface-variant">
+              <strong className="font-semibold text-md-on-surface">Returns: </strong>
+              {entry.returns}
+            </p>
+          )}
+        </div>
+
+        {/* Parameters / Syntax Parts */}
+        {entry.params && entry.params.length > 0 && (
+          <div className="space-y-2 pt-3 border-t border-md-outline-variant/40">
+            <h3 className="text-xs font-semibold text-md-on-surface">Syntax Parts</h3>
+            <dl className="divide-y divide-md-outline-variant/30 text-xs">
+              {entry.params.map((p) => (
+                <div key={p.name} className="py-2 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                  <dt className="font-mono font-semibold text-md-primary sm:w-32 shrink-0">
+                    {p.name}
+                  </dt>
+                  <dd className="text-md-on-surface-variant leading-relaxed">{p.meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        {/* MicroPython vs CPython Difference */}
+        {entry.pythonDiff && (
+          <div className="rounded-2xl bg-md-surface-container-low px-4 py-3 text-xs text-md-on-surface-variant leading-relaxed">
+            <strong className="font-semibold text-md-on-surface">MicroPython Note: </strong>
+            {highlightMatch(entry.pythonDiff, searchTokens)}
+          </div>
+        )}
+
+        {/* Runnable Example */}
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold text-md-on-surface">Example</h3>
+            <div className="flex items-center gap-1.5">
+              {entry.runnable !== false && (
+                isRunningPreview ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopFlagRef.current = true;
+                    }}
+                    className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold bg-md-error text-white whitespace-nowrap"
+                  >
+                    <Square className="w-3 h-3" />
+                    <span>Stop</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void handleRunPreview(entry)}
+                    className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all whitespace-nowrap"
+                  >
+                    <Play className="w-3 h-3" />
+                    <span>Run Example</span>
+                  </button>
+                )
+              )}
+              <button
+                type="button"
+                onClick={() => void handleCopy(entry.id, entry.code)}
+                className="m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high transition-colors whitespace-nowrap"
+              >
+                {copiedId === entry.id ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-md-primary" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-slate-950 overflow-hidden">
+            <pre className="p-4 text-slate-100 font-mono text-xs leading-5 overflow-x-auto">
+              <code>{entry.code}</code>
+            </pre>
+          </div>
+
+          {hasRunPreview && (
+            <div className="rounded-2xl bg-slate-900 text-slate-100 px-4 py-3 font-mono text-xs space-y-1">
+              <div className="text-[11px] text-slate-400 font-sans font-medium">
+                Serial Output
+              </div>
+              {previewError ? (
+                <div className="text-rose-400">{previewError}</div>
+              ) : previewOutputs.length === 0 ? (
+                <div className="text-slate-400">
+                  {isRunningPreview ? 'Running...' : 'Finished with no console output.'}
+                </div>
+              ) : (
+                previewOutputs.map((line, i) => (
+                  <div key={i} className="whitespace-pre-wrap break-words text-emerald-300">
+                    {line}
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Notes */}
+        {entry.notes.length > 0 && (
+          <div className="pt-3 border-t border-md-outline-variant/40 space-y-1.5">
+            <h3 className="text-xs font-semibold text-md-on-surface">Usage Notes</h3>
+            <ul className="space-y-1 text-xs text-md-on-surface-variant list-disc list-inside leading-relaxed">
+              {entry.notes.map((n, idx) => (
+                <li key={idx}>{highlightMatch(n, searchTokens)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* See Also Cross-References */}
+        {seeAlsoEntries.length > 0 && (
+          <div className="pt-3 border-t border-md-outline-variant/40 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-md-on-surface">See also:</span>
+            {seeAlsoEntries.map((rel) => (
+              <button
+                key={rel.id}
+                type="button"
+                onClick={() => handleJumpSeeAlso(rel.id)}
+                className="m3-pressable inline-flex items-center min-h-[34px] px-3 py-1 rounded-full bg-md-surface-container text-xs font-mono text-md-primary hover:bg-md-secondary-container hover:text-md-on-secondary-container transition-colors whitespace-nowrap"
+              >
+                {rel.headword}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
   };
 
   return (
@@ -142,52 +560,70 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2 text-xs font-medium text-md-on-surface-variant">
-              <span>Reference Guide</span>
+              <span>Syntax Dictionary</span>
               <span aria-hidden="true">·</span>
-              <span>MicroPython v1.24 on ESP32</span>
+              <span>MicroPython &amp; ESP32</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">
-                {filtered.length} of {SYNTAX_LIBRARY.length} APIs
+                {filtered.length} of {SYNTAX_LIBRARY.length} entries
               </span>
             </div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-md-on-surface text-balance">
-              MicroPython Syntax &amp; ESP32 Standard Library
+              MicroPython Syntax Dictionary
             </h1>
           </div>
 
-          {/* Dedicated Search Bar for machine libraries & API docs */}
-          <div className="relative w-full lg:w-[26rem]">
-            <Search className="w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter machine.Pin, PWM, SPI, UART, ticks_ms..."
-              aria-label="Search MicroPython machine libraries and API documentation"
-              className="w-full min-h-[44px] pl-10 pr-20 py-2 text-sm bg-md-surface-container rounded-full border border-md-outline-variant/60 text-md-on-surface placeholder:text-md-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-md-primary"
-            />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Clear search query"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 min-w-[30px] min-h-[30px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high hover:text-md-on-surface transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            ) : (
-              <kbd className="hidden sm:inline-flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-md-on-surface-variant bg-md-card border border-md-outline-variant rounded-md pointer-events-none">
-                /
-              </kbd>
-            )}
+          <div className="flex items-center gap-2 w-full lg:w-auto">
+            {/* Search Bar */}
+            <div className="relative flex-1 lg:w-[24rem]">
+              <Search className="w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Look up print, if, for, Pin, PWM, list..."
+                aria-label="Search the MicroPython syntax dictionary"
+                className="w-full min-h-[46px] pl-11 pr-14 py-2 text-sm bg-md-surface-container-high rounded-full text-md-on-surface placeholder:text-md-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-md-primary"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search query"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[38px] min-h-[38px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-highest hover:text-md-on-surface transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              ) : (
+                <kbd className="hidden sm:inline-flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[10px] font-mono text-md-on-surface-variant bg-md-card rounded-md pointer-events-none">
+                  /
+                </kbd>
+              )}
+            </div>
+
+            {/* Bookmarks Filter Toggle */}
+            <button
+              type="button"
+              onClick={() => setOnlySaved((v) => !v)}
+              aria-pressed={onlySaved}
+              title={onlySaved ? 'Showing bookmarked entries' : 'Show bookmarked entries'}
+              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[46px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                onlySaved
+                  ? 'bg-md-primary text-md-on-primary'
+                  : 'bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high'
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 ${onlySaved ? 'fill-current' : ''}`} />
+              <span className="tabular-nums">Saved ({savedIds.length})</span>
+            </button>
           </div>
         </div>
 
-        {/* Quick API Keyword Suggestions */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-medium text-md-on-surface-variant mr-1">
-            Quick filter:
+        {/* Quick Lookup Words */}
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
+          <span className="text-[11px] font-medium text-md-on-surface-variant mr-1 whitespace-nowrap shrink-0">
+            Quick lookup:
           </span>
           {QUICK_SEARCH_TERMS.map((term) => {
             const active = query.trim().toLowerCase() === term.toLowerCase();
@@ -196,10 +632,10 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
                 key={term}
                 type="button"
                 onClick={() => setQuery(active ? '' : term)}
-                className={`px-2.5 py-1 rounded-lg font-mono text-[11px] border transition-colors ${
+                className={`min-h-[34px] px-3 py-1 rounded-full font-mono text-[11px] transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-md-primary text-md-on-primary border-md-primary font-semibold'
-                    : 'bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant/60 hover:bg-md-surface-container hover:text-md-on-surface'
+                    ? 'bg-md-primary text-md-on-primary font-semibold'
+                    : 'bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface'
                 }`}
               >
                 {term}
@@ -209,9 +645,9 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
         </div>
       </div>
 
-      {/* Material 3 Category Filter Chip Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Category Tabs + Reset */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5 min-w-0">
           {CATEGORIES.map((cat) => {
             const active = category === cat;
             return (
@@ -219,194 +655,223 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap shrink-0 ${
+                className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container'
-                    : 'bg-md-surface text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container'
+                    ? 'bg-md-secondary-container text-md-on-secondary-container'
+                    : 'bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface'
                 }`}
               >
                 {active && <Check className="w-3.5 h-3.5" />}
-                {cat}
+                <span>{cat}</span>
               </button>
             );
           })}
         </div>
 
-        {(query.trim() !== '' || category !== 'All') && (
+        {hasActiveFilters && (
           <button
             type="button"
-            onClick={() => {
-              setQuery('');
-              setCategory('All');
-            }}
-            title={`Reset filters (${filtered.length} shown)`}
-            aria-label="Reset filters"
-            className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full text-md-primary bg-md-primary-container/40 hover:bg-md-primary-container/70 transition-colors shrink-0"
+            onClick={handleResetFilters}
+            title="Reset all filters"
+            aria-label="Reset all filters"
+            className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-primary bg-md-primary-container/50 hover:bg-md-primary-container transition-colors shrink-0"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
         )}
       </div>
 
-      {/* Python vs MicroPython Quick Comparison Card (hidden while actively filtering) */}
-      {searchTokens.length === 0 && category === 'All' && (
-        <section className="bg-md-card rounded-3xl border border-md-outline-variant/60 overflow-hidden">
-          <div className="px-6 py-4 border-b border-md-outline-variant/40 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-base font-semibold text-md-on-surface">
-              Standard Python vs. MicroPython on ESP32
-            </h2>
-            <span className="text-xs text-md-on-surface-variant">Key embedded runtime differences</span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-md-surface-container-low text-md-on-surface-variant border-b border-md-outline-variant/40">
-                <tr>
-                  <th className="py-3 px-6 font-semibold">Feature</th>
-                  <th className="py-3 px-5 font-semibold">Desktop CPython</th>
-                  <th className="py-3 px-5 font-semibold">MicroPython (ESP32)</th>
-                  <th className="py-3 px-6 font-semibold">Why It Matters</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-md-outline-variant/30 text-md-on-surface-variant">
-                <tr>
-                  <td className="py-3 px-6 font-medium text-md-on-surface">Non-blocking Timing</td>
-                  <td className="py-3 px-5 font-mono">time.monotonic()</td>
-                  <td className="py-3 px-5 font-mono text-md-primary font-medium">utime.ticks_ms() / ticks_diff()</td>
-                  <td className="py-3 px-6">Avoids floating-point allocation and 30-bit timer wrap bugs.</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-6 font-medium text-md-on-surface">Hardware I/O</td>
-                  <td className="py-3 px-5 font-mono">OS drivers / files</td>
-                  <td className="py-3 px-5 font-mono text-md-primary font-medium">machine.Pin, PWM, ADC, I2C, SPI</td>
-                  <td className="py-3 px-6">Direct register-level control of 3.3V GPIO pins and buses.</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-6 font-medium text-md-on-surface">Memory Budget</td>
-                  <td className="py-3 px-5">Gigabytes of RAM</td>
-                  <td className="py-3 px-5 font-mono tabular-nums">~110 KB free SRAM</td>
-                  <td className="py-3 px-6">Use tuples for constants and gc.collect() in long loops.</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-6 font-medium text-md-on-surface">Networking</td>
-                  <td className="py-3 px-5 font-mono">requests / OS Wi-Fi</td>
-                  <td className="py-3 px-5 font-mono text-md-primary font-medium">network.WLAN / urequests</td>
-                  <td className="py-3 px-6">2.4 GHz radio managed explicitly via STA_IF or AP_IF.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
+      {/* A-Z Dictionary Alphabet Bar */}
+      <div
+        role="navigation"
+        aria-label="Alphabetical index"
+        className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5"
+      >
+        {availableLetters.map((letter) => {
+          const active = letterFilter === letter;
+          return (
+            <button
+              key={letter}
+              type="button"
+              onClick={() => setLetterFilter(letter)}
+              aria-pressed={active}
+              className={`m3-pressable min-w-[36px] min-h-[36px] px-2.5 rounded-xl font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                active
+                  ? 'bg-md-primary text-md-on-primary'
+                  : 'bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface'
+              }`}
+            >
+              {letter}
+            </button>
+          );
+        })}
+      </div>
 
-      {/* Reference Cards Grid */}
+      {/* Empty State or Dictionary Two-Pane Master-Detail */}
       {filtered.length === 0 ? (
-        <div className="bg-md-card rounded-3xl border border-md-outline-variant/60 p-8 text-center space-y-3">
+        <div className="bg-md-card rounded-[24px] border border-md-outline-variant/50 p-8 text-center space-y-3">
+          <BookOpen className="w-7 h-7 text-md-outline mx-auto" />
           <p className="text-sm text-md-on-surface-variant">
-            No matching syntax or <code className="font-mono text-md-on-surface">machine</code> library docs found for &ldquo;{query}&rdquo;.
+            {onlySaved && savedIds.length === 0
+              ? 'No bookmarked entries yet. Tap the bookmark icon on any word to save it here.'
+              : `No dictionary entries match "${query || category}".`}
           </p>
           <button
             type="button"
-            onClick={() => {
-              setQuery('');
-              setCategory('All');
-            }}
-            className="m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold"
+            onClick={handleResetFilters}
+            className="m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Show all {SYNTAX_LIBRARY.length} API entries
+            <span>Show all {SYNTAX_LIBRARY.length} entries</span>
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {filtered.map((entry) => (
-            <article
-              key={entry.id}
-              className="bg-md-card min-w-0 rounded-3xl border border-md-outline-variant/60 p-5 sm:p-6 flex flex-col justify-between gap-4"
-            >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1 min-w-0">
-                    <div className="text-xs text-md-on-surface-variant">{entry.category}</div>
-                    <h3 className="font-display text-lg font-semibold text-md-on-surface">
-                      {highlightMatch(entry.title, searchTokens)}
-                    </h3>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onTryInLab(entry.code)}
-                    title="Try in Lab"
-                    aria-label={`Try ${entry.title} in ESP32 Lab`}
-                    className="m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0"
-                  >
-                    <Play className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {/* API Signature Code Block with Copy to Clipboard */}
-                <div className="flex items-center justify-between gap-2 font-mono text-xs text-md-on-tertiary-container bg-md-tertiary-container/50 border border-md-tertiary/20 rounded-2xl pl-3.5 pr-2 py-2">
-                  <div className="min-w-0 overflow-x-auto whitespace-nowrap">
-                    {highlightMatch(entry.signature, searchTokens)}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => void handleCopy(`sig-${entry.id}`, entry.signature)}
-                    aria-label={`Copy ${entry.title} signature to clipboard`}
-                    title={copiedId === `sig-${entry.id}` ? 'Copied!' : 'Copy to Clipboard'}
-                    className="m3-pressable inline-flex items-center justify-center w-8 h-8 rounded-xl bg-md-card/85 hover:bg-md-card text-md-on-surface border border-md-outline-variant/50 transition-colors shrink-0"
-                  >
-                    {copiedId === `sig-${entry.id}` ? (
-                      <Check className="w-3.5 h-3.5 text-md-primary" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                </div>
-
-                <p className="text-sm text-md-on-surface-variant leading-relaxed">
-                  {highlightMatch(entry.summary, searchTokens)}
-                </p>
-
-                {entry.pythonDiff && (
-                  <p className="text-xs text-md-on-surface-variant bg-md-surface-container-low border border-md-outline-variant/40 rounded-2xl px-3.5 py-2.5">
-                    <strong className="font-semibold text-md-on-surface">MicroPython Note: </strong>
-                    {highlightMatch(entry.pythonDiff, searchTokens)}
-                  </p>
-                )}
-
-                {/* MicroPython Code Block with Copy to Clipboard Header */}
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden">
-                  <div className="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-slate-900/90 border-b border-slate-800">
-                    <span className="font-mono text-[11px] font-medium text-slate-400">
-                      MicroPython · main.py
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* Left Column: Alphabetical Dictionary Word List */}
+          <section
+            aria-label="Dictionary index"
+            className="lg:col-span-5 bg-md-card rounded-[24px] border border-md-outline-variant/50 overflow-hidden"
+          >
+            <div className="divide-y divide-md-outline-variant/35 lg:max-h-[74vh] lg:overflow-y-auto">
+              {groupedEntries.map((group) => (
+                <div key={group.letter}>
+                  <div className="sticky top-0 z-10 px-5 py-2 bg-md-surface-container-low/95 backdrop-blur-sm border-b border-md-outline-variant/30 flex items-center justify-between text-xs font-mono font-bold text-md-primary">
+                    <span>{group.letter === '#' ? '# Symbols' : group.letter}</span>
+                    <span className="text-[11px] font-normal text-md-on-surface-variant tabular-nums">
+                      {group.items.length}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => void handleCopy(entry.id, entry.code)}
-                      title={copiedId === entry.id ? 'Copied to Clipboard!' : 'Copy to Clipboard'}
-                      aria-label={`Copy ${entry.title} code to clipboard`}
-                      className="m3-pressable inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-colors shrink-0"
-                    >
-                      {copiedId === entry.id ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5 text-slate-300" />
-                      )}
-                    </button>
                   </div>
-                  <pre className="p-4 text-slate-100 font-mono text-xs leading-5 overflow-x-auto">
-                    <code>{entry.code}</code>
-                  </pre>
-                </div>
-              </div>
 
-              <ul className="pt-2 border-t border-md-outline-variant/40 space-y-1 text-xs text-md-on-surface-variant list-disc list-inside">
-                {entry.notes.map((n, idx) => (
-                  <li key={idx}>{highlightMatch(n, searchTokens)}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+                  <div className="divide-y divide-md-outline-variant/25">
+                    {group.items.map((entry) => {
+                      const isSelected = activeEntry.id === entry.id;
+                      const isSaved = savedIds.includes(entry.id);
+                      return (
+                        <div
+                          key={entry.id}
+                          className={`flex items-center gap-2 pr-2 transition-colors ${
+                            isSelected
+                              ? 'bg-md-secondary-container/70 text-md-on-secondary-container'
+                              : 'hover:bg-md-surface-container-low text-md-on-surface'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => handleSelectEntry(entry.id, true)}
+                            aria-current={isSelected ? 'true' : undefined}
+                            className="flex-1 min-w-0 text-left px-5 py-3.5 min-h-[64px] space-y-0.5"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono text-sm font-semibold truncate">
+                                {highlightMatch(entry.headword, searchTokens)}
+                              </span>
+                              <span className="text-[11px] text-md-on-surface-variant shrink-0">
+                                {entry.partOfSpeech}
+                              </span>
+                            </div>
+                            <p className="text-xs text-md-on-surface-variant line-clamp-1">
+                              {highlightMatch(entry.summary, searchTokens)}
+                            </p>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => toggleSaved(entry.id)}
+                            aria-label={isSaved ? `Unsave ${entry.headword}` : `Save ${entry.headword}`}
+                            className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:text-md-primary hover:bg-md-surface-container transition-colors shrink-0"
+                          >
+                            <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current text-md-primary' : ''}`} />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleSelectEntry(entry.id, true)}
+                            aria-label={`Open ${entry.headword}`}
+                            className="lg:hidden m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full text-md-on-surface-variant shrink-0"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Right Column (Desktop): Sticky Full Dictionary Definition */}
+          <section
+            aria-label="Dictionary entry definition"
+            className="hidden lg:block lg:col-span-7 lg:sticky lg:top-20 bg-md-card rounded-[24px] border border-md-outline-variant/50 p-6"
+          >
+            {renderDefinitionBody(activeEntry, false)}
+          </section>
+        </div>
+      )}
+
+      {/* Mobile Material 3 Bottom Sheet Definition Drawer */}
+      {mobileDetailOpen && activeEntry && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs"
+          onClick={() => setMobileDetailOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Dictionary entry for ${activeEntry.headword}`}
+        >
+          <div
+            className="w-full max-h-[88vh] bg-md-card rounded-t-[28px] flex flex-col overflow-hidden m3-elev-2"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Drag Handle + Sheet Close Bar */}
+            <div className="pt-3 pb-2 px-5 border-b border-md-outline-variant/40 flex flex-col items-center gap-2 shrink-0">
+              <div className="w-10 h-1.5 rounded-full bg-md-outline-variant" aria-hidden="true" />
+              <div className="w-full flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-md-on-surface-variant">
+                  Dictionary Entry
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileDetailOpen(false)}
+                  aria-label="Close dictionary entry"
+                  className="m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Scrollable Body */}
+            <div className="flex-1 overflow-y-auto px-5 py-5">
+              {renderDefinitionBody(activeEntry, true)}
+            </div>
+
+            {/* Thumb-Zone Bottom CTA Bar */}
+            <div className="p-4 border-t border-md-outline-variant/40 bg-md-card flex items-center gap-2.5 shrink-0">
+              {activeEntry.runnable !== false && (
+                <button
+                  type="button"
+                  onClick={() => void handleRunPreview(activeEntry)}
+                  disabled={isRunningPreview}
+                  className="m3-pressable flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold whitespace-nowrap"
+                >
+                  <Play className="w-4 h-4" />
+                  <span>{isRunningPreview ? 'Running...' : 'Run Example'}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileDetailOpen(false);
+                  onTryInLab(activeEntry.code);
+                }}
+                className="m3-pressable flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold m3-elev-1 whitespace-nowrap"
+              >
+                <Play className="w-4 h-4" />
+                <span>Try in Lab</span>
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

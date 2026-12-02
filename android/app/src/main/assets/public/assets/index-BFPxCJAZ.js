@@ -11579,6 +11579,16 @@ var BookOpen = createLucideIcon("book-open", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Bookmark = createLucideIcon("bookmark", [["path", {
+	d: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z",
+	key: "1fy3hk"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Bot = createLucideIcon("bot", [
 	["path", {
 		d: "M12 8V4H8",
@@ -11892,6 +11902,23 @@ var CodeXml = createLucideIcon("code-xml", [
 		key: "e7oirm"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Columns2 = createLucideIcon("columns-2", [["rect", {
+	width: "18",
+	height: "18",
+	x: "3",
+	y: "3",
+	rx: "2",
+	key: "afitv7"
+}], ["path", {
+	d: "M12 3v18",
+	key: "108xh3"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12309,6 +12336,28 @@ var HardDrive = createLucideIcon("hard-drive", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Info = createLucideIcon("info", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 16v-4",
+		key: "1dtifu"
+	}],
+	["path", {
+		d: "M12 8h.01",
+		key: "e9boi3"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Layers$1 = createLucideIcon("layers", [
 	["path", {
 		d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",
@@ -12437,6 +12486,30 @@ var Maximize2 = createLucideIcon("maximize-2", [
 	["path", {
 		d: "M9 21H3v-6",
 		key: "wtvkvv"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Minimize2 = createLucideIcon("minimize-2", [
+	["path", {
+		d: "m14 10 7-7",
+		key: "oa77jy"
+	}],
+	["path", {
+		d: "M20 10h-6V4",
+		key: "mjg0md"
+	}],
+	["path", {
+		d: "m3 21 7-7",
+		key: "tjx5ai"
+	}],
+	["path", {
+		d: "M4 14h6v6",
+		key: "rmj7iw"
 	}]
 ]);
 /**
@@ -12685,6 +12758,19 @@ var Radio = createLucideIcon("radio", [
 		key: "1c9p78"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Redo2 = createLucideIcon("redo-2", [["path", {
+	d: "m15 14 5-5-5-5",
+	key: "12vg1m"
+}], ["path", {
+	d: "M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13",
+	key: "6uklza"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -13049,6 +13135,19 @@ var TriangleAlert = createLucideIcon("triangle-alert", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Undo2 = createLucideIcon("undo-2", [["path", {
+	d: "M9 14 4 9l5-5",
+	key: "102s5s"
+}], ["path", {
+	d: "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11",
+	key: "f3b9sd"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Unplug = createLucideIcon("unplug", [
 	["path", {
 		d: "m19 5 3-3",
@@ -13294,6 +13393,69 @@ var Zap = createLucideIcon("zap", [["path", {
 	d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
 	key: "1xq2db"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ZoomIn = createLucideIcon("zoom-in", [
+	["circle", {
+		cx: "11",
+		cy: "11",
+		r: "8",
+		key: "4ej97u"
+	}],
+	["line", {
+		x1: "21",
+		x2: "16.65",
+		y1: "21",
+		y2: "16.65",
+		key: "13gj7c"
+	}],
+	["line", {
+		x1: "11",
+		x2: "11",
+		y1: "8",
+		y2: "14",
+		key: "1vmskp"
+	}],
+	["line", {
+		x1: "8",
+		x2: "14",
+		y1: "11",
+		y2: "11",
+		key: "durymu"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ZoomOut = createLucideIcon("zoom-out", [
+	["circle", {
+		cx: "11",
+		cy: "11",
+		r: "8",
+		key: "4ej97u"
+	}],
+	["line", {
+		x1: "21",
+		x2: "16.65",
+		y1: "21",
+		y2: "16.65",
+		key: "13gj7c"
+	}],
+	["line", {
+		x1: "8",
+		x2: "14",
+		y1: "11",
+		y2: "11",
+		key: "durymu"
+	}]
+]);
 // src/hooks/usePWAInstall.ts
 var import_client = require_client();
 function usePWAInstall() {
@@ -13434,17 +13596,19 @@ function PWAInstallButton() {
 		},
 		title: "Install Android APK / App",
 		"aria-label": "Install Android APK or WebAPK",
-		className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4" })
+		className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface transition-colors shrink-0",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-[18px] h-[18px]" })
 	}), showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4",
+		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-[2px] p-0 sm:p-4",
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-labelledby": "install-dialog-title",
+		onClick: () => setShowGuide(false),
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full sm:max-w-lg bg-md-surface rounded-t-3xl sm:rounded-3xl p-6 pb-safe m3-elev-3 border border-md-outline-variant/60 space-y-4",
+			className: "m3-sheet-enter w-full sm:max-w-lg bg-md-surface-container-low rounded-t-[28px] sm:rounded-[28px] p-6 pb-safe m3-elev-3 space-y-4",
+			onClick: (e) => e.stopPropagation(),
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-10 h-1 bg-md-outline-variant rounded-full mx-auto sm:hidden" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-8 h-1 bg-md-outline/40 rounded-full mx-auto sm:hidden" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -13461,21 +13625,21 @@ function PWAInstallButton() {
 						type: "button",
 						onClick: () => setShowGuide(false),
 						"aria-label": "Close install instructions",
-						className: "min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors",
+						className: "min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high transition-colors",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" })
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-2 gap-1.5 p-1 bg-md-surface-container rounded-2xl",
+					className: "grid grid-cols-2 gap-1 p-1 bg-md-surface-container-highest rounded-full",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setActiveMode("apk"),
-						className: `inline-flex items-center justify-center gap-1.5 min-h-[38px] rounded-xl text-xs font-semibold transition-colors ${activeMode === "apk" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+						className: `inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-full text-xs font-semibold transition-colors ${activeMode === "apk" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Package, { className: "w-3.5 h-3.5 text-md-primary" }), "Android APK Build"]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setActiveMode("webapk"),
-						className: `inline-flex items-center justify-center gap-1.5 min-h-[38px] rounded-xl text-xs font-semibold transition-colors ${activeMode === "webapk" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+						className: `inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-full text-xs font-semibold transition-colors ${activeMode === "webapk" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-3.5 h-3.5 text-md-primary" }), "Instant WebAPK"]
 					})]
 				}),
@@ -13483,14 +13647,14 @@ function PWAInstallButton() {
 					className: "space-y-3",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl p-4 space-y-2 border border-md-outline-variant/50 text-xs",
+							className: "bg-md-surface-container rounded-2xl p-4 space-y-2 text-xs",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-semibold text-md-on-surface",
 									children: "Capacitor Android Project"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "font-mono text-[11px] px-2 py-0.5 rounded-lg bg-md-secondary-container text-md-on-secondary-container",
+									className: "font-mono text-[11px] font-semibold text-md-primary",
 									children: "com.micropylab.esp32"
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
@@ -13650,28 +13814,28 @@ function ThemePicker({ mode, palette, onChangeMode, onChangePalette }) {
 			"aria-expanded": open,
 			"aria-label": "Choose app theme",
 			title: "Appearance & Theme",
-			className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-md-surface-container text-md-on-surface border border-md-outline-variant/60 hover:bg-md-surface-container-high transition-colors shrink-0",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, { className: "w-4 h-4 text-md-primary" })
+			className: `m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full transition-colors shrink-0 ${open ? "bg-md-secondary-container text-md-on-secondary-container" : "text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, { className: "w-[18px] h-[18px]" })
 		}), open && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "fixed inset-0 z-40",
+			className: "fixed inset-0 z-40 bg-black/35 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none",
 			onClick: () => setOpen(false),
 			"aria-hidden": "true"
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			role: "dialog",
 			"aria-label": "Material You Theme Settings",
-			className: "fixed sm:absolute bottom-0 sm:bottom-auto sm:top-12 right-0 left-0 sm:left-auto z-50 w-full sm:w-80 bg-md-card text-md-on-surface rounded-t-3xl sm:rounded-3xl border border-md-outline-variant/60 p-5 pb-safe m3-elev-3 space-y-4",
+			className: "m3-sheet-enter fixed sm:absolute bottom-0 sm:bottom-auto sm:top-12 right-0 left-0 sm:left-auto z-50 w-full sm:w-80 bg-md-surface-container-low text-md-on-surface rounded-t-[28px] sm:rounded-[28px] p-5 pb-safe m3-elev-3 space-y-5",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-10 h-1 bg-md-outline-variant rounded-full mx-auto sm:hidden" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-8 h-1 bg-md-outline/40 rounded-full mx-auto sm:hidden" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "font-display text-sm font-bold text-md-on-surface",
+						className: "font-display text-base font-semibold text-md-on-surface",
 						children: "Appearance & Theme"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: () => setOpen(false),
 						"aria-label": "Close theme menu",
-						className: "min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors",
+						className: "min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high transition-colors",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 					})]
 				}),
@@ -13681,21 +13845,22 @@ function ThemePicker({ mode, palette, onChangeMode, onChangePalette }) {
 						className: "text-xs font-medium text-md-on-surface-variant",
 						children: "Display Mode"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "grid grid-cols-3 gap-1.5 p-1 bg-md-surface-container rounded-full",
+						className: "grid grid-cols-3 gap-1 p-1 bg-md-surface-container-highest rounded-full",
 						children: MODES.map((m) => {
 							const Icon = m.icon;
 							const active = mode === m.id;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => onChangeMode(m.id),
-								className: `m3-pressable min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${active ? "bg-md-primary text-md-on-primary m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+								"aria-pressed": active,
+								className: `m3-pressable min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${active ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-3.5 h-3.5" }), m.label]
 							}, m.id);
 						})
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-2",
+					className: "space-y-2 pb-1",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "text-xs font-medium text-md-on-surface-variant",
 						children: "Material You Color"
@@ -13706,11 +13871,12 @@ function ThemePicker({ mode, palette, onChangeMode, onChangePalette }) {
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => onChangePalette(p.id),
-								className: `m3-pressable min-h-[42px] px-3 py-2 rounded-2xl border text-left flex items-center gap-2.5 text-xs font-semibold transition-colors ${active ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary" : "bg-md-surface-container-low text-md-on-surface border-md-outline-variant/50 hover:bg-md-surface-container"}`,
+								"aria-pressed": active,
+								className: `m3-pressable min-h-[44px] px-3.5 py-2 rounded-2xl text-left flex items-center gap-2.5 text-xs font-semibold transition-colors ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "w-4 h-4 rounded-full shrink-0 flex items-center justify-center text-white",
+									className: "w-5 h-5 rounded-full shrink-0 flex items-center justify-center text-white",
 									style: { backgroundColor: p.swatch },
-									children: active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-2.5 h-2.5" })
+									children: active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3 h-3" })
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "truncate",
 									children: p.label
@@ -13818,39 +13984,43 @@ function Header({ activeTab, onSelectTab, themeMode, themePalette, onChangeTheme
 		onSelectTab(tab);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-		className: "sticky top-0 z-30 pt-safe bg-md-surface-container-low border-b border-md-outline-variant/50 w-full",
+		className: "sticky top-0 z-30 pt-safe bg-md-surface/95 backdrop-blur-md border-b border-md-outline-variant/40 w-full",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "max-w-[1440px] mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => handleSelectMobileTab("dashboard"),
-					className: "font-display text-base sm:text-lg font-bold tracking-tight text-md-on-surface whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary rounded-lg",
+					className: "font-display text-base sm:text-lg font-bold tracking-tight text-md-on-surface whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary rounded-lg px-1",
 					children: "MicroPy Lab"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-					className: "hidden lg:flex items-center gap-1.5",
+					className: "hidden lg:flex items-center gap-1",
 					"aria-label": "Primary navigation",
 					children: DESKTOP_NAV_ITEMS.map((item) => {
 						const active = activeTab === item.id;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => onSelectTab(item.id),
-							className: `m3-pressable px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary ${active ? "bg-md-secondary-container text-md-on-secondary-container font-semibold" : "text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
-							children: item.label
+							"aria-current": active ? "page" : void 0,
+							className: `m3-pressable relative px-3.5 h-10 rounded-xl inline-flex items-center text-sm whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary ${active ? "text-md-primary font-semibold" : "text-md-on-surface-variant font-medium hover:bg-md-surface-container hover:text-md-on-surface"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label }), active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "absolute bottom-0.5 left-1/2 -translate-x-1/2 w-6 h-[3px] rounded-full bg-md-primary"
+							})]
 						}, item.id);
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-1.5 shrink-0",
+					className: "flex items-center gap-1 shrink-0",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: onOpenTutor,
 							title: "AI Tutor",
 							"aria-label": "Open AI Tutor",
-							className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 transition-all shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4" })
+							className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 m3-elev-1 transition-all shrink-0 mr-0.5",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-[18px] h-[18px]" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemePicker, {
 							mode: themeMode,
@@ -13864,26 +14034,26 @@ function Header({ activeTab, onSelectTab, themeMode, themePalette, onChangeTheme
 							onClick: () => setMoreOpen((v) => !v),
 							"aria-expanded": moreOpen,
 							"aria-label": "More tools and views",
-							className: `lg:hidden m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full border transition-colors shrink-0 ${isMoreActive || moreOpen ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary/40" : "bg-md-surface-container text-md-on-surface border-md-outline-variant/60 hover:bg-md-surface-container-high"}`,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ellipsis, { className: "w-4 h-4" })
+							className: `lg:hidden m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full transition-colors shrink-0 ${isMoreActive || moreOpen ? "bg-md-secondary-container text-md-on-secondary-container" : "text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ellipsis, { className: "w-5 h-5" })
 						})
 					]
 				})
 			]
 		})
 	}), moreOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-black/45",
+		className: "lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-[2px]",
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-label": "More app sections",
 		onClick: () => setMoreOpen(false),
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full bg-md-surface rounded-t-3xl border-t border-md-outline-variant/60 p-5 pb-safe space-y-4 m3-elev-3",
+			className: "m3-sheet-enter w-full bg-md-surface-container-low rounded-t-[28px] p-5 pb-safe space-y-4 m3-elev-3",
 			onClick: (e) => e.stopPropagation(),
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-10 h-1 bg-md-outline-variant rounded-full mx-auto" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-8 h-1 bg-md-outline/40 rounded-full mx-auto" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between",
+					className: "flex items-center justify-between px-1",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						className: "font-display text-base font-bold text-md-on-surface",
 						children: "Explore & Tools"
@@ -13891,30 +14061,30 @@ function Header({ activeTab, onSelectTab, themeMode, themePalette, onChangeTheme
 						type: "button",
 						onClick: () => setMoreOpen(false),
 						"aria-label": "Close menu",
-						className: "min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container",
+						className: "min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-4 max-h-[65dvh] overflow-y-auto",
+					className: "space-y-4 max-h-[65dvh] overflow-y-auto no-scrollbar",
 					children: [MORE_MENU_CATEGORIES.map((group) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-1.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "px-1 text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant",
+							className: "px-2 text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant",
 							children: group.category
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "space-y-1.5",
+							className: "space-y-1",
 							children: group.items.map((item) => {
 								const Icon = item.icon;
 								const active = activeTab === item.id;
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => handleSelectMobileTab(item.id),
-									className: `m3-pressable w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border text-left transition-colors ${active ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary/40" : "bg-md-card text-md-on-surface border-md-outline-variant/50 hover:bg-md-surface-container"}`,
+									className: `m3-pressable w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl text-left transition-colors ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-lowest/80 text-md-on-surface hover:bg-md-surface-container"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center gap-3 min-w-0",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${active ? "bg-md-primary text-md-on-primary" : "bg-md-surface-container text-md-primary"}`,
+											className: `w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${active ? "bg-md-primary text-md-on-primary" : "bg-md-surface-container text-md-primary"}`,
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-5 h-5" })
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "min-w-0",
@@ -13931,9 +14101,9 @@ function Header({ activeTab, onSelectTab, themeMode, themePalette, onChangeTheme
 							})
 						})]
 					}, group.category)), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-1.5",
+						className: "space-y-1.5 pb-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "px-1 text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant",
+							className: "px-2 text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant",
 							children: "Assistant"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
@@ -13941,11 +14111,11 @@ function Header({ activeTab, onSelectTab, themeMode, themePalette, onChangeTheme
 								setMoreOpen(false);
 								onOpenTutor();
 							},
-							className: "m3-pressable w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-md-primary-container/60 text-md-on-primary-container border border-md-primary/30 text-left",
+							className: "m3-pressable w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl bg-md-primary-container text-md-on-primary-container text-left",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-3 min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "w-10 h-10 rounded-xl bg-md-primary text-md-on-primary flex items-center justify-center shrink-0",
+									className: "w-10 h-10 rounded-full bg-md-primary text-md-on-primary flex items-center justify-center shrink-0",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-5 h-5" })
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0",
@@ -13953,7 +14123,7 @@ function Header({ activeTab, onSelectTab, themeMode, themePalette, onChangeTheme
 										className: "text-sm font-semibold truncate",
 										children: "AI Tutor & Debugger"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-xs opacity-80 truncate",
+										className: "text-xs opacity-85 truncate",
 										children: "Get MicroPython & wiring help for your ESP32"
 									})]
 								})]
@@ -13968,11 +14138,264 @@ function Header({ activeTab, onSelectTab, themeMode, themePalette, onChangeTheme
 // src/data/lessons.ts
 var LESSONS = [
 	{
-		id: "lesson-01-syntax",
+		id: "lesson-00-hello",
 		number: "01",
+		track: "First Steps",
+		title: "First Words: print() & Comments",
+		summary: "Write your very first MicroPython lines. Send text messages to the Serial Monitor with print() and leave human notes with # comments.",
+		duration: "3 min",
+		concepts: [
+			"print(\"text\")",
+			"Quotes \"...\"",
+			"# Comments",
+			"Serial Monitor"
+		],
+		instructions: [
+			"Click Run first to see how print(\"My ESP32 is awake!\") appears in the Serial Monitor below.",
+			"Lines starting with # are comments—MicroPython skips them so you can write notes for yourself.",
+			"Add a second print(\"Hello, MicroPython!\") line at the bottom, then press Run to complete the lesson."
+		],
+		hint: "Type print(\"Hello, MicroPython!\") on a new line at the bottom without a # in front of it, and make sure both quote marks match.",
+		starterCode: `# Welcome! Lines starting with # are notes for humans.
+# MicroPython skips comments when running your code.
+
+print("My ESP32 is awake!")
+
+# Step 2: Add your own message using print("...") below!
+`,
+		solutionCode: `# Welcome! Lines starting with # are notes for humans.
+# MicroPython skips comments when running your code.
+
+print("My ESP32 is awake!")
+print("Hello, MicroPython!")`,
+		verify: ({ outputs }) => {
+			const nonEmpty = outputs.filter((line) => line.trim().length > 0);
+			if (nonEmpty.length >= 2) return {
+				passed: true,
+				feedback: `Great start! Printed ${nonEmpty.length} messages to the Serial Monitor.`
+			};
+			return {
+				passed: false,
+				feedback: "Add a second print(\"...\") statement below the comment and press Run."
+			};
+		}
+	},
+	{
+		id: "lesson-00-variables",
+		number: "02",
+		track: "First Steps",
+		title: "Variables & Simple Math",
+		summary: "Store text and numbers inside named containers called variables, do simple arithmetic (+, -, *, /), and print the result.",
+		duration: "4 min",
+		concepts: [
+			"Variables (x = 5)",
+			"Strings vs Numbers",
+			"+ - * / Math",
+			"print(label, value)"
+		],
+		instructions: [
+			"Notice how board_name holds text (\"ESP32\") and room_temp holds a whole number (24).",
+			"The line total = room_temp + offset adds both variables together and saves the answer in total.",
+			"Add print(\"Total:\", total) on the last line so both the board name and the sum appear."
+		],
+		hint: "You can pass two items into print separated by a comma: print(\"Total:\", total).",
+		starterCode: `# A variable stores a value under a name you choose
+board_name = "ESP32"
+room_temp = 24
+offset = 2
+
+# Add the two numbers and save the answer
+total = room_temp + offset
+
+print("Board:", board_name)
+# Print "Total:" and the total variable below
+`,
+		solutionCode: `# A variable stores a value under a name you choose
+board_name = "ESP32"
+room_temp = 24
+offset = 2
+
+# Add the two numbers and save the answer
+total = room_temp + offset
+
+print("Board:", board_name)
+print("Total:", total)`,
+		verify: ({ outputs }) => {
+			const nonEmpty = outputs.filter((line) => line.trim().length > 0);
+			const hasCalculatedNumber = nonEmpty.some((line) => /\d+/.test(line) && !line.includes("ESP32"));
+			if (nonEmpty.length >= 2 && hasCalculatedNumber) return {
+				passed: true,
+				feedback: "Variables created, added together, and printed cleanly."
+			};
+			return {
+				passed: false,
+				feedback: "Add print(\"Total:\", total) below print(\"Board:\", board_name) and run again."
+			};
+		}
+	},
+	{
+		id: "lesson-00-decisions",
+		number: "03",
+		track: "First Steps",
+		title: "Making Decisions with if & else",
+		summary: "Teach your microcontroller to choose what to do based on a condition using if, else, colons (:), and 4-space indentation.",
+		duration: "4 min",
+		concepts: [
+			"if / else",
+			"Colon (:) blocks",
+			"4-space indentation",
+			"Comparisons (>, <, ==)"
+		],
+		instructions: [
+			"Notice the colon (:) at the end of if temperature > 28: and the 4 spaces before the print() underneath it.",
+			"Add an else: line (no indentation) followed by an indented print(\"Cool and steady\") below it.",
+			"Run the script first with temperature = 25, then try changing temperature to 31 to test both paths."
+		],
+		hint: "Make sure else: starts at the left edge (0 spaces) and the print() beneath it is indented by 4 spaces.",
+		starterCode: `temperature = 25
+
+if temperature > 28:
+    print("Fan ON: too warm!")
+# Add else: below (at the left edge), then indent print(...) by 4 spaces
+`,
+		solutionCode: `temperature = 25
+
+if temperature > 28:
+    print("Fan ON: too warm!")
+else:
+    print("Cool and steady")`,
+		verify: ({ code, outputs }) => {
+			if (!/\belse\s*:/.test(code)) return {
+				passed: false,
+				feedback: "Add an else: branch below the if block so the program handles cooler temperatures too."
+			};
+			if (outputs.length === 0) return {
+				passed: false,
+				feedback: "Press Run and make sure your chosen branch prints a message."
+			};
+			return {
+				passed: true,
+				feedback: `Decision logic verified! Output: "${outputs[0]}"`
+			};
+		}
+	},
+	{
+		id: "lesson-00-loops",
+		number: "04",
+		track: "First Steps",
+		title: "Counting Loops & Short Pauses",
+		summary: "Repeat steps automatically without copying lines using a for loop, range(), and beginner-friendly millisecond pauses.",
+		duration: "5 min",
+		concepts: [
+			"for step in range()",
+			"from time import sleep_ms",
+			"Loop indentation",
+			"Stop value rule"
+		],
+		instructions: [
+			"from time import sleep_ms brings in a timer function that pauses your code in milliseconds (1000 ms = 1 second).",
+			"range(1, 5) counts 1, 2, 3, 4—remember Python always stops just before the second number!",
+			"Inside the indented for loop, add sleep_ms(150) right under print(\"Step:\", step) and run it."
+		],
+		hint: "Indent sleep_ms(150) with 4 spaces so it runs inside the loop on every step.",
+		starterCode: `from time import sleep_ms
+
+print("Starting countdown...")
+
+# range(1, 5) counts 1, 2, 3, 4 (stops before 5)
+for step in range(1, 5):
+    print("Step:", step)
+    # Add sleep_ms(150) here (indented 4 spaces)
+
+print("Done!")`,
+		solutionCode: `from time import sleep_ms
+
+print("Starting countdown...")
+
+for step in range(1, 5):
+    print("Step:", step)
+    sleep_ms(150)
+
+print("Done!")`,
+		verify: ({ code, outputs }) => {
+			const hasSleep = code.includes("sleep_ms(") || code.includes("sleep(");
+			const hasDone = outputs.some((line) => line.toLowerCase().includes("done"));
+			const stepCount = outputs.filter((line) => line.toLowerCase().includes("step")).length;
+			if (!hasSleep) return {
+				passed: false,
+				feedback: "Add sleep_ms(150) inside the for loop so there is a short pause on each step."
+			};
+			if (stepCount < 4 || !hasDone) return {
+				passed: false,
+				feedback: "Run the script all the way through so all 4 steps and \"Done!\" print."
+			};
+			return {
+				passed: true,
+				feedback: "Countdown loop and timed pauses verified."
+			};
+		}
+	},
+	{
+		id: "lesson-00-functions-lists",
+		number: "05",
+		track: "First Steps",
+		title: "Lists & Reusable Functions (def)",
+		summary: "Keep multiple numbers inside a [list] and bundle repeatable instructions into your own def function before working with real GPIO pins.",
+		duration: "5 min",
+		concepts: [
+			"Lists [2, 4, 5]",
+			"len(pins)",
+			"def check_pin(p):",
+			"Looping over lists"
+		],
+		instructions: [
+			"A list uses square brackets [2, 4, 5] to hold several values in order, and len(pins) counts how many items are inside.",
+			"def check_pin(pin_num): teaches MicroPython a brand-new command you can reuse anywhere.",
+			"Inside the for p in pins: loop at the bottom, call check_pin(p) instead of the placeholder print line."
+		],
+		hint: "Replace print(\"Ready for GPIO\", p) inside the for loop with check_pin(p).",
+		starterCode: `# A list holds multiple items inside square brackets [ ]
+pins = [2, 4, 5]
+print("Total pins:", len(pins))
+
+# Define your own reusable command with def
+def check_pin(pin_num):
+    print("Checking GPIO", pin_num)
+
+# Update the loop below to call check_pin(p)
+for p in pins:
+    print("Ready for GPIO", p)`,
+		solutionCode: `pins = [2, 4, 5]
+print("Total pins:", len(pins))
+
+def check_pin(pin_num):
+    print("Checking GPIO", pin_num)
+
+for p in pins:
+    check_pin(p)`,
+		verify: ({ code, outputs }) => {
+			const callsFn = /check_pin\s*\(\s*p\s*\)/.test(code) || outputs.filter((l) => l.includes("Checking GPIO")).length >= 3;
+			const hasTotal = outputs.some((l) => l.includes("Total pins"));
+			if (!code.includes("def ")) return {
+				passed: false,
+				feedback: "Keep the def check_pin(pin_num): function definition in your script."
+			};
+			if (!hasTotal || !callsFn) return {
+				passed: false,
+				feedback: "Call check_pin(p) inside the for p in pins: loop so all 3 pins print \"Checking GPIO ...\"."
+			};
+			return {
+				passed: true,
+				feedback: "List iteration and reusable def function verified. You are ready for ESP32 hardware!"
+			};
+		}
+	},
+	{
+		id: "lesson-01-syntax",
+		number: "06",
 		track: "MicroPython Syntax",
-		title: "Variables, f-Strings & utime Loops",
-		summary: "Use MicroPython loops, formatted strings, and millisecond timers to log telemetry without floating-point drift.",
+		title: "f-Strings & utime Millisecond Timers",
+		summary: "Combine f-strings and MicroPython utime.ticks_ms() counters to measure elapsed milliseconds cleanly without floating-point drift.",
 		duration: "4 min",
 		concepts: [
 			"utime.ticks_ms()",
@@ -14025,7 +14448,7 @@ print("ESP32 Ready")`,
 	},
 	{
 		id: "lesson-02-blink",
-		number: "02",
+		number: "07",
 		track: "ESP32 Digital & Analog",
 		title: "Blinking the Onboard LED (GPIO 2)",
 		summary: "Configure GPIO 2 as a digital output using machine.Pin and control its voltage level with .on(), .off(), and .toggle().",
@@ -14089,7 +14512,7 @@ print("LED left ON:", led.value())`,
 	},
 	{
 		id: "lesson-03-button",
-		number: "03",
+		number: "08",
 		track: "ESP32 Digital & Analog",
 		title: "Reading a Pushbutton with PULL_UP",
 		summary: "Sample digital inputs safely using internal pull-up resistors so floating pins never trigger false reads.",
@@ -14155,7 +14578,7 @@ print("Final button state:", btn.value())`,
 	},
 	{
 		id: "lesson-04-adc",
-		number: "04",
+		number: "09",
 		track: "ESP32 Digital & Analog",
 		title: "12-Bit Analog Input (ADC) & Voltage",
 		summary: "Convert continuous analog potentiometer voltage (0–3.3V) into digital 12-bit integers (0–4095) using ADC1.",
@@ -14213,7 +14636,7 @@ for _ in range(8):
 	},
 	{
 		id: "lesson-05-pwm",
-		number: "05",
+		number: "10",
 		track: "ESP32 Digital & Analog",
 		title: "PWM Dimming & Duty Cycles",
 		summary: "Generate pulse-width modulation on GPIO 5 to smoothly control LED brightness across a 10-bit duty cycle (0–1023).",
@@ -14273,7 +14696,7 @@ pwm.duty(850)`,
 	},
 	{
 		id: "lesson-06-dht22",
-		number: "06",
+		number: "11",
 		track: "Sensors, Displays & Wi-Fi",
 		title: "DHT22 Temperature & Humidity Alert",
 		summary: "Communicate with a single-wire DHT22 digital sensor on GPIO 4 and trigger an onboard LED threshold alarm.",
@@ -14341,7 +14764,7 @@ for i in range(4):
 	},
 	{
 		id: "lesson-07-oled",
-		number: "07",
+		number: "12",
 		track: "Sensors, Displays & Wi-Fi",
 		title: "I2C Bus & SSD1306 OLED Graphics",
 		summary: "Scan the I2C bus (SCL=22, SDA=21) and render live sensor telemetry onto a 128×64 monochrome OLED framebuffer.",
@@ -14410,7 +14833,7 @@ oled.show()`,
 	},
 	{
 		id: "lesson-08-neopixel-wifi",
-		number: "08",
+		number: "13",
 		track: "Sensors, Displays & Wi-Fi",
 		title: "NeoPixel RGB Strip & Wi-Fi Station",
 		summary: "Connect the ESP32 to Wi-Fi via network.WLAN and display connection state across an 8-LED WS2812 NeoPixel strip.",
@@ -14483,7 +14906,7 @@ print("NeoPixel strip updated.")`,
 	},
 	{
 		id: "lesson-09-waveshare-rlcd",
-		number: "09",
+		number: "14",
 		track: "Waveshare Displays & Sensors",
 		title: "Waveshare 4.2\" RLCD & SPI IPS Graphics",
 		summary: "Drive a sunlight-readable Waveshare 4.2\" Reflective LCD over QSPI/SPI and render a header banner plus telemetry box.",
@@ -14542,7 +14965,7 @@ rlcd.show()`,
 	},
 	{
 		id: "lesson-10-touch-mipi",
-		number: "10",
+		number: "15",
 		track: "Waveshare Displays & Sensors",
 		title: "GT911 Touchscreen & QSPI/MIPI Panel UI",
 		summary: "Build an interactive touch button UI on the Waveshare 1.85\" QSPI or 5\" MIPI-DSI panel and poll touch coordinates.",
@@ -14602,7 +15025,7 @@ lcd.show()`,
 	},
 	{
 		id: "lesson-11-imu-distance",
-		number: "11",
+		number: "16",
 		track: "Waveshare Displays & Sensors",
 		title: "MPU6050 3D IMU Tilt & Ultrasonic Range",
 		summary: "Sample 6-axis tilt angles from the MPU6050 IMU and obstacle range from HC-SR04/VL53L0X, triggering alerts on close targets.",
@@ -14674,7 +15097,7 @@ else:
 	},
 	{
 		id: "lesson-12-buzzer-mqtt",
-		number: "12",
+		number: "17",
 		track: "Waveshare Displays & Sensors",
 		title: "Piezo Buzzer Audio, MQTT & Telemetry CSV",
 		summary: "Play real-time PWM audio tones on GPIO 18, publish sensor telemetry via MQTT, and append a CSV record to /sd/telemetry.csv.",
@@ -16217,6 +16640,7 @@ function getBoardById(id) {
 }
 // src/components/DashboardView.tsx
 var TRACKS = [
+	"First Steps",
 	"MicroPython Syntax",
 	"ESP32 Digital & Analog",
 	"Sensors, Displays & Wi-Fi",
@@ -16356,7 +16780,7 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "relative flex-1 max-w-xl",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-md-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "text",
 								value: searchQuery,
@@ -16366,14 +16790,14 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 								},
 								placeholder: "Search lessons or recent projects by title...",
 								"aria-label": "Search lessons or recent projects by title",
-								className: "w-full min-h-[42px] pl-10 pr-11 py-2 rounded-full bg-md-card border border-md-outline-variant text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:border-md-primary transition-colors"
+								className: "w-full min-h-[46px] pl-11 pr-11 py-2 rounded-full bg-md-surface-container-high text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-primary transition-colors"
 							}),
 							isSearching && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setSearchQuery(""),
 								title: "Clear search",
 								"aria-label": "Clear search",
-								className: "m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors",
+								className: "m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-highest transition-colors",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 							})
 						]
@@ -16489,7 +16913,7 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "lg:col-span-5 bg-md-surface-container-low rounded-3xl p-6 flex flex-col justify-between gap-6 border border-md-outline-variant/40",
+					className: "lg:col-span-5 bg-md-surface-container-low rounded-[24px] p-6 flex flex-col justify-between gap-6",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-1",
@@ -16580,7 +17004,7 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 						})
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "lg:col-span-7 bg-md-card rounded-3xl border border-md-outline-variant/60 p-6 flex flex-col justify-between gap-5",
+					className: "lg:col-span-7 bg-md-card rounded-[24px] border border-md-outline-variant/50 p-6 flex flex-col justify-between gap-5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center justify-between gap-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
@@ -16642,7 +17066,7 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "bg-md-card rounded-3xl border border-md-outline-variant/60 overflow-hidden",
+				className: "bg-md-card rounded-[24px] border border-md-outline-variant/50 overflow-hidden",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "px-6 py-4 border-b border-md-outline-variant/40 flex items-center justify-between gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16664,7 +17088,7 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 							onClick: onClearRecentFiles,
 							title: "Clear recent files",
 							"aria-label": "Clear recent files",
-							className: "m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors shrink-0",
+							className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
 						})]
 					})]
@@ -16704,7 +17128,7 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 						const boardSpec = getBoardById(file.boardId);
 						const lineCount = file.code.split("\n").length;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 p-4 flex flex-col justify-between gap-3 min-w-0 hover:border-md-primary/50 transition-colors",
+							className: "bg-md-surface-container-low rounded-2xl p-4 flex flex-col justify-between gap-3 min-w-0 hover:bg-md-surface-container transition-colors",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-start justify-between gap-2.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16737,7 +17161,7 @@ function DashboardView({ completedRecords, recentFiles, onOpenLesson, onResetPro
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4" })
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
-								className: "bg-slate-950 text-slate-200 rounded-xl border border-slate-800 px-3 py-2.5 font-mono text-[11px] leading-relaxed overflow-hidden whitespace-pre-wrap break-all",
+								className: "bg-slate-950 text-slate-200 rounded-xl px-3 py-2.5 font-mono text-[11px] leading-relaxed overflow-hidden whitespace-pre-wrap break-all",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: snippetPreviewLines(file.code) })
 							})]
 						}, file.id);
@@ -40337,7 +40761,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-C30iG8xI.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-DAY4y3X9.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -41504,7 +41928,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-BhmW5x1Z.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-CdVYBohX.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -44701,8 +45125,13 @@ E.API.PDFObject = function() {
 // src/utils/exportLessonPdf.ts
 function getLessonDiagramSpec(lesson, board) {
 	switch (lesson.id) {
+		case "lesson-00-hello":
+		case "lesson-00-variables":
+		case "lesson-00-decisions":
+		case "lesson-00-loops":
+		case "lesson-00-functions-lists":
 		case "lesson-01-syntax": return {
-			title: `USB Serial Telemetry Setup (${board.name})`,
+			title: `USB Serial Console Setup (${board.name})`,
 			componentName: "Host Serial Terminal (115200 baud)",
 			connections: [
 				{
@@ -44736,7 +45165,7 @@ function getLessonDiagramSpec(lesson, board) {
 					]
 				}
 			],
-			note: "Connect via USB to stream print() and utime.ticks_ms() output to the Serial Monitor."
+			note: "No extra wiring needed: connect via USB to stream print() output directly to the Serial Monitor."
 		};
 		case "lesson-02-blink": return {
 			title: `Digital Output LED Circuit (${board.name})`,
@@ -47098,11 +47527,88 @@ function getMicroPythonCompletions(code, cursorPos, boardSpec, forceOpen = false
 	};
 }
 // src/components/CodeEditor.tsx
-function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h-[300px]", ariaLabel = "MicroPython code editor", breakpoints, onToggleBreakpoint, activeDebugLine = null, enableSyntaxAssist = false, boardSpec, onCursorChange, externalCaret = null, filenameLabel = "main.py", extraModules }) {
+var EDITOR_FONT_STORAGE_KEY = "micropy_lab_editor_font_v1";
+function loadEditorFontSize() {
+	try {
+		const raw = Number(localStorage.getItem(EDITOR_FONT_STORAGE_KEY));
+		if (Number.isFinite(raw) && raw >= 11 && raw <= 18) return Math.round(raw);
+	} catch {}
+	return 13;
+}
+function extractPinsFromCodeLine(lineText) {
+	const pins = /* @__PURE__ */ new Set();
+	const pattern = /\b(?:Pin|GPIO|IO)\s*\(?\s*(\d{1,2})\b|\b(?:scl|sda|sck|mosi|miso|cs|dc|rst|bl|trig|echo|tx|rx|clk|dt|sw)\s*=\s*(?:Pin\s*\()?\s*(\d{1,2})\b/gi;
+	let match;
+	while ((match = pattern.exec(lineText)) !== null) {
+		const num = Number(match[1] ?? match[2]);
+		if (Number.isInteger(num) && num >= 0 && num <= 48) pins.add(num);
+	}
+	return Array.from(pins);
+}
+var ACCESSORY_TOKENS = [
+	{
+		label: "Tab",
+		insert: "    ",
+		title: "Insert 4 spaces indent"
+	},
+	{
+		label: "()",
+		insert: "(",
+		pairClose: ")",
+		title: "Insert parentheses"
+	},
+	{
+		label: ":",
+		insert: ":",
+		title: "Insert colon"
+	},
+	{
+		label: "=",
+		insert: " = ",
+		title: "Insert assignment"
+	},
+	{
+		label: "_",
+		insert: "_",
+		title: "Insert underscore"
+	},
+	{
+		label: "[]",
+		insert: "[",
+		pairClose: "]",
+		title: "Insert brackets"
+	},
+	{
+		label: "''",
+		insert: "'",
+		pairClose: "'",
+		title: "Insert string quotes"
+	},
+	{
+		label: "#",
+		insert: "# ",
+		title: "Insert comment"
+	},
+	{
+		label: "Pin()",
+		insert: "Pin(",
+		pairClose: ")",
+		title: "Insert machine Pin call"
+	},
+	{
+		label: "sleep()",
+		insert: "sleep(",
+		pairClose: ")",
+		title: "Insert sleep call"
+	}
+];
+function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h-[300px]", ariaLabel = "MicroPython code editor", breakpoints, onToggleBreakpoint, activeDebugLine = null, enableSyntaxAssist = false, boardSpec, onCursorChange, onCursorPinsChange, highlightedPin = null, externalJumpPin = null, externalCaret = null, filenameLabel = "main.py", extraModules, showAccessoryBar = true }) {
 	const textareaRef = (0, import_react.useRef)(null);
 	const gutterRef = (0, import_react.useRef)(null);
 	const highlightRef = (0, import_react.useRef)(null);
 	const lines = value.split("\n");
+	const [fontSize, setFontSize] = (0, import_react.useState)(loadEditorFontSize);
+	const lineHeightPx = Math.round(fontSize * 1.75);
 	const [completions, setCompletions] = (0, import_react.useState)([]);
 	const [replaceStart, setReplaceStart] = (0, import_react.useState)(0);
 	const [cursorPos, setCursorPos] = (0, import_react.useState)(0);
@@ -47111,6 +47617,49 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		top: 40,
 		left: 64
 	});
+	const undoStackRef = (0, import_react.useRef)([]);
+	const redoStackRef = (0, import_react.useRef)([]);
+	const lastCommittedValueRef = (0, import_react.useRef)(value);
+	const [, setHistoryTick] = (0, import_react.useState)(0);
+	(0, import_react.useEffect)(() => {
+		try {
+			localStorage.setItem(EDITOR_FONT_STORAGE_KEY, String(fontSize));
+		} catch {}
+	}, [fontSize]);
+	(0, import_react.useEffect)(() => {
+		if (value !== lastCommittedValueRef.current) {
+			undoStackRef.current = [];
+			redoStackRef.current = [];
+			lastCommittedValueRef.current = value;
+			setHistoryTick((t) => t + 1);
+		}
+	}, [value]);
+	const commitInternalChange = (nextValue) => {
+		if (nextValue === value) return;
+		undoStackRef.current = [...undoStackRef.current.slice(-59), value];
+		redoStackRef.current = [];
+		lastCommittedValueRef.current = nextValue;
+		setHistoryTick((t) => t + 1);
+		onChange(nextValue);
+	};
+	const handleUndo = () => {
+		if (readOnly || undoStackRef.current.length === 0) return;
+		const prev = undoStackRef.current[undoStackRef.current.length - 1];
+		undoStackRef.current = undoStackRef.current.slice(0, -1);
+		redoStackRef.current = [...redoStackRef.current.slice(-59), value];
+		lastCommittedValueRef.current = prev;
+		setHistoryTick((t) => t + 1);
+		onChange(prev);
+	};
+	const handleRedo = () => {
+		if (readOnly || redoStackRef.current.length === 0) return;
+		const next = redoStackRef.current[redoStackRef.current.length - 1];
+		redoStackRef.current = redoStackRef.current.slice(0, -1);
+		undoStackRef.current = [...undoStackRef.current.slice(-59), value];
+		lastCommittedValueRef.current = next;
+		setHistoryTick((t) => t + 1);
+		onChange(next);
+	};
 	const extraModulesSet = (0, import_react.useMemo)(() => extraModules && extraModules.length > 0 ? new Set(extraModules) : void 0, [extraModules]);
 	const diagnostics = (0, import_react.useMemo)(() => enableSyntaxAssist ? lintMicroPythonCode(value, boardSpec, extraModulesSet) : [], [
 		enableSyntaxAssist,
@@ -47139,6 +47688,24 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 			cursorCol: (slice[slice.length - 1]?.length ?? 0) + 1
 		};
 	}, [value, cursorPos]);
+	const cursorLineText = lines[cursorLine - 1] ?? "";
+	const cursorLinePins = (0, import_react.useMemo)(() => extractPinsFromCodeLine(cursorLineText), [cursorLineText]);
+	const lastEmittedPinsKeyRef = (0, import_react.useRef)("");
+	(0, import_react.useEffect)(() => {
+		const key = cursorLinePins.join(",");
+		if (key !== lastEmittedPinsKeyRef.current) {
+			lastEmittedPinsKeyRef.current = key;
+			onCursorPinsChange?.(cursorLinePins);
+		}
+	}, [cursorLinePins, onCursorPinsChange]);
+	const highlightedPinLines = (0, import_react.useMemo)(() => {
+		const set = /* @__PURE__ */ new Set();
+		if (highlightedPin === null || highlightedPin === void 0) return set;
+		lines.forEach((lineText, idx) => {
+			if (extractPinsFromCodeLine(lineText).includes(highlightedPin)) set.add(idx + 1);
+		});
+		return set;
+	}, [lines, highlightedPin]);
 	const activeLineDiagnostic = diagnosticByLine.get(cursorLine);
 	const syncScroll = () => {
 		if (textareaRef.current) {
@@ -47152,9 +47719,9 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		const rowIdx = linesBefore.length - 1;
 		const colIdx = linesBefore[linesBefore.length - 1].length;
 		const scrollTop = el ? el.scrollTop : 0;
-		const rawTop = 14 + (rowIdx + 1) * 24 - scrollTop;
+		const rawTop = 14 + (rowIdx + 1) * lineHeightPx - scrollTop;
 		const top = Math.max(32, Math.min(rawTop, 210));
-		const left = Math.max(56, Math.min(64 + colIdx * 7.8, 240));
+		const left = Math.max(56, Math.min(64 + colIdx * (fontSize * .6), 240));
 		setPopupCoords({
 			top,
 			left
@@ -47177,12 +47744,13 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		const endPos = el ? el.selectionEnd : cursorPos;
 		const next = value.slice(0, replaceStart) + item.insertText + value.slice(endPos);
 		const nextCaret = replaceStart + item.insertText.length;
-		onChange(next);
+		commitInternalChange(next);
 		setCompletions([]);
 		requestAnimationFrame(() => {
 			if (textareaRef.current) {
 				textareaRef.current.focus();
 				textareaRef.current.selectionStart = textareaRef.current.selectionEnd = nextCaret;
+				setCursorPos(nextCaret);
 			}
 		});
 	};
@@ -47192,7 +47760,9 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		const charOffset = value.split("\n").slice(0, lineNumber - 1).reduce((sum, l) => sum + l.length + 1, 0);
 		el.focus();
 		el.selectionStart = el.selectionEnd = charOffset;
-		el.scrollTop = Math.max(0, (lineNumber - 4) * 24);
+		setCursorPos(charOffset);
+		onCursorChange?.(charOffset);
+		el.scrollTop = Math.max(0, (lineNumber - 4) * lineHeightPx);
 		syncScroll();
 	};
 	(0, import_react.useEffect)(() => {
@@ -47206,12 +47776,17 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 			setCursorPos(clamped);
 			onCursorChange?.(clamped);
 			const lineIdx = el.value.slice(0, clamped).split("\n").length;
-			el.scrollTop = Math.max(0, (lineIdx - 6) * 24);
+			el.scrollTop = Math.max(0, (lineIdx - 6) * lineHeightPx);
 			syncScroll();
 		});
 	}, [externalCaret?.key]);
+	(0, import_react.useEffect)(() => {
+		if (!externalJumpPin || externalJumpPin.key <= 0) return;
+		const firstMatchIdx = lines.findIndex((lineText) => extractPinsFromCodeLine(lineText).includes(externalJumpPin.pin));
+		if (firstMatchIdx >= 0) jumpToLine(firstMatchIdx + 1);
+	}, [externalJumpPin?.key]);
 	const handleChange = (nextValue, pos) => {
-		onChange(nextValue);
+		commitInternalChange(nextValue);
 		setCursorPos(pos);
 		onCursorChange?.(pos);
 		refreshAutocomplete(nextValue, pos, false);
@@ -47221,8 +47796,48 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		setCursorPos(pos);
 		onCursorChange?.(pos);
 	};
+	const handleAccessoryInsert = (token) => {
+		if (readOnly) return;
+		const el = textareaRef.current;
+		const start = el ? el.selectionStart : cursorPos;
+		const end = el ? el.selectionEnd : cursorPos;
+		const selected = value.slice(start, end);
+		let next;
+		let nextCaret;
+		if (token.pairClose) {
+			if (selected.length > 0) {
+				next = value.slice(0, start) + token.insert + selected + token.pairClose + value.slice(end);
+				nextCaret = start + token.insert.length + selected.length + token.pairClose.length;
+			} else {
+				next = value.slice(0, start) + token.insert + token.pairClose + value.slice(end);
+				nextCaret = start + token.insert.length;
+			}
+		} else {
+			next = value.slice(0, start) + token.insert + value.slice(end);
+			nextCaret = start + token.insert.length;
+		}
+		commitInternalChange(next);
+		requestAnimationFrame(() => {
+			if (textareaRef.current) {
+				textareaRef.current.focus();
+				textareaRef.current.selectionStart = textareaRef.current.selectionEnd = nextCaret;
+				setCursorPos(nextCaret);
+				onCursorChange?.(nextCaret);
+			}
+		});
+	};
 	const handleKeyDown = (e) => {
 		if (readOnly) return;
+		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
+			e.preventDefault();
+			handleUndo();
+			return;
+		}
+		if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "y" || e.shiftKey && e.key.toLowerCase() === "z")) {
+			e.preventDefault();
+			handleRedo();
+			return;
+		}
 		if (enableSyntaxAssist && e.ctrlKey && e.code === "Space") {
 			e.preventDefault();
 			refreshAutocomplete(value, e.currentTarget.selectionStart, true);
@@ -47256,9 +47871,11 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		const end = el.selectionEnd;
 		if (e.key === "Tab") {
 			e.preventDefault();
-			onChange(value.slice(0, start) + "    " + value.slice(end));
+			const next = value.slice(0, start) + "    " + value.slice(end);
+			commitInternalChange(next);
 			requestAnimationFrame(() => {
 				el.selectionStart = el.selectionEnd = start + 4;
+				setCursorPos(start + 4);
 			});
 			return;
 		}
@@ -47269,175 +47886,284 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 			const indentMatch = currentLine.match(/^(\s*)/);
 			let indent = indentMatch ? indentMatch[1] : "";
 			if (currentLine.trimEnd().endsWith(":")) indent += "    ";
-			onChange(before + "\n" + indent + value.slice(end));
+			const next = before + "\n" + indent + value.slice(end);
+			commitInternalChange(next);
 			setCompletions([]);
 			requestAnimationFrame(() => {
 				const pos = start + 1 + indent.length;
 				el.selectionStart = el.selectionEnd = pos;
+				setCursorPos(pos);
 			});
 		}
 	};
 	const canToggleBp = Boolean(onToggleBreakpoint);
 	const gutterWidthClass = lines.length >= 100 ? "w-16" : "w-14";
+	const canUndo = undoStackRef.current.length > 0;
+	const canRedo = redoStackRef.current.length > 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-2",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-slate-950 text-slate-100 rounded-xl border border-slate-800 overflow-hidden",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center justify-between gap-2 px-3.5 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px] font-mono text-slate-400",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2 min-w-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-slate-300 font-semibold truncate",
-						children: filenameLabel
-					}), canToggleBp && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "hidden sm:inline text-slate-500 truncate",
-						children: "· Click gutter to toggle breakpoint"
+			className: "bg-slate-950 text-slate-100 rounded-2xl border border-slate-800 overflow-hidden",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-2 px-3 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px] font-mono text-slate-400",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 min-w-0",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-slate-200 font-semibold truncate",
+								children: filenameLabel
+							}),
+							cursorLinePins.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "hidden xs:inline-flex items-center gap-1 text-[10px] text-emerald-300 font-semibold truncate",
+								children: ["· ", cursorLinePins.map((p) => `IO${p}`).join(", ")]
+							}),
+							canToggleBp && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "hidden md:inline text-slate-500 truncate",
+								children: "· Tap line # for breakpoint"
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-1.5 shrink-0 tabular-nums",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-slate-300 hidden sm:inline",
+								children: [
+									"Ln ",
+									cursorLine,
+									", Col ",
+									cursorCol
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-slate-300 sm:hidden",
+								children: [
+									"L",
+									cursorLine,
+									":",
+									cursorCol
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-slate-600",
+								"aria-hidden": "true",
+								children: "·"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "inline-flex items-center gap-0.5 bg-slate-800/80 rounded-lg p-0.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setFontSize((s) => Math.max(11, s - 1)),
+										disabled: fontSize <= 11,
+										title: "Decrease editor font size",
+										"aria-label": "Decrease editor font size",
+										className: "w-7 h-6 rounded-md inline-flex items-center justify-center text-slate-300 hover:bg-slate-700 disabled:opacity-35 transition-colors",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomOut, { className: "w-3.5 h-3.5" })
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "px-1 text-[10px] text-slate-300 min-w-[26px] text-center",
+										children: fontSize
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setFontSize((s) => Math.min(18, s + 1)),
+										disabled: fontSize >= 18,
+										title: "Increase editor font size",
+										"aria-label": "Increase editor font size",
+										className: "w-7 h-6 rounded-md inline-flex items-center justify-center text-slate-300 hover:bg-slate-700 disabled:opacity-35 transition-colors",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomIn, { className: "w-3.5 h-3.5" })
+									})
+								]
+							})
+						]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2.5 shrink-0 tabular-nums",
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: `relative flex overflow-hidden ${minHeightClass}`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						ref: gutterRef,
+						"aria-label": "Line numbers",
+						style: {
+							fontSize: `${Math.max(11, fontSize - 1)}px`,
+							lineHeight: `${lineHeightPx}px`
+						},
+						className: `${gutterWidthClass} shrink-0 pt-3.5 pb-7 text-right font-mono text-slate-500 bg-slate-900/90 border-r border-slate-800 select-none overflow-hidden tabular-nums`,
+						children: lines.map((_, idx) => {
+							const lineNum = idx + 1;
+							const hasBp = breakpoints?.has(lineNum) ?? false;
+							const isCurrent = activeDebugLine === lineNum;
+							const isCursorLine = cursorLine === lineNum && !isCurrent;
+							const isPinLinked = highlightedPinLines.has(lineNum);
+							const diag = diagnosticByLine.get(lineNum);
+							const diagTitle = diag ? `${diag.message}` : void 0;
+							const rowTone = isCurrent ? "bg-amber-500/25 text-amber-300 font-bold" : diag?.severity === "error" ? "bg-rose-500/15 text-rose-300 font-semibold" : diag?.severity === "warning" ? "text-amber-300" : isPinLinked ? "bg-emerald-500/20 text-emerald-300 font-semibold" : isCursorLine ? "bg-slate-800/70 text-slate-200 font-semibold" : "";
+							if (!canToggleBp) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								title: diagTitle,
+								style: {
+									height: `${lineHeightPx}px`,
+									lineHeight: `${lineHeightPx}px`
+								},
+								className: `px-2.5 flex items-center justify-end gap-1 ${rowTone}`,
+								children: [diag && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[10px]",
+									children: diag.severity === "error" ? "!" : "▲"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lineNum })]
+							}, idx);
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onToggleBreakpoint?.(lineNum),
+								title: diagTitle ? `${diagTitle} (click to toggle breakpoint)` : hasBp ? `Remove breakpoint on line ${lineNum}` : `Set breakpoint on line ${lineNum}`,
+								"aria-label": hasBp ? `Remove breakpoint on line ${lineNum}` : `Set breakpoint on line ${lineNum}`,
+								"aria-pressed": hasBp,
+								style: {
+									height: `${lineHeightPx}px`,
+									lineHeight: `${lineHeightPx}px`
+								},
+								className: `w-full px-2 flex items-center justify-between gap-1 text-right hover:bg-slate-800/80 transition-colors ${rowTone}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "w-3.5 flex items-center justify-center shrink-0",
+									children: hasBp ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `w-2.5 h-2.5 rounded-full ${isCurrent ? "bg-rose-400 ring-2 ring-amber-300" : "bg-rose-500"}` }) : isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[10px] leading-none text-amber-300",
+										children: "▶"
+									}) : diag ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: `text-[10px] font-bold leading-none ${diag.severity === "error" ? "text-rose-400" : "text-amber-400"}`,
+										children: diag.severity === "error" ? "!" : "▲"
+									}) : null
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lineNum })]
+							}, idx);
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative flex-1 min-w-0",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								ref: highlightRef,
+								"aria-hidden": "true",
+								className: "pointer-events-none absolute inset-0 pt-3.5 pb-7 overflow-hidden",
+								children: lines.map((_, idx) => {
+									const lineNum = idx + 1;
+									const hasBp = breakpoints?.has(lineNum) ?? false;
+									const isCurrent = activeDebugLine === lineNum;
+									const isCursorLine = cursorLine === lineNum && !isCurrent;
+									const isPinLinked = highlightedPinLines.has(lineNum);
+									const diag = diagnosticByLine.get(lineNum);
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										style: { height: `${lineHeightPx}px` },
+										className: `w-full ${isCurrent ? "bg-amber-400/20 border-y border-amber-400/40" : diag?.severity === "error" ? "bg-rose-500/20 border-l-2 border-rose-500 border-b border-rose-500/45" : diag?.severity === "warning" ? "bg-amber-500/12 border-l-2 border-amber-400" : isPinLinked ? "bg-emerald-500/16 border-y border-emerald-400/35" : hasBp ? "bg-rose-500/10" : isCursorLine ? "bg-slate-800/35" : ""}`
+									}, idx);
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+								ref: textareaRef,
+								"aria-label": ariaLabel,
+								value,
+								onChange: (e) => handleChange(e.target.value, e.currentTarget.selectionStart),
+								onSelect: handleSelectionSync,
+								onBlur: () => {
+									setTimeout(() => setCompletions([]), 160);
+								},
+								onScroll: syncScroll,
+								onKeyDown: handleKeyDown,
+								readOnly,
+								wrap: "off",
+								spellCheck: false,
+								autoCapitalize: "off",
+								autoComplete: "off",
+								autoCorrect: "off",
+								style: {
+									fontSize: `${fontSize}px`,
+									lineHeight: `${lineHeightPx}px`
+								},
+								className: "code-input relative z-10 w-full h-full resize-none bg-transparent pt-3.5 pb-7 px-4 font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none overflow-auto whitespace-pre"
+							}),
+							enableSyntaxAssist && completions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								role: "listbox",
+								"aria-label": "MicroPython auto-complete suggestions",
+								style: {
+									top: `${popupCoords.top}px`,
+									left: `${popupCoords.left}px`
+								},
+								className: "absolute z-30 w-72 max-w-[calc(100%-16px)] bg-slate-900 border border-slate-700 rounded-xl m3-elev-3 overflow-hidden",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "px-2.5 py-1 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between text-[10px] text-slate-400",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "inline-flex items-center gap-1 font-medium text-emerald-300",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3" }), "ESP32 Suggestions"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tab / Enter" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+									className: "max-h-52 overflow-y-auto divide-y divide-slate-800/70",
+									children: completions.map((item, idx) => {
+										const active = idx === selectedCompletionIdx;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											role: "option",
+											"aria-selected": active,
+											onMouseDown: (e) => {
+												e.preventDefault();
+												applyCompletion(item);
+											},
+											className: `w-full text-left px-3 py-2 flex flex-col gap-0.5 transition-colors ${active ? "bg-emerald-950/90 text-white" : "hover:bg-slate-800/70 text-slate-200"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-between gap-2 text-xs",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-mono font-semibold text-emerald-300 truncate",
+													children: item.label
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-mono text-[10px] text-slate-400 shrink-0",
+													children: item.kind
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[11px] text-slate-400 truncate",
+												children: item.detail
+											})]
+										}) }, `${item.label}-${idx}`);
+									})
+								})]
+							})
+						]
+					})]
+				}),
+				showAccessoryBar && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"aria-label": "Touch MicroPython coding accessory bar",
+					className: "flex items-center gap-1 px-2 py-1.5 bg-slate-900 border-t border-slate-800 overflow-x-auto no-scrollbar",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "text-slate-300",
-							children: [
-								"Ln ",
-								cursorLine,
-								", Col ",
-								cursorCol
-							]
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onMouseDown: (e) => e.preventDefault(),
+							onClick: handleUndo,
+							disabled: !canUndo,
+							title: "Undo edit",
+							"aria-label": "Undo edit",
+							className: "m3-pressable min-w-[34px] min-h-[34px] rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-30 inline-flex items-center justify-center shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Undo2, { className: "w-3.5 h-3.5" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onMouseDown: (e) => e.preventDefault(),
+							onClick: handleRedo,
+							disabled: !canRedo,
+							title: "Redo edit",
+							"aria-label": "Redo edit",
+							className: "m3-pressable min-w-[34px] min-h-[34px] rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-30 inline-flex items-center justify-center shrink-0 mr-1",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Redo2, { className: "w-3.5 h-3.5" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-slate-600",
-							"aria-hidden": "true",
-							children: "·"
+							className: "w-px h-5 bg-slate-700 shrink-0 mr-1",
+							"aria-hidden": "true"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [lines.length, "L"] })
-					]
-				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: `relative flex overflow-hidden ${minHeightClass}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					ref: gutterRef,
-					"aria-label": "Line numbers",
-					className: `${gutterWidthClass} shrink-0 pt-3.5 pb-7 text-right text-xs leading-6 font-mono text-slate-500 bg-slate-900/90 border-r border-slate-800 select-none overflow-hidden tabular-nums`,
-					children: lines.map((_, idx) => {
-						const lineNum = idx + 1;
-						const hasBp = breakpoints?.has(lineNum) ?? false;
-						const isCurrent = activeDebugLine === lineNum;
-						const isCursorLine = cursorLine === lineNum && !isCurrent;
-						const diag = diagnosticByLine.get(lineNum);
-						const diagTitle = diag ? `${diag.message}` : void 0;
-						if (!canToggleBp) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							title: diagTitle,
-							className: `px-2.5 h-6 flex items-center justify-end gap-1 ${isCurrent ? "bg-amber-500/25 text-amber-300 font-bold" : diag?.severity === "error" ? "bg-rose-500/15 text-rose-300 font-semibold" : diag?.severity === "warning" ? "text-amber-300" : isCursorLine ? "bg-slate-800/70 text-slate-200 font-semibold" : ""}`,
-							children: [diag && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[10px]",
-								children: diag.severity === "error" ? "!" : "▲"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lineNum })]
-						}, idx);
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						ACCESSORY_TOKENS.map((tok) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							onClick: () => onToggleBreakpoint?.(lineNum),
-							title: diagTitle ? `${diagTitle} (click to toggle breakpoint)` : hasBp ? `Remove breakpoint on line ${lineNum}` : `Set breakpoint on line ${lineNum}`,
-							"aria-label": hasBp ? `Remove breakpoint on line ${lineNum}` : `Set breakpoint on line ${lineNum}`,
-							"aria-pressed": hasBp,
-							className: `w-full px-2 h-6 flex items-center justify-between gap-1 text-right hover:bg-slate-800/80 transition-colors ${isCurrent ? "bg-amber-500/25 text-amber-300 font-bold" : diag?.severity === "error" ? "bg-rose-500/15 text-rose-300 font-semibold" : diag?.severity === "warning" ? "text-amber-300" : isCursorLine ? "bg-slate-800/70 text-slate-200 font-semibold" : ""}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "w-3.5 flex items-center justify-center shrink-0",
-								children: hasBp ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `w-2.5 h-2.5 rounded-full ${isCurrent ? "bg-rose-400 ring-2 ring-amber-300" : "bg-rose-500"}` }) : isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[10px] leading-none text-amber-300",
-									children: "▶"
-								}) : diag ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: `text-[10px] font-bold leading-none ${diag.severity === "error" ? "text-rose-400" : "text-amber-400"}`,
-									children: diag.severity === "error" ? "!" : "▲"
-								}) : null
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lineNum })]
-						}, idx);
-					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative flex-1 min-w-0",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							ref: highlightRef,
-							"aria-hidden": "true",
-							className: "pointer-events-none absolute inset-0 pt-3.5 pb-7 overflow-hidden",
-							children: lines.map((_, idx) => {
-								const lineNum = idx + 1;
-								const hasBp = breakpoints?.has(lineNum) ?? false;
-								const isCurrent = activeDebugLine === lineNum;
-								const isCursorLine = cursorLine === lineNum && !isCurrent;
-								const diag = diagnosticByLine.get(lineNum);
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `h-6 w-full ${isCurrent ? "bg-amber-400/20 border-y border-amber-400/40" : diag?.severity === "error" ? "bg-rose-500/20 border-l-2 border-rose-500 border-b border-rose-500/45" : diag?.severity === "warning" ? "bg-amber-500/12 border-l-2 border-amber-400" : hasBp ? "bg-rose-500/10" : isCursorLine ? "bg-slate-800/35" : ""}` }, idx);
-							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-							ref: textareaRef,
-							"aria-label": ariaLabel,
-							value,
-							onChange: (e) => handleChange(e.target.value, e.currentTarget.selectionStart),
-							onSelect: handleSelectionSync,
-							onBlur: () => {
-								setTimeout(() => setCompletions([]), 160);
-							},
-							onScroll: syncScroll,
-							onKeyDown: handleKeyDown,
-							readOnly,
-							wrap: "off",
-							spellCheck: false,
-							autoCapitalize: "off",
-							autoComplete: "off",
-							autoCorrect: "off",
-							className: "code-input relative z-10 w-full h-full resize-none bg-transparent pt-3.5 pb-7 px-4 text-[13px] leading-6 font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none overflow-auto whitespace-pre"
-						}),
-						enableSyntaxAssist && completions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							role: "listbox",
-							"aria-label": "MicroPython auto-complete suggestions",
-							style: {
-								top: `${popupCoords.top}px`,
-								left: `${popupCoords.left}px`
-							},
-							className: "absolute z-30 w-72 max-w-[calc(100%-16px)] bg-slate-900 border border-slate-700 rounded-xl m3-elev-3 overflow-hidden",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "px-2.5 py-1 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between text-[10px] text-slate-400",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "inline-flex items-center gap-1 font-medium text-emerald-300",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3" }), "ESP32 Suggestions"]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tab / Enter" })]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-								className: "max-h-52 overflow-y-auto divide-y divide-slate-800/70",
-								children: completions.map((item, idx) => {
-									const active = idx === selectedCompletionIdx;
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										role: "option",
-										"aria-selected": active,
-										onMouseDown: (e) => {
-											e.preventDefault();
-											applyCompletion(item);
-										},
-										className: `w-full text-left px-3 py-2 flex flex-col gap-0.5 transition-colors ${active ? "bg-emerald-950/90 text-white" : "hover:bg-slate-800/70 text-slate-200"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center justify-between gap-2 text-xs",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "font-mono font-semibold text-emerald-300 truncate",
-												children: item.label
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "font-mono text-[10px] text-slate-400 shrink-0",
-												children: item.kind
-											})]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "text-[11px] text-slate-400 truncate",
-											children: item.detail
-										})]
-									}) }, `${item.label}-${idx}`);
-								})
-							})]
-						})
+							title: tok.title,
+							onMouseDown: (e) => e.preventDefault(),
+							onClick: () => handleAccessoryInsert(tok),
+							className: "m3-pressable min-h-[34px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0",
+							children: tok.label
+						}, tok.label))
 					]
-				})]
-			})]
+				})
+			]
 		}), enableSyntaxAssist && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 px-3.5 py-2.5 space-y-2",
+			className: "bg-md-surface-container-low rounded-2xl px-3.5 py-2.5 space-y-2",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-wrap items-center justify-between gap-2 text-xs",
@@ -47477,7 +48203,7 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 					})]
 				}),
 				activeLineDiagnostic && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-2 border ${activeLineDiagnostic.severity === "error" ? "bg-md-error-container/50 border-md-error/30 text-md-on-error-container" : "bg-amber-50/80 dark:bg-amber-950/40 border-amber-400/30 text-amber-950 dark:text-amber-200"}`,
+					className: `px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-2 ${activeLineDiagnostic.severity === "error" ? "bg-md-error-container/60 text-md-on-error-container" : "bg-amber-50/90 dark:bg-amber-950/50 text-amber-950 dark:text-amber-200"}`,
 					children: [
 						activeLineDiagnostic.severity === "error" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3.5 h-3.5 shrink-0 text-md-error" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5 shrink-0 text-amber-500" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -47928,7 +48654,7 @@ function getWaveshareById(id) {
 	return WAVESHARE_COMPONENTS.find((c) => c.id === id) ?? WAVESHARE_COMPONENTS[0];
 }
 // src/components/Esp32Board.tsx
-function LcdCanvasPreview({ lcd, title, subtitle, isReflective = false, accentHex, touchState, onTouchChange }) {
+function LcdCanvasPreview({ lcd, title, subtitle, isReflective = false, accentHex, touchState, onTouchChange, zoomed = false }) {
 	const canvasRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
 		const canvas = canvasRef.current;
@@ -48057,16 +48783,18 @@ function LcdCanvasPreview({ lcd, title, subtitle, isReflective = false, accentHe
 				pressed: false
 			});
 		},
-		className: `w-28 h-[84px] rounded-lg border-2 border-[#0B4EA2]/70 shrink-0 ${onTouchChange ? "cursor-crosshair touch-none" : ""}`,
+		className: `rounded-xl border-2 border-[#0B4EA2]/70 shrink-0 transition-all ${zoomed ? "w-full max-w-[300px] aspect-[4/3]" : "w-28 h-[84px]"} ${onTouchChange ? "cursor-crosshair touch-none" : ""}`,
 		style: { imageRendering: "pixelated" },
 		"aria-label": `${title} ${subtitle} interactive touch display preview`
 	});
 }
-function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE, onToggleWaveshare, onRunWaveshareSample, compact = false }) {
+function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE, onToggleWaveshare, onRunWaveshareSample, compact = false, highlightedPins = [], selectedPin = null, onSelectPin }) {
 	const board = boardSpec ?? getBoardById("esp32");
 	const oledCanvasRef = (0, import_react.useRef)(null);
 	const epaperCanvasRef = (0, import_react.useRef)(null);
 	const [buzzerMuted, setBuzzerMuted] = (0, import_react.useState)(() => pwmBuzzerSynth.isMuted());
+	const [wsZoomMode, setWsZoomMode] = (0, import_react.useState)("compact");
+	const [zoomedDisplayId, setZoomedDisplayId] = (0, import_react.useState)(null);
 	(0, import_react.useEffect)(() => {
 		const canvas = oledCanvasRef.current;
 		if (!canvas) return;
@@ -48157,8 +48885,11 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 		board.ieee802154 ? "802.15.4" : null
 	].filter(Boolean).join(" · ") || "No RF Radio";
 	const mountedSet = new Set(mountedWaveshare);
+	const linkedPinSet = /* @__PURE__ */ new Set([...highlightedPins, ...selectedPin !== null ? [selectedPin] : []]);
+	const isPinLinked = (pin) => linkedPinSet.has(pin);
+	const pinRingClass = (pins) => pins.some((p) => linkedPinSet.has(p)) ? "ring-2 ring-md-primary bg-md-primary-container/20" : "";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-5",
+		className: "bg-md-card rounded-[24px] border border-md-outline-variant/50 p-4 sm:p-5 space-y-5",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-md-outline-variant/40",
@@ -48188,15 +48919,18 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: `grid gap-4 ${compact ? "grid-cols-1" : "grid-cols-1 xl:grid-cols-12"}`,
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `${compact ? "" : "xl:col-span-6"} bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 flex flex-col justify-between gap-3`,
+					className: `${compact ? "" : "xl:col-span-6"} bg-md-surface-container-low rounded-2xl p-3.5 flex flex-col justify-between gap-3 transition-shadow ${pinRingClass([board.ledPin])}`,
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between text-xs",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								className: "font-medium text-md-on-surface",
 								children: [board.name, " DevKit"]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-mono text-md-on-surface-variant tabular-nums",
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onSelectPin?.(board.ledPin),
+								title: "Highlight this GPIO pin in code",
+								className: `font-mono tabular-nums rounded-md px-1.5 py-0.5 transition-colors ${isPinLinked(board.ledPin) ? "bg-md-primary text-md-on-primary font-semibold" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
 								children: [
 									"LED IO",
 									board.ledPin,
@@ -48434,15 +49168,22 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 						})
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `${compact ? "" : "xl:col-span-6"} bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 flex flex-col justify-between gap-3`,
+					className: `${compact ? "" : "xl:col-span-6"} bg-md-surface-container-low rounded-2xl p-3.5 flex flex-col justify-between gap-3 transition-shadow ${pinRingClass([
+						board.i2cScl,
+						board.i2cSda,
+						board.neoPixelPin
+					])}`,
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between text-xs",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "font-medium text-md-on-surface",
 								children: "SSD1306 OLED (128×64 I2C)"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-mono text-md-on-surface-variant",
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onSelectPin?.(board.i2cScl),
+								title: "Highlight I2C GPIO pins in code",
+								className: "font-mono text-md-on-surface-variant hover:text-md-primary transition-colors",
 								children: state.oledActive ? "0x3C · ACTIVE" : `SCL ${board.i2cScl} / SDA ${board.i2cSda}`
 							})]
 						}),
@@ -48501,11 +49242,13 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 				className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2.5",
+						className: `bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([board.buttonPin])}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-medium text-md-on-surface",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onSelectPin?.(board.buttonPin),
+								className: "font-medium text-md-on-surface hover:text-md-primary transition-colors text-left",
 								children: [
 									"Pushbutton (GPIO ",
 									board.buttonPin,
@@ -48531,7 +49274,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 									...prev,
 									buttonPressed: false
 								})),
-								className: `m3-pressable flex-1 min-h-[44px] py-2 px-3 rounded-full text-xs font-semibold border transition-colors ${inputs.buttonPressed ? "bg-md-primary text-md-on-primary border-md-primary" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+								className: `m3-pressable flex-1 min-h-[44px] py-2 px-3 rounded-full text-xs font-semibold transition-colors ${inputs.buttonPressed ? "bg-md-primary text-md-on-primary" : "bg-md-card text-md-on-surface hover:bg-md-surface-container-high"}`,
 								children: "Hold to Press"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
@@ -48545,11 +49288,13 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2.5",
+						className: `bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([board.pwmPin])}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-medium text-md-on-surface",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onSelectPin?.(board.pwmPin),
+								className: "font-medium text-md-on-surface hover:text-md-primary transition-colors text-left",
 								children: [
 									"External PWM LED (GPIO ",
 									board.pwmPin,
@@ -48588,13 +49333,14 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2",
+						className: `bg-md-surface-container-low rounded-2xl p-3.5 space-y-2 transition-shadow ${pinRingClass([board.adcPin])}`,
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-									htmlFor: "pot-slider",
-									className: "inline-flex items-center gap-1.5 font-medium text-md-on-surface",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onSelectPin?.(board.adcPin),
+									className: "inline-flex items-center gap-1.5 font-medium text-md-on-surface hover:text-md-primary transition-colors text-left",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersVertical, { className: "w-3.5 h-3.5 text-sky-600 dark:text-sky-400" }),
 										"Potentiometer (GPIO ",
@@ -48635,11 +49381,13 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2",
+						className: `bg-md-surface-container-low rounded-2xl p-3.5 space-y-2 transition-shadow ${pinRingClass([board.dhtPin])}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-medium text-md-on-surface",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onSelectPin?.(board.dhtPin),
+								className: "font-medium text-md-on-surface hover:text-md-primary transition-colors text-left",
 								children: [
 									"DHT22 Sensor (GPIO ",
 									board.dhtPin,
@@ -48715,7 +49463,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 					className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2",
+							className: "bg-md-surface-container-low rounded-2xl p-3.5 space-y-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -48804,7 +49552,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2",
+							className: "bg-md-surface-container-low rounded-2xl p-3.5 space-y-2",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between text-xs",
@@ -48846,7 +49594,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-3",
+							className: "bg-md-surface-container-low rounded-2xl p-3.5 space-y-3",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between text-xs",
@@ -48870,7 +49618,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 													position: prev.encoder.position - 1
 												}
 											})),
-											className: "m3-pressable min-h-[34px] px-3 rounded-xl border border-md-outline-variant bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container",
+											className: "m3-pressable min-h-[38px] px-3 rounded-xl bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container-high transition-colors",
 											children: "-1 CCW"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -48882,7 +49630,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 													position: prev.encoder.position + 1
 												}
 											})),
-											className: "m3-pressable min-h-[34px] px-3 rounded-xl border border-md-outline-variant bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container",
+											className: "m3-pressable min-h-[38px] px-3 rounded-xl bg-md-card text-xs font-mono font-semibold text-md-on-surface hover:bg-md-surface-container-high transition-colors",
 											children: "+1 CW"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -48908,7 +49656,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 													buttonPressed: !prev.encoder.buttonPressed
 												}
 											})),
-											className: `m3-pressable min-h-[34px] px-3 rounded-xl border text-xs font-semibold transition-colors ${inputs.encoder.buttonPressed ? "bg-md-primary text-md-on-primary border-md-primary" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+											className: `m3-pressable min-h-[38px] px-3 rounded-xl text-xs font-semibold transition-colors ${inputs.encoder.buttonPressed ? "bg-md-primary text-md-on-primary" : "bg-md-card text-md-on-surface hover:bg-md-surface-container-high"}`,
 											children: ["Push SW ", inputs.encoder.buttonPressed ? "(LOW)" : ""]
 										})
 									]
@@ -48931,7 +49679,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 												pwmBuzzerSynth.unlock();
 												pwmBuzzerSynth.playTestBeep(880, 140);
 											},
-											className: "px-2 py-1 rounded-lg bg-md-secondary-container text-md-on-secondary-container text-[10px] font-semibold",
+											className: "m3-pressable min-h-[34px] px-3 rounded-full bg-md-secondary-container text-md-on-secondary-container text-[11px] font-semibold",
 											children: "Test Beep"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
@@ -48940,7 +49688,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 												pwmBuzzerSynth.setMuted(next);
 												setBuzzerMuted(next);
 											},
-											className: "px-2 py-1 rounded-lg border border-md-outline-variant bg-md-card text-[10px] font-semibold text-md-on-surface",
+											className: "m3-pressable min-h-[34px] px-3 rounded-full bg-md-card text-[11px] font-semibold text-md-on-surface hover:bg-md-surface-container-high",
 											children: buzzerMuted ? "Unmute" : "Mute"
 										})]
 									})]
@@ -48948,7 +49696,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3.5 space-y-2",
+							className: "bg-md-surface-container-low rounded-2xl p-3.5 space-y-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -48965,7 +49713,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 											...prev,
 											keypadKey: null
 										})),
-										className: "px-1.5 py-0.5 rounded border border-md-outline-variant text-[10px] font-mono text-md-on-surface-variant hover:text-md-on-surface",
+										className: "min-h-[28px] px-2 rounded-lg bg-md-card text-[11px] font-mono text-md-on-surface-variant hover:text-md-on-surface",
 										children: "Clr"
 									})]
 								})]
@@ -48997,7 +49745,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 											keypadKey: prev.keypadKey === k ? null : k
 										})),
 										"aria-pressed": pressed,
-										className: `m3-pressable min-h-[30px] rounded-lg font-mono text-xs font-bold border transition-colors ${pressed ? "bg-md-primary text-md-on-primary border-md-primary" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+										className: `m3-pressable min-h-[36px] rounded-xl font-mono text-xs font-bold transition-colors ${pressed ? "bg-md-primary text-md-on-primary" : "bg-md-card text-md-on-surface hover:bg-md-surface-container-high"}`,
 										children: k
 									}, k);
 								})
@@ -49009,84 +49757,123 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "pt-2 border-t border-md-outline-variant/40 space-y-3.5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center justify-between gap-2",
+					className: "space-y-2.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "inline-flex items-center px-2 py-0.5 rounded-md bg-[#0B4EA2] text-white text-[10px] font-bold tracking-wider uppercase shrink-0",
-							children: "WAVESHARE"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
-							className: "text-xs font-semibold text-md-on-surface truncate",
-							children: "ESP32 Expansion Modules (Synced with 3D Board)"
+						className: "flex flex-wrap items-center justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-0.5 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] font-bold tracking-wider uppercase text-[#0B4EA2] dark:text-sky-400",
+								children: "Waveshare Expansion"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+								className: "text-xs font-semibold text-md-on-surface truncate",
+								children: "ESP32 Modules · Synced with 3D Board"
+							})]
+						}), mountedWaveshare.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "inline-flex items-center gap-0.5 p-1 rounded-full bg-md-surface-container-high shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setWsZoomMode("compact");
+									setZoomedDisplayId(null);
+								},
+								className: `px-2.5 min-h-[30px] rounded-full text-[11px] font-semibold transition-colors ${wsZoomMode === "compact" && !zoomedDisplayId ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+								children: "Compact"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									setWsZoomMode("zoomed");
+									setZoomedDisplayId(null);
+								},
+								className: `inline-flex items-center gap-1 px-2.5 min-h-[30px] rounded-full text-[11px] font-semibold transition-colors ${wsZoomMode === "zoomed" || zoomedDisplayId ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomIn, { className: "w-3 h-3 text-[#0B4EA2] dark:text-sky-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Zoom" })]
+							})]
 						})]
 					}), onToggleWaveshare && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex flex-wrap items-center gap-1.5",
+						className: "flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5",
 						children: WAVESHARE_COMPONENTS.map((ws) => {
 							const active = mountedSet.has(ws.id);
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => onToggleWaveshare(ws.id),
 								"aria-pressed": active,
-								className: `min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors whitespace-nowrap ${active ? "bg-[#0B4EA2] text-white border-[#0B4EA2]" : "bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant/70 hover:text-md-on-surface"}`,
+								className: `m3-pressable min-h-[36px] px-3 py-1 rounded-xl text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${active ? "bg-[#0B4EA2] text-white" : "bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
 								children: ws.shortName
 							}, ws.id);
 						})
 					})]
 				}), mountedWaveshare.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "rounded-2xl border border-dashed border-md-outline-variant p-4 text-center text-xs text-md-on-surface-variant",
+					className: "rounded-2xl bg-md-surface-container-low p-4 text-center text-xs text-md-on-surface-variant",
 					children: "No Waveshare expansion modules mounted. Toggle modules above to add them to the Lab & 3D Board."
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
+					className: `grid gap-3.5 ${wsZoomMode === "zoomed" || zoomedDisplayId ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`,
 					children: [
-						mountedSet.has("ws-epaper") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2 text-xs",
+						mountedSet.has("ws-epaper") && (() => {
+							const isZoomed = wsZoomMode === "zoomed" || zoomedDisplayId === "ws-epaper";
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: `bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([
+									15,
+									27,
+									26
+								])}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0 flex items-center gap-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers$1, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-semibold text-md-on-surface truncate",
-										children: "Waveshare 1.54\" e-Paper V2"
+									className: "flex items-center justify-between gap-2 text-xs",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers$1, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-semibold text-md-on-surface truncate",
+											children: "Waveshare 1.54\" e-Paper V2"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-1.5 shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setZoomedDisplayId((prev) => prev === "ws-epaper" ? null : "ws-epaper"),
+											title: isZoomed ? "Compact preview" : "Zoom display preview",
+											"aria-label": isZoomed ? "Compact e-Paper preview" : "Zoom e-Paper preview",
+											className: "m3-pressable w-8 h-8 rounded-full bg-md-card text-md-on-surface-variant hover:text-md-on-surface inline-flex items-center justify-center",
+											children: isZoomed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomOut, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomIn, { className: "w-3.5 h-3.5" })
+										}), onRunWaveshareSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => {
+												const spec = WAVESHARE_COMPONENTS.find((w) => w.id === "ws-epaper");
+												onRunWaveshareSample(spec.sampleCode(board), spec.name);
+											},
+											className: "m3-pressable inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-full bg-[#0B4EA2] text-white text-[11px] font-semibold hover:brightness-110 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3 h-3" }), "Demo"]
+										})]
 									})]
-								}), onRunWaveshareSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => {
-										const spec = WAVESHARE_COMPONENTS.find((w) => w.id === "ws-epaper");
-										onRunWaveshareSample(spec.sampleCode(board), spec.name);
-									},
-									className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-2.5 h-2.5" }), "Demo"]
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
-									ref: epaperCanvasRef,
-									width: 200,
-									height: 200,
-									className: "w-24 h-24 rounded-lg border-2 border-[#0B4EA2]/70 bg-[#F3EFE4] shrink-0",
-									style: { imageRendering: "pixelated" },
-									"aria-label": "Waveshare 1.54 inch e-Paper display preview"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0 space-y-1 text-[11px] text-md-on-surface-variant",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "font-mono font-semibold text-md-on-surface",
-											children: state.epaperActive ? "IMAGE LATCHED" : "SPI STANDBY"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "font-mono text-[10px]",
-											children: "200×200 B/W/Red Ink"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "font-mono text-[10px]",
-											children: "CS 15 · DC 27 · RST 26"
-										})
-									]
+									className: `flex ${isZoomed ? "flex-col items-start" : "items-center"} gap-3`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+										ref: epaperCanvasRef,
+										width: 200,
+										height: 200,
+										className: `rounded-xl border-2 border-[#0B4EA2]/70 bg-[#F3EFE4] shrink-0 transition-all ${isZoomed ? "w-full max-w-[260px] aspect-square" : "w-24 h-24"}`,
+										style: { imageRendering: "pixelated" },
+										"aria-label": "Waveshare 1.54 inch e-Paper display preview"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 space-y-1 text-[11px] text-md-on-surface-variant",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-mono font-semibold text-md-on-surface",
+												children: state.epaperActive ? "IMAGE LATCHED" : "SPI STANDBY"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-mono text-[10px]",
+												children: "200×200 B/W/Red Ink"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-mono text-[10px]",
+												children: "CS 15 · DC 27 · RST 26"
+											})
+										]
+									})]
 								})]
-							})]
-						}),
+							});
+						})(),
 						mountedSet.has("ws-bme280") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
+							className: "bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between gap-2 text-xs",
@@ -49105,7 +49892,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 									className: "grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40",
+											className: "bg-md-card rounded-xl py-1.5 px-1",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 												className: "text-[9px] text-md-on-surface-variant",
 												children: "TEMP"
@@ -49115,7 +49902,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40",
+											className: "bg-md-card rounded-xl py-1.5 px-1",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 												className: "text-[9px] text-md-on-surface-variant",
 												children: "HUM"
@@ -49125,7 +49912,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "bg-md-card rounded-xl py-1.5 px-1 border border-md-outline-variant/40",
+											className: "bg-md-card rounded-xl py-1.5 px-1",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 												className: "text-[9px] text-md-on-surface-variant",
 												children: "PRESS"
@@ -49156,7 +49943,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 							]
 						}),
 						mountedSet.has("ws-relay") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
+							className: `bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([16])}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between gap-2 text-xs",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -49165,8 +49952,10 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 										className: "font-semibold text-md-on-surface truncate",
 										children: "Waveshare 1-Ch Relay"
 									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "font-mono text-[11px] text-md-on-surface-variant shrink-0",
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => onSelectPin?.(16),
+									className: "font-mono text-[11px] text-md-on-surface-variant hover:text-md-primary shrink-0",
 									children: "IN1 GPIO 16"
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -49174,9 +49963,9 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center gap-2.5 min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "w-9 h-9 rounded-xl border border-md-outline-variant flex items-center justify-center shrink-0 transition-all",
+										className: "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all",
 										style: {
-											backgroundColor: state.relayOn ? "#16A34A" : "var(--md-surface-container)",
+											backgroundColor: state.relayOn ? "#16A34A" : "var(--md-surface-container-high)",
 											boxShadow: state.relayOn ? "0 0 14px rgba(34,197,94,0.55)" : "none"
 										},
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: `w-4 h-4 ${state.relayOn ? "text-white" : "text-md-on-surface-variant"}` })
@@ -49207,13 +49996,13 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 											}
 										}
 									})),
-									className: `min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition-colors shrink-0 ${state.relayOn ? "bg-emerald-600 text-white border-emerald-500" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+									className: `m3-pressable min-h-[38px] px-3.5 rounded-full text-xs font-semibold transition-colors shrink-0 ${state.relayOn ? "bg-emerald-600 text-white" : "bg-md-card text-md-on-surface hover:bg-md-surface-container-high"}`,
 									children: state.relayOn ? "Switch OFF" : "Switch ON"
 								})]
 							})]
 						}),
 						mountedSet.has("ws-servo") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
+							className: `bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5 transition-shadow ${pinRingClass([17])}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between gap-2 text-xs",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -49222,8 +50011,10 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 										className: "font-semibold text-md-on-surface truncate",
 										children: "Waveshare Servo Driver"
 									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono text-[11px] text-md-on-surface-variant tabular-nums shrink-0",
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onSelectPin?.(17),
+									className: "font-mono text-[11px] text-md-on-surface-variant hover:text-md-primary tabular-nums shrink-0",
 									children: [
 										"IO17 · ",
 										state.servoAngle,
@@ -49308,81 +50099,95 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 								})]
 							})]
 						}),
-						mountedSet.has("ws-rlcd") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2 text-xs",
+						mountedSet.has("ws-rlcd") && (() => {
+							const isZoomed = wsZoomMode === "zoomed" || zoomedDisplayId === "ws-rlcd";
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0 flex items-center gap-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-semibold text-md-on-surface truncate",
-										children: "Waveshare 4.2\" RLCD"
+									className: "flex items-center justify-between gap-2 text-xs",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-semibold text-md-on-surface truncate",
+											children: "Waveshare 4.2\" RLCD"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-1.5 shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setZoomedDisplayId((prev) => prev === "ws-rlcd" ? null : "ws-rlcd"),
+											title: isZoomed ? "Compact preview" : "Zoom interactive touch preview",
+											"aria-label": isZoomed ? "Compact RLCD preview" : "Zoom RLCD preview",
+											className: "m3-pressable w-8 h-8 rounded-full bg-md-card text-md-on-surface-variant hover:text-md-on-surface inline-flex items-center justify-center",
+											children: isZoomed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomOut, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomIn, { className: "w-3.5 h-3.5" })
+										}), onRunWaveshareSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => {
+												const spec = WAVESHARE_COMPONENTS.find((w) => w.id === "ws-rlcd");
+												onRunWaveshareSample(spec.sampleCode(board), spec.name);
+											},
+											className: "m3-pressable inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-full bg-[#0B4EA2] text-white text-[11px] font-semibold hover:brightness-110 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3 h-3" }), "Demo"]
+										})]
 									})]
-								}), onRunWaveshareSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => {
-										const spec = WAVESHARE_COMPONENTS.find((w) => w.id === "ws-rlcd");
-										onRunWaveshareSample(spec.sampleCode(board), spec.name);
-									},
-									className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-2.5 h-2.5" }), "Demo"]
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LcdCanvasPreview, {
-									lcd: state.rlcd,
-									title: "4.2\" RLCD",
-									subtitle: state.rlcd.protocol,
-									isReflective: true,
-									accentHex: "#0B4EA2",
-									touchState: inputs.touch,
-									onTouchChange: (touch) => onChangeInputs((prev) => ({
-										...prev,
-										touch
-									}))
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "font-mono font-semibold text-md-on-surface truncate",
-											children: state.rlcd.active ? `${state.rlcd.protocol} ACTIVE` : `${state.rlcd.protocol} STANDBY`
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "font-mono text-[10px] truncate",
-											children: "Sunlight Reflective LCD"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex flex-wrap gap-1.5 pt-0.5",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-												type: "button",
-												onClick: () => onChangeState?.((prev) => ({
-													...prev,
-													rlcd: {
-														...prev.rlcd,
-														protocol: prev.rlcd.protocol === "SPI" ? "QSPI" : "SPI",
-														revision: prev.rlcd.revision + 1
-													}
-												})),
-												className: "px-2 py-0.5 rounded-md border border-md-outline-variant bg-md-card text-[10px] font-mono font-semibold text-md-on-surface hover:bg-md-surface-container",
-												children: ["Bus: ", state.rlcd.protocol]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-												type: "button",
-												onClick: () => onChangeState?.((prev) => ({
-													...prev,
-													rlcd: {
-														...prev.rlcd,
-														backlight: !prev.rlcd.backlight,
-														revision: prev.rlcd.revision + 1
-													}
-												})),
-												className: `px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold transition-colors ${state.rlcd.backlight ? "bg-amber-500 text-slate-950 border-amber-400" : "bg-md-card text-md-on-surface-variant border-md-outline-variant"}`,
-												children: ["Light: ", state.rlcd.backlight ? "ON" : "OFF"]
-											})]
-										})
-									]
+									className: `flex ${isZoomed ? "flex-col items-start" : "items-center"} gap-3`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LcdCanvasPreview, {
+										lcd: state.rlcd,
+										title: "4.2\" RLCD",
+										subtitle: state.rlcd.protocol,
+										isReflective: true,
+										accentHex: "#0B4EA2",
+										touchState: inputs.touch,
+										zoomed: isZoomed,
+										onTouchChange: (touch) => onChangeInputs((prev) => ({
+											...prev,
+											touch
+										}))
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-mono font-semibold text-md-on-surface truncate",
+												children: state.rlcd.active ? `${state.rlcd.protocol} ACTIVE` : `${state.rlcd.protocol} STANDBY`
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-mono text-[10px] truncate",
+												children: "Sunlight Reflective LCD"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex flex-wrap gap-1.5 pt-0.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													onClick: () => onChangeState?.((prev) => ({
+														...prev,
+														rlcd: {
+															...prev.rlcd,
+															protocol: prev.rlcd.protocol === "SPI" ? "QSPI" : "SPI",
+															revision: prev.rlcd.revision + 1
+														}
+													})),
+													className: "m3-pressable min-h-[30px] px-2.5 rounded-lg bg-md-card text-[10px] font-mono font-semibold text-md-on-surface hover:bg-md-surface-container-high",
+													children: ["Bus: ", state.rlcd.protocol]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													onClick: () => onChangeState?.((prev) => ({
+														...prev,
+														rlcd: {
+															...prev.rlcd,
+															backlight: !prev.rlcd.backlight,
+															revision: prev.rlcd.revision + 1
+														}
+													})),
+													className: `m3-pressable min-h-[30px] px-2.5 rounded-lg text-[10px] font-mono font-semibold transition-colors ${state.rlcd.backlight ? "bg-amber-500 text-slate-950" : "bg-md-card text-md-on-surface-variant"}`,
+													children: ["Light: ", state.rlcd.backlight ? "ON" : "OFF"]
+												})]
+											})
+										]
+									})]
 								})]
-							})]
-						}),
+							});
+						})(),
 						[
 							{
 								id: "ws-lcd-spi",
@@ -49420,68 +50225,83 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 								accent: "#7C3AED",
 								lcd: state.lcds.mipi
 							}
-						].map((item) => mountedSet.has(item.id) ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-[#0B4EA2]/35 p-3.5 space-y-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2 text-xs",
+						].map((item) => {
+							if (!mountedSet.has(item.id)) return null;
+							const isZoomed = wsZoomMode === "zoomed" || zoomedDisplayId === item.id;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-md-surface-container-low rounded-2xl p-3.5 space-y-2.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0 flex items-center gap-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-semibold text-md-on-surface truncate",
-										children: item.title
-									})]
-								}), onRunWaveshareSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => {
-										const spec = WAVESHARE_COMPONENTS.find((w) => w.id === item.id);
-										onRunWaveshareSample(spec.sampleCode(board), spec.name);
-									},
-									className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0B4EA2] text-white text-[10px] font-semibold hover:brightness-110 shrink-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-2.5 h-2.5" }), "Demo"]
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LcdCanvasPreview, {
-									lcd: item.lcd,
-									title: item.shortTitle,
-									subtitle: item.busLabel,
-									accentHex: item.accent,
-									touchState: inputs.touch,
-									onTouchChange: (touch) => onChangeInputs((prev) => ({
-										...prev,
-										touch
-									}))
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "font-mono font-semibold text-md-on-surface truncate",
-											children: item.lcd.active ? `${item.lcd.protocol} ACTIVE` : `${item.lcd.protocol} READY`
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "font-mono text-[10px] truncate",
-											children: item.busLabel
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									className: "flex items-center justify-between gap-2 text-xs",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-semibold text-md-on-surface truncate",
+											children: item.title
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-1.5 shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
-											onClick: () => onChangeState?.((prev) => ({
-												...prev,
-												lcds: {
-													...prev.lcds,
-													[item.key]: {
-														...prev.lcds[item.key],
-														backlight: !prev.lcds[item.key].backlight,
-														revision: prev.lcds[item.key].revision + 1
+											onClick: () => setZoomedDisplayId((prev) => prev === item.id ? null : item.id),
+											title: isZoomed ? "Compact preview" : "Zoom interactive touch preview",
+											"aria-label": isZoomed ? `Compact ${item.shortTitle} preview` : `Zoom ${item.shortTitle} preview`,
+											className: "m3-pressable w-8 h-8 rounded-full bg-md-card text-md-on-surface-variant hover:text-md-on-surface inline-flex items-center justify-center",
+											children: isZoomed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomOut, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomIn, { className: "w-3.5 h-3.5" })
+										}), onRunWaveshareSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => {
+												const spec = WAVESHARE_COMPONENTS.find((w) => w.id === item.id);
+												onRunWaveshareSample(spec.sampleCode(board), spec.name);
+											},
+											className: "m3-pressable inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-full bg-[#0B4EA2] text-white text-[11px] font-semibold hover:brightness-110 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3 h-3" }), "Demo"]
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: `flex ${isZoomed ? "flex-col items-start" : "items-center"} gap-3`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LcdCanvasPreview, {
+										lcd: item.lcd,
+										title: item.shortTitle,
+										subtitle: item.busLabel,
+										accentHex: item.accent,
+										touchState: inputs.touch,
+										zoomed: isZoomed,
+										onTouchChange: (touch) => onChangeInputs((prev) => ({
+											...prev,
+											touch
+										}))
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 flex-1 space-y-1.5 text-[11px] text-md-on-surface-variant",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-mono font-semibold text-md-on-surface truncate",
+												children: item.lcd.active ? `${item.lcd.protocol} ACTIVE` : `${item.lcd.protocol} READY`
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-mono text-[10px] truncate",
+												children: item.busLabel
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => onChangeState?.((prev) => ({
+													...prev,
+													lcds: {
+														...prev.lcds,
+														[item.key]: {
+															...prev.lcds[item.key],
+															backlight: !prev.lcds[item.key].backlight,
+															revision: prev.lcds[item.key].revision + 1
+														}
 													}
-												}
-											})),
-											className: `px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold transition-colors ${item.lcd.backlight ? "bg-sky-600 text-white border-sky-500" : "bg-md-card text-md-on-surface-variant border-md-outline-variant"}`,
-											children: ["BL: ", item.lcd.backlight ? "ON" : "OFF"]
-										})
-									]
+												})),
+												className: `m3-pressable min-h-[30px] px-2.5 rounded-lg text-[10px] font-mono font-semibold transition-colors ${item.lcd.backlight ? "bg-sky-600 text-white" : "bg-md-card text-md-on-surface-variant"}`,
+												children: ["BL: ", item.lcd.backlight ? "ON" : "OFF"]
+											})
+										]
+									})]
 								})]
-							})]
-						}, item.id) : null)
+							}, item.id);
+						})
 					]
 				})]
 			}),
@@ -49525,24 +50345,32 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 							] })
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
 							className: "divide-y divide-md-outline-variant/30 bg-md-card",
-							children: activePins.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
-									className: "py-2 px-3 font-semibold text-md-on-surface",
-									children: ["GPIO ", p.pin]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-									className: "py-2 px-3 text-md-on-surface-variant",
-									children: p.mode
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-									className: "py-2 px-3 text-md-on-surface-variant",
-									children: p.pull
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-									className: "py-2 px-3 text-md-on-surface",
-									children: p.mode === "PWM" ? `${p.pwmFreq} Hz · duty ${p.pwmDuty}` : p.mode === "ADC" ? `${Math.round(p.value * 4095)} / 4095` : p.mode === "I2C" ? "SCL/SDA Bus" : p.value > 0 ? "HIGH (1)" : "LOW (0)"
-								})
-							] }, p.pin))
+							children: activePins.map((p) => {
+								const linked = isPinLinked(p.pin);
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+									onClick: () => onSelectPin?.(p.pin),
+									title: "Click to highlight references in MicroPython code",
+									className: `cursor-pointer transition-colors ${linked ? "bg-md-primary-container/50 text-md-on-primary-container" : "hover:bg-md-surface-container-low"}`,
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+											className: "py-2 px-3 font-semibold text-md-on-surface",
+											children: ["GPIO ", p.pin]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+											className: "py-2 px-3 text-md-on-surface-variant",
+											children: p.mode
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+											className: "py-2 px-3 text-md-on-surface-variant",
+											children: p.pull
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+											className: "py-2 px-3 text-md-on-surface",
+											children: p.mode === "PWM" ? `${p.pwmFreq} Hz · duty ${p.pwmDuty}` : p.mode === "ADC" ? `${Math.round(p.value * 4095)} / 4095` : p.mode === "I2C" ? "SCL/SDA Bus" : p.value > 0 ? "HIGH (1)" : "LOW (0)"
+										})
+									]
+								}, p.pin);
+							})
 						})]
 					})
 				})]
@@ -49553,7 +50381,7 @@ function Esp32Board({ state, inputs, onChangeInputs, onChangeState, boardSpec, m
 // src/components/BoardSelector.tsx
 function BoardSelector({ selectedBoardId, onSelectBoard, variant = "chips" }) {
 	if (variant === "select") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "inline-flex max-w-full min-w-0 items-center gap-2 bg-md-surface-container rounded-full px-3.5 py-1.5 border border-md-outline-variant/60 min-h-[40px]",
+		className: "inline-flex max-w-full min-w-0 items-center gap-2 bg-md-surface-container-high/80 hover:bg-md-surface-container-high rounded-full px-3.5 py-1.5 min-h-[40px] transition-colors",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cpu, { className: "w-4 h-4 text-md-primary shrink-0" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -49580,7 +50408,7 @@ function BoardSelector({ selectedBoardId, onSelectBoard, variant = "chips" }) {
 		]
 	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "flex flex-wrap items-center gap-1.5",
+		className: "flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5",
 		role: "group",
 		"aria-label": "ESP32 Board Family",
 		children: ESP32_BOARDS.map((board) => {
@@ -49588,7 +50416,8 @@ function BoardSelector({ selectedBoardId, onSelectBoard, variant = "chips" }) {
 			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				onClick: () => onSelectBoard(board.id),
-				className: `m3-pressable min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-primary text-md-on-primary border-md-primary m3-elev-1" : "bg-md-card text-md-on-surface-variant border-md-outline-variant/70 hover:bg-md-surface-container hover:text-md-on-surface"}`,
+				"aria-pressed": active,
+				className: `m3-pressable min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant border border-md-outline-variant/60 hover:bg-md-surface-container hover:text-md-on-surface"}`,
 				children: board.name
 			}, board.id);
 		})
@@ -49614,6 +50443,7 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 	};
 	const activeLesson = LESSONS.find((l) => l.id === effectiveId) ?? LESSONS[0];
 	const [codeMap, setCodeMap] = (0, import_react.useState)(() => Object.fromEntries(LESSONS.map((l) => [l.id, l.starterCode])));
+	const [trackFilter, setTrackFilter] = (0, import_react.useState)("All");
 	const [showHint, setShowHint] = (0, import_react.useState)(false);
 	const [checkResult, setCheckResult] = (0, import_react.useState)(null);
 	const [espState, setEspState] = (0, import_react.useState)(() => createInitialEsp32State());
@@ -49645,7 +50475,8 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 	(0, import_react.useEffect)(() => {
 		setShowHint(false);
 		setCheckResult(null);
-	}, [activeLesson.id]);
+		setTrackFilter((current) => current !== "All" && activeLesson.track !== current ? "All" : current);
+	}, [activeLesson.id, activeLesson.track]);
 	const appendSerial = (type, text) => {
 		setSerialLines((prev) => [...prev.slice(-140), {
 			id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -49743,8 +50574,18 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 		appendSerial("system", `Exported offline study guide: ${fileName}`);
 	};
 	const currentIdx = LESSONS.findIndex((l) => l.id === activeLesson.id);
+	const prevLesson = currentIdx > 0 ? LESSONS[currentIdx - 1] : null;
 	const nextLesson = currentIdx >= 0 && currentIdx < LESSONS.length - 1 ? LESSONS[currentIdx + 1] : null;
 	const completedCount = completedIds.length;
+	const trackOptions = [
+		"All",
+		"First Steps",
+		"MicroPython Syntax",
+		"ESP32 Digital & Analog",
+		"Sensors, Displays & Wi-Fi",
+		"Waveshare Displays & Sensors"
+	];
+	const visibleLessons = trackFilter === "All" ? LESSONS : LESSONS.filter((l) => l.track === trackFilter);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "max-w-[1440px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6",
 		children: [
@@ -49760,7 +50601,7 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 								"aria-hidden": "true",
 								children: "·"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "MicroPython & ESP32" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Beginner to Hardware" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								"aria-hidden": "true",
 								children: "·"
@@ -49797,14 +50638,41 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5",
-				children: LESSONS.map((lesson) => {
+				role: "tablist",
+				"aria-label": "Filter lessons by track",
+				className: "flex flex-nowrap overflow-x-auto no-scrollbar gap-2 -mx-4 px-4 sm:mx-0 sm:px-0",
+				children: trackOptions.map((track) => {
+					const active = trackFilter === track;
+					const count = track === "All" ? LESSONS.length : LESSONS.filter((l) => l.track === track).length;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						role: "tab",
+						"aria-selected": active,
+						onClick: () => {
+							setTrackFilter(track);
+							if (track !== "All") {
+								const firstInTrack = LESSONS.find((l) => l.track === track);
+								if (firstInTrack && activeLesson.track !== track) setSelectedId(firstInTrack.id);
+							}
+						},
+						className: `m3-pressable shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${active ? "bg-md-secondary-container text-md-on-secondary-container font-semibold" : "bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: track === "All" ? "All Tracks" : track }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-mono text-[11px] opacity-75 tabular-nums",
+							children: count
+						})]
+					}, track);
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "flex flex-nowrap overflow-x-auto no-scrollbar snap-x snap-mandatory gap-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5 sm:grid sm:grid-cols-4 lg:grid-cols-6",
+				children: visibleLessons.map((lesson) => {
 					const isSelected = lesson.id === activeLesson.id;
 					const isDone = completedIds.includes(lesson.id);
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setSelectedId(lesson.id),
-						className: `m3-pressable text-left p-3 rounded-2xl border transition-colors min-h-[72px] ${isSelected ? "bg-md-primary text-md-on-primary border-md-primary m3-elev-1" : "bg-md-surface-container-low text-md-on-surface border-md-outline-variant/50 hover:bg-md-surface-container"}`,
+						"aria-pressed": isSelected,
+						className: `m3-pressable w-[156px] sm:w-auto shrink-0 snap-start text-left p-3.5 rounded-2xl transition-colors min-h-[76px] ${isSelected ? "bg-md-primary text-md-on-primary m3-elev-1" : "bg-md-surface-container-low text-md-on-surface hover:bg-md-surface-container"}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between gap-1 text-[11px] font-mono tabular-nums mb-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -49826,7 +50694,7 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "lg:col-span-7 min-w-0 space-y-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-md-card rounded-3xl border border-md-outline-variant/60 p-5 sm:p-6 space-y-4",
+						className: "bg-md-card rounded-[24px] border border-md-outline-variant/50 p-5 sm:p-6 space-y-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex flex-wrap items-start justify-between gap-3",
@@ -49855,21 +50723,42 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center gap-1.5 shrink-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: handleExportPdf,
-										title: "Export Lesson PDF",
-										"aria-label": "Export lesson as offline PDF",
-										className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high border border-md-outline-variant/70 rounded-full transition-colors shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileDown, { className: "w-4 h-4 text-md-primary" })
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => onOpenInLab(codeMap[activeLesson.id] ?? activeLesson.starterCode),
-										title: "Open in Full Lab",
-										"aria-label": "Open lesson code in Full Lab",
-										className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-4 h-4" })
-									})]
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											disabled: !prevLesson,
+											onClick: () => prevLesson && setSelectedId(prevLesson.id),
+											title: prevLesson ? `Previous: ${prevLesson.title}` : "At first lesson",
+											"aria-label": prevLesson ? `Previous lesson: ${prevLesson.title}` : "At first lesson",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high disabled:opacity-40 rounded-full transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-4 h-4" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											disabled: !nextLesson,
+											onClick: () => nextLesson && setSelectedId(nextLesson.id),
+											title: nextLesson ? `Next: ${nextLesson.title}` : "At last lesson",
+											"aria-label": nextLesson ? `Next lesson: ${nextLesson.title}` : "At last lesson",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high disabled:opacity-40 rounded-full transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: handleExportPdf,
+											title: "Export Lesson PDF",
+											"aria-label": "Export lesson as offline PDF",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high rounded-full transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileDown, { className: "w-4 h-4 text-md-primary" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => onOpenInLab(codeMap[activeLesson.id] ?? activeLesson.starterCode),
+											title: "Open in Full Lab",
+											"aria-label": "Open lesson code in Full Lab",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-4 h-4" })
+										})
+									]
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -49904,14 +50793,14 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 								})]
 							}),
 							showHint && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-200 leading-relaxed",
+								className: "p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-xs text-amber-950 dark:text-amber-200 leading-relaxed",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-semibold",
 									children: "Hint: "
 								}), activeLesson.hint]
 							}),
 							checkResult && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: `flex items-center justify-between gap-3 p-4 rounded-2xl border text-xs ${checkResult.passed ? "bg-md-secondary-container/60 border-md-primary/30 text-md-on-secondary-container" : "bg-md-error-container border-md-error/30 text-md-on-error-container"}`,
+								className: `flex items-center justify-between gap-3 p-4 rounded-2xl text-xs ${checkResult.passed ? "bg-md-secondary-container/75 text-md-on-secondary-container" : "bg-md-error-container text-md-on-error-container"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center gap-2",
 									children: [checkResult.passed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-md-primary shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-4 h-4 text-md-error shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
@@ -49921,7 +50810,7 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 								}), checkResult.passed && nextLesson && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => setSelectedId(nextLesson.id),
-									className: "m3-pressable inline-flex items-center gap-1 min-h-[36px] px-4 py-1.5 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full transition-all whitespace-nowrap shrink-0",
+									className: "m3-pressable inline-flex items-center gap-1 min-h-[38px] px-4 py-1.5 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full transition-all whitespace-nowrap shrink-0",
 									children: ["Next Lesson", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-3.5 h-3.5" })]
 								})]
 							})
@@ -49933,20 +50822,20 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 								className: "flex items-center justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center gap-1.5",
-									children: [!isRunning ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									children: [!isRunning ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: handleRun,
 										title: "Run & Verify",
 										"aria-label": "Run and Verify code",
-										className: "m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4" })
-									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										className: "m3-pressable inline-flex items-center gap-2 min-h-[42px] px-4 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-2xl m3-elev-1 transition-all shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Run" })]
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: handleStop,
 										title: "Stop Script",
 										"aria-label": "Stop Script",
-										className: "m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-white bg-md-error hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-4 h-4" })
+										className: "m3-pressable inline-flex items-center gap-2 min-h-[42px] px-4 text-xs font-semibold text-white bg-md-error hover:brightness-110 rounded-2xl m3-elev-1 transition-all shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Stop" })]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: handleCheckSolution,
@@ -49964,7 +50853,7 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 											title: showHint ? "Hide Hint" : "Show Hint",
 											"aria-label": showHint ? "Hide Hint" : "Show Hint",
 											"aria-pressed": showHint,
-											className: `m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full border transition-colors shrink-0 ${showHint ? "bg-amber-100 dark:bg-amber-950/60 border-amber-400 text-amber-700 dark:text-amber-300" : "bg-md-card border-md-outline-variant text-amber-600 dark:text-amber-400 hover:bg-md-surface-container"}`,
+											className: `m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full transition-colors shrink-0 ${showHint ? "bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300" : "bg-md-surface-container text-amber-600 dark:text-amber-400 hover:bg-md-surface-container-high"}`,
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lightbulb, { className: "w-4 h-4" })
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -49975,7 +50864,7 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 											})),
 											title: "Load Solution",
 											"aria-label": "Load Solution Code",
-											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-surface-container hover:bg-md-surface-container-high rounded-full transition-colors shrink-0",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "w-4 h-4 text-md-primary" })
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -49989,7 +50878,7 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 											},
 											title: "Reset Starter Code",
 											"aria-label": "Reset lesson starter code",
-											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface-variant bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface-variant bg-md-surface-container hover:bg-md-surface-container-high rounded-full transition-colors shrink-0",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
 										})
 									]
@@ -50002,7 +50891,10 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 									[activeLesson.id]: next
 								})),
 								minHeightClass: "h-[280px] sm:h-[300px]",
-								ariaLabel: `Code editor for ${activeLesson.title}`
+								ariaLabel: `Code editor for ${activeLesson.title}`,
+								enableSyntaxAssist: true,
+								boardSpec,
+								filenameLabel: `lesson_${activeLesson.number}.py`
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SerialRepl, {
 								lines: serialLines,
@@ -50042,53 +50934,638 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 // src/data/syntaxLibrary.ts
 var SYNTAX_LIBRARY = [
 	{
+		id: "syn-comments",
+		headword: "# Comments",
+		partOfSpeech: "Statement",
+		category: "Keywords & Flow",
+		title: "Single-Line Comments & Doc Notes",
+		signature: "# comment text",
+		summary: "Anything after a # symbol on a line is ignored by MicroPython. Use comments to explain wiring, pin numbers, or why a step exists.",
+		code: `# Configure the onboard LED on GPIO 2
+pin_number = 2  # Inline comment after code
+print("Comment lines are skipped automatically!")`,
+		notes: ["Inline comments work at the end of any line after at least two spaces.", "A # inside quotation marks like \"#FFFFFF\" is treated as text, not a comment."],
+		seeAlso: ["syn-variables", "syn-print"]
+	},
+	{
+		id: "syn-variables",
+		headword: "= Variables",
+		partOfSpeech: "Statement",
+		category: "Keywords & Flow",
+		title: "Variable Assignment & Naming",
+		signature: "name = value",
+		summary: "Creates or updates a named container that stores a number, text string, list, or hardware pin object in memory.",
+		params: [{
+			name: "name",
+			meaning: "Lowercase letters, digits, or underscores (cannot start with a digit)."
+		}, {
+			name: "value",
+			meaning: "Any expression, literal, list, or object returned by a function."
+		}],
+		code: `board = "ESP32"
+led_pin = 2
+volts = 3.3
+
+# Reassign or update in place using +=
+count = 1
+count += 4
+print(board, "Pin:", led_pin, "Count:", count)`,
+		notes: ["Use snake_case names like sensor_temp rather than spaces or reserved words like for or if.", "You can unpack multiple values in one line: a, b = 10, 20."],
+		seeAlso: [
+			"syn-numbers",
+			"syn-math-ops",
+			"syn-casting"
+		]
+	},
+	{
+		id: "syn-if-else",
+		headword: "if / elif / else",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Conditional Branching (if, elif, else)",
+		signature: "if cond1:\n    ...\nelif cond2:\n    ...\nelse:\n    ...",
+		summary: "Runs different blocks of indented code depending on whether a condition evaluates to True or False.",
+		pythonDiff: "MicroPython supports inline ternary expressions too: label = \"HOT\" if t > 30 else \"OK\".",
+		params: [{
+			name: "cond1",
+			meaning: "Any comparison or boolean expression ending with a colon (:)."
+		}, {
+			name: "4 spaces",
+			meaning: "Every line inside a branch must share the exact same indentation."
+		}],
+		code: `temp = 29
+
+if temp >= 30:
+    print("Alert: High temperature")
+elif temp >= 22:
+    print("Status: Normal room range")
+else:
+    print("Status: Cool")
+
+badge = "WARN" if temp > 28 else "OK"
+print("Badge:", badge)`,
+		notes: ["Do not forget the trailing colon (:) on if, elif, and else lines.", "Only the first matching branch executes in an if / elif / else chain."],
+		seeAlso: [
+			"syn-logic-ops",
+			"syn-bool-none",
+			"syn-while"
+		]
+	},
+	{
+		id: "syn-for",
+		headword: "for ... in",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "For Loops (Iterating Sequences)",
+		signature: "for item in sequence:\n    ...",
+		summary: "Repeats an indented block once for every number in range() or every element inside a list, tuple, or string.",
+		params: [{
+			name: "item",
+			meaning: "Loop variable receiving the next element on each iteration."
+		}, {
+			name: "sequence",
+			meaning: "range(), list, tuple, string, or dict.items()."
+		}],
+		code: `pins = [2, 4, 5]
+for p in pins:
+    print("Configured GPIO:", p)
+
+for step in range(1, 4):
+    print("Step", step)`,
+		notes: ["Use break to exit a loop early or continue to skip to the next item.", "Pair with enumerate() when you need both the index and the value."],
+		seeAlso: [
+			"syn-range",
+			"syn-break-continue",
+			"syn-enumerate-zip"
+		]
+	},
+	{
+		id: "syn-while",
+		headword: "while",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "While Loops (Condition-Driven)",
+		signature: "while condition:\n    ...",
+		summary: "Keeps repeating an indented block as long as the condition stays True. Essential on ESP32 for main sensor loops and Wi-Fi connection checks.",
+		params: [{
+			name: "condition",
+			meaning: "Checked before every pass; stops when it becomes False or hits break."
+		}],
+		code: `attempts = 0
+connected = False
+
+while not connected and attempts < 3:
+    attempts += 1
+    print("Wi-Fi attempt", attempts)
+    if attempts == 3:
+        connected = True
+
+print("Connected:", connected)`,
+		notes: ["Always include a small sleep_ms() inside infinite while True: loops on ESP32 so the CPU stays responsive.", "Make sure the loop condition eventually changes or uses break to prevent an unintended lockup."],
+		seeAlso: [
+			"syn-break-continue",
+			"time-sleep",
+			"lib-network"
+		]
+	},
+	{
+		id: "syn-break-continue",
+		headword: "break / continue / pass",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Loop Control & Placeholder Statements",
+		signature: "break  |  continue  |  pass",
+		summary: "Controls loop flow from inside the body: break exits the loop immediately, continue jumps to the next iteration, and pass does nothing.",
+		code: `for n in range(1, 7):
+    if n == 2:
+        continue  # Skip 2
+    if n == 5:
+        break     # Stop at 5
+    print("Sample:", n)
+
+if True:
+    pass  # Empty placeholder block`,
+		notes: ["Use pass temporarily inside unfinished functions or if blocks to avoid IndentationError."],
+		seeAlso: ["syn-for", "syn-while"]
+	},
+	{
+		id: "syn-functions",
+		headword: "def",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Defining Functions (def)",
+		signature: "def func_name(param1, param2=default):\n    return value",
+		summary: "Bundles reusable code into a named command with optional input parameters and default values.",
+		params: [{
+			name: "param1",
+			meaning: "Required input passed when calling the function."
+		}, {
+			name: "param2=default",
+			meaning: "Optional parameter that uses default if omitted."
+		}],
+		returns: "Returns whatever expression follows return, or None if no return runs.",
+		code: `def adc_to_volts(raw, vref=3.3):
+    return round(raw * vref / 4095, 2)
+
+print("Midpoint:", adc_to_volts(2048), "V")
+print("Custom ref:", adc_to_volts(2048, vref=3.0), "V")`,
+		notes: ["Clamp hardware values before writing to PWM or servo pins inside helper functions."],
+		seeAlso: ["syn-return", "mod-adc"]
+	},
+	{
+		id: "syn-return",
+		headword: "return",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Returning Results from Functions",
+		signature: "return expression  |  return a, b",
+		summary: "Exits the current function immediately and hands one or multiple values back to the caller.",
+		returns: "Single value, tuple when comma-separated, or None when bare return is used.",
+		code: `def min_max(values):
+    if len(values) == 0:
+        return 0, 0
+    return min(values), max(values)
+
+low, high = min_max([21, 27, 19, 24])
+print("Range:", low, "to", high, "C")`,
+		notes: ["Returning comma-separated values creates a tuple you can unpack with low, high = ...."],
+		seeAlso: ["syn-functions", "syn-tuples"]
+	},
+	{
+		id: "syn-import",
+		headword: "import / from",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Importing Modules & Aliases",
+		signature: "import mod  |  from mod import Sym as Alias",
+		summary: "Loads built-in hardware drivers, standard modules, or your own .py project files from /flash into the current script.",
+		code: `import math
+from machine import Pin
+from time import sleep_ms as pause
+
+led = Pin(2, Pin.OUT)
+led.on()
+pause(60)
+print("Pi rounded:", round(math.pi, 3), "| LED:", led.value())`,
+		notes: ["from machine import Pin lets you write Pin(2) directly instead of machine.Pin(2).", "Use as to give long module names a short alias."],
+		seeAlso: ["mod-pin", "time-sleep"]
+	},
+	{
+		id: "syn-try-except",
+		headword: "try / except",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Exception Handling (try / except)",
+		signature: "try:\n    ...\nexcept:\n    ...",
+		summary: "Catches runtime errors (such as missing files, division by zero, or sensor glitches) so an embedded ESP32 loop keeps running safely.",
+		pythonDiff: "In MicroPython firmware, always prefer catching specific errors or logging fallback defaults rather than crashing.",
+		code: `raw_text = "not_a_number"
+value = 0
+
+try:
+    x = 10 / 0
+except:
+    print("Recovered from error, using fallback:", value)`,
+		notes: ["Wrap file reads (open()) and network requests in try / except on field devices."],
+		seeAlso: ["syn-open", "lib-urequests"]
+	},
+	{
+		id: "syn-with",
+		headword: "with ... as",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Context Managers (with)",
+		signature: "with open(\"/sd/log.csv\", \"a\") as f:\n    f.write(\"...\")",
+		summary: "Automatically opens a resource (like a flash or SD card file) and guarantees .close() runs when the indented block finishes.",
+		code: `with open("/flash/note.txt", "w") as f:
+    f.write("Boot OK\\n")
+
+with open("/flash/note.txt", "r") as f:
+    print("File text:", f.read().strip())`,
+		notes: ["Using with open(...) prevents corrupted files if an error occurs mid-write."],
+		seeAlso: ["syn-open", "sys-os"]
+	},
+	{
+		id: "syn-class",
+		headword: "class",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Classes & Custom Objects",
+		signature: "class SensorNode:\n    def __init__(self, pin):\n        self.pin = pin",
+		summary: "Defines a reusable object blueprint combining state attributes and methods—the pattern used by MicroPython sensor drivers.",
+		runnable: false,
+		pythonDiff: "Supported on physical ESP32 MicroPython firmware; keep class hierarchies shallow to save RAM.",
+		code: `class StatusLED:
+    def __init__(self, gpio):
+        self.pin = Pin(gpio, Pin.OUT)
+
+    def flash(self, ms=100):
+        self.pin.on()
+        sleep_ms(ms)
+        self.pin.off()`,
+		notes: ["Reference pattern for ESP32 firmware projects; inside the simulator, use def helper functions."],
+		seeAlso: ["syn-functions", "syn-import"]
+	},
+	{
+		id: "syn-numbers",
+		headword: "int / float",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Integers & Floating-Point Numbers",
+		signature: "42  |  0x3C  |  0b1010  |  3.14",
+		summary: "Represents whole integers (including hex 0x3C and binary 0b1010 literals) and decimal floating-point measurements.",
+		pythonDiff: "MicroPython uses 30-bit small ints with zero heap allocation; big ints and floats allocate on the heap.",
+		code: `i2c_addr = 0x3C
+mask = 0b1010_0101
+voltage = 3.285
+
+print("Hex:", i2c_addr, "Bin:", mask, "Volts:", round(voltage, 2))`,
+		notes: ["Underscores inside numeric literals (like 10_000_000) improve readability for SPI baudrates."],
+		seeAlso: [
+			"syn-math-ops",
+			"syn-hex-bin",
+			"syn-casting"
+		]
+	},
+	{
+		id: "syn-bool-none",
+		headword: "bool / None",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Booleans (True / False) & None",
+		signature: "True  |  False  |  None",
+		summary: "True and False represent binary logic states; None represents the absence of a value (empty or uninitialized).",
+		code: `wifi_ready = False
+last_reading = None
+
+print("Is None:", last_reading is None)
+wifi_ready = bool(1)
+print("Ready:", wifi_ready)`,
+		notes: ["0, \"\", [], (), {}, False, and None are considered falsy in if statements.", "Check for None using is None or is not None."],
+		seeAlso: ["syn-if-else", "syn-logic-ops"]
+	},
+	{
+		id: "syn-strings",
+		headword: "str (Strings)",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Strings, Slicing & Text Methods",
+		signature: "s[start:stop]  |  s.strip()  |  s.split(\",\")",
+		summary: "Stores Unicode text inside single or double quotes, with slicing and helpful cleanup methods for parsing serial or CSV data.",
+		code: `line = "  24.5,52,OK  "
+clean = line.strip()
+parts = clean.split(",")
+print("Parts:", parts)
+print("Slice [0:4]:", clean[0:4], "| Upper:", clean.upper())`,
+		notes: ["Common supported methods: .upper(), .lower(), .strip(), .split(), .join(), .replace(), .startswith(), .endswith()."],
+		seeAlso: ["syn-fstrings", "syn-lists"]
+	},
+	{
 		id: "syn-fstrings",
-		category: "Core Syntax",
+		headword: "f\"...\" (f-Strings)",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
 		title: "f-Strings & Numeric Formatting",
 		signature: "f\"{value:.2f}\"  |  f\"{index:02d}\"",
-		summary: "MicroPython 1.17+ supports Python 3.6 f-strings with precision and zero-padding specifiers, ideal for compact serial logs and 16-character OLED lines.",
-		pythonDiff: "Supported identically in MicroPython; avoid heavy regex or locale formatting to save RAM.",
+		summary: "Embeds variables and formatted numbers directly inside text strings—ideal for compact serial logs and OLED/LCD labels.",
+		pythonDiff: "Supported cleanly in modern MicroPython; avoid heavy regex to save SRAM.",
 		code: `temp = 24.678
 adc = 1842
 pin = 2
 print(f"GPIO {pin:02d} | Temp: {temp:.1f} C | ADC: {adc}")`,
-		notes: ["Use :.2f to round sensor floats without allocating intermediate format tuples.", "Use :02d to keep tabular serial output aligned across single and double digits."]
+		notes: ["Use :.2f to round sensor floats to 2 decimals.", "Use :02d to zero-pad single-digit numbers."],
+		seeAlso: ["syn-strings", "syn-print"]
 	},
 	{
-		id: "syn-comprehensions",
-		category: "Core Syntax",
-		title: "List Comprehensions & Tuples",
-		signature: "[expr for item in iterable if cond]",
-		summary: "Transform sensor batches or I2C address lists concisely. Prefer tuples over lists for fixed pin tables because tuples use less heap memory.",
-		pythonDiff: "Identical syntax, though deeply nested comprehensions consume scarce ESP32 SRAM.",
-		code: `pins = (2, 4, 5, 13, 14)
-raw_samples = [1980, 2045, 2110, 2090]
-volts = [round(r * 3.3 / 4095, 2) for r in raw_samples]
-print("Pins:", pins)
-print("Volts:", volts)`,
-		notes: ["Tuples like (2, 4, 5) are immutable and allocate fewer heap blocks on ESP32.", "Use hex(addr) inside comprehensions to inspect i2c.scan() results cleanly."]
-	},
-	{
-		id: "syn-functions",
-		category: "Core Syntax",
-		title: "Functions, Default Args & Clamping",
-		signature: "def map_range(x, in_min, in_max, out_min, out_max):",
-		summary: "Encapsulate hardware scaling math—such as mapping 12-bit ADC values (0–4095) into 10-bit PWM duty cycles (0–1023)—into reusable helpers.",
-		code: `def adc_to_pwm(raw, max_duty=1023):
-    scaled = int(raw * max_duty / 4095)
-    return max(0, min(max_duty, scaled))
+		id: "syn-lists",
+		headword: "list []",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Lists, Indexing & Comprehensions",
+		signature: "items = [a, b, c]  |  [expr for x in seq if cond]",
+		summary: "Ordered, changeable sequences enclosed in square brackets. Supports indexing, slicing, .append(), .pop(), and list comprehensions.",
+		code: `samples = [1980, 2048, 2110]
+samples.append(2200)
+volts = [round(r * 3.3 / 4095, 2) for r in samples]
 
-for sample in (0, 1024, 2048, 4095):
-    print(f"ADC {sample:4d} -> PWM {adc_to_pwm(sample):4d}")`,
-		notes: ["Always clamp hardware outputs before calling pwm.duty() so out-of-range inputs do not wrap or raise ValueError."]
+print("Last raw:", samples[-1])
+print("Volts:", volts)`,
+		notes: ["Negative index [-1] grabs the last element cleanly.", "Methods available: .append(), .pop(), .insert(), .extend(), .clear()."],
+		seeAlso: [
+			"syn-tuples",
+			"syn-len",
+			"syn-for"
+		]
+	},
+	{
+		id: "syn-tuples",
+		headword: "tuple ()",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Tuples (Immutable Sequences)",
+		signature: "rgb = (255, 120, 0)  |  pins = (2, 4, 5)",
+		summary: "Fixed, unchangeable sequences written with parentheses. Ideal for RGB color tuples and constant pin tables because they use less RAM than lists.",
+		pythonDiff: "MicroPython recommends tuples for lookup tables on RAM-constrained microcontrollers.",
+		code: `cyan = (6, 182, 212)
+r, g, b = cyan
+print("R:", r, "G:", g, "B:", b)
+print("Count:", len(cyan))`,
+		notes: ["A single-item tuple needs a trailing comma: single = (42,)."],
+		seeAlso: ["syn-lists", "lib-neopixel"]
+	},
+	{
+		id: "syn-dicts",
+		headword: "dict {}",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Dictionaries (Key-Value Maps)",
+		signature: "d = {\"key\": val}  |  d.get(\"key\", default)",
+		summary: "Stores labeled pairs of keys and values inside curly braces. Perfect for telemetry payloads, configuration objects, and JSON messages.",
+		code: `reading = {"temp": 24.5, "hum": 52, "unit": "C"}
+reading["ok"] = True
+
+print("Temp:", reading.get("temp"), reading["unit"])
+for k, v in reading.items():
+    print(k, "->", v)`,
+		notes: ["Use .get(key, fallback) instead of d[key] if a key might be missing to prevent KeyError."],
+		seeAlso: ["sys-json", "syn-for"]
+	},
+	{
+		id: "syn-math-ops",
+		headword: "+ - * / // % **",
+		partOfSpeech: "Operator",
+		category: "Data Types & Operators",
+		title: "Arithmetic & Compound Operators",
+		signature: "+  -  *  /  //  %  **  +=  -=",
+		summary: "Performs addition, subtraction, multiplication, float division (/), whole-number floor division (//), remainder (%), and exponents (**).",
+		code: `a, b = 17, 5
+print("Float div /:", a / b)
+print("Floor div //:", a // b)
+print("Remainder %:", a % b)
+print("Power **:", 2 ** 8)`,
+		notes: ["/ always produces a decimal float; // rounds down to an integer (handy for milliseconds or pixel coordinates)."],
+		seeAlso: ["syn-numbers", "syn-bitwise-ops"]
+	},
+	{
+		id: "syn-logic-ops",
+		headword: "== != < > and or not",
+		partOfSpeech: "Operator",
+		category: "Data Types & Operators",
+		title: "Comparison & Logical Operators",
+		signature: "==  !=  <  <=  >  >=  and  or  not  in",
+		summary: "Compares values and combines multiple true/false checks inside if statements and while loops.",
+		code: `temp = 26
+door_open = False
+
+print("In range:", temp >= 20 and temp <= 28)
+print("Alert:", temp > 30 or door_open)
+print("PIN in list:", 4 in [2, 4, 5])`,
+		notes: ["Use == to check equality and = to assign a variable—never mix the two inside an if test."],
+		seeAlso: ["syn-if-else", "syn-bool-none"]
+	},
+	{
+		id: "syn-bitwise-ops",
+		headword: "& | ^ ~ << >>",
+		partOfSpeech: "Operator",
+		category: "Data Types & Operators",
+		title: "Bitwise Operators (Registers & RGB565)",
+		signature: "& (AND)  | (OR)  ^ (XOR)  ~ (NOT)  <<  >>",
+		summary: "Manipulates individual binary bits—essential when packing 16-bit RGB565 colors, reading I2C sensor flags, or shifting SPI bytes.",
+		code: `flags = 0b0000_0101
+bit_1 = 1 << 1
+combined = flags | bit_1
+
+print("Flags:", bin(flags), "Combined:", bin(combined))
+print("Bit 2 set?:", bool(combined & (1 << 2)))`,
+		notes: ["1 << n creates a bitmask with only bit n set to 1."],
+		seeAlso: ["syn-hex-bin", "mod-i2c"]
+	},
+	{
+		id: "syn-print",
+		headword: "print()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Printing to Serial Console (print)",
+		signature: "print(*values, sep=\" \")",
+		summary: "Sends one or more text strings, numbers, lists, or sensor values over USB Serial to the Serial Monitor.",
+		params: [{
+			name: "*values",
+			meaning: "Any number of comma-separated values to display."
+		}, {
+			name: "sep",
+			meaning: "Optional separator placed between items (default is a single space)."
+		}],
+		code: `temp = 24.5
+print("ESP32", "Sensor", "OK")
+print("2026", "12", "02", sep="-")
+print("Temp:", temp, "C")`,
+		notes: ["Avoid printing inside ultra-fast loops without a sleep_ms(), or serial output can slow down execution."],
+		seeAlso: ["syn-fstrings", "syn-comments"]
+	},
+	{
+		id: "syn-range",
+		headword: "range()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Generating Number Sequences (range)",
+		signature: "range(stop)  |  range(start, stop, step=1)",
+		summary: "Produces a sequence of integers for counting loops—for example blinking an LED 5 times or ramping PWM duty from 0 to 1023.",
+		params: [
+			{
+				name: "start",
+				meaning: "First number in the sequence (defaults to 0)."
+			},
+			{
+				name: "stop",
+				meaning: "Stops BEFORE reaching this number."
+			},
+			{
+				name: "step",
+				meaning: "Increment (or negative decrement) between numbers."
+			}
+		],
+		code: `print("0..3:", list(range(4)))
+print("1..4:", list(range(1, 5)))
+print("PWM steps:", list(range(0, 1024, 256)))`,
+		notes: ["range(1, 5) produces 1, 2, 3, 4—it always stops one step before stop."],
+		seeAlso: ["syn-for", "mod-pwm"]
+	},
+	{
+		id: "syn-len",
+		headword: "len()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Counting Length (len)",
+		signature: "len(collection)",
+		summary: "Returns the number of items in a list, tuple, dictionary, or the number of characters in a string.",
+		returns: "Integer count >= 0.",
+		code: `word = "MicroPython"
+pins = [2, 4, 5, 13]
+print("Letters:", len(word))
+print("Pins:", len(pins))`,
+		notes: ["Useful before indexing list[0] or looping dynamically over i2c.scan() results."],
+		seeAlso: ["syn-lists", "syn-strings"]
+	},
+	{
+		id: "syn-enumerate-zip",
+		headword: "enumerate() / zip()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Paired Iteration (enumerate & zip)",
+		signature: "enumerate(seq, start=0)  |  zip(seq1, seq2)",
+		summary: "enumerate() yields (index, value) pairs while looping; zip() walks through two lists side-by-side.",
+		code: `names = ["LED", "Button", "Pot"]
+gpios = [2, 14, 34]
+
+for idx, name in enumerate(names, 1):
+    print(idx, name)
+
+for name, pin in zip(names, gpios):
+    print(name, "-> GPIO", pin)`,
+		notes: ["zip() stops automatically when the shortest list finishes."],
+		seeAlso: ["syn-for", "syn-tuples"]
+	},
+	{
+		id: "syn-casting",
+		headword: "type() / int() / str()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Inspecting & Converting Types",
+		signature: "type(x)  |  int(x)  |  float(x)  |  str(x)  |  bool(x)",
+		summary: "Checks what type a value currently has or converts text, floats, and integers between types safely.",
+		code: `raw_str = "42"
+num = int(raw_str)
+dec = float("3.3")
+msg = "Pin " + str(num)
+
+print(type(num), "|", num + 8)
+print(dec, "|", msg)`,
+		notes: ["Use str(number) before joining a number to text with +."],
+		seeAlso: ["syn-numbers", "syn-strings"]
+	},
+	{
+		id: "syn-math-builtins",
+		headword: "min() / max() / round()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Numeric Helpers (abs, round, min, max, sum)",
+		signature: "abs(x)  |  round(x, n)  |  min(...)  |  max(...)  |  sum(seq)",
+		summary: "Built-in math functions for smoothing noisy ADC averages, clamping PWM bounds, and rounding display values.",
+		code: `readings = [21.4, 22.1, 21.8, 22.7]
+avg = sum(readings) / len(readings)
+clamped = max(0, min(1023, 1450))
+
+print("Avg:", round(avg, 2), "Min:", min(readings))
+print("Clamped PWM:", clamped, "Abs(-9):", abs(-9))`,
+		notes: ["max(low, min(high, value)) is the cleanest one-line way to clamp sensor or servo ranges."],
+		seeAlso: ["syn-functions", "sys-math-random"]
+	},
+	{
+		id: "syn-hex-bin",
+		headword: "hex() / bin() / ord()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Base & Character Helpers (hex, bin, ord, chr)",
+		signature: "hex(n)  |  bin(n)  |  ord(ch)  |  chr(code)",
+		summary: "Formats integers into hexadecimal (for I2C addresses like 0x3c) or binary strings, and converts ASCII characters to/from numbers.",
+		code: `addr = 60
+print("OLED I2C addr:", hex(addr))
+print("Binary 13:", bin(13))
+print("ord('A'):", ord("A"), "| chr(66):", chr(66))`,
+		notes: ["Pair [hex(d) for d in i2c.scan()] to display readable bus addresses."],
+		seeAlso: ["mod-i2c", "syn-bitwise-ops"]
+	},
+	{
+		id: "syn-open",
+		headword: "open()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Reading & Writing Flash / SD Files",
+		signature: "open(path, mode=\"r\")",
+		summary: "Opens a file on internal ESP32 /flash or mounted /sd storage for reading (\"r\"), overwriting (\"w\"), or appending (\"a\") CSV logs.",
+		params: [{
+			name: "path",
+			meaning: "e.g. \"/flash/config.json\" or \"/sd/telemetry.csv\"."
+		}, {
+			name: "mode",
+			meaning: "\"r\" read, \"w\" write/overwrite, \"a\" append to end."
+		}],
+		code: `with open("/sd/demo.csv", "w") as f:
+    f.write("ms,temp\\n")
+    f.write("1000,24.5\\n")
+
+with open("/sd/demo.csv", "r") as f:
+    print(f.read())`,
+		notes: ["Always wrap open() inside a with block so the file flushes and closes automatically."],
+		seeAlso: [
+			"syn-with",
+			"sys-os",
+			"sys-json"
+		]
 	},
 	{
 		id: "mod-pin",
+		headword: "machine.Pin",
+		partOfSpeech: "Class / Driver",
 		category: "machine Module",
-		title: "machine.Pin (Digital I/O)",
+		title: "Digital GPIO Input & Output (Pin)",
 		signature: "Pin(id, mode=Pin.OUT|Pin.IN, pull=Pin.PULL_UP|Pin.PULL_DOWN)",
-		summary: "Controls digital GPIO direction, internal pull resistors, and HIGH/LOW logic levels (3.3V CMOS on ESP32).",
-		pythonDiff: "ESP32-specific hardware class; GPIOs 34–39 are input-only and lack internal pull-up/pull-down resistors.",
+		summary: "Controls digital 3.3V GPIO direction, internal pull-up/down resistors, and HIGH (1) / LOW (0) pin voltage levels.",
+		pythonDiff: "ESP32 GPIOs 34–39 are input-only and have no internal pull-up or pull-down resistors.",
+		params: [
+			{
+				name: "id",
+				meaning: "GPIO number on the ESP32 board (e.g. 2 for onboard LED, 14 for button)."
+			},
+			{
+				name: "mode",
+				meaning: "Pin.OUT for LEDs/relays, Pin.IN for switches/sensors."
+			},
+			{
+				name: "pull",
+				meaning: "Optional Pin.PULL_UP or Pin.PULL_DOWN."
+			}
+		],
 		code: `from machine import Pin
 from time import sleep_ms
 
@@ -50098,16 +51575,30 @@ btn = Pin(14, Pin.IN, Pin.PULL_UP)
 for _ in range(4):
     led.toggle()
     print("LED:", led.value(), "| Button:", btn.value())
-    sleep_ms(150)`,
-		notes: ["led.on() and led.value(1) both drive 3.3V on the pin.", "With Pin.PULL_UP, an unpressed button reads 1 and a pressed button wired to GND reads 0."]
+    sleep_ms(120)`,
+		notes: ["led.on() and led.value(1) both set the pin HIGH (3.3V).", "With Pin.PULL_UP, an unpressed button reads 1 and a pressed button wired to GND reads 0."],
+		seeAlso: [
+			"mod-pwm",
+			"mod-adc",
+			"syn-import"
+		]
 	},
 	{
 		id: "mod-pwm",
+		headword: "machine.PWM",
+		partOfSpeech: "Class / Driver",
 		category: "machine Module",
-		title: "machine.PWM (Pulse Width Modulation)",
+		title: "Pulse Width Modulation (PWM)",
 		signature: "PWM(Pin(id), freq=5000, duty=512)",
-		summary: "Generates square-wave signals for LED dimming, piezo buzzers, DC motor speed control, and 50 Hz hobby servos.",
-		pythonDiff: "ESP32 supports duty(0..1023) for 10-bit control as well as cross-port duty_u16(0..65535).",
+		summary: "Generates rapid square-wave pulses for dimming LEDs, driving piezo buzzer tones, controlling motor speed, and positioning 50 Hz servos.",
+		pythonDiff: "ESP32 supports 10-bit duty(0..1023) alongside cross-port duty_u16(0..65535).",
+		params: [{
+			name: "freq",
+			meaning: "Carrier frequency in Hz (5000 for LEDs, 50 for servos, 200–2000 for tones)."
+		}, {
+			name: "duty",
+			meaning: "10-bit pulse width from 0 (0%) to 1023 (100%)."
+		}],
 		code: `from machine import Pin, PWM
 from time import sleep_ms
 
@@ -50115,16 +51606,20 @@ led_pwm = PWM(Pin(5), freq=5000)
 for d in (128, 384, 768, 1023):
     led_pwm.duty(d)
     print(f"PWM 5kHz duty={d} (u16={led_pwm.duty_u16()})")
-    sleep_ms(180)`,
-		notes: ["Use freq=5000 for flicker-free LEDs, or freq=50 with duty ~25..128 for standard 50 Hz servo pulses."]
+    sleep_ms(120)`,
+		notes: ["Call pwm.deinit() when finished to release the hardware PWM channel."],
+		seeAlso: ["mod-pin", "lib-sensors-waveshare"]
 	},
 	{
 		id: "mod-adc",
+		headword: "machine.ADC",
+		partOfSpeech: "Class / Driver",
 		category: "machine Module",
-		title: "machine.ADC (Analog-to-Digital)",
+		title: "Analog-to-Digital Converter (ADC)",
 		signature: "adc = ADC(Pin(34)); adc.atten(ADC.ATTN_11DB); adc.read()",
-		summary: "Samples analog voltages on ADC1 pins (GPIO 32–39) at 12-bit resolution (0–4095).",
-		pythonDiff: "Default attenuation only measures up to ~1.1V; always set ADC.ATTN_11DB to measure 0–3.3V.",
+		summary: "Measures continuous analog voltage (0–3.3V) on ADC1 pins such as GPIO 34 and converts it into a 12-bit integer (0–4095).",
+		pythonDiff: "Default attenuation reads only up to ~1.1V; always call adc.atten(ADC.ATTN_11DB) for full 0–3.3V range.",
+		returns: ".read() returns 0–4095; .read_uv() returns microvolts.",
 		code: `from machine import Pin, ADC
 
 pot = ADC(Pin(34))
@@ -50132,62 +51627,75 @@ pot.atten(ADC.ATTN_11DB)
 raw = pot.read()
 mv = pot.read_uv() // 1000
 print(f"12-bit: {raw} | Voltage: {mv} mV")`,
-		notes: ["Prefer ADC1 (GPIO 32–39) when using Wi-Fi; ADC2 pins cannot be read while the Wi-Fi radio is active."]
+		notes: ["Prefer ADC1 pins (GPIO 32–39) whenever Wi-Fi is active, because ADC2 shares hardware with the Wi-Fi radio."],
+		seeAlso: ["mod-pin", "syn-functions"]
 	},
 	{
 		id: "mod-i2c",
+		headword: "machine.I2C",
+		partOfSpeech: "Class / Driver",
 		category: "machine Module",
-		title: "machine.I2C (Two-Wire Bus)",
+		title: "Two-Wire I2C Bus (I2C)",
 		signature: "I2C(0, scl=Pin(22), sda=Pin(21), freq=400000)",
-		summary: "Communicates with I2C peripherals like SSD1306 OLEDs (0x3C), BME280 sensors (0x76), and RTC modules over two wires.",
+		summary: "Shares two wires (Clock SCL and Data SDA) to talk with OLED screens (0x3C), BME280 sensors (0x76), touch controllers (0x5D), and IMUs (0x68).",
 		code: `from machine import Pin, I2C
 
 i2c = I2C(0, scl=Pin(22), sda=Pin(21))
 found = i2c.scan()
 print("Found I2C addresses:", [hex(addr) for addr in found])`,
-		notes: ["Default ESP32 hardware I2C0 pins are SCL=GPIO 22 and SDA=GPIO 21.", "Always call i2c.scan() first when wiring a new module to confirm address and pull-ups."]
+		notes: ["Always run i2c.scan() when testing new wiring to confirm the module address appears."],
+		seeAlso: ["lib-ssd1306", "syn-hex-bin"]
 	},
 	{
 		id: "mod-spi",
+		headword: "machine.SPI",
+		partOfSpeech: "Class / Driver",
 		category: "machine Module",
-		title: "machine.SPI (High-Speed Serial Bus)",
-		signature: "SPI(1, baudrate=10000000, sck=Pin(14), mosi=Pin(13), miso=Pin(12))",
-		summary: "High-speed full-duplex synchronous bus for TFT/ST7789 displays, SD cards, LoRa transceivers, and flash chips.",
-		pythonDiff: "ESP32 hardware SPI hosts (SPI(1) / SPI(2)) support DMA transfers up to 40–80 MHz.",
+		title: "High-Speed Serial Bus (SPI)",
+		signature: "SPI(1, baudrate=10000000, sck=Pin(18), mosi=Pin(23))",
+		summary: "Full-duplex high-speed bus used by color LCDs, e-Paper modules, and microSD card readers.",
+		pythonDiff: "Avoid GPIO 6–11 on classic ESP32 because those pins connect to the internal flash chip.",
 		code: `from machine import Pin, SPI
 
-spi = SPI(1, baudrate=10_000_000, polarity=0, phase=0,
-          sck=Pin(14), mosi=Pin(13), miso=Pin(12))
+spi = SPI(1, baudrate=10_000_000, sck=Pin(18), mosi=Pin(23))
 cs = Pin(15, Pin.OUT, value=1)
 
 cs.value(0)
-rx = spi.read(4, 0x00)
+rx = spi.read(4)
 cs.value(1)
 print("SPI RX bytes:", rx)`,
-		notes: ["Always manage Chip Select (CS) active-low manually around each transaction.", "Avoid GPIO 6–11 on classic ESP32 since those pins are wired to internal SPI flash."]
+		notes: ["Pull Chip Select (CS) LOW (0) before transferring bytes and HIGH (1) right after."],
+		seeAlso: ["lib-waveshare-lcd", "lib-waveshare-epd"]
 	},
 	{
 		id: "mod-uart",
+		headword: "machine.UART",
+		partOfSpeech: "Class / Driver",
 		category: "machine Module",
-		title: "machine.UART (Serial Communication)",
-		signature: "UART(2, baudrate=9600, tx=Pin(17), rx=Pin(16))",
-		summary: "Hardware asynchronous serial ports for GPS receivers, RS-485 industrial adapters, GSM modems, and sensor bridges.",
-		pythonDiff: "UART(0) is bound to the USB REPL; always use UART(1) or UART(2) for external peripherals.",
+		title: "Hardware Serial Ports (UART)",
+		signature: "UART(2, baudrate=115200, tx=Pin(17), rx=Pin(16))",
+		summary: "Asynchronous TX/RX serial interface for GPS receivers, RS-485 industrial buses, Bluetooth bridges, and AT modems.",
+		runnable: false,
+		pythonDiff: "UART(0) is reserved for the USB REPL; use UART(1) or UART(2) for external modules.",
 		code: `from machine import Pin, UART
 
 uart = UART(2, baudrate=115200, tx=Pin(17), rx=Pin(16))
 uart.write("AT+GMR\\r\\n")
 if uart.any():
     print("UART data:", uart.read())`,
-		notes: ["Use uart.readline() or check uart.any() before reading so your loop stays responsive."]
+		notes: ["Hardware-only reference pattern: flash to a physical ESP32 with UART peripherals wired."],
+		seeAlso: ["mod-pin", "mod-spi"]
 	},
 	{
 		id: "mod-timer-irq",
+		headword: "machine.Timer / irq",
+		partOfSpeech: "Class / Driver",
 		category: "machine Module",
-		title: "machine.Timer & Pin.irq (Interrupts)",
-		signature: "tim = Timer(0); tim.init(period=500, mode=Timer.PERIODIC, callback=fn)",
-		summary: "Triggers non-blocking periodic callbacks and hardware edge interrupts (RISING / FALLING) without polling.",
-		pythonDiff: "Keep ISR callbacks short and avoid allocating large objects; use micropython.schedule() for heavy work.",
+		title: "Hardware Timers & GPIO Interrupts",
+		signature: "Timer(0).init(period=500, mode=Timer.PERIODIC, callback=fn)",
+		summary: "Runs background callbacks at fixed intervals or on GPIO rising/falling voltage edges without blocking your main loop.",
+		runnable: false,
+		pythonDiff: "Keep interrupt callbacks fast and tiny; call tim.deinit() when finished.",
 		code: `from machine import Pin, Timer
 
 led = Pin(2, Pin.OUT)
@@ -50196,47 +51704,127 @@ tim = Timer(0)
 def heartbeat(t):
     led.toggle()
 
-tim.init(period=500, mode=Timer.PERIODIC, callback=heartbeat)
-print("Periodic hardware timer started at 500 ms")`,
-		notes: ["ESP32 provides 4 hardware timers (Timer(0)..Timer(3)) plus Pin.irq() edge triggers on any GPIO.", "Call tim.deinit() when stopping background timers cleanly."]
+tim.init(period=500, mode=Timer.PERIODIC, callback=heartbeat)`,
+		notes: ["Hardware-only reference pattern for physical ESP32 boards; ESP32 provides 4 hardware timers (0..3)."],
+		seeAlso: ["time-utime", "mod-pin"]
+	},
+	{
+		id: "time-sleep",
+		headword: "time.sleep() / sleep_ms()",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "Pausing Execution (sleep, sleep_ms, sleep_us)",
+		signature: "time.sleep(sec)  |  time.sleep_ms(ms)",
+		summary: "Pauses the script for seconds, milliseconds (1/1000s), or microseconds (1/1,000,000s) between blinks or sensor reads.",
+		code: `from time import sleep, sleep_ms
+
+print("Waiting 150 ms...")
+sleep_ms(150)
+print("Waiting 0.2 s...")
+sleep(0.2)
+print("Timing complete!")`,
+		notes: ["Prefer sleep_ms(100) over sleep(0.1) in MicroPython to avoid floating-point allocation."],
+		seeAlso: ["time-utime", "syn-for"]
 	},
 	{
 		id: "time-utime",
+		headword: "utime.ticks_ms()",
+		partOfSpeech: "Module",
 		category: "Timing & System",
-		title: "utime / time & Wrap-Safe Ticks",
-		signature: "utime.ticks_ms()  |  utime.ticks_diff(now, start)",
-		summary: "Provides millisecond/microsecond sleeps and monotonic tick counters that avoid 30-bit integer overflow bugs.",
-		pythonDiff: "Standard Python uses time.monotonic(); MicroPython uses ticks_ms() + ticks_diff() for zero-allocation timing.",
+		title: "Non-Blocking Timers (ticks_ms & ticks_diff)",
+		signature: "t0 = utime.ticks_ms(); dt = utime.ticks_diff(utime.ticks_ms(), t0)",
+		summary: "Measures elapsed milliseconds accurately without wrapping bugs, allowing your ESP32 to read buttons and update displays simultaneously.",
+		pythonDiff: "Desktop Python uses time.monotonic(); MicroPython uses integer ticks_ms() + ticks_diff() with zero heap allocation.",
 		code: `import utime
 
 t0 = utime.ticks_ms()
 utime.sleep_ms(150)
 dt = utime.ticks_diff(utime.ticks_ms(), t0)
-print(f"Elapsed non-blocking delta: {dt} ms")`,
-		notes: ["Never subtract ticks_ms() values directly with (a - b); always use utime.ticks_diff(a, b) so wrap-around stays safe."]
+print(f"Elapsed: {dt} ms")`,
+		notes: ["Always subtract timestamps using utime.ticks_diff(now, start), never now - start."],
+		seeAlso: ["time-sleep", "syn-while"]
 	},
 	{
 		id: "sys-gc",
+		headword: "gc / sys / esp32",
+		partOfSpeech: "Module",
 		category: "Timing & System",
-		title: "gc & esp32 Diagnostics",
+		title: "Memory, Platform & Chip Diagnostics",
 		signature: "gc.mem_free()  |  gc.collect()  |  esp32.hall_sensor()",
-		summary: "Inspect ESP32 heap memory fragmentation, trigger garbage collection, and read on-die diagnostics.",
-		pythonDiff: "gc.mem_free() is a MicroPython-only extension not present in CPython.",
+		summary: "Checks available ESP32 SRAM, runs garbage collection to reclaim unused objects, and reads internal chip diagnostics.",
+		pythonDiff: "gc.mem_free() and esp32.hall_sensor() are MicroPython/ESP32-specific extensions.",
 		code: `import gc, sys, esp32
 
 print("Platform:", sys.platform)
-print("Free heap before GC:", gc.mem_free(), "bytes")
+print("Free heap:", gc.mem_free(), "bytes")
 gc.collect()
-print("Free heap after GC:", gc.mem_free(), "bytes")
-print("Internal Hall sensor:", esp32.hall_sensor())`,
-		notes: ["Call gc.collect() periodically in long-running MQTT or HTTP loops to prevent MemoryError."]
+print("Hall sensor:", esp32.hall_sensor())`,
+		notes: ["Call gc.collect() periodically in long-running Wi-Fi or MQTT loops."],
+		seeAlso: ["syn-tuples", "lib-umqtt"]
+	},
+	{
+		id: "sys-os",
+		headword: "os / uos",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "Filesystem Inspection (os.listdir, stat, remove)",
+		signature: "os.listdir(\"/flash\")  |  os.stat(path)  |  os.remove(path)",
+		summary: "Lists stored scripts and CSV files on internal flash or SD storage, inspects byte sizes, and deletes old files.",
+		code: `import os
+
+print("Flash files:", os.listdir("/flash"))
+print("SD files:", os.listdir("/sd"))`,
+		notes: ["On ESP32, boot.py runs first at power-on followed automatically by main.py."],
+		seeAlso: ["syn-open", "syn-with"]
+	},
+	{
+		id: "sys-json",
+		headword: "json / ujson",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "JSON Serialization (dumps & loads)",
+		signature: "json.dumps(dict)  |  json.loads(text)",
+		summary: "Converts Python dictionaries to JSON text for MQTT/HTTP APIs and parses incoming JSON responses back into dictionaries.",
+		code: `import json
+
+payload = {"device": "esp32", "temp": 24.5, "ok": True}
+encoded = json.dumps(payload)
+print("JSON:", encoded)
+
+decoded = json.loads(encoded)
+print("Parsed temp:", decoded["temp"])`,
+		notes: ["json and ujson refer to the same compact MicroPython JSON module."],
+		seeAlso: [
+			"syn-dicts",
+			"lib-urequests",
+			"lib-umqtt"
+		]
+	},
+	{
+		id: "sys-math-random",
+		headword: "math & random",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "Trigonometry & Random Numbers",
+		signature: "math.sin(x)  |  math.sqrt(x)  |  random.randint(a, b)",
+		summary: "Provides mathematical constants/functions (pi, sin, cos, sqrt) and pseudo-random numbers for LED effects or test signals.",
+		code: `import math, random
+
+angle = math.pi / 4
+print("sin(45 deg):", round(math.sin(angle), 3))
+print("Random LED slot:", random.randint(0, 7))
+print("Random color:", random.choice(["red", "cyan", "emerald"]))`,
+		notes: ["random.randint(a, b) includes BOTH endpoints a and b (unlike range())."],
+		seeAlso: ["syn-math-builtins", "syn-range"]
 	},
 	{
 		id: "lib-dht",
+		headword: "dht.DHT22",
+		partOfSpeech: "Class / Driver",
 		category: "Sensors & Displays",
-		title: "dht.DHT22 (Temp & Humidity)",
+		title: "DHT11 / DHT22 Temperature & Humidity",
 		signature: "d = dht.DHT22(Pin(4)); d.measure(); d.temperature()",
-		summary: "Built-in MicroPython driver for single-wire DHT11 and DHT22 ambient temperature and relative humidity sensors.",
+		summary: "Reads ambient Celsius temperature and relative humidity percentage from a single-wire digital DHT sensor.",
 		code: `import dht
 from machine import Pin
 
@@ -50244,14 +51832,17 @@ sensor = dht.DHT22(Pin(4))
 sensor.measure()
 print(f"Temp: {sensor.temperature():.1f} C")
 print(f"Humidity: {sensor.humidity():.1f} %")`,
-		notes: ["Wait at least 2 seconds between consecutive .measure() calls on physical DHT22 hardware."]
+		notes: ["Always call sensor.measure() first before calling temperature() or humidity().", "On physical DHT22 chips, wait ~2 seconds between reads."],
+		seeAlso: ["mod-pin", "syn-fstrings"]
 	},
 	{
 		id: "lib-neopixel",
+		headword: "neopixel.NeoPixel",
+		partOfSpeech: "Class / Driver",
 		category: "Sensors & Displays",
-		title: "neopixel.NeoPixel (WS2812 RGB)",
+		title: "WS2812 Addressable RGB LEDs",
 		signature: "np = NeoPixel(Pin(13), 8); np[i] = (r, g, b); np.write()",
-		summary: "Drives addressable WS2812/SK6812 RGB LED strips using strict timing pulses on a single data pin.",
+		summary: "Controls individual RGB LEDs on a single data wire using (Red, Green, Blue) tuples from 0 to 255.",
 		code: `import neopixel
 from machine import Pin
 
@@ -50261,14 +51852,17 @@ for i in range(8):
     np[i] = colors[i % len(colors)]
 np.write()
 print("Updated 8 NeoPixels on GPIO 13")`,
-		notes: ["Pixel updates are staged in RAM until you call np.write()."]
+		notes: ["Changes stay buffered in memory until np.write() transmits them to the LEDs."],
+		seeAlso: ["syn-tuples", "mod-pin"]
 	},
 	{
 		id: "lib-ssd1306",
+		headword: "ssd1306.SSD1306_I2C",
+		partOfSpeech: "Class / Driver",
 		category: "Sensors & Displays",
-		title: "ssd1306.SSD1306_I2C (128×64 OLED)",
+		title: "128×64 Monochrome I2C OLED",
 		signature: "oled = SSD1306_I2C(128, 64, i2c); oled.text(s, x, y); oled.show()",
-		summary: "Inherits from MicroPython framebuf to draw crisp bitmap text, lines, rectangles, and pixels on 0.96\" OLED screens.",
+		summary: "Draws crisp text, pixels, lines, and rectangles onto a 0.96\" I2C OLED framebuffer.",
 		code: `from machine import Pin, I2C
 import ssd1306
 
@@ -50278,48 +51872,175 @@ oled.fill(0)
 oled.rect(0, 0, 128, 64, 1)
 oled.text("MicroPython", 18, 18)
 oled.text("ESP32 OLED", 22, 36)
-oled.show()`,
-		notes: ["The 128x64 monochrome framebuffer uses 1024 bytes of RAM and transfers over I2C on oled.show()."]
+oled.show()
+print("OLED frame flushed!")`,
+		notes: ["Nothing appears on screen until oled.show() pushes the framebuffer over I2C."],
+		seeAlso: ["mod-i2c", "lib-waveshare-lcd"]
+	},
+	{
+		id: "lib-waveshare-lcd",
+		headword: "waveshare_lcd",
+		partOfSpeech: "Module",
+		category: "Sensors & Displays",
+		title: "Waveshare RLCD, SPI, QSPI, RGB & MIPI LCDs",
+		signature: "waveshare_lcd.RLCD() | SPI_LCD() | QSPI_LCD() | RGB_LCD() | MIPI_LCD()",
+		summary: "Unified graphics and touch API for Waveshare 4.2\" RLCD and IPS LCD panels across SPI, QSPI, RGB, and MIPI-DSI buses.",
+		code: `import waveshare_lcd
+
+lcd = waveshare_lcd.QSPI_LCD()
+lcd.init()
+lcd.fill(0x090D16)
+lcd.fill_rect(12, 16, 136, 36, 0x0B4EA2)
+lcd.text("WAVESHARE", 34, 30, 0xFFFFFF)
+pressed, x, y = lcd.touch()
+lcd.show()
+print("Rendered QSPI UI | Touch:", pressed, x, y)`,
+		notes: ["Use rlcd.frontlight(True) on reflective RLCD panels and lcd.show() to flush any drawing."],
+		seeAlso: ["lib-waveshare-epd", "lib-ssd1306"]
+	},
+	{
+		id: "lib-waveshare-epd",
+		headword: "waveshare_epd",
+		partOfSpeech: "Module",
+		category: "Sensors & Displays",
+		title: "Waveshare 1.54\" Tri-Color e-Paper Display",
+		signature: "epd = waveshare_epd.EPD(); epd.init(); epd.text(...); epd.display()",
+		summary: "Drives ultra-low-power black/red/white e-Ink panels that retain their image even when power is removed.",
+		code: `import waveshare_epd
+
+epd = waveshare_epd.EPD()
+epd.init()
+epd.clear(0)
+epd.fill_rect(0, 0, 200, 28, 2)  # Red header
+epd.text("E-PAPER", 12, 10, 0)
+epd.text("Low Power", 12, 50, 1)
+epd.display()
+print("e-Paper refreshed!")`,
+		notes: ["Colors: 0 = Paper White, 1 = Ink Black, 2 = Accent Red."],
+		seeAlso: ["lib-waveshare-lcd", "mod-spi"]
+	},
+	{
+		id: "lib-sensors-waveshare",
+		headword: "mpu6050 / hcsr04 / Buzzer",
+		partOfSpeech: "Module",
+		category: "Sensors & Displays",
+		title: "IMU Tilt, Ultrasonic Range & Piezo Buzzer",
+		signature: "MPU6050().pitch_roll() | HCSR04().distance_cm() | Buzzer(Pin(18)).tone(hz, ms)",
+		summary: "Reads 6-axis motion tilt, ultrasonic/laser distance in centimeters, rotary encoders, 4x4 keypads, and plays PWM audio tones.",
+		code: `import mpu6050, hcsr04, waveshare
+from machine import Pin
+
+imu = mpu6050.MPU6050()
+sonar = hcsr04.HCSR04()
+bz = waveshare.Buzzer(Pin(18))
+
+pitch, roll = imu.pitch_roll()
+dist = sonar.distance_cm()
+bz.tone(660, 80)
+print(f"Pitch: {pitch} deg | Range: {dist} cm")`,
+		notes: ["Also includes vl53l0x.VL53L0X, rotary.RotaryIRQ, and keypad.Keypad4x4."],
+		seeAlso: ["mod-pwm", "mod-i2c"]
 	},
 	{
 		id: "lib-network",
+		headword: "network.WLAN",
+		partOfSpeech: "Class / Driver",
 		category: "Networking",
-		title: "network.WLAN (Wi-Fi Station & Scan)",
+		title: "Wi-Fi Station & Access Point (WLAN)",
 		signature: "sta = network.WLAN(network.STA_IF); sta.active(True); sta.connect(ssid, pw)",
-		summary: "Manages the ESP32 2.4 GHz Wi-Fi radio in Station (client) or Access Point mode.",
-		pythonDiff: "ESP32 Wi-Fi supports 2.4 GHz 802.11 b/g/n networks only (no 5 GHz).",
+		summary: "Activates the ESP32 Wi-Fi radio, scans nearby access points, connects to a router, and reports the assigned IP address.",
+		pythonDiff: "Classic ESP32 supports 2.4 GHz 802.11 b/g/n; ESP32-C5 adds dual-band 5 GHz.",
 		code: `import network
 
 sta = network.WLAN(network.STA_IF)
 sta.active(True)
-nets = sta.scan()
-for n in nets:
-    print(f"SSID: {n[0]} | Ch: {n[2]} | RSSI: {n[3]} dBm")`,
-		notes: ["Always check sta.isconnected() in a timeout loop before opening sockets or HTTP requests."]
+for net in sta.scan():
+    print(f"SSID: {net[0]} | RSSI: {net[3]} dBm")`,
+		notes: ["Wait for sta.isconnected() before calling urequests or MQTTClient."],
+		seeAlso: ["lib-urequests", "lib-umqtt"]
+	},
+	{
+		id: "lib-urequests",
+		headword: "urequests",
+		partOfSpeech: "Module",
+		category: "Networking",
+		title: "HTTP Client (GET & POST)",
+		signature: "res = urequests.get(url); res.json(); res.close()",
+		summary: "Fetches weather/API JSON feeds or sends POST telemetry payloads to cloud webhooks over HTTP.",
+		pythonDiff: "Always call res.close() after reading res.text or res.json() on ESP32 so sockets do not leak RAM.",
+		code: `import urequests
+
+res = urequests.get("https://api.micropylab.local/weather")
+data = res.json()
+res.close()
+print("HTTP status:", res.status_code, "| Data:", data)`,
+		notes: ["urequests and requests both work in the Lab simulator."],
+		seeAlso: ["sys-json", "lib-network"]
+	},
+	{
+		id: "lib-umqtt",
+		headword: "umqtt.simple",
+		partOfSpeech: "Module",
+		category: "Networking",
+		title: "MQTT Publish & Subscribe (MQTTClient)",
+		signature: "c = MQTTClient(id, broker); c.connect(); c.publish(topic, msg)",
+		summary: "Lightweight IoT pub/sub messaging client for streaming sensor data and receiving remote control commands.",
+		code: `from umqtt.simple import MQTTClient
+
+client = MQTTClient("esp32-node", "broker.emqx.io")
+client.connect()
+client.publish("esp32/status", "online")
+print("Published MQTT message to esp32/status")`,
+		notes: ["Use client.set_callback(fn) and client.subscribe(\"topic\") to react to incoming packets."],
+		seeAlso: [
+			"lib-network",
+			"sys-json",
+			"sys-gc"
+		]
 	}
 ];
 // src/components/SyntaxView.tsx
+var BOOKMARK_STORAGE_KEY = "micropy_lab_syntax_bookmarks_v1";
 var CATEGORIES$1 = [
 	"All",
-	"Core Syntax",
+	"Keywords & Flow",
+	"Data Types & Operators",
+	"Built-in Functions",
 	"machine Module",
 	"Timing & System",
 	"Sensors & Displays",
 	"Networking"
 ];
 var QUICK_SEARCH_TERMS = [
+	"print",
+	"if",
+	"for",
+	"while",
+	"def",
+	"list",
+	"dict",
 	"Pin",
 	"PWM",
 	"ADC",
 	"I2C",
-	"SPI",
-	"UART",
-	"Timer",
 	"ticks_ms",
-	"OLED",
-	"NeoPixel",
-	"WLAN"
+	"waveshare"
 ];
+function getBucketLetter(headword) {
+	const first = headword.trim().charAt(0).toUpperCase();
+	if (first >= "A" && first <= "Z") return first;
+	return "#";
+}
+function loadSavedIds() {
+	try {
+		const raw = localStorage.getItem(BOOKMARK_STORAGE_KEY);
+		if (!raw) return [];
+		const parsed = JSON.parse(raw);
+		return Array.isArray(parsed) ? parsed.filter((x) => typeof x === "string") : [];
+	} catch {
+		return [];
+	}
+}
 function highlightMatch(text, tokens) {
 	if (tokens.length === 0) return text;
 	const escaped = tokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
@@ -50332,36 +52053,135 @@ function highlightMatch(text, tokens) {
 }
 function SyntaxView({ onTryInLab }) {
 	const [category, setCategory] = (0, import_react.useState)("All");
+	const [letterFilter, setLetterFilter] = (0, import_react.useState)("All");
+	const [onlySaved, setOnlySaved] = (0, import_react.useState)(false);
 	const [query, setQuery] = (0, import_react.useState)("");
+	const [savedIds, setSavedIds] = (0, import_react.useState)(() => loadSavedIds());
+	const [selectedId, setSelectedId] = (0, import_react.useState)(SYNTAX_LIBRARY[0]?.id ?? "");
+	const [mobileDetailOpen, setMobileDetailOpen] = (0, import_react.useState)(false);
 	const [copiedId, setCopiedId] = (0, import_react.useState)(null);
+	const [isRunningPreview, setIsRunningPreview] = (0, import_react.useState)(false);
+	const [previewOutputs, setPreviewOutputs] = (0, import_react.useState)([]);
+	const [previewError, setPreviewError] = (0, import_react.useState)(null);
+	const [hasRunPreview, setHasRunPreview] = (0, import_react.useState)(false);
 	const searchInputRef = (0, import_react.useRef)(null);
+	const stopFlagRef = (0, import_react.useRef)(false);
+	(0, import_react.useEffect)(() => {
+		try {
+			localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(savedIds));
+		} catch {}
+	}, [savedIds]);
 	(0, import_react.useEffect)(() => {
 		const onKeyDown = (e) => {
 			if (e.key === "/" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA" && document.activeElement?.tagName !== "SELECT") {
 				e.preventDefault();
 				searchInputRef.current?.focus();
-			}
+			} else if (e.key === "Escape" && mobileDetailOpen) setMobileDetailOpen(false);
 		};
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [mobileDetailOpen]);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			stopFlagRef.current = true;
+		};
 	}, []);
+	const sortedLibrary = (0, import_react.useMemo)(() => {
+		return [...SYNTAX_LIBRARY].sort((a, b) => {
+			const ba = getBucketLetter(a.headword);
+			const bb = getBucketLetter(b.headword);
+			if (ba === "#" && bb !== "#") return -1;
+			if (ba !== "#" && bb === "#") return 1;
+			return a.headword.localeCompare(b.headword);
+		});
+	}, []);
+	const availableLetters = (0, import_react.useMemo)(() => {
+		const set = /* @__PURE__ */ new Set();
+		for (const entry of sortedLibrary) {
+			if (category !== "All" && entry.category !== category) continue;
+			if (onlySaved && !savedIds.includes(entry.id)) continue;
+			set.add(getBucketLetter(entry.headword));
+		}
+		return ["All", ...Array.from(set).sort((a, b) => {
+			if (a === "#") return -1;
+			if (b === "#") return 1;
+			return a.localeCompare(b);
+		})];
+	}, [
+		sortedLibrary,
+		category,
+		onlySaved,
+		savedIds
+	]);
 	const searchTokens = (0, import_react.useMemo)(() => query.trim().toLowerCase().split(/\s+/).filter(Boolean), [query]);
 	const filtered = (0, import_react.useMemo)(() => {
-		return SYNTAX_LIBRARY.filter((entry) => {
+		return sortedLibrary.filter((entry) => {
 			if (category !== "All" && entry.category !== category) return false;
+			if (onlySaved && !savedIds.includes(entry.id)) return false;
+			if (letterFilter !== "All" && getBucketLetter(entry.headword) !== letterFilter) return false;
 			if (searchTokens.length === 0) return true;
 			const haystack = [
+				entry.headword,
+				entry.partOfSpeech,
 				entry.title,
 				entry.category,
 				entry.signature,
 				entry.summary,
 				entry.pythonDiff ?? "",
 				entry.code,
-				...entry.notes
+				...entry.notes,
+				...entry.params?.map((p) => `${p.name} ${p.meaning}`) ?? []
 			].join("\n").toLowerCase();
 			return searchTokens.every((token) => haystack.includes(token));
 		});
-	}, [category, searchTokens]);
+	}, [
+		sortedLibrary,
+		category,
+		onlySaved,
+		savedIds,
+		letterFilter,
+		searchTokens
+	]);
+	const groupedEntries = (0, import_react.useMemo)(() => {
+		const groups = [];
+		for (const entry of filtered) {
+			const letter = getBucketLetter(entry.headword);
+			const last = groups[groups.length - 1];
+			if (!last || last.letter !== letter) groups.push({
+				letter,
+				items: [entry]
+			});
+			else last.items.push(entry);
+		}
+		return groups;
+	}, [filtered]);
+	const activeEntry = (0, import_react.useMemo)(() => filtered.find((e) => e.id === selectedId) ?? filtered[0] ?? SYNTAX_LIBRARY.find((e) => e.id === selectedId) ?? SYNTAX_LIBRARY[0], [filtered, selectedId]);
+	(0, import_react.useEffect)(() => {
+		stopFlagRef.current = true;
+		setIsRunningPreview(false);
+		setPreviewOutputs([]);
+		setPreviewError(null);
+		setHasRunPreview(false);
+	}, [activeEntry.id]);
+	(0, import_react.useEffect)(() => {
+		if (letterFilter !== "All" && !availableLetters.includes(letterFilter)) setLetterFilter("All");
+	}, [availableLetters, letterFilter]);
+	const toggleSaved = (id) => {
+		setSavedIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
+	};
+	const handleSelectEntry = (id, openMobileSheet = true) => {
+		setSelectedId(id);
+		if (openMobileSheet) setMobileDetailOpen(true);
+	};
+	const handleJumpSeeAlso = (targetId) => {
+		const target = SYNTAX_LIBRARY.find((e) => e.id === targetId);
+		if (!target) return;
+		if (category !== "All" && target.category !== category) setCategory("All");
+		if (letterFilter !== "All" && getBucketLetter(target.headword) !== letterFilter) setLetterFilter("All");
+		if (onlySaved && !savedIds.includes(target.id)) setOnlySaved(false);
+		if (query.trim() !== "") setQuery("");
+		setSelectedId(target.id);
+	};
 	const handleCopy = async (id, text) => {
 		let copied = false;
 		try {
@@ -50388,6 +52208,226 @@ function SyntaxView({ onTryInLab }) {
 			setTimeout(() => setCopiedId((cur) => cur === id ? null : cur), 1800);
 		}
 	};
+	const handleRunPreview = async (entry) => {
+		if (entry.runnable === false || isRunningPreview) return;
+		stopFlagRef.current = false;
+		setIsRunningPreview(true);
+		setPreviewOutputs([]);
+		setPreviewError(null);
+		setHasRunPreview(true);
+		const engine = new MicroPythonEngine({
+			initialState: createInitialEsp32State(),
+			getInputs: () => createInitialHardwareInputs(),
+			onStateChange: () => {},
+			onPrint: (txt) => {
+				setPreviewOutputs((prev) => [...prev, txt]);
+			},
+			shouldStop: () => stopFlagRef.current
+		});
+		try {
+			await engine.runScript(entry.code);
+		} catch (err) {
+			setPreviewError(err instanceof Error ? err.message : String(err));
+		} finally {
+			setIsRunningPreview(false);
+		}
+	};
+	const handleResetFilters = () => {
+		setQuery("");
+		setCategory("All");
+		setLetterFilter("All");
+		setOnlySaved(false);
+	};
+	const hasActiveFilters = query.trim() !== "" || category !== "All" || letterFilter !== "All" || onlySaved;
+	const renderDefinitionBody = (entry, isMobileSheet = false) => {
+		const isSaved = savedIds.includes(entry.id);
+		const seeAlsoEntries = (entry.seeAlso ?? []).map((id) => SYNTAX_LIBRARY.find((e) => e.id === id)).filter((item) => Boolean(item));
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-5",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-start justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-1 min-w-0",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center gap-2 text-xs text-md-on-surface-variant",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: entry.partOfSpeech }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										"aria-hidden": "true",
+										children: "·"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: entry.category })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "font-mono text-xl sm:text-2xl font-bold text-md-on-surface break-words",
+								children: highlightMatch(entry.headword, searchTokens)
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm font-medium text-md-on-surface-variant",
+								children: highlightMatch(entry.title, searchTokens)
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-1.5 shrink-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => toggleSaved(entry.id),
+							"aria-pressed": isSaved,
+							"aria-label": isSaved ? `Remove ${entry.headword} from saved` : `Bookmark ${entry.headword}`,
+							title: isSaved ? "Saved to bookmarks" : "Bookmark entry",
+							className: `m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full transition-colors ${isSaved ? "bg-md-secondary-container text-md-primary" : "bg-md-surface-container text-md-on-surface-variant hover:bg-md-surface-container-high"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: `w-4 h-4 ${isSaved ? "fill-current" : ""}` })
+						}), !isMobileSheet && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onTryInLab(entry.code),
+							className: "m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all whitespace-nowrap shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Try in Lab" })]
+						})]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-2 font-mono text-xs text-md-on-tertiary-container bg-md-tertiary-container/50 rounded-2xl pl-4 pr-2 py-2.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
+						className: "min-w-0 overflow-x-auto whitespace-pre-wrap leading-relaxed",
+						children: highlightMatch(entry.signature, searchTokens)
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => void handleCopy(`sig-${entry.id}`, entry.signature),
+						"aria-label": `Copy ${entry.headword} syntax pattern`,
+						title: copiedId === `sig-${entry.id}` ? "Copied!" : "Copy syntax pattern",
+						className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-xl bg-md-card/90 hover:bg-md-card text-md-on-surface transition-colors shrink-0",
+						children: copiedId === `sig-${entry.id}` ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-md-primary" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" })
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "text-xs font-semibold text-md-on-surface",
+							children: "Definition"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm text-md-on-surface-variant leading-relaxed",
+							children: highlightMatch(entry.summary, searchTokens)
+						}),
+						entry.returns && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "text-xs text-md-on-surface-variant",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+								className: "font-semibold text-md-on-surface",
+								children: "Returns: "
+							}), entry.returns]
+						})
+					]
+				}),
+				entry.params && entry.params.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2 pt-3 border-t border-md-outline-variant/40",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "text-xs font-semibold text-md-on-surface",
+						children: "Syntax Parts"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dl", {
+						className: "divide-y divide-md-outline-variant/30 text-xs",
+						children: entry.params.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "py-2 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+								className: "font-mono font-semibold text-md-primary sm:w-32 shrink-0",
+								children: p.name
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+								className: "text-md-on-surface-variant leading-relaxed",
+								children: p.meaning
+							})]
+						}, p.name))
+					})]
+				}),
+				entry.pythonDiff && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-2xl bg-md-surface-container-low px-4 py-3 text-xs text-md-on-surface-variant leading-relaxed",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+						className: "font-semibold text-md-on-surface",
+						children: "MicroPython Note: "
+					}), highlightMatch(entry.pythonDiff, searchTokens)]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-xs font-semibold text-md-on-surface",
+								children: "Example"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5",
+								children: [entry.runnable !== false && (isRunningPreview ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										stopFlagRef.current = true;
+									},
+									className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold bg-md-error text-white whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Stop" })]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => void handleRunPreview(entry),
+									className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Run Example" })]
+								})), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => void handleCopy(entry.id, entry.code),
+									className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high transition-colors whitespace-nowrap",
+									children: copiedId === entry.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copied" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copy" })] })
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "rounded-2xl bg-slate-950 overflow-hidden",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
+								className: "p-4 text-slate-100 font-mono text-xs leading-5 overflow-x-auto",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: entry.code })
+							})
+						}),
+						hasRunPreview && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-slate-900 text-slate-100 px-4 py-3 font-mono text-xs space-y-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-400 font-sans font-medium",
+								children: "Serial Output"
+							}), previewError ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-rose-400",
+								children: previewError
+							}) : previewOutputs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-400",
+								children: isRunningPreview ? "Running..." : "Finished with no console output."
+							}) : previewOutputs.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "whitespace-pre-wrap break-words text-emerald-300",
+								children: line
+							}, i))]
+						})
+					]
+				}),
+				entry.notes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "pt-3 border-t border-md-outline-variant/40 space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "text-xs font-semibold text-md-on-surface",
+						children: "Usage Notes"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+						className: "space-y-1 text-xs text-md-on-surface-variant list-disc list-inside leading-relaxed",
+						children: entry.notes.map((n, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: highlightMatch(n, searchTokens) }, idx))
+					})]
+				}),
+				seeAlsoEntries.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "pt-3 border-t border-md-outline-variant/40 flex flex-wrap items-center gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-xs font-semibold text-md-on-surface",
+						children: "See also:"
+					}), seeAlsoEntries.map((rel) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => handleJumpSeeAlso(rel.id),
+						className: "m3-pressable inline-flex items-center min-h-[34px] px-3 py-1 rounded-full bg-md-surface-container text-xs font-mono text-md-primary hover:bg-md-secondary-container hover:text-md-on-secondary-container transition-colors whitespace-nowrap",
+						children: rel.headword
+					}, rel.id))]
+				})
+			]
+		});
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "max-w-[1440px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5",
 		children: [
@@ -50400,12 +52440,12 @@ function SyntaxView({ onTryInLab }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2 text-xs font-medium text-md-on-surface-variant",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Reference Guide" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Syntax Dictionary" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"aria-hidden": "true",
 									children: "·"
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "MicroPython v1.24 on ESP32" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "MicroPython & ESP32" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"aria-hidden": "true",
 									children: "·"
@@ -50416,304 +52456,268 @@ function SyntaxView({ onTryInLab }) {
 										filtered.length,
 										" of ",
 										SYNTAX_LIBRARY.length,
-										" APIs"
+										" entries"
 									]
 								})
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 							className: "font-display text-2xl sm:text-3xl font-bold tracking-tight text-md-on-surface text-balance",
-							children: "MicroPython Syntax & ESP32 Standard Library"
+							children: "MicroPython Syntax Dictionary"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "relative w-full lg:w-[26rem]",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								ref: searchInputRef,
-								type: "text",
-								value: query,
-								onChange: (e) => setQuery(e.target.value),
-								placeholder: "Filter machine.Pin, PWM, SPI, UART, ticks_ms...",
-								"aria-label": "Search MicroPython machine libraries and API documentation",
-								className: "w-full min-h-[44px] pl-10 pr-20 py-2 text-sm bg-md-surface-container rounded-full border border-md-outline-variant/60 text-md-on-surface placeholder:text-md-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-md-primary"
-							}),
-							query ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setQuery(""),
-								"aria-label": "Clear search query",
-								className: "absolute right-2.5 top-1/2 -translate-y-1/2 min-w-[30px] min-h-[30px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high hover:text-md-on-surface transition-colors",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
-								className: "hidden sm:inline-flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-md-on-surface-variant bg-md-card border border-md-outline-variant rounded-md pointer-events-none",
-								children: "/"
-							})
-						]
+						className: "flex items-center gap-2 w-full lg:w-auto",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative flex-1 lg:w-[24rem]",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									ref: searchInputRef,
+									type: "text",
+									value: query,
+									onChange: (e) => setQuery(e.target.value),
+									placeholder: "Look up print, if, for, Pin, PWM, list...",
+									"aria-label": "Search the MicroPython syntax dictionary",
+									className: "w-full min-h-[46px] pl-11 pr-14 py-2 text-sm bg-md-surface-container-high rounded-full text-md-on-surface placeholder:text-md-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-md-primary"
+								}),
+								query ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setQuery(""),
+									"aria-label": "Clear search query",
+									className: "absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[38px] min-h-[38px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-highest hover:text-md-on-surface transition-colors",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
+									className: "hidden sm:inline-flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[10px] font-mono text-md-on-surface-variant bg-md-card rounded-md pointer-events-none",
+									children: "/"
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setOnlySaved((v) => !v),
+							"aria-pressed": onlySaved,
+							title: onlySaved ? "Showing bookmarked entries" : "Show bookmarked entries",
+							className: `m3-pressable inline-flex items-center gap-1.5 min-h-[46px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${onlySaved ? "bg-md-primary text-md-on-primary" : "bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: `w-4 h-4 ${onlySaved ? "fill-current" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "tabular-nums",
+								children: [
+									"Saved (",
+									savedIds.length,
+									")"
+								]
+							})]
+						})]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center gap-1.5",
+					className: "flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-[11px] font-medium text-md-on-surface-variant mr-1",
-						children: "Quick filter:"
+						className: "text-[11px] font-medium text-md-on-surface-variant mr-1 whitespace-nowrap shrink-0",
+						children: "Quick lookup:"
 					}), QUICK_SEARCH_TERMS.map((term) => {
 						const active = query.trim().toLowerCase() === term.toLowerCase();
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => setQuery(active ? "" : term),
-							className: `px-2.5 py-1 rounded-lg font-mono text-[11px] border transition-colors ${active ? "bg-md-primary text-md-on-primary border-md-primary font-semibold" : "bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant/60 hover:bg-md-surface-container hover:text-md-on-surface"}`,
+							className: `min-h-[34px] px-3 py-1 rounded-full font-mono text-[11px] transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-primary text-md-on-primary font-semibold" : "bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
 							children: term
 						}, term);
 					})]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex flex-wrap items-center justify-between gap-3",
+				className: "flex items-center justify-between gap-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex flex-wrap items-center gap-2",
+					className: "flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5 min-w-0",
 					children: CATEGORIES$1.map((cat) => {
 						const active = category === cat;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => setCategory(cat),
-							className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container" : "bg-md-surface text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container"}`,
-							children: [active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), cat]
+							className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
+							children: [active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: cat })]
 						}, cat);
 					})
-				}), (query.trim() !== "" || category !== "All") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				}), hasActiveFilters && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
-					onClick: () => {
-						setQuery("");
-						setCategory("All");
-					},
-					title: `Reset filters (${filtered.length} shown)`,
-					"aria-label": "Reset filters",
-					className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full text-md-primary bg-md-primary-container/40 hover:bg-md-primary-container/70 transition-colors shrink-0",
+					onClick: handleResetFilters,
+					title: "Reset all filters",
+					"aria-label": "Reset all filters",
+					className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-primary bg-md-primary-container/50 hover:bg-md-primary-container transition-colors shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
 				})]
 			}),
-			searchTokens.length === 0 && category === "All" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "bg-md-card rounded-3xl border border-md-outline-variant/60 overflow-hidden",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-6 py-4 border-b border-md-outline-variant/40 flex flex-wrap items-center justify-between gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "font-display text-base font-semibold text-md-on-surface",
-						children: "Standard Python vs. MicroPython on ESP32"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-xs text-md-on-surface-variant",
-						children: "Key embedded runtime differences"
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "overflow-x-auto",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
-						className: "w-full text-left text-xs",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", {
-							className: "bg-md-surface-container-low text-md-on-surface-variant border-b border-md-outline-variant/40",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-3 px-6 font-semibold",
-									children: "Feature"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-3 px-5 font-semibold",
-									children: "Desktop CPython"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-3 px-5 font-semibold",
-									children: "MicroPython (ESP32)"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-3 px-6 font-semibold",
-									children: "Why It Matters"
-								})
-							] })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tbody", {
-							className: "divide-y divide-md-outline-variant/30 text-md-on-surface-variant",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-6 font-medium text-md-on-surface",
-										children: "Non-blocking Timing"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-5 font-mono",
-										children: "time.monotonic()"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-5 font-mono text-md-primary font-medium",
-										children: "utime.ticks_ms() / ticks_diff()"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-6",
-										children: "Avoids floating-point allocation and 30-bit timer wrap bugs."
-									})
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-6 font-medium text-md-on-surface",
-										children: "Hardware I/O"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-5 font-mono",
-										children: "OS drivers / files"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-5 font-mono text-md-primary font-medium",
-										children: "machine.Pin, PWM, ADC, I2C, SPI"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-6",
-										children: "Direct register-level control of 3.3V GPIO pins and buses."
-									})
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-6 font-medium text-md-on-surface",
-										children: "Memory Budget"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-5",
-										children: "Gigabytes of RAM"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-5 font-mono tabular-nums",
-										children: "~110 KB free SRAM"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-6",
-										children: "Use tuples for constants and gc.collect() in long loops."
-									})
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-6 font-medium text-md-on-surface",
-										children: "Networking"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-5 font-mono",
-										children: "requests / OS Wi-Fi"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-5 font-mono text-md-primary font-medium",
-										children: "network.WLAN / urequests"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-3 px-6",
-										children: "2.4 GHz radio managed explicitly via STA_IF or AP_IF."
-									})
-								] })
-							]
-						})]
-					})
-				})]
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				role: "navigation",
+				"aria-label": "Alphabetical index",
+				className: "flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5",
+				children: availableLetters.map((letter) => {
+					const active = letterFilter === letter;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setLetterFilter(letter),
+						"aria-pressed": active,
+						className: `m3-pressable min-w-[36px] min-h-[36px] px-2.5 rounded-xl font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-primary text-md-on-primary" : "bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
+						children: letter
+					}, letter);
+				})
 			}),
 			filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-md-card rounded-3xl border border-md-outline-variant/60 p-8 text-center space-y-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-sm text-md-on-surface-variant",
-					children: [
-						"No matching syntax or ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "font-mono text-md-on-surface",
-							children: "machine"
-						}),
-						" library docs found for “",
-						query,
-						"”."
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: () => {
-						setQuery("");
-						setCategory("All");
-					},
-					className: "m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }),
-						"Show all ",
-						SYNTAX_LIBRARY.length,
-						" API entries"
-					]
-				})]
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "grid grid-cols-1 lg:grid-cols-2 gap-5",
-				children: filtered.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-					className: "bg-md-card min-w-0 rounded-3xl border border-md-outline-variant/60 p-5 sm:p-6 flex flex-col justify-between gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-3",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-start justify-between gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "space-y-1 min-w-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-xs text-md-on-surface-variant",
-										children: entry.category
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-										className: "font-display text-lg font-semibold text-md-on-surface",
-										children: highlightMatch(entry.title, searchTokens)
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => onTryInLab(entry.code),
-									title: "Try in Lab",
-									"aria-label": `Try ${entry.title} in ESP32 Lab`,
-									className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4" })
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2 font-mono text-xs text-md-on-tertiary-container bg-md-tertiary-container/50 border border-md-tertiary/20 rounded-2xl pl-3.5 pr-2 py-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "min-w-0 overflow-x-auto whitespace-nowrap",
-									children: highlightMatch(entry.signature, searchTokens)
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => void handleCopy(`sig-${entry.id}`, entry.signature),
-									"aria-label": `Copy ${entry.title} signature to clipboard`,
-									title: copiedId === `sig-${entry.id}` ? "Copied!" : "Copy to Clipboard",
-									className: "m3-pressable inline-flex items-center justify-center w-8 h-8 rounded-xl bg-md-card/85 hover:bg-md-card text-md-on-surface border border-md-outline-variant/50 transition-colors shrink-0",
-									children: copiedId === `sig-${entry.id}` ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-md-primary" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" })
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-sm text-md-on-surface-variant leading-relaxed",
-								children: highlightMatch(entry.summary, searchTokens)
-							}),
-							entry.pythonDiff && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-xs text-md-on-surface-variant bg-md-surface-container-low border border-md-outline-variant/40 rounded-2xl px-3.5 py-2.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-									className: "font-semibold text-md-on-surface",
-									children: "MicroPython Note: "
-								}), highlightMatch(entry.pythonDiff, searchTokens)]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between gap-2 px-3.5 py-1.5 bg-slate-900/90 border-b border-slate-800",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-mono text-[11px] font-medium text-slate-400",
-										children: "MicroPython · main.py"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => void handleCopy(entry.id, entry.code),
-										title: copiedId === entry.id ? "Copied to Clipboard!" : "Copy to Clipboard",
-										"aria-label": `Copy ${entry.title} code to clipboard`,
-										className: "m3-pressable inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-colors shrink-0",
-										children: copiedId === entry.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-emerald-400" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5 text-slate-300" })
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
-									className: "p-4 text-slate-100 font-mono text-xs leading-5 overflow-x-auto",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: entry.code })
-								})]
+				className: "bg-md-card rounded-[24px] border border-md-outline-variant/50 p-8 text-center space-y-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "w-7 h-7 text-md-outline mx-auto" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm text-md-on-surface-variant",
+						children: onlySaved && savedIds.length === 0 ? "No bookmarked entries yet. Tap the bookmark icon on any word to save it here." : `No dictionary entries match "${query || category}".`
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: handleResetFilters,
+						className: "m3-pressable inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+							"Show all ",
+							SYNTAX_LIBRARY.length,
+							" entries"
+						] })]
+					})
+				]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-1 lg:grid-cols-12 gap-5 items-start",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+					"aria-label": "Dictionary index",
+					className: "lg:col-span-5 bg-md-card rounded-[24px] border border-md-outline-variant/50 overflow-hidden",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "divide-y divide-md-outline-variant/35 lg:max-h-[74vh] lg:overflow-y-auto",
+						children: groupedEntries.map((group) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "sticky top-0 z-10 px-5 py-2 bg-md-surface-container-low/95 backdrop-blur-sm border-b border-md-outline-variant/30 flex items-center justify-between text-xs font-mono font-bold text-md-primary",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: group.letter === "#" ? "# Symbols" : group.letter }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-normal text-md-on-surface-variant tabular-nums",
+								children: group.items.length
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "divide-y divide-md-outline-variant/25",
+							children: group.items.map((entry) => {
+								const isSelected = activeEntry.id === entry.id;
+								const isSaved = savedIds.includes(entry.id);
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: `flex items-center gap-2 pr-2 transition-colors ${isSelected ? "bg-md-secondary-container/70 text-md-on-secondary-container" : "hover:bg-md-surface-container-low text-md-on-surface"}`,
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => handleSelectEntry(entry.id, true),
+											"aria-current": isSelected ? "true" : void 0,
+											className: "flex-1 min-w-0 text-left px-5 py-3.5 min-h-[64px] space-y-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-between gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-mono text-sm font-semibold truncate",
+													children: highlightMatch(entry.headword, searchTokens)
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[11px] text-md-on-surface-variant shrink-0",
+													children: entry.partOfSpeech
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-xs text-md-on-surface-variant line-clamp-1",
+												children: highlightMatch(entry.summary, searchTokens)
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => toggleSaved(entry.id),
+											"aria-label": isSaved ? `Unsave ${entry.headword}` : `Save ${entry.headword}`,
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:text-md-primary hover:bg-md-surface-container transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: `w-4 h-4 ${isSaved ? "fill-current text-md-primary" : ""}` })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => handleSelectEntry(entry.id, true),
+											"aria-label": `Open ${entry.headword}`,
+											className: "lg:hidden m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full text-md-on-surface-variant shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })
+										})
+									]
+								}, entry.id);
 							})
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-						className: "pt-2 border-t border-md-outline-variant/40 space-y-1 text-xs text-md-on-surface-variant list-disc list-inside",
-						children: entry.notes.map((n, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: highlightMatch(n, searchTokens) }, idx))
-					})]
-				}, entry.id))
+						})] }, group.letter))
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+					"aria-label": "Dictionary entry definition",
+					className: "hidden lg:block lg:col-span-7 lg:sticky lg:top-20 bg-md-card rounded-[24px] border border-md-outline-variant/50 p-6",
+					children: renderDefinitionBody(activeEntry, false)
+				})]
+			}),
+			mobileDetailOpen && activeEntry && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs",
+				onClick: () => setMobileDetailOpen(false),
+				role: "dialog",
+				"aria-modal": "true",
+				"aria-label": `Dictionary entry for ${activeEntry.headword}`,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "w-full max-h-[88vh] bg-md-card rounded-t-[28px] flex flex-col overflow-hidden m3-elev-2",
+					onClick: (e) => e.stopPropagation(),
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "pt-3 pb-2 px-5 border-b border-md-outline-variant/40 flex flex-col items-center gap-2 shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "w-10 h-1.5 rounded-full bg-md-outline-variant",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "w-full flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs font-medium text-md-on-surface-variant",
+									children: "Dictionary Entry"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setMobileDetailOpen(false),
+									"aria-label": "Close dictionary entry",
+									className: "m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high transition-colors",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex-1 overflow-y-auto px-5 py-5",
+							children: renderDefinitionBody(activeEntry, true)
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-4 border-t border-md-outline-variant/40 bg-md-card flex items-center gap-2.5 shrink-0",
+							children: [activeEntry.runnable !== false && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => void handleRunPreview(activeEntry),
+								disabled: isRunningPreview,
+								className: "m3-pressable flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isRunningPreview ? "Running..." : "Run Example" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									setMobileDetailOpen(false);
+									onTryInLab(activeEntry.code);
+								},
+								className: "m3-pressable flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold m3-elev-1 whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Try in Lab" })]
+							})]
+						})
+					]
+				})
 			})
 		]
 	});
+}
+// src/utils/snackbar.ts
+var SNACKBAR_EVENT = "micropy:snackbar";
+function showSnackbar(options) {
+	if (typeof window === "undefined") return;
+	const payload = {
+		...typeof options === "string" ? { message: options } : options,
+		id: `sb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+	};
+	window.dispatchEvent(new CustomEvent(SNACKBAR_EVENT, { detail: payload }));
+}
+function subscribeSnackbar(listener) {
+	if (typeof window === "undefined") return () => {};
+	const handler = (event) => {
+		const custom = event;
+		if (custom.detail?.message) listener(custom.detail);
+	};
+	window.addEventListener(SNACKBAR_EVENT, handler);
+	return () => window.removeEventListener(SNACKBAR_EVENT, handler);
 }
 // src/data/labTemplates.ts
 var LAB_TEMPLATES = [
@@ -51553,7 +53557,7 @@ function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "sm:col-span-5 bg-md-card rounded-2xl border border-md-outline-variant/50 p-4 flex flex-col justify-between gap-3",
+					className: "sm:col-span-5 bg-md-card rounded-2xl p-4 flex flex-col justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center justify-between text-xs text-md-on-surface-variant",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -51585,7 +53589,7 @@ function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted,
 						})]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "sm:col-span-7 bg-md-card rounded-2xl border border-md-outline-variant/50 p-4 flex flex-col justify-between gap-3",
+					className: "sm:col-span-7 bg-md-card rounded-2xl p-4 flex flex-col justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center justify-between text-xs",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -51643,11 +53647,11 @@ function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted,
 				})]
 			}),
 			mountedWaveshare.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex flex-wrap items-center gap-2 bg-md-card rounded-2xl border border-[#0B4EA2]/30 px-3.5 py-2 text-[11px] font-mono",
+				className: "flex flex-wrap items-center gap-2.5 bg-md-card rounded-2xl px-3.5 py-2.5 text-[11px] font-mono",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "px-1.5 py-0.5 rounded bg-[#0B4EA2] text-white font-sans text-[10px] font-bold tracking-wider",
-						children: "WAVESHARE"
+						className: "text-[#0B4EA2] dark:text-sky-400 font-sans text-[10px] font-bold uppercase tracking-wider",
+						children: "Waveshare"
 					}),
 					mountedSet.has("ws-epaper") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 						className: "text-md-on-surface",
@@ -51697,7 +53701,7 @@ function VirtualPeripheralPanel({ espState, serialLines, isRunning, hasExecuted,
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-md-card rounded-2xl border border-md-outline-variant/50 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs",
+				className: "bg-md-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "font-medium text-md-on-surface-variant shrink-0",
 					children: "Latest Output"
@@ -51780,6 +53784,10 @@ function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onI
 		link.click();
 		document.body.removeChild(link);
 		URL.revokeObjectURL(url);
+		showSnackbar({
+			message: `Exported ${boardSpec.id}_serial_log.txt`,
+			tone: "success"
+		});
 	};
 	const filterTabs = [
 		{
@@ -51804,7 +53812,7 @@ function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onI
 		}
 	];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4",
+		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-[2px] p-0 sm:p-4",
 		onClick: (e) => {
 			if (e.target === e.currentTarget) onClose();
 		},
@@ -51812,15 +53820,15 @@ function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onI
 		"aria-modal": "true",
 		"aria-labelledby": "serial-monitor-title",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full sm:max-w-5xl h-[90vh] sm:h-[84vh] pb-safe flex flex-col bg-md-card text-md-on-surface rounded-t-3xl sm:rounded-3xl border border-md-outline-variant/70 m3-elev-3 overflow-hidden",
+			className: "m3-sheet-enter w-full sm:max-w-5xl h-[92dvh] sm:h-[84vh] pb-safe flex flex-col bg-md-surface-container-low text-md-on-surface rounded-t-[28px] sm:rounded-[28px] m3-elev-3 overflow-hidden",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-10 h-1.5 bg-md-outline-variant rounded-full mx-auto mt-2.5 sm:hidden shrink-0" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-8 h-1 bg-md-outline/40 rounded-full mx-auto mt-2.5 sm:hidden shrink-0" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-4 sm:px-6 py-3.5 border-b border-md-outline-variant/60 flex flex-wrap items-center justify-between gap-3 shrink-0",
+					className: "px-4 sm:px-6 py-3.5 border-b border-md-outline-variant/40 flex flex-wrap items-center justify-between gap-3 shrink-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-10 h-10 rounded-2xl bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center shrink-0",
+							className: "w-10 h-10 rounded-full bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-5 h-5" })
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
@@ -51887,23 +53895,23 @@ function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onI
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-4 sm:px-6 py-2.5 bg-md-surface-container-low border-b border-md-outline-variant/50 flex flex-wrap items-center justify-between gap-2.5 shrink-0",
+					className: "px-4 sm:px-6 py-2.5 bg-md-surface-container/70 border-b border-md-outline-variant/30 flex flex-wrap items-center justify-between gap-2.5 shrink-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex items-center gap-1 p-1 bg-md-surface-container rounded-xl overflow-x-auto max-w-full",
+						className: "flex items-center gap-1 p-1 bg-md-surface-container-high rounded-full overflow-x-auto no-scrollbar max-w-full",
 						children: filterTabs.map((tab) => {
 							const active = filter === tab.id;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setFilter(tab.id),
-								className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+								className: `px-3 min-h-[34px] rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
 								children: tab.label
 							}, tab.id);
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap items-center gap-2",
+						className: "flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full py-0.5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "inline-flex items-center gap-1.5 bg-md-card border border-md-outline-variant/70 rounded-full px-3 min-h-[36px]",
+								className: "inline-flex items-center gap-1.5 bg-md-card rounded-full px-3 min-h-[36px] shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 									htmlFor: "serial-baud-select",
 									className: "text-[11px] text-md-on-surface-variant",
@@ -51925,7 +53933,7 @@ function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onI
 								onClick: onSoftReset,
 								disabled: !isConnected,
 								title: "Send Ctrl-D Soft Reboot",
-								className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container disabled:opacity-45 transition-colors whitespace-nowrap shrink-0",
+								className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-45 transition-colors whitespace-nowrap shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }), "Soft Reset"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -51933,28 +53941,28 @@ function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onI
 								onClick: onInterrupt,
 								disabled: !isConnected || !isRunning,
 								title: "Send Ctrl-C KeyboardInterrupt",
-								className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container disabled:opacity-45 transition-colors whitespace-nowrap shrink-0",
+								className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-45 transition-colors whitespace-nowrap shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OctagonX, { className: "w-3.5 h-3.5 text-md-error" }), "Ctrl-C"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setShowTimestamps((v) => !v),
 								"aria-pressed": showTimestamps,
-								className: `m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${showTimestamps ? "bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container" : "bg-md-card text-md-on-surface-variant border-md-outline-variant/70 hover:bg-md-surface-container"}`,
+								className: `m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${showTimestamps ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-card text-md-on-surface-variant hover:bg-md-surface-container-high"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "w-3.5 h-3.5" }), "Time"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setAutoScroll((v) => !v),
 								"aria-pressed": autoScroll,
-								className: `m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${autoScroll ? "bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container" : "bg-md-card text-md-on-surface-variant border-md-outline-variant/70 hover:bg-md-surface-container"}`,
+								className: `m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${autoScroll ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-card text-md-on-surface-variant hover:bg-md-surface-container-high"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDownToLine, { className: "w-3.5 h-3.5" }), "Auto-scroll"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: handleExportLog,
 								disabled: filteredLines.length === 0,
-								className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container disabled:opacity-45 transition-colors whitespace-nowrap shrink-0",
+								className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-md-card text-xs font-medium text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-45 transition-colors whitespace-nowrap shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), "Export .log"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -51963,8 +53971,8 @@ function SerialMonitorOverlay({ isOpen, onClose, lines, onClear, onEvalRepl, onI
 								disabled: lines.length === 0,
 								title: "Clear Console",
 								"aria-label": "Clear Console",
-								className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-md-outline-variant/70 bg-md-card text-xs font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container disabled:opacity-45 transition-colors whitespace-nowrap shrink-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" }), "Clear Console"]
+								className: "m3-pressable inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-md-card text-xs font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-45 transition-colors whitespace-nowrap shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" }), "Clear"]
 							})
 						]
 					})]
@@ -53191,7 +55199,7 @@ function StepDebuggerPanel({ isRunning, isDebugging, pauseState, breakpoints, on
 				})]
 			}),
 			isPaused && pauseState && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 space-y-1",
+				className: "p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 space-y-1",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between text-[11px] font-medium text-amber-900 dark:text-amber-200",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Next Statement to Execute" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -53236,7 +55244,7 @@ function StepDebuggerPanel({ isRunning, isDebugging, pauseState, breakpoints, on
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-1 md:grid-cols-12 gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "md:col-span-4 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3 space-y-2",
+					className: "md:col-span-4 bg-md-surface-container-low rounded-2xl p-3.5 space-y-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-1.5 text-xs font-semibold text-md-on-surface",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers$1, { className: "w-3.5 h-3.5 text-md-primary" }), "Call Stack"]
@@ -53251,7 +55259,7 @@ function StepDebuggerPanel({ isRunning, isDebugging, pauseState, breakpoints, on
 						}, `${frame}-${idx}`))
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "md:col-span-8 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40 p-3 space-y-2",
+					className: "md:col-span-8 bg-md-surface-container-low rounded-2xl p-3.5 space-y-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center justify-between text-xs",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -53268,7 +55276,7 @@ function StepDebuggerPanel({ isRunning, isDebugging, pauseState, breakpoints, on
 						className: "text-xs text-md-on-surface-variant",
 						children: "No user variables assigned yet — click Step to execute this line."
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "max-h-48 overflow-y-auto rounded-xl border border-md-outline-variant/40 bg-md-card",
+						className: "max-h-48 overflow-y-auto rounded-xl bg-md-card",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
 							className: "w-full text-left text-xs",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", {
@@ -54533,7 +56541,7 @@ function LcdUiBuilderModal({ isOpen, onClose, onApplyCode }) {
 		setSelectedId(id);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-5",
+		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-[2px] p-0 sm:p-5",
 		onClick: (e) => {
 			if (e.target === e.currentTarget) onClose();
 		},
@@ -54541,75 +56549,58 @@ function LcdUiBuilderModal({ isOpen, onClose, onApplyCode }) {
 		"aria-modal": "true",
 		"aria-label": "Waveshare Visual LCD UI Builder",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-4xl max-h-[90vh] flex flex-col bg-md-card text-md-on-surface rounded-3xl border border-md-outline-variant/70 m3-elev-3 overflow-hidden",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "px-5 py-3.5 border-b border-md-outline-variant/50 flex items-center justify-between gap-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2.5 min-w-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers$1, { className: "w-4 h-4 text-md-primary shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "font-display text-base sm:text-lg font-bold truncate",
-						children: "Visual UI Builder for Waveshare LCD / RLCD (160×120)"
+			className: "m3-sheet-enter w-full sm:max-w-4xl max-h-[92dvh] sm:max-h-[90vh] pb-safe flex flex-col bg-md-surface-container-low text-md-on-surface rounded-t-[28px] sm:rounded-[28px] m3-elev-3 overflow-hidden",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-8 h-1 bg-md-outline/40 rounded-full mx-auto mt-2.5 sm:hidden shrink-0" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-5 py-3.5 border-b border-md-outline-variant/40 flex items-center justify-between gap-3 shrink-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5 min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "w-9 h-9 rounded-full bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers$1, { className: "w-4 h-4" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "font-display text-base sm:text-lg font-bold truncate",
+							children: "Visual UI Builder · Waveshare LCD / RLCD"
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": "Close Visual UI Builder",
+						className: "m3-pressable min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					onClick: onClose,
-					"aria-label": "Close Visual UI Builder",
-					className: "w-9 h-9 rounded-full flex items-center justify-center hover:bg-md-surface-container",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
-				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "md:col-span-6 space-y-3.5",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex flex-wrap items-center gap-1.5",
-							children: [
-								"RLCD",
-								"SPI_LCD",
-								"QSPI_LCD",
-								"RGB_LCD",
-								"MIPI_LCD"
-							].map((drv) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setTarget(drv),
-								className: `px-2.5 py-1 rounded-xl font-mono text-[11px] font-semibold border transition-colors ${target === drv ? "bg-[#0B4EA2] text-white border-[#0B4EA2]" : "bg-md-surface-container-low text-md-on-surface-variant border-md-outline-variant"}`,
-								children: drv
-							}, drv))
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "bg-slate-900 rounded-2xl p-3 border border-slate-800 flex justify-center",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
-								viewBox: "0 0 160 120",
-								className: "w-full max-w-[320px] aspect-[4/3] rounded-lg border border-[#0B4EA2]",
-								style: { backgroundColor: target === "RLCD" ? "#D4DED8" : bgHex },
-								children: widgets.map((w) => {
-									const isSel = w.id === selectedWidget?.id;
-									const fillCol = target === "RLCD" ? "#11181C" : w.color;
-									if (w.kind === "banner" || w.kind === "button") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
-										onClick: () => setSelectedId(w.id),
-										className: "cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-											x: w.x,
-											y: w.y,
-											width: w.w,
-											height: w.h,
-											fill: fillCol,
-											stroke: isSel ? "#FACC15" : "none",
-											strokeWidth: 1.5
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
-											x: w.x + 8,
-											y: w.y + Math.min(w.h - 5, 14),
-											fill: "#FFFFFF",
-											fontSize: "9",
-											fontFamily: "monospace",
-											fontWeight: "bold",
-											children: w.label
-										})]
-									}, w.id);
-									if (w.kind === "gauge") {
-										const fillW = Math.max(0, Math.round((w.w - 4) * Math.max(0, Math.min(100, w.value)) / 100));
-										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "md:col-span-6 space-y-3.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 py-0.5",
+								children: [
+									"RLCD",
+									"SPI_LCD",
+									"QSPI_LCD",
+									"RGB_LCD",
+									"MIPI_LCD"
+								].map((drv) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setTarget(drv),
+									className: `m3-pressable min-h-[34px] px-3 py-1 rounded-full font-mono text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${target === drv ? "bg-[#0B4EA2] text-white" : "bg-md-card text-md-on-surface-variant hover:text-md-on-surface"}`,
+									children: drv
+								}, drv))
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "bg-slate-900 rounded-2xl p-3 border border-slate-800 flex justify-center",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+									viewBox: "0 0 160 120",
+									className: "w-full max-w-[320px] aspect-[4/3] rounded-lg border border-[#0B4EA2]",
+									style: { backgroundColor: target === "RLCD" ? "#D4DED8" : bgHex },
+									children: widgets.map((w) => {
+										const isSel = w.id === selectedWidget?.id;
+										const fillCol = target === "RLCD" ? "#11181C" : w.color;
+										if (w.kind === "banner" || w.kind === "button") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
 											onClick: () => setSelectedId(w.id),
 											className: "cursor-pointer",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
@@ -54617,215 +56608,247 @@ function LcdUiBuilderModal({ isOpen, onClose, onApplyCode }) {
 												y: w.y,
 												width: w.w,
 												height: w.h,
-												fill: "none",
-												stroke: isSel ? "#FACC15" : "#64748B",
-												strokeWidth: 1.2
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-												x: w.x + 2,
-												y: w.y + 2,
-												width: fillW,
-												height: Math.max(4, w.h - 4),
-												fill: fillCol
+												fill: fillCol,
+												stroke: isSel ? "#FACC15" : "none",
+												strokeWidth: 1.5
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+												x: w.x + 8,
+												y: w.y + Math.min(w.h - 5, 14),
+												fill: "#FFFFFF",
+												fontSize: "9",
+												fontFamily: "monospace",
+												fontWeight: "bold",
+												children: w.label
 											})]
 										}, w.id);
-									}
-									if (w.kind === "circle") {
-										const r = Math.max(4, w.value || 14);
-										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-											cx: w.x,
-											cy: w.y,
-											r,
+										if (w.kind === "gauge") {
+											const fillW = Math.max(0, Math.round((w.w - 4) * Math.max(0, Math.min(100, w.value)) / 100));
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+												onClick: () => setSelectedId(w.id),
+												className: "cursor-pointer",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													x: w.x,
+													y: w.y,
+													width: w.w,
+													height: w.h,
+													fill: "none",
+													stroke: isSel ? "#FACC15" : "#64748B",
+													strokeWidth: 1.2
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													x: w.x + 2,
+													y: w.y + 2,
+													width: fillW,
+													height: Math.max(4, w.h - 4),
+													fill: fillCol
+												})]
+											}, w.id);
+										}
+										if (w.kind === "circle") {
+											const r = Math.max(4, w.value || 14);
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+												cx: w.x,
+												cy: w.y,
+												r,
+												fill: fillCol,
+												stroke: isSel ? "#FACC15" : "none",
+												strokeWidth: 1.5,
+												onClick: () => setSelectedId(w.id),
+												className: "cursor-pointer"
+											}, w.id);
+										}
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+											x: w.x,
+											y: w.y + 8,
 											fill: fillCol,
-											stroke: isSel ? "#FACC15" : "none",
-											strokeWidth: 1.5,
+											fontSize: "9",
+											fontFamily: "monospace",
+											fontWeight: "bold",
 											onClick: () => setSelectedId(w.id),
-											className: "cursor-pointer"
+											className: "cursor-pointer",
+											children: w.label
 										}, w.id);
-									}
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
-										x: w.x,
-										y: w.y + 8,
-										fill: fillCol,
-										fontSize: "9",
-										fontFamily: "monospace",
-										fontWeight: "bold",
-										onClick: () => setSelectedId(w.id),
-										className: "cursor-pointer",
-										children: w.label
-									}, w.id);
+									})
 								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] font-semibold text-md-on-surface-variant mr-1",
+									children: "Add:"
+								}), [
+									"banner",
+									"text",
+									"gauge",
+									"button",
+									"circle"
+								].map((kind) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => addWidget(kind),
+									className: "m3-pressable min-h-[34px] px-3 py-1 rounded-xl bg-md-card text-xs font-semibold inline-flex items-center gap-1 hover:bg-md-surface-container-high",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3 h-3 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "capitalize",
+										children: kind
+									})]
+								}, kind))]
 							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center gap-1.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[11px] font-semibold text-md-on-surface-variant mr-1",
-								children: "Add:"
-							}), [
-								"banner",
-								"text",
-								"gauge",
-								"button",
-								"circle"
-							].map((kind) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => addWidget(kind),
-								className: "px-2.5 py-1 rounded-xl bg-md-surface-container-low border border-md-outline-variant text-xs font-semibold inline-flex items-center gap-1 hover:bg-md-surface-container",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3 h-3 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "capitalize",
-									children: kind
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "md:col-span-6 space-y-3.5",
+						children: [
+							selectedWidget && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "bg-md-card rounded-2xl p-3.5 space-y-2.5 text-xs",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "font-semibold text-md-on-surface uppercase font-mono",
+											children: ["Edit ", selectedWidget.kind]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+												className: "inline-flex items-center gap-1 text-[11px]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "BG" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "color",
+													value: bgHex,
+													onChange: (e) => setBgHex(e.target.value),
+													className: "w-6 h-5 rounded border-0 cursor-pointer"
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => {
+													setWidgets((prev) => prev.filter((w) => w.id !== selectedWidget.id));
+												},
+												className: "p-1 rounded-lg text-md-error hover:bg-md-error-container",
+												title: "Delete widget",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+												className: "space-y-0.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[10px] text-md-on-surface-variant",
+													children: "X"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "number",
+													min: 0,
+													max: 155,
+													value: selectedWidget.x,
+													onChange: (e) => updateSelected({ x: Number(e.target.value) }),
+													className: "w-full px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant"
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+												className: "space-y-0.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[10px] text-md-on-surface-variant",
+													children: "Y"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "number",
+													min: 0,
+													max: 115,
+													value: selectedWidget.y,
+													onChange: (e) => updateSelected({ y: Number(e.target.value) }),
+													className: "w-full px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant"
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+												className: "space-y-0.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[10px] text-md-on-surface-variant",
+													children: "Width"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "number",
+													min: 8,
+													max: 160,
+													value: selectedWidget.w,
+													onChange: (e) => updateSelected({ w: Number(e.target.value) }),
+													className: "w-full px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant"
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+												className: "space-y-0.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[10px] text-md-on-surface-variant",
+													children: "Color"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "color",
+													value: selectedWidget.color,
+													onChange: (e) => updateSelected({ color: e.target.value }),
+													className: "w-full h-7 rounded-lg bg-md-card border border-md-outline-variant cursor-pointer"
+												})]
+											})
+										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-1 sm:grid-cols-2 gap-2",
+										children: [selectedWidget.kind !== "circle" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "space-y-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[10px] text-md-on-surface-variant",
+												children: "Label"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "text",
+												value: selectedWidget.label,
+												onChange: (e) => updateSelected({ label: e.target.value }),
+												className: "w-full px-2.5 py-1 rounded-lg bg-md-card border border-md-outline-variant font-mono"
+											})]
+										}), (selectedWidget.kind === "gauge" || selectedWidget.kind === "circle") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "space-y-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[10px] text-md-on-surface-variant",
+												children: selectedWidget.kind === "gauge" ? "Fill %" : "Radius"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "number",
+												min: 1,
+												max: 100,
+												value: selectedWidget.value,
+												onChange: (e) => updateSelected({ value: Number(e.target.value) }),
+												className: "w-full px-2.5 py-1 rounded-lg bg-md-card border border-md-outline-variant font-mono"
+											})]
+										})]
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
+								className: "p-3 rounded-2xl bg-slate-950 text-slate-200 border border-slate-800 font-mono text-[11px] max-h-48 overflow-auto whitespace-pre-wrap",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: generatedPython })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center justify-end gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										onApplyCode(generatedPython, false);
+										showSnackbar({
+											message: `Inserted ${target} UI code into editor`,
+											tone: "success"
+										});
+										onClose();
+									},
+									className: "m3-pressable min-h-[40px] px-4 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-semibold",
+									children: "Insert Code"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										onApplyCode(generatedPython, true);
+										showSnackbar({
+											message: `Running UI on ${target} display`,
+											tone: "success"
+										});
+										onClose();
+									},
+									className: "m3-pressable min-h-[40px] px-5 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold inline-flex items-center gap-1.5 m3-elev-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Insert & Run on Display" })]
 								})]
-							}, kind))]
-						})
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "md:col-span-6 space-y-3.5",
-					children: [
-						selectedWidget && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 p-3 space-y-2.5 text-xs",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "font-semibold text-md-on-surface uppercase font-mono",
-										children: ["Edit ", selectedWidget.kind]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-											className: "inline-flex items-center gap-1 text-[11px]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "BG" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-												type: "color",
-												value: bgHex,
-												onChange: (e) => setBgHex(e.target.value),
-												className: "w-6 h-5 rounded border-0 cursor-pointer"
-											})]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											type: "button",
-											onClick: () => {
-												setWidgets((prev) => prev.filter((w) => w.id !== selectedWidget.id));
-											},
-											className: "p-1 rounded-lg text-md-error hover:bg-md-error-container",
-											title: "Delete widget",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
-										})]
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-											className: "space-y-0.5",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-[10px] text-md-on-surface-variant",
-												children: "X"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-												type: "number",
-												min: 0,
-												max: 155,
-												value: selectedWidget.x,
-												onChange: (e) => updateSelected({ x: Number(e.target.value) }),
-												className: "w-full px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant"
-											})]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-											className: "space-y-0.5",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-[10px] text-md-on-surface-variant",
-												children: "Y"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-												type: "number",
-												min: 0,
-												max: 115,
-												value: selectedWidget.y,
-												onChange: (e) => updateSelected({ y: Number(e.target.value) }),
-												className: "w-full px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant"
-											})]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-											className: "space-y-0.5",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-[10px] text-md-on-surface-variant",
-												children: "Width"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-												type: "number",
-												min: 8,
-												max: 160,
-												value: selectedWidget.w,
-												onChange: (e) => updateSelected({ w: Number(e.target.value) }),
-												className: "w-full px-2 py-1 rounded-lg bg-md-card border border-md-outline-variant"
-											})]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-											className: "space-y-0.5",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-[10px] text-md-on-surface-variant",
-												children: "Color"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-												type: "color",
-												value: selectedWidget.color,
-												onChange: (e) => updateSelected({ color: e.target.value }),
-												className: "w-full h-7 rounded-lg bg-md-card border border-md-outline-variant cursor-pointer"
-											})]
-										})
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "grid grid-cols-1 sm:grid-cols-2 gap-2",
-									children: [selectedWidget.kind !== "circle" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-										className: "space-y-0.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "text-[10px] text-md-on-surface-variant",
-											children: "Label"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-											type: "text",
-											value: selectedWidget.label,
-											onChange: (e) => updateSelected({ label: e.target.value }),
-											className: "w-full px-2.5 py-1 rounded-lg bg-md-card border border-md-outline-variant font-mono"
-										})]
-									}), (selectedWidget.kind === "gauge" || selectedWidget.kind === "circle") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-										className: "space-y-0.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "text-[10px] text-md-on-surface-variant",
-											children: selectedWidget.kind === "gauge" ? "Fill %" : "Radius"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-											type: "number",
-											min: 1,
-											max: 100,
-											value: selectedWidget.value,
-											onChange: (e) => updateSelected({ value: Number(e.target.value) }),
-											className: "w-full px-2.5 py-1 rounded-lg bg-md-card border border-md-outline-variant font-mono"
-										})]
-									})]
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
-							className: "p-3 rounded-2xl bg-slate-950 text-slate-200 border border-slate-800 font-mono text-[11px] max-h-48 overflow-auto whitespace-pre-wrap",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: generatedPython })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center justify-end gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => {
-									onApplyCode(generatedPython, false);
-									onClose();
-								},
-								className: "min-h-[38px] px-4 rounded-full bg-md-surface-container text-md-on-surface border border-md-outline-variant text-xs font-semibold",
-								children: "Insert Code"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => {
-									onApplyCode(generatedPython, true);
-									onClose();
-								},
-								className: "min-h-[38px] px-4 rounded-full bg-md-primary text-md-on-primary text-xs font-semibold inline-flex items-center gap-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Insert & Run on Display" })]
-							})]
-						})
-					]
-				})]
-			})]
+							})
+						]
+					})]
+				})
+			]
 		})
 	});
 }
@@ -54976,6 +56999,20 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 	const [externalCaret, setExternalCaret] = (0, import_react.useState)(null);
 	const editorCursorRef = (0, import_react.useRef)(null);
 	const debugResumeRef = (0, import_react.useRef)(null);
+	const [mobilePane, setMobilePane] = (0, import_react.useState)("split");
+	const [focusMode, setFocusMode] = (0, import_react.useState)("none");
+	const [splitPct, setSplitPct] = (0, import_react.useState)(() => {
+		try {
+			const saved = Number(localStorage.getItem("micropy_lab_split_pct_v1"));
+			if (Number.isFinite(saved) && saved >= 32 && saved <= 68) return saved;
+		} catch {}
+		return 50;
+	});
+	const [isDraggingSplit, setIsDraggingSplit] = (0, import_react.useState)(false);
+	const splitContainerRef = (0, import_react.useRef)(null);
+	const [cursorPins, setCursorPins] = (0, import_react.useState)([]);
+	const [selectedLinkedPin, setSelectedLinkedPin] = (0, import_react.useState)(null);
+	const [externalJumpPin, setExternalJumpPin] = (0, import_react.useState)(null);
 	const [isAudioMuted, setIsAudioMuted] = (0, import_react.useState)(() => pwmBuzzerSynth.isMuted());
 	const [logicSamples, setLogicSamples] = (0, import_react.useState)([]);
 	const [logicPaused, setLogicPaused] = (0, import_react.useState)(false);
@@ -54989,6 +57026,39 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 	const [hwPortLabel, setHwPortLabel] = (0, import_react.useState)("");
 	const [isFlashingHw, setIsFlashingHw] = (0, import_react.useState)(false);
 	const hwSupported = (0, import_react.useMemo)(() => isWebSerialSupported(), []);
+	(0, import_react.useEffect)(() => {
+		try {
+			localStorage.setItem("micropy_lab_split_pct_v1", String(Math.round(splitPct)));
+		} catch {}
+	}, [splitPct]);
+	(0, import_react.useEffect)(() => {
+		if (focusMode === "none") return;
+		const onKey = (e) => {
+			if (e.key === "Escape") setFocusMode("none");
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [focusMode]);
+	(0, import_react.useEffect)(() => {
+		if (!isDraggingSplit) return;
+		const handleMove = (e) => {
+			const container = splitContainerRef.current;
+			if (!container) return;
+			const rect = container.getBoundingClientRect();
+			if (rect.width <= 0) return;
+			const pct = (e.clientX - rect.left) / rect.width * 100;
+			setSplitPct(Math.max(32, Math.min(68, pct)));
+		};
+		const handleUp = () => setIsDraggingSplit(false);
+		window.addEventListener("pointermove", handleMove);
+		window.addEventListener("pointerup", handleUp);
+		window.addEventListener("pointercancel", handleUp);
+		return () => {
+			window.removeEventListener("pointermove", handleMove);
+			window.removeEventListener("pointerup", handleUp);
+			window.removeEventListener("pointercancel", handleUp);
+		};
+	}, [isDraggingSplit]);
 	const stopFlagRef = (0, import_react.useRef)(false);
 	const engineRef = (0, import_react.useRef)(null);
 	const latestStateRef = (0, import_react.useRef)(espState);
@@ -55162,6 +57232,10 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		engineRef.current = null;
 		setHasExecuted(false);
 		appendSerial("system", `Hardware reset (${boardSpec.name}): GPIO, OLED, NeoPixels, and Wi-Fi cleared.`);
+		showSnackbar({
+			message: `Reset virtual ${boardSpec.name} hardware`,
+			tone: "default"
+		});
 	};
 	const handleSelectTemplate = (tplId) => {
 		const tpl = LAB_TEMPLATES.find((t) => t.id === tplId);
@@ -55210,11 +57284,19 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 			setSelectedTplId("custom");
 			handleCodeEdit(text);
 			appendSerial("system", `Imported ${cleanName} into main.py (${text.length} bytes).`);
+			showSnackbar({
+				message: `Imported ${cleanName} into main.py`,
+				tone: "success"
+			});
 		} else {
 			const targetPath = normalizeVfsPath(`/flash/${cleanName.endsWith(".py") ? cleanName : `${cleanName}.py`}`);
 			upsertVfs(targetPath, text);
 			setActiveWorkspaceFile(targetPath);
 			appendSerial("system", `Imported module ${targetPath} (${text.length} bytes).`);
+			showSnackbar({
+				message: `Added module ${cleanName}`,
+				tone: "success"
+			});
 		}
 		e.target.value = "";
 	};
@@ -55228,6 +57310,10 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		setNewModuleName("");
 		setIsAddingModuleFile(false);
 		appendSerial("system", `Created project file ${fullPath}`);
+		showSnackbar({
+			message: `Created ${withExt}`,
+			tone: "success"
+		});
 	};
 	const activeTemplate = LAB_TEMPLATES.find((t) => t.id === selectedTplId);
 	const codeStats = (0, import_react.useMemo)(() => estimateCodeStats(activeEditorValue, boardSpec.sramKb), [activeEditorValue, boardSpec.sramKb]);
@@ -55255,6 +57341,10 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 			key: Date.now()
 		});
 		appendSerial("system", `Inserted snippet: ${snippet.title} (${snippet.getPinsLabel(boardSpec)})`);
+		showSnackbar({
+			message: `Inserted "${snippet.title}"`,
+			tone: "success"
+		});
 	};
 	const filteredSnippets = (0, import_react.useMemo)(() => {
 		const q = snippetSearch.trim().toLowerCase();
@@ -55280,6 +57370,10 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		setExportedPy(true);
 		window.setTimeout(() => setExportedPy(false), 1800);
 		appendSerial("system", `Exported editor code as ${filename} (${formatBytes(codeStats.byteSize)})`);
+		showSnackbar({
+			message: `Exported ${filename}`,
+			tone: "success"
+		});
 	};
 	const handleEvalRepl = async (cmd) => {
 		if (hwConnected && webSerialRef.current.isConnected()) {
@@ -55375,12 +57469,25 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 				setHwConnected(false);
 				setHwPortLabel("");
 				appendSerial("system", "Physical ESP32 USB serial port disconnected.");
+				showSnackbar({
+					message: "USB ESP32 disconnected",
+					tone: "default"
+				});
 			});
 			setHwConnected(true);
 			setHwPortLabel(label);
 			appendSerial("system", `Connected physical board (${label}) at ${baudRate} baud.`);
+			showSnackbar({
+				message: `Connected USB board (${label})`,
+				tone: "success"
+			});
 		} catch (err) {
-			appendSerial("stderr", err instanceof Error ? err.message : "Unable to connect via WebSerial.");
+			const msg = err instanceof Error ? err.message : "Unable to connect via WebSerial.";
+			appendSerial("stderr", msg);
+			showSnackbar({
+				message: msg,
+				tone: "error"
+			});
 		}
 	};
 	const handleDisconnectRealHardware = async () => {
@@ -55388,6 +57495,10 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 		setHwConnected(false);
 		setHwPortLabel("");
 		appendSerial("system", "Disconnected physical ESP32 WebSerial port.");
+		showSnackbar({
+			message: "Disconnected USB port",
+			tone: "default"
+		});
 	};
 	const handleFlashRealHardware = async () => {
 		try {
@@ -55397,8 +57508,17 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 			const targetName = activeWorkspaceFile === "main.py" ? "main.py" : activeWorkspaceFile.replace(/^\/flash\//, "");
 			await webSerialRef.current.uploadScriptToBoard(targetName, activeEditorValue, true);
 			appendSerial("system", `Flashed ${targetName} (${activeEditorValue.length} B) to ESP32 flash via paste-mode.`);
+			showSnackbar({
+				message: `Flashed ${targetName} to physical ESP32`,
+				tone: "success"
+			});
 		} catch (err) {
-			appendSerial("stderr", err instanceof Error ? err.message : "WebSerial upload failed.");
+			const msg = err instanceof Error ? err.message : "WebSerial upload failed.";
+			appendSerial("stderr", msg);
+			showSnackbar({
+				message: msg,
+				tone: "error"
+			});
 		} finally {
 			setIsFlashingHw(false);
 		}
@@ -55449,13 +57569,14 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 						variant: "select"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex flex-wrap items-center gap-2",
+					className: "flex flex-nowrap overflow-x-auto no-scrollbar lg:flex-wrap items-center gap-2 -mx-4 px-4 lg:mx-0 lg:px-0 py-0.5",
 					children: LAB_TEMPLATES.map((tpl) => {
 						const active = selectedTplId === tpl.id;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => handleSelectTemplate(tpl.id),
-							className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container" : "bg-md-card text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container"}`,
+							"aria-pressed": active,
+							className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant border border-md-outline-variant/60 hover:bg-md-surface-container hover:text-md-on-surface"}`,
 							children: [active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), tpl.title]
 						}, tpl.id);
 					})
@@ -55466,53 +57587,157 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 				children: activeTemplate.description
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "lg:col-span-6 min-w-0 space-y-3",
+				className: "lg:hidden flex items-center justify-between gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					role: "tablist",
+					"aria-label": "Mobile Lab view mode",
+					className: "flex-1 grid grid-cols-3 p-1 bg-md-surface-container-high rounded-full",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center justify-between gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center gap-1.5",
+						{
+							id: "code",
+							label: "Code",
+							icon: CodeXml
+						},
+						{
+							id: "split",
+							label: "Split",
+							icon: Columns2
+						},
+						{
+							id: "board",
+							label: "Board",
+							icon: Cpu
+						}
+					].map((mode) => {
+						const Icon = mode.icon;
+						const active = mobilePane === mode.id;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							role: "tab",
+							"aria-selected": active,
+							onClick: () => setMobilePane(mode.id),
+							className: `inline-flex items-center justify-center gap-1.5 min-h-[38px] px-2 rounded-full text-xs font-semibold transition-colors ${active ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: mode.label })]
+						}, mode.id);
+					})
+				}), mobilePane === "board" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: () => isRunning ? handleStop() : void executeCode(code),
+					className: `m3-pressable inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-2xl text-xs font-semibold m3-elev-1 shrink-0 ${isRunning ? "bg-md-error text-white" : "bg-md-primary text-md-on-primary"}`,
+					children: [isRunning ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isRunning ? "Stop" : "Run" })]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				ref: splitContainerRef,
+				style: focusMode === "none" ? {
+					"--lab-left-w": `calc(${splitPct}% - 8px)`,
+					"--lab-right-w": `calc(${100 - splitPct}% - 8px)`
+				} : void 0,
+				className: `flex flex-col lg:flex-row items-stretch gap-5 lg:gap-0 ${isDraggingSplit ? "select-none" : ""}`,
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						id: "lab-left-pane",
+						className: `min-w-0 space-y-3 ${mobilePane === "board" ? "hidden lg:block" : "block"} ${focusMode === "hardware" ? "lg:hidden" : focusMode === "code" ? "lg:w-full" : "lg:w-[var(--lab-left-w)] lg:shrink-0 lg:pr-2"}`,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5",
+									children: [
+										!isRunning ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => void executeCode(code),
+											title: "Run main.py",
+											"aria-label": "Run Code",
+											className: "m3-pressable inline-flex items-center gap-2 min-h-[42px] px-4 text-xs font-semibold text-md-on-primary bg-md-primary hover:brightness-110 rounded-2xl m3-elev-1 transition-all whitespace-nowrap shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Run" })]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: handleStartDebug,
+											title: "Step Debug",
+											"aria-label": "Start Step Debugger",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bug, { className: "w-4 h-4" })
+										})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: handleStop,
+											title: "Stop Script",
+											"aria-label": "Stop Script",
+											className: "m3-pressable inline-flex items-center gap-2 min-h-[42px] px-4 text-xs font-semibold text-white bg-md-error hover:brightness-110 rounded-2xl m3-elev-1 transition-all whitespace-nowrap shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Stop" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: handleResetBoard,
+											title: "Reset Board",
+											"aria-label": "Reset Board",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface-variant bg-md-surface-container hover:bg-md-surface-container-high hover:text-md-on-surface rounded-full transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: handleToggleAudioMute,
+											title: isAudioMuted ? "Unmute PWM Piezo Audio" : "Mute PWM Piezo Audio",
+											"aria-label": isAudioMuted ? "Unmute PWM Piezo Audio" : "Mute PWM Piezo Audio",
+											className: `m3-pressable inline-flex items-center justify-center gap-1 min-w-[40px] min-h-[40px] px-2.5 rounded-full text-xs font-mono transition-colors shrink-0 ${!isAudioMuted && espState.buzzer.active ? "bg-teal-600 text-white" : "bg-md-surface-container text-md-on-surface-variant hover:bg-md-surface-container-high hover:text-md-on-surface"}`,
+											children: [isAudioMuted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4 text-md-primary" }), espState.buzzer.active && !isAudioMuted && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "text-[11px] font-semibold",
+												children: [espState.buzzer.freq, "Hz"]
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setIsDebuggerOpen((v) => !v),
+											"aria-pressed": isDebuggerOpen,
+											title: "Toggle Debugger Panel",
+											"aria-label": "Toggle Debugger Panel",
+											className: `m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full transition-colors shrink-0 ${isDebuggerOpen ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container text-md-on-surface-variant hover:bg-md-surface-container-high hover:text-md-on-surface"}`,
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers$1, { className: "w-4 h-4" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setIsMonitorOpen(true),
+											title: "Serial Monitor",
+											"aria-label": "Open Serial Monitor",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface-variant bg-md-surface-container hover:bg-md-surface-container-high hover:text-md-on-surface rounded-full transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-4 h-4" })
+										})
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2 shrink-0",
+									children: [lintSummary.errors > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										title: `${lintSummary.errors} syntax error${lintSummary.errors === 1 ? "" : "s"} detected`,
+										className: "inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-md-error tabular-nums",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [lintSummary.errors, " ERR"] })]
+									}) : lintSummary.warnings > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										title: `${lintSummary.warnings} lint warning${lintSummary.warnings === 1 ? "" : "s"} detected`,
+										className: "inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400 tabular-nums",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [lintSummary.warnings, " WARN"] })]
+									}) : null, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] font-mono text-md-on-surface-variant tabular-nums",
+										children: pauseState ? `PAUSED L${pauseState.lineNumber}` : isDebugging ? "DEBUG" : isRunning ? "RUNNING" : "IDLE"
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1.5 py-0.5",
 								children: [
-									!isRunning ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
-										onClick: () => void executeCode(code),
-										title: "Run main.py",
-										"aria-label": "Run Code",
-										className: "m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-md-on-primary bg-md-primary hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4" })
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: handleStartDebug,
-										title: "Step Debug",
-										"aria-label": "Start Step Debugger",
-										className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 rounded-full transition-all shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bug, { className: "w-4 h-4" })
-									})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: handleStop,
-										title: "Stop Script",
-										"aria-label": "Stop Script",
-										className: "m3-pressable inline-flex items-center justify-center min-w-[42px] min-h-[42px] text-white bg-md-error hover:brightness-110 rounded-full m3-elev-1 transition-all shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-4 h-4" })
+										onClick: () => setIsSnippetsOpen((v) => !v),
+										"aria-expanded": isSnippetsOpen,
+										title: "Code Snippets Library",
+										"aria-label": "Toggle Code Snippets Library",
+										className: `m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${isSnippetsOpen ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface hover:bg-md-surface-container"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Snippets" })]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
-										onClick: handleResetBoard,
-										title: "Reset Board",
-										"aria-label": "Reset Board",
-										className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: handleDownloadPy,
-										disabled: !activeEditorValue.trim(),
-										title: `Export editor code as ${exportFilename}`,
-										"aria-label": `Export editor code as ${exportFilename}`,
-										className: "m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-md-on-secondary-container bg-md-secondary-container hover:brightness-95 disabled:opacity-45 rounded-full transition-all whitespace-nowrap shrink-0",
-										children: exportedPy ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Saved .py" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export .py" })] })
+										onClick: () => setIsUiBuilderOpen(true),
+										title: "Visual Waveshare LCD UI Builder",
+										"aria-label": "Open Visual Waveshare LCD UI Builder",
+										className: "m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-xl bg-md-surface-container-low text-md-on-surface hover:bg-md-surface-container transition-colors whitespace-nowrap shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutTemplate, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "UI Builder" })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
@@ -55520,7 +57745,7 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 										disabled: isRunning,
 										title: "Import .py file from device",
 										"aria-label": "Import .py file from device",
-										className: "m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container disabled:opacity-45 rounded-full transition-colors whitespace-nowrap shrink-0",
+										className: "m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 text-xs font-semibold text-md-on-surface bg-md-surface-container-low hover:bg-md-surface-container disabled:opacity-45 rounded-xl transition-colors whitespace-nowrap shrink-0",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Import .py" })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
@@ -55530,22 +57755,14 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 										onChange: (e) => void handleImportPyFile(e),
 										className: "hidden"
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
-										onClick: () => setIsSnippetsOpen((v) => !v),
-										"aria-expanded": isSnippetsOpen,
-										title: "Code Snippets Library",
-										"aria-label": "Toggle Code Snippets Library",
-										className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-full border transition-colors whitespace-nowrap shrink-0 ${isSnippetsOpen ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Snippets" })]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => setIsUiBuilderOpen(true),
-										title: "Visual Waveshare LCD UI Builder",
-										"aria-label": "Open Visual Waveshare LCD UI Builder",
-										className: "m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-full border bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container transition-colors whitespace-nowrap shrink-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutTemplate, { className: "w-3.5 h-3.5 text-[#0B4EA2] dark:text-sky-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "UI Builder" })]
+										onClick: handleDownloadPy,
+										disabled: !activeEditorValue.trim(),
+										title: `Export editor code as ${exportFilename}`,
+										"aria-label": `Export editor code as ${exportFilename}`,
+										className: "m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 text-xs font-semibold text-md-on-surface bg-md-surface-container-low hover:bg-md-surface-container disabled:opacity-45 rounded-xl transition-colors whitespace-nowrap shrink-0",
+										children: exportedPy ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Saved .py" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export .py" })] })
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
@@ -55553,524 +57770,549 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 										disabled: isFlashingHw,
 										title: hwSupported ? "Connect & flash active script to real ESP32 via WebSerial USB" : "WebSerial requires Chrome/Edge over HTTPS or USB OTG",
 										"aria-label": "Flash active script to real ESP32 via WebSerial",
-										className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-full border transition-colors whitespace-nowrap shrink-0 ${hwConnected ? "bg-emerald-600 text-white border-emerald-500" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
+										className: `m3-pressable inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${hwConnected ? "bg-emerald-600 text-white" : "bg-md-surface-container-low text-md-on-surface hover:bg-md-surface-container"}`,
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Usb, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isFlashingHw ? "Flashing..." : hwConnected ? "Flash USB" : "USB Flash" })]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: handleToggleAudioMute,
-										title: isAudioMuted ? "Unmute PWM Piezo Audio" : "Mute PWM Piezo Audio",
-										"aria-label": isAudioMuted ? "Unmute PWM Piezo Audio" : "Mute PWM Piezo Audio",
-										className: `m3-pressable inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-full border text-xs font-mono transition-colors shrink-0 ${!isAudioMuted && espState.buzzer.active ? "bg-teal-600 text-white border-teal-500" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
-										children: [isAudioMuted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-4 h-4 text-md-on-surface-variant" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4 text-md-primary" }), espState.buzzer.active && !isAudioMuted && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "text-[11px] font-semibold",
-											children: [espState.buzzer.freq, "Hz"]
-										})]
-									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
-										onClick: () => setIsDebuggerOpen((v) => !v),
-										"aria-pressed": isDebuggerOpen,
-										title: "Toggle Debugger Panel",
-										"aria-label": "Toggle Debugger Panel",
-										className: `m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full border transition-colors shrink-0 ${isDebuggerOpen ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary" : "bg-md-card text-md-on-surface border-md-outline-variant hover:bg-md-surface-container"}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers$1, { className: "w-4 h-4 text-md-primary" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => setIsMonitorOpen(true),
-										title: "Serial Monitor",
-										"aria-label": "Open Serial Monitor",
-										className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-md-on-surface bg-md-card border border-md-outline-variant hover:bg-md-surface-container rounded-full transition-colors shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-4 h-4 text-md-primary" })
+										onClick: () => setFocusMode((m) => m === "code" ? "none" : "code"),
+										title: focusMode === "code" ? "Exit Code Focus Mode (Esc)" : "Fullscreen Code Focus",
+										"aria-label": focusMode === "code" ? "Exit Code Focus Mode" : "Fullscreen Code Focus",
+										"aria-pressed": focusMode === "code",
+										className: `hidden lg:inline-flex m3-pressable items-center gap-1.5 min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${focusMode === "code" ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface hover:bg-md-surface-container"}`,
+										children: focusMode === "code" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimize2, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Exit Focus" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Focus Code" })] })
 									})
 								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2 shrink-0",
-								children: [lintSummary.errors > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									title: `${lintSummary.errors} syntax error${lintSummary.errors === 1 ? "" : "s"} detected`,
-									className: "inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-md-error tabular-nums",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [lintSummary.errors, " ERR"] })]
-								}) : lintSummary.warnings > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									title: `${lintSummary.warnings} lint warning${lintSummary.warnings === 1 ? "" : "s"} detected`,
-									className: "inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400 tabular-nums",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [lintSummary.warnings, " WARN"] })]
-								}) : null, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[11px] font-mono text-md-on-surface-variant tabular-nums",
-									children: pauseState ? `PAUSED L${pauseState.lineNumber}` : isDebugging ? "DEBUG" : isRunning ? "RUNNING" : "IDLE"
-								})]
-							})]
-						}),
-						isSnippetsOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-							"aria-label": "MicroPython Code Snippets Library",
-							className: "bg-md-card rounded-2xl border border-md-outline-variant/70 p-3.5 space-y-3",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex flex-wrap items-center justify-between gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2 min-w-0",
+							}),
+							isSnippetsOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+								"aria-label": "MicroPython Code Snippets Library",
+								className: "bg-md-card rounded-[24px] border border-md-outline-variant/50 p-4 space-y-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "w-4 h-4 text-md-primary shrink-0" }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+													className: "font-display text-sm font-semibold text-md-on-surface truncate",
+													children: "Code Snippets"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "text-[11px] font-mono text-md-on-surface-variant shrink-0",
+													children: [
+														"(",
+														boardSpec.name,
+														")"
+													]
+												})
+											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setIsSnippetsOpen(false),
+											title: "Close Code Snippets",
+											"aria-label": "Close Code Snippets",
+											className: "m3-pressable inline-flex items-center justify-center w-9 h-9 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-col sm:flex-row gap-2 sm:items-center justify-between",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1",
+											children: [
+												"All",
+												"GPIO & PWM",
+												"Buses & Sensors",
+												"Displays & Net",
+												"Waveshare"
+											].map((cat) => {
+												return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => setSnippetCategory(cat),
+													className: `min-h-[34px] px-3 py-1 rounded-xl text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${snippetCategory === cat ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant hover:text-md-on-surface"}`,
+													children: cat
+												}, cat);
+											})
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "text",
+											value: snippetSearch,
+											onChange: (e) => setSnippetSearch(e.target.value),
+											placeholder: "Filter snippets...",
+											"aria-label": "Filter code snippets",
+											className: "min-h-[38px] px-3.5 py-1.5 rounded-full bg-md-surface-container-high text-xs text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-primary sm:w-44"
+										})]
+									}),
+									filteredSnippets.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "py-4 text-center text-xs text-md-on-surface-variant",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "w-4 h-4 text-md-primary shrink-0" }),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-												className: "font-display text-sm font-semibold text-md-on-surface truncate",
-												children: "Code Snippets"
+											"No snippets match \"",
+											snippetSearch.trim(),
+											"\"."
+										]
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-0.5",
+										children: filteredSnippets.map((snip) => {
+											const wifiDisabled = Boolean(snip.requiresWifi && !boardSpec.wifi);
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "bg-md-surface-container-low rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 min-w-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "min-w-0 space-y-0.5",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "flex items-center gap-1.5 min-w-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-xs font-semibold text-md-on-surface truncate",
+															children: snip.title
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-[10px] font-mono text-md-primary shrink-0",
+															children: snip.getPinsLabel(boardSpec)
+														})]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "text-[11px] text-md-on-surface-variant truncate",
+														children: wifiDisabled ? `${boardSpec.name} has no Wi-Fi radio` : snip.summary
+													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => handleInsertSnippet(snip),
+													disabled: isRunning,
+													title: `Insert ${snip.title} at cursor`,
+													"aria-label": `Insert ${snip.title} snippet`,
+													className: "m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 disabled:opacity-40 transition-all shrink-0",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
+												})]
+											}, snip.id);
+										})
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1.5 px-0.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setActiveWorkspaceFile("main.py"),
+										className: `min-h-[34px] px-3 py-1 rounded-xl font-mono text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${activeWorkspaceFile === "main.py" ? "bg-md-primary text-md-on-primary" : "bg-md-surface-container-low text-md-on-surface-variant hover:text-md-on-surface"}`,
+										children: "main.py"
+									}),
+									vfsFiles.filter((f) => f.storage === "flash" && f.path.endsWith(".py")).map((file) => {
+										const shortName = file.path.replace(/^\/flash\//, "");
+										const active = activeWorkspaceFile === file.path;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setActiveWorkspaceFile(file.path),
+											className: `min-h-[34px] px-3 py-1 rounded-xl font-mono text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant hover:text-md-on-surface"}`,
+											children: shortName
+										}, file.path);
+									}),
+									isAddingModuleFile ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "inline-flex items-center gap-1 shrink-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "text",
+												value: newModuleName,
+												onChange: (e) => setNewModuleName(e.target.value),
+												onKeyDown: (e) => {
+													if (e.key === "Enter") handleCreateModuleFile();
+													if (e.key === "Escape") setIsAddingModuleFile(false);
+												},
+												placeholder: "helper.py",
+												"aria-label": "New Python module filename",
+												className: "h-[34px] w-28 px-2.5 rounded-xl bg-md-surface-container-high font-mono text-[11px] text-md-on-surface focus:outline-none focus:ring-2 focus:ring-md-primary"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "text-[11px] font-mono text-md-on-surface-variant shrink-0",
-												children: [
-													"(",
-													boardSpec.name,
-													")"
-												]
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: handleCreateModuleFile,
+												className: "min-h-[34px] px-2.5 rounded-xl bg-md-primary text-md-on-primary text-[11px] font-semibold",
+												children: "Add"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => setIsAddingModuleFile(false),
+												"aria-label": "Cancel new module",
+												className: "min-h-[34px] px-2 rounded-xl text-md-on-surface-variant hover:bg-md-surface-container",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-3.5 h-3.5" })
 											})
 										]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
-										onClick: () => setIsSnippetsOpen(false),
-										title: "Close Code Snippets",
-										"aria-label": "Close Code Snippets",
-										className: "m3-pressable inline-flex items-center justify-center w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex flex-col sm:flex-row gap-2 sm:items-center justify-between",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "flex flex-wrap items-center gap-1",
-										children: [
-											"All",
-											"GPIO & PWM",
-											"Buses & Sensors",
-											"Displays & Net",
-											"Waveshare"
-										].map((cat) => {
-											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												onClick: () => setSnippetCategory(cat),
-												className: `px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap ${snippetCategory === cat ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant hover:text-md-on-surface"}`,
-												children: cat
-											}, cat);
-										})
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "text",
-										value: snippetSearch,
-										onChange: (e) => setSnippetSearch(e.target.value),
-										placeholder: "Filter snippets...",
-										"aria-label": "Filter code snippets",
-										className: "min-h-[34px] px-3 py-1 rounded-full bg-md-surface-container-low border border-md-outline-variant text-xs text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:border-md-primary sm:w-44"
-									})]
-								}),
-								filteredSnippets.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "py-4 text-center text-xs text-md-on-surface-variant",
+										onClick: () => setIsAddingModuleFile(true),
+										className: "inline-flex items-center gap-1 min-h-[34px] px-3 py-1 rounded-xl bg-md-surface-container-low text-[11px] font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container whitespace-nowrap shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "New .py" })]
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeEditor, {
+								value: activeEditorValue,
+								onChange: handleCodeEdit,
+								readOnly: isRunning,
+								minHeightClass: focusMode === "code" ? "h-[58vh] min-h-[420px]" : mobilePane === "split" ? "h-[260px] lg:h-[400px]" : "h-[420px] lg:h-[400px]",
+								ariaLabel: "ESP32 Lab MicroPython editor",
+								breakpoints: activeWorkspaceFile === "main.py" ? breakpoints : void 0,
+								onToggleBreakpoint: activeWorkspaceFile === "main.py" ? handleToggleBreakpoint : void 0,
+								activeDebugLine: activeWorkspaceFile === "main.py" ? pauseState?.lineNumber ?? null : null,
+								enableSyntaxAssist: true,
+								boardSpec,
+								onCursorChange: (pos) => {
+									editorCursorRef.current = pos;
+								},
+								onCursorPinsChange: (pins) => {
+									setCursorPins(pins);
+									if (pins.length > 0) setSelectedLinkedPin(null);
+								},
+								highlightedPin: selectedLinkedPin,
+								externalJumpPin,
+								externalCaret,
+								filenameLabel: activeWorkspaceFile === "main.py" ? "main.py" : activeWorkspaceFile.replace(/^\/flash\//, ""),
+								extraModules: workspacePyModules
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+								"aria-label": "Active code statistics",
+								className: "bg-md-surface-container-low rounded-2xl px-4 py-3 space-y-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-2 sm:grid-cols-4 gap-2.5",
 									children: [
-										"No snippets match \"",
-										snippetSearch.trim(),
-										"\"."
-									]
-								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-0.5",
-									children: filteredSnippets.map((snip) => {
-										const wifiDisabled = Boolean(snip.requiresWifi && !boardSpec.wifi);
-										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "bg-md-surface-container-low rounded-xl border border-md-outline-variant/50 px-3 py-2.5 flex items-center justify-between gap-2.5 min-w-0",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "min-w-0 space-y-0.5",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-													className: "flex items-center gap-1.5 min-w-0",
-													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														className: "text-xs font-semibold text-md-on-surface truncate",
-														children: snip.title
-													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														className: "text-[10px] font-mono text-md-primary shrink-0",
-														children: snip.getPinsLabel(boardSpec)
-													})]
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "text-[11px] text-md-on-surface-variant truncate",
-													children: wifiDisabled ? `${boardSpec.name} has no Wi-Fi radio` : snip.summary
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileCode2, { className: "w-3.5 h-3.5" })
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "min-w-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium",
+													children: "Lines"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate",
+													children: [
+														codeStats.totalLines,
+														" ",
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "text-[10px] font-normal text-md-on-surface-variant",
+															children: [
+																"(",
+																codeStats.activeLines,
+																" active)"
+															]
+														})
+													]
 												})]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												onClick: () => handleInsertSnippet(snip),
-												disabled: isRunning,
-												title: `Insert ${snip.title} at cursor`,
-												"aria-label": `Insert ${snip.title} snippet`,
-												className: "m3-pressable inline-flex items-center justify-center min-w-[34px] min-h-[34px] rounded-full bg-md-primary text-md-on-primary hover:brightness-110 disabled:opacity-40 transition-all shrink-0",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
 											})]
-										}, snip.id);
-									})
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center gap-1.5 px-1",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setActiveWorkspaceFile("main.py"),
-									className: `min-h-[30px] px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition-colors ${activeWorkspaceFile === "main.py" ? "bg-md-primary text-md-on-primary border-md-primary" : "bg-md-card text-md-on-surface-variant border-md-outline-variant hover:text-md-on-surface"}`,
-									children: "main.py"
-								}),
-								vfsFiles.filter((f) => f.storage === "flash" && f.path.endsWith(".py")).map((file) => {
-									const shortName = file.path.replace(/^\/flash\//, "");
-									const active = activeWorkspaceFile === file.path;
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => setActiveWorkspaceFile(file.path),
-										className: `min-h-[30px] px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition-colors ${active ? "bg-md-secondary-container text-md-on-secondary-container border-md-primary" : "bg-md-card text-md-on-surface-variant border-md-outline-variant hover:text-md-on-surface"}`,
-										children: shortName
-									}, file.path);
-								}),
-								isAddingModuleFile ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "inline-flex items-center gap-1",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-											type: "text",
-											value: newModuleName,
-											onChange: (e) => setNewModuleName(e.target.value),
-											onKeyDown: (e) => {
-												if (e.key === "Enter") handleCreateModuleFile();
-												if (e.key === "Escape") setIsAddingModuleFile(false);
-											},
-											placeholder: "helper.py",
-											"aria-label": "New Python module filename",
-											className: "h-[30px] w-28 px-2 rounded-lg bg-md-card border border-md-primary font-mono text-[11px] text-md-on-surface focus:outline-none"
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											type: "button",
-											onClick: handleCreateModuleFile,
-											className: "min-h-[30px] px-2 rounded-lg bg-md-primary text-md-on-primary text-[11px] font-semibold",
-											children: "Add"
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardDrive, { className: "w-3.5 h-3.5" })
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "min-w-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium",
+													children: "Script Size"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate",
+													children: [
+														formatBytes(codeStats.byteSize),
+														" ",
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "text-[10px] font-normal text-md-on-surface-variant",
+															children: [
+																"· ",
+																codeStats.moduleCount,
+																" imp"
+															]
+														})
+													]
+												})]
+											})]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											type: "button",
-											onClick: () => setIsAddingModuleFile(false),
-											"aria-label": "Cancel new module",
-											className: "min-h-[30px] px-1.5 rounded-lg text-md-on-surface-variant hover:bg-md-surface-container",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-3.5 h-3.5" })
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Gauge, { className: "w-3.5 h-3.5" })
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "min-w-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium",
+													children: "Est. Memory"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate",
+													children: [
+														"~",
+														codeStats.estimatedMemoryKb.toFixed(1),
+														" KB"
+													]
+												})]
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cpu, { className: "w-3.5 h-3.5" })
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "min-w-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium",
+													children: "SRAM Load"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate",
+													children: [
+														codeStats.sramPct.toFixed(1),
+														"%",
+														" ",
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "text-[10px] font-normal text-md-on-surface-variant",
+															children: [
+																"/ ",
+																boardSpec.sramKb,
+																"K"
+															]
+														})
+													]
+												})]
+											})]
 										})
 									]
-								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => setIsAddingModuleFile(true),
-									className: "inline-flex items-center gap-1 min-h-[30px] px-2.5 py-1 rounded-lg border border-dashed border-md-outline-variant text-[11px] font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "New .py" })]
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeEditor, {
-							value: activeEditorValue,
-							onChange: handleCodeEdit,
-							readOnly: isRunning,
-							minHeightClass: "h-[360px] sm:h-[400px]",
-							ariaLabel: "ESP32 Lab MicroPython editor",
-							breakpoints: activeWorkspaceFile === "main.py" ? breakpoints : void 0,
-							onToggleBreakpoint: activeWorkspaceFile === "main.py" ? handleToggleBreakpoint : void 0,
-							activeDebugLine: activeWorkspaceFile === "main.py" ? pauseState?.lineNumber ?? null : null,
-							enableSyntaxAssist: true,
-							boardSpec,
-							onCursorChange: (pos) => {
-								editorCursorRef.current = pos;
-							},
-							externalCaret,
-							filenameLabel: activeWorkspaceFile === "main.py" ? "main.py" : activeWorkspaceFile.replace(/^\/flash\//, ""),
-							extraModules: workspacePyModules
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-							"aria-label": "Active code statistics",
-							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/60 px-3.5 py-2.5 space-y-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-2 sm:grid-cols-4 gap-2.5",
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "h-1.5 bg-md-track rounded-full overflow-hidden",
+									title: `Estimated ${codeStats.estimatedMemoryKb.toFixed(1)} KB of ${boardSpec.sramKb} KB ${boardSpec.name} SRAM`,
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: `h-full rounded-full transition-all duration-300 ${codeStats.sramPct > 75 ? "bg-md-error" : codeStats.sramPct > 45 ? "bg-amber-500" : "bg-md-primary"}`,
+										style: { width: `${Math.max(2, codeStats.sramPct)}%` }
+									})
+								})]
+							}),
+							(isDebuggerOpen || isDebugging || breakpoints.size > 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StepDebuggerPanel, {
+								isRunning,
+								isDebugging,
+								pauseState,
+								breakpoints,
+								onStartDebug: handleStartDebug,
+								onStep: handleDebugStep,
+								onContinue: handleDebugContinue,
+								onStop: handleStop,
+								onToggleBreakpoint: handleToggleBreakpoint,
+								onClearBreakpoints: () => setBreakpoints(/* @__PURE__ */ new Set())
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SerialRepl, {
+								lines: serialLines,
+								onClear: () => setSerialLines([]),
+								onEvalRepl: handleEvalRepl,
+								isRunning,
+								onOpenMonitor: () => setIsMonitorOpen(true),
+								baudRate
+							})
+						]
+					}),
+					focusMode === "none" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						role: "separator",
+						"aria-orientation": "vertical",
+						"aria-label": "Resize code and hardware panes",
+						"aria-valuemin": 32,
+						"aria-valuemax": 68,
+						"aria-valuenow": Math.round(splitPct),
+						tabIndex: 0,
+						onPointerDown: (e) => {
+							e.preventDefault();
+							setIsDraggingSplit(true);
+						},
+						onDoubleClick: () => setSplitPct(50),
+						onKeyDown: (e) => {
+							if (e.key === "ArrowLeft") setSplitPct((p) => Math.max(32, p - 2));
+							if (e.key === "ArrowRight") setSplitPct((p) => Math.min(68, p + 2));
+						},
+						title: "Drag to resize panes · Double-click to reset 50/50",
+						className: "hidden lg:flex w-4 shrink-0 cursor-col-resize items-center justify-center group focus:outline-none",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `w-1 h-14 rounded-full transition-all ${isDraggingSplit ? "bg-md-primary h-24 w-1.5" : "bg-md-outline-variant/70 group-hover:bg-md-primary group-hover:h-20"}` })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						id: "lab-right-pane",
+						className: `min-w-0 space-y-4 ${mobilePane === "code" ? "hidden lg:block" : "block"} ${focusMode === "code" ? "lg:hidden" : focusMode === "hardware" ? "lg:w-full" : "lg:w-[var(--lab-right-w)] lg:shrink-0 lg:pl-2"}`,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-md-surface-container-high rounded-full min-w-0",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => setRightPane("hardware"),
+											title: "Virtual Board & Peripherals",
+											"aria-label": "Virtual Board and Peripherals",
+											className: `inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "hardware" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cpu, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Board" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => setRightPane("wiring"),
+											title: "Wiring Guide",
+											"aria-label": "Wiring Guide",
+											className: `inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "wiring" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cable, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Wiring" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => setRightPane("analyzer"),
+											title: "Live GPIO Logic Analyzer & PWM Plotter",
+											"aria-label": "Live GPIO Logic Analyzer",
+											className: `inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "analyzer" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Activity, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Analyzer" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => setRightPane("files"),
+											title: "MicroSD & Flash File Browser",
+											"aria-label": "MicroSD and Flash File Browser",
+											className: `inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "files" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Files" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => setRightPane("net"),
+											title: "Wi-Fi, MQTT & HTTP Simulator",
+											"aria-label": "Wi-Fi, MQTT and HTTP Simulator",
+											className: `inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "net" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Net" })]
+										})
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5 shrink-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setFocusMode((m) => m === "hardware" ? "none" : "hardware"),
+										title: focusMode === "hardware" ? "Exit Hardware Focus (Esc)" : "Fullscreen Hardware Focus",
+										"aria-label": focusMode === "hardware" ? "Exit Hardware Focus" : "Fullscreen Hardware Focus",
+										"aria-pressed": focusMode === "hardware",
+										className: `hidden lg:inline-flex m3-pressable items-center justify-center min-w-[40px] min-h-[40px] rounded-full transition-colors shrink-0 ${focusMode === "hardware" ? "bg-md-primary text-md-on-primary" : "bg-md-surface-container text-md-on-surface-variant hover:bg-md-surface-container-high hover:text-md-on-surface"}`,
+										children: focusMode === "hardware" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimize2, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "w-4 h-4" })
+									}), onOpen3DWorkbench && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: onOpen3DWorkbench,
+										title: "Inspect in 3D Workbench",
+										"aria-label": "Inspect in 3D Workbench",
+										className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Box, { className: "w-4 h-4" })
+									})]
+								})]
+							}),
+							rightPane === "hardware" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-5",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2 min-w-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileCode2, { className: "w-3.5 h-3.5" })
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "min-w-0",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium",
-												children: "Lines"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate",
-												children: [
-													codeStats.totalLines,
-													" ",
-													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-														className: "text-[10px] font-normal text-md-on-surface-variant",
-														children: [
-															"(",
-															codeStats.activeLines,
-															" active)"
-														]
-													})
-												]
-											})]
-										})]
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VirtualPeripheralPanel, {
+										espState,
+										serialLines,
+										isRunning,
+										hasExecuted,
+										mountedWaveshare
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2 min-w-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardDrive, { className: "w-3.5 h-3.5" })
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "min-w-0",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium",
-												children: "Script Size"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate",
-												children: [
-													formatBytes(codeStats.byteSize),
-													" ",
-													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-														className: "text-[10px] font-normal text-md-on-surface-variant",
-														children: [
-															"· ",
-															codeStats.moduleCount,
-															" imp"
-														]
-													})
-												]
-											})]
-										})]
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DiagnosticPanel, {
+										boardSpec,
+										espState,
+										code,
+										serialLines,
+										isRunning,
+										isPaused: Boolean(pauseState)
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2 min-w-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Gauge, { className: "w-3.5 h-3.5" })
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "min-w-0",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium",
-												children: "Est. Memory"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate",
-												children: [
-													"~",
-													codeStats.estimatedMemoryKb.toFixed(1),
-													" KB"
-												]
-											})]
-										})]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2 min-w-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "w-7 h-7 rounded-lg bg-md-surface-container text-md-primary flex items-center justify-center shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cpu, { className: "w-3.5 h-3.5" })
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "min-w-0",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "text-[10px] uppercase tracking-wider text-md-on-surface-variant font-medium",
-												children: "SRAM Load"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "text-xs font-mono font-semibold text-md-on-surface tabular-nums truncate",
-												children: [
-													codeStats.sramPct.toFixed(1),
-													"%",
-													" ",
-													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-														className: "text-[10px] font-normal text-md-on-surface-variant",
-														children: [
-															"/ ",
-															boardSpec.sramKb,
-															"K"
-														]
-													})
-												]
-											})]
-										})]
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Esp32Board, {
+										state: espState,
+										inputs,
+										onChangeInputs: setInputs,
+										onChangeState: setEspState,
+										boardSpec,
+										mountedWaveshare,
+										onToggleWaveshare,
+										highlightedPins: cursorPins,
+										selectedPin: selectedLinkedPin,
+										onSelectPin: (pin) => {
+											setSelectedLinkedPin(pin);
+											setExternalJumpPin({
+												pin,
+												key: Date.now()
+											});
+											if (mobilePane === "board") setMobilePane("split");
+											showSnackbar({
+												message: `Highlighted GPIO ${pin} in editor`,
+												tone: "default"
+											});
+										},
+										onRunWaveshareSample: (sampleCode, title) => {
+											const nextId = `ws-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+											sessionSnippetIdRef.current = nextId;
+											sessionSnippetTitleRef.current = title;
+											setActiveWorkspaceFile("main.py");
+											setSelectedTplId("custom");
+											setCode(sampleCode);
+											executeCode(sampleCode);
+											showSnackbar({
+												message: `Running ${title} demo`,
+												tone: "success"
+											});
+										}
 									})
 								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-1.5 bg-md-track rounded-full overflow-hidden",
-								title: `Estimated ${codeStats.estimatedMemoryKb.toFixed(1)} KB of ${boardSpec.sramKb} KB ${boardSpec.name} SRAM`,
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: `h-full rounded-full transition-all duration-300 ${codeStats.sramPct > 75 ? "bg-md-error" : codeStats.sramPct > 45 ? "bg-amber-500" : "bg-md-primary"}`,
-									style: { width: `${Math.max(2, codeStats.sramPct)}%` }
-								})
-							})]
-						}),
-						(isDebuggerOpen || isDebugging || breakpoints.size > 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StepDebuggerPanel, {
-							isRunning,
-							isDebugging,
-							pauseState,
-							breakpoints,
-							onStartDebug: handleStartDebug,
-							onStep: handleDebugStep,
-							onContinue: handleDebugContinue,
-							onStop: handleStop,
-							onToggleBreakpoint: handleToggleBreakpoint,
-							onClearBreakpoints: () => setBreakpoints(/* @__PURE__ */ new Set())
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SerialRepl, {
-							lines: serialLines,
-							onClear: () => setSerialLines([]),
-							onEvalRepl: handleEvalRepl,
-							isRunning,
-							onOpenMonitor: () => setIsMonitorOpen(true),
-							baudRate
-						})
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "lg:col-span-6 min-w-0 space-y-4",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center justify-between gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center gap-1 p-1 bg-md-surface-container rounded-xl",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => setRightPane("hardware"),
-										title: "Virtual Board & Peripherals",
-										"aria-label": "Virtual Board and Peripherals",
-										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "hardware" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cpu, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Board" })]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => setRightPane("wiring"),
-										title: "Wiring Guide",
-										"aria-label": "Wiring Guide",
-										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "wiring" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cable, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Wiring" })]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => setRightPane("analyzer"),
-										title: "Live GPIO Logic Analyzer & PWM Plotter",
-										"aria-label": "Live GPIO Logic Analyzer",
-										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "analyzer" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Activity, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Analyzer" })]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => setRightPane("files"),
-										title: "MicroSD & Flash File Browser",
-										"aria-label": "MicroSD and Flash File Browser",
-										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "files" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Files" })]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => setRightPane("net"),
-										title: "Wi-Fi, MQTT & HTTP Simulator",
-										"aria-label": "Wi-Fi, MQTT and HTTP Simulator",
-										className: `inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${rightPane === "net" ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-3.5 h-3.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Net" })]
-									})
-								]
-							}), onOpen3DWorkbench && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: onOpen3DWorkbench,
-								title: "Inspect in 3D Workbench",
-								"aria-label": "Inspect in 3D Workbench",
-								className: "m3-pressable inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 transition-all shrink-0",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Box, { className: "w-4 h-4" })
-							})]
-						}),
-						rightPane === "hardware" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VirtualPeripheralPanel, {
-									espState,
-									serialLines,
-									isRunning,
-									hasExecuted,
-									mountedWaveshare
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DiagnosticPanel, {
-									boardSpec,
-									espState,
-									code,
-									serialLines,
-									isRunning,
-									isPaused: Boolean(pauseState)
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Esp32Board, {
-									state: espState,
-									inputs,
-									onChangeInputs: setInputs,
-									onChangeState: setEspState,
-									boardSpec,
-									mountedWaveshare,
-									onToggleWaveshare,
-									onRunWaveshareSample: (sampleCode, title) => {
-										const nextId = `ws-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-										sessionSnippetIdRef.current = nextId;
-										sessionSnippetTitleRef.current = title;
-										setActiveWorkspaceFile("main.py");
-										setSelectedTplId("custom");
-										setCode(sampleCode);
-										executeCode(sampleCode);
-									}
-								})
-							]
-						}),
-						rightPane === "wiring" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WiringGuidePanel, {
-							board: boardSpec,
-							onTryInLab: (wiringCode) => {
-								setActiveWorkspaceFile("main.py");
-								setSelectedTplId("custom");
-								setCode(wiringCode);
-								setRightPane("hardware");
-								executeCode(wiringCode);
-							}
-						}),
-						rightPane === "analyzer" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogicAnalyzerPanel, {
-							samples: logicSamples,
-							espState,
-							boardSpec,
-							paused: logicPaused,
-							onTogglePause: () => setLogicPaused((p) => !p),
-							onClear: () => setLogicSamples([])
-						}),
-						rightPane === "files" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileBrowserPanel, {
-							files: vfsFiles,
-							onCreateFile: (path, content) => {
-								upsertVfs(path, content);
-								appendSerial("system", `Created file ${path}`);
-							},
-							onImportLocalFile: (path, content) => {
-								upsertVfs(path, content);
-								appendSerial("system", `Imported file ${path} (${content.length} bytes)`);
-							},
-							onDeleteFile: (path) => {
-								deleteVfs(path);
-								if (activeWorkspaceFile === path) setActiveWorkspaceFile("main.py");
-								appendSerial("system", `Deleted file ${path}`);
-							},
-							onOpenPyInEditor: (file) => {
-								setActiveWorkspaceFile(file.path);
-							}
-						}),
-						rightPane === "net" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NetworkSimPanel, {
-							espState,
-							boardSpec,
-							onInjectMqttMessage: (topic, payload) => {
-								mqttInboxRef.current.push({
-									topic,
-									payload
-								});
-								setEspState((prev) => ({
-									...prev,
-									mqttLog: [...prev.mqttLog.slice(-19), {
-										id: `mq-${Date.now()}`,
-										direction: "sub",
+							}),
+							rightPane === "wiring" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WiringGuidePanel, {
+								board: boardSpec,
+								onTryInLab: (wiringCode) => {
+									setActiveWorkspaceFile("main.py");
+									setSelectedTplId("custom");
+									setCode(wiringCode);
+									setRightPane("hardware");
+									executeCode(wiringCode);
+								}
+							}),
+							rightPane === "analyzer" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogicAnalyzerPanel, {
+								samples: logicSamples,
+								espState,
+								boardSpec,
+								paused: logicPaused,
+								onTogglePause: () => setLogicPaused((p) => !p),
+								onClear: () => setLogicSamples([])
+							}),
+							rightPane === "files" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileBrowserPanel, {
+								files: vfsFiles,
+								onCreateFile: (path, content) => {
+									upsertVfs(path, content);
+									appendSerial("system", `Created file ${path}`);
+								},
+								onImportLocalFile: (path, content) => {
+									upsertVfs(path, content);
+									appendSerial("system", `Imported file ${path} (${content.length} bytes)`);
+								},
+								onDeleteFile: (path) => {
+									deleteVfs(path);
+									if (activeWorkspaceFile === path) setActiveWorkspaceFile("main.py");
+									appendSerial("system", `Deleted file ${path}`);
+								},
+								onOpenPyInEditor: (file) => {
+									setActiveWorkspaceFile(file.path);
+								}
+							}),
+							rightPane === "net" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NetworkSimPanel, {
+								espState,
+								boardSpec,
+								onInjectMqttMessage: (topic, payload) => {
+									mqttInboxRef.current.push({
 										topic,
-										payload,
-										timestamp: nowTimeLabel()
-									}]
-								}));
-								appendSerial("system", `[Broker -> MQTT] ${topic}: ${payload}`);
-							}
-						})
-					]
-				})]
+										payload
+									});
+									setEspState((prev) => ({
+										...prev,
+										mqttLog: [...prev.mqttLog.slice(-19), {
+											id: `mq-${Date.now()}`,
+											direction: "sub",
+											topic,
+											payload,
+											timestamp: nowTimeLabel()
+										}]
+									}));
+									appendSerial("system", `[Broker -> MQTT] ${topic}: ${payload}`);
+								}
+							})
+						]
+					})
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LcdUiBuilderModal, {
 				isOpen: isUiBuilderOpen,
@@ -56207,7 +58449,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "bg-md-surface-container-low rounded-3xl border border-md-outline-variant/50 p-5 space-y-3",
+				className: "bg-md-surface-container-low rounded-[24px] p-5 space-y-3",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap items-center justify-between gap-2",
@@ -56234,7 +58476,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 						className: "grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-1",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-md-card rounded-2xl border border-md-outline-variant/40 p-3",
+								className: "bg-md-card rounded-2xl p-3.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
 									className: "text-md-on-surface-variant mb-0.5",
 									children: "CPU Architecture"
@@ -56249,7 +58491,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-md-card rounded-2xl border border-md-outline-variant/40 p-3",
+								className: "bg-md-card rounded-2xl p-3.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
 									className: "text-md-on-surface-variant mb-0.5",
 									children: "Wireless Radios"
@@ -56259,7 +58501,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-md-card rounded-2xl border border-md-outline-variant/40 p-3",
+								className: "bg-md-card rounded-2xl p-3.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
 									className: "text-md-on-surface-variant mb-0.5",
 									children: "USB / Host Interface"
@@ -56269,7 +58511,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-md-card rounded-2xl border border-md-outline-variant/40 p-3",
+								className: "bg-md-card rounded-2xl p-3.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
 									className: "text-md-on-surface-variant mb-0.5",
 									children: "Default Lab Mapping"
@@ -56292,13 +58534,13 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "flex flex-wrap items-center gap-2",
+				className: "flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5",
 				children: FILTERS.map((f) => {
 					const active = filter === f.id;
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setFilter(f.id),
-						className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container" : "bg-md-card text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container"}`,
+						className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant border border-md-outline-variant/60 hover:bg-md-surface-container hover:text-md-on-surface"}`,
 						children: [active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), f.label]
 					}, f.id);
 				})
@@ -56425,7 +58667,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 								className: "grid grid-cols-2 gap-3 text-xs",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "p-3.5 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40",
+										className: "p-3.5 bg-md-surface-container-low rounded-2xl",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
 											className: "text-md-on-surface-variant mb-1",
 											children: "GPIO Number"
@@ -56435,7 +58677,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "p-3.5 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40",
+										className: "p-3.5 bg-md-surface-container-low rounded-2xl",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
 											className: "text-md-on-surface-variant mb-1",
 											children: "PWM Output"
@@ -56445,7 +58687,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "p-3.5 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40",
+										className: "p-3.5 bg-md-surface-container-low rounded-2xl",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
 											className: "text-md-on-surface-variant mb-1",
 											children: "ADC Channel"
@@ -56455,7 +58697,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "p-3.5 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/40",
+										className: "p-3.5 bg-md-surface-container-low rounded-2xl",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
 											className: "text-md-on-surface-variant mb-1",
 											children: "Touch / RTC"
@@ -56467,7 +58709,7 @@ function PinoutView({ selectedBoardId, onSelectBoard, onOpenInLab }) {
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: `p-4 rounded-2xl border text-xs leading-relaxed flex items-start gap-2.5 ${selectedPin.flashPin ? "bg-md-error-container border-md-error/30 text-md-on-error-container" : selectedPin.strapping || selectedPin.inputOnly ? "bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-200" : "bg-md-secondary-container/60 border-md-primary/25 text-md-on-secondary-container"}`,
+								className: `p-4 rounded-2xl text-xs leading-relaxed flex items-start gap-2.5 ${selectedPin.flashPin ? "bg-md-error-container text-md-on-error-container" : selectedPin.strapping || selectedPin.inputOnly ? "bg-amber-50 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200" : "bg-md-secondary-container/70 text-md-on-secondary-container"}`,
 								children: [selectedPin.flashPin || selectedPin.strapping || selectedPin.inputOnly ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 shrink-0 mt-0.5 text-md-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
 									className: "font-semibold block mb-0.5",
 									children: selectedPin.flashPin ? "SPI Flash Pin — Do Not Use" : selectedPin.strapping ? "Boot Strapping Caution" : selectedPin.inputOnly ? "Input-Only Hardware Constraint" : "Electrical Notes"
@@ -57152,7 +59394,7 @@ function ProjectsView({ selectedBoardId, onSelectBoard, onOpenInLab, recentFiles
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative flex-1 max-w-md",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-md-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 									type: "text",
 									value: searchQuery,
@@ -57162,37 +59404,37 @@ function ProjectsView({ selectedBoardId, onSelectBoard, onOpenInLab, recentFiles
 									},
 									placeholder: "Search projects or saved Lab files by title...",
 									"aria-label": "Search projects or saved Lab files by title",
-									className: "w-full min-h-[42px] pl-10 pr-11 py-2 rounded-full bg-md-card border border-md-outline-variant text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:border-md-primary transition-colors"
+									className: "w-full min-h-[46px] pl-11 pr-11 py-2 rounded-full bg-md-surface-container-high text-sm text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-primary transition-colors"
 								}),
 								searchQuery.trim().length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setSearchQuery(""),
 									title: "Clear search",
 									"aria-label": "Clear search",
-									className: "m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors",
+									className: "m3-pressable absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-highest transition-colors",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 								})
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex items-center gap-1 p-1 bg-md-surface-container rounded-xl self-start",
+							className: "flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-md-surface-container-high rounded-full self-start max-w-full",
 							children: DIFFICULTIES.map((diff) => {
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setSelectedDifficulty(diff),
-									className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${selectedDifficulty === diff ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
+									className: `min-h-[36px] px-3.5 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${selectedDifficulty === diff ? "bg-md-card text-md-on-surface m3-elev-1" : "text-md-on-surface-variant hover:text-md-on-surface"}`,
 									children: diff
 								}, diff);
 							})
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex flex-wrap items-center gap-2",
+						className: "flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5",
 						children: CATEGORIES.map((cat) => {
 							const active = selectedCategory === cat;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setSelectedCategory(cat),
-								className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container" : "bg-md-card text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container"}`,
+								className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant border border-md-outline-variant/60 hover:bg-md-surface-container hover:text-md-on-surface"}`,
 								children: [active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), cat]
 							}, cat);
 						})
@@ -57200,7 +59442,7 @@ function ProjectsView({ selectedBoardId, onSelectBoard, onOpenInLab, recentFiles
 				]
 			}),
 			filteredRecentFiles.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "bg-md-card rounded-3xl border border-md-outline-variant/60 p-4 sm:p-5 space-y-3",
+				className: "bg-md-card rounded-[24px] border border-md-outline-variant/50 p-4 sm:p-5 space-y-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
@@ -57216,7 +59458,7 @@ function ProjectsView({ selectedBoardId, onSelectBoard, onOpenInLab, recentFiles
 						const fileBoard = getBoardById(file.boardId);
 						const lineCount = file.code.split("\n").length;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-md-surface-container-low rounded-2xl border border-md-outline-variant/50 px-3.5 py-3 flex items-center justify-between gap-2.5 min-w-0",
+							className: "bg-md-surface-container-low rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2.5 min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-2.5 min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -97909,6 +100151,10 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 		try {
 			await navigator.clipboard.writeText(code);
 			setCopiedId(id);
+			showSnackbar({
+				message: "Copied MicroPython snippet",
+				tone: "success"
+			});
 			setTimeout(() => setCopiedId(null), 1600);
 		} catch {}
 	};
@@ -97918,30 +100164,30 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 		`Review my current Lab script for pin conflicts on ${boardSpec.name}.`,
 		`Explain how to wire an SSD1306 OLED (SCL=${boardSpec.i2cScl}, SDA=${boardSpec.i2cSda}) and DHT22 safely.`
 	];
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "fixed inset-0 z-50 flex justify-end bg-black/45",
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end bg-black/45 backdrop-blur-[2px]",
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-labelledby": "gemini-tutor-title",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "flex-1",
-			onClick: onClose,
-			"aria-hidden": "true"
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
-			className: "w-full max-w-lg h-full pt-safe pb-safe bg-md-surface border-l border-md-outline-variant flex flex-col m3-elev-4",
+		onClick: (e) => {
+			if (e.target === e.currentTarget) onClose();
+		},
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
+			className: "m3-sheet-enter w-full sm:max-w-lg h-[90dvh] sm:h-full sm:pt-safe pb-safe bg-md-surface-container-low rounded-t-[28px] sm:rounded-l-[28px] sm:rounded-tr-none flex flex-col m3-elev-3 overflow-hidden",
 			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-8 h-1 bg-md-outline/40 rounded-full mx-auto mt-2.5 sm:hidden shrink-0" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-4 py-3.5 bg-md-surface-container-low border-b border-md-outline-variant/60 flex items-center justify-between gap-3",
+					className: "px-4 sm:px-5 py-3.5 border-b border-md-outline-variant/40 flex items-center justify-between gap-3 shrink-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2.5 min-w-0",
+						className: "flex items-center gap-3 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-9 h-9 rounded-2xl bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4.5 h-4.5" })
+							className: "w-10 h-10 rounded-full bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-[18px] h-[18px]" })
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 								id: "gemini-tutor-title",
-								className: "font-display text-sm font-bold text-md-on-surface truncate",
+								className: "font-display text-base font-bold text-md-on-surface truncate",
 								children: "ESP32 AI Tutor & Debugger"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-[11px] text-md-on-surface-variant truncate flex items-center gap-1",
@@ -97953,32 +100199,38 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-1.5 shrink-0",
+						className: "flex items-center gap-1 shrink-0",
 						children: [messages.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							onClick: () => setMessages([]),
+							onClick: () => {
+								setMessages([]);
+								showSnackbar({
+									message: "Cleared tutor history",
+									tone: "default"
+								});
+							},
 							title: "Clear conversation history",
 							"aria-label": "Clear conversation history",
-							className: "min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors",
+							className: "m3-pressable min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high transition-colors",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: onClose,
 							"aria-label": "Close AI Tutor",
-							className: "min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container transition-colors",
+							className: "m3-pressable min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-high transition-colors",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" })
 						})]
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-4 py-2.5 bg-md-surface-container-lowest border-b border-md-outline-variant/40 space-y-2",
+					className: "px-4 sm:px-5 py-2.5 bg-md-surface-container/60 border-b border-md-outline-variant/30 space-y-2 shrink-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "flex items-center gap-1.5 overflow-x-auto no-scrollbar",
 						children: ROLE_OPTIONS.map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							title: r.desc,
 							onClick: () => setTutorRole(r.id),
-							className: `px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition-colors border ${tutorRole === r.id ? "bg-md-secondary-container text-md-on-secondary-container border-md-secondary-container" : "bg-md-card text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container"}`,
+							className: `m3-pressable min-h-[36px] px-3.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors shrink-0 ${tutorRole === r.id ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-high/70 text-md-on-surface-variant hover:text-md-on-surface"}`,
 							children: r.label
 						}, r.id))
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -97987,7 +100239,7 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 							"aria-label": "Select reasoning depth",
 							value: profile,
 							onChange: (e) => setProfile(e.target.value),
-							className: "text-[11px] font-medium bg-md-card text-md-on-surface border border-md-outline-variant rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-md-primary",
+							className: "text-[11px] font-medium bg-md-surface-container-high text-md-on-surface rounded-full px-3 min-h-[34px] focus:outline-none focus:ring-2 focus:ring-md-primary",
 							children: PROFILE_OPTIONS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
 								value: p.id,
 								children: [
@@ -98000,18 +100252,18 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 							type: "button",
 							onClick: () => setIncludeLabContext((v) => !v),
 							"aria-pressed": includeLabContext,
-							className: `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-medium border transition-colors ${includeLabContext ? "bg-md-primary-container/60 text-md-on-primary-container border-md-primary/40" : "bg-md-card text-md-on-surface-variant border-md-outline-variant"}`,
+							className: `m3-pressable inline-flex items-center gap-1.5 px-3 min-h-[34px] rounded-full text-[11px] font-semibold transition-colors ${includeLabContext ? "bg-md-primary-container text-md-on-primary-container" : "bg-md-surface-container-high text-md-on-surface-variant"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "w-3 h-3" }), includeLabContext ? "Lab Code Linked" : "No Code Context"]
 						})]
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex-1 overflow-y-auto p-4 space-y-4",
+					className: "flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-md-surface/40",
 					children: [
 						messages.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-4 py-4",
+							className: "space-y-4 py-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-md-surface-container-low rounded-2xl p-4 border border-md-outline-variant/50 space-y-2",
+								className: "bg-md-card rounded-[24px] p-4 space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center gap-2 text-xs font-bold text-md-on-surface",
 									children: [
@@ -98026,12 +100278,12 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant",
+									className: "px-1 text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant",
 									children: "Quick Prompts"
 								}), starterPrompts.map((prompt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => void sendMessage(prompt),
-									className: "w-full text-left p-3 rounded-2xl bg-md-card border border-md-outline-variant/70 hover:bg-md-surface-container text-xs text-md-on-surface transition-colors",
+									className: "m3-pressable w-full text-left p-3.5 rounded-2xl bg-md-card hover:bg-md-surface-container text-xs text-md-on-surface transition-colors",
 									children: prompt
 								}, prompt))]
 							})]
@@ -98044,7 +100296,7 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: `flex flex-col ${isUser ? "items-end" : "items-start"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: `max-w-[92%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${isUser ? "bg-md-primary text-md-on-primary rounded-br-sm" : msg.error ? "bg-red-500/10 text-red-600 dark:text-red-300 border border-red-500/30 rounded-bl-sm" : "bg-md-surface-container text-md-on-surface border border-md-outline-variant/60 rounded-bl-sm"}`,
+									className: `max-w-[92%] rounded-[20px] px-4 py-3 text-xs leading-relaxed ${isUser ? "bg-md-primary text-md-on-primary rounded-br-md" : msg.error ? "bg-md-error-container text-md-on-error-container rounded-bl-md" : "bg-md-card text-md-on-surface rounded-bl-md"}`,
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "space-y-2.5",
 										children: segments.map((seg, i) => seg.type === "code" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -98086,7 +100338,7 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 						isLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "flex items-start",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-2xl rounded-bl-sm bg-md-surface-container border border-md-outline-variant/60 px-3.5 py-2.5 text-xs text-md-on-surface-variant",
+								className: "rounded-[20px] rounded-bl-md bg-md-card px-4 py-2.5 text-xs text-md-on-surface-variant",
 								children: [
 									"Thinking with ",
 									PROFILE_OPTIONS.find((p) => p.id === profile)?.label,
@@ -98102,7 +100354,7 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 						e.preventDefault();
 						sendMessage();
 					},
-					className: "p-3 bg-md-surface-container-low border-t border-md-outline-variant/60 flex items-end gap-2",
+					className: "p-3 sm:p-4 bg-md-surface-container border-t border-md-outline-variant/30 flex items-end gap-2 shrink-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
 						rows: 2,
 						value: input,
@@ -98114,7 +100366,7 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 							}
 						},
 						placeholder: `Ask about ${boardSpec.name} pins, syntax, or debug code...`,
-						className: "flex-1 resize-none rounded-2xl bg-md-card border border-md-outline-variant px-3.5 py-2.5 text-xs text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-primary"
+						className: "flex-1 resize-none rounded-2xl bg-md-card px-3.5 py-2.5 text-xs text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-primary"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "submit",
 						disabled: !input.trim() || isLoading,
@@ -98124,7 +100376,7 @@ function GeminiChatDrawer({ isOpen, onClose, boardSpec, currentLabCode, onLoadCo
 					})]
 				})
 			]
-		})]
+		})
 	});
 }
 // src/components/OfflineIndicator.tsx
@@ -98134,6 +100386,69 @@ function OfflineIndicator() {
 		role: "status",
 		className: "fixed bottom-20 lg:bottom-5 left-4 max-w-[calc(100vw-2rem)] z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-md-on-surface text-md-surface text-xs font-medium m3-elev-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WifiOff, { className: "w-4 h-4 text-amber-300 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Offline Mode · Cached lessons & ESP32 simulator active" })]
+	});
+}
+// src/components/SnackbarHost.tsx
+function SnackbarHost() {
+	const [active, setActive] = (0, import_react.useState)(null);
+	const timerRef = (0, import_react.useRef)(null);
+	const dismiss = () => {
+		if (timerRef.current !== null) {
+			window.clearTimeout(timerRef.current);
+			timerRef.current = null;
+		}
+		setActive(null);
+	};
+	(0, import_react.useEffect)(() => {
+		return subscribeSnackbar((payload) => {
+			if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+			setActive(payload);
+			const duration = payload.durationMs ?? 3200;
+			timerRef.current = window.setTimeout(() => {
+				setActive(null);
+				timerRef.current = null;
+			}, duration);
+		});
+	}, []);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+		};
+	}, []);
+	if (!active) return null;
+	const isError = active.tone === "error";
+	const isSuccess = active.tone === "success";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		role: "status",
+		"aria-live": "polite",
+		className: "fixed bottom-20 lg:bottom-6 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-[70] flex justify-center pointer-events-none",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: `m3-sheet-enter pointer-events-auto w-full sm:w-auto sm:min-w-[300px] max-w-md rounded-2xl px-4 py-3 m3-elev-3 flex items-center justify-between gap-3 ${isError ? "bg-md-error-container text-md-on-error-container" : "bg-md-on-surface text-md-surface"}`,
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-2.5 min-w-0",
+				children: [isError ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-4 h-4 shrink-0" }) : isSuccess ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 shrink-0 text-emerald-400 dark:text-emerald-700" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "w-4 h-4 shrink-0 opacity-80" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-xs sm:text-[13px] font-medium leading-snug truncate",
+					children: active.message
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-1 shrink-0",
+				children: [active.actionLabel && active.onAction && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => {
+						active.onAction?.();
+						dismiss();
+					},
+					className: `min-h-[32px] px-2.5 rounded-full text-xs font-bold transition-opacity hover:opacity-85 ${isError ? "text-md-error" : "text-md-primary-container dark:text-md-primary"}`,
+					children: active.actionLabel
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: dismiss,
+					"aria-label": "Dismiss notification",
+					className: "min-w-[32px] min-h-[32px] rounded-full inline-flex items-center justify-center opacity-75 hover:opacity-100 transition-opacity",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-3.5 h-3.5" })
+				})]
+			})]
+		})
 	});
 }
 // src/App.tsx
@@ -98340,6 +100655,11 @@ function App() {
 				completedAt: timestamp
 			}];
 		});
+		const lesson = LESSONS.find((l) => l.id === lessonId);
+		showSnackbar({
+			message: lesson ? `Completed ${lesson.title}` : "Lesson progress saved",
+			tone: "success"
+		});
 	};
 	const handleResetProgress = () => {
 		setCompletedRecords([]);
@@ -98471,7 +100791,7 @@ function App() {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
 				"aria-label": "Mobile bottom navigation",
-				className: "lg:hidden fixed bottom-0 inset-x-0 z-40 bg-md-surface-container border-t border-md-outline-variant/60 pb-safe",
+				className: "lg:hidden fixed bottom-0 inset-x-0 z-40 bg-md-surface-container border-t border-md-outline-variant/35 pb-safe",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "grid grid-cols-5 h-16 items-center px-1",
 					children: MOBILE_BOTTOM_TABS.map((item) => {
@@ -98489,13 +100809,13 @@ function App() {
 							"aria-current": active ? "page" : void 0,
 							className: "m3-pressable flex flex-col items-center justify-center min-h-[48px] py-1 focus-visible:outline-none",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: `w-12 h-7 rounded-full flex items-center justify-center transition-colors ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "text-md-on-surface-variant"}`,
+								className: `w-16 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "text-md-on-surface-variant"}`,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-									className: "w-[18px] h-[18px]",
+									className: "w-5 h-5",
 									strokeWidth: active ? 2.25 : 1.75
 								})
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: `text-[11px] mt-0.5 leading-tight whitespace-nowrap ${active ? "font-semibold text-md-on-surface" : "font-medium text-md-on-surface-variant"}`,
+								className: `text-[11px] mt-0.5 leading-tight tracking-[0.01em] whitespace-nowrap ${active ? "font-semibold text-md-on-surface" : "font-medium text-md-on-surface-variant"}`,
 								children: item.label
 							})]
 						}, item.id);
@@ -98510,6 +100830,7 @@ function App() {
 				onLoadCodeInLab: handleOpenInLab
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineIndicator, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SnackbarHost, {}),
 			activeTab !== "studio3d" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", {
 				className: "hidden lg:block border-t border-md-outline-variant/50 bg-md-surface-container-low mt-8",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
