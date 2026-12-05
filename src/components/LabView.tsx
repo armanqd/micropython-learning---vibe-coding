@@ -118,6 +118,7 @@ interface LabViewProps {
   vfsFiles?: VfsFile[];
   onUpsertVfsFile?: (path: string, content: string, append?: boolean) => void;
   onDeleteVfsFile?: (path: string) => void;
+  onOpenSyntaxEntry?: (entryId: string) => void;
 }
 
 function inferSnippetTitle(code: string, fallbackTitle?: string | null): string {
@@ -231,6 +232,7 @@ export function LabView({
   vfsFiles: propVfsFiles,
   onUpsertVfsFile: propUpsertVfsFile,
   onDeleteVfsFile: propDeleteVfsFile,
+  onOpenSyntaxEntry,
 }: LabViewProps) {
   const boardSpec = useMemo(() => getBoardById(selectedBoardId), [selectedBoardId]);
 
@@ -1573,6 +1575,7 @@ export function LabView({
                 : activeWorkspaceFile.replace(/^\/flash\//, '')
             }
             extraModules={workspacePyModules}
+            onOpenSyntaxEntry={onOpenSyntaxEntry}
           />
 
           {/* Compact Real-Time Code & Memory Info Panel */}

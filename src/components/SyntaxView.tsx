@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Bookmark,
   BookOpen,
   Check,
   ChevronRight,
   Copy,
+  Heart,
   Play,
   RotateCcw,
   Search,
@@ -22,12 +22,16 @@ import type { SyntaxCategory, SyntaxEntry } from '../types/micropython';
 
 interface SyntaxViewProps {
   onTryInLab: (code: string) => void;
+  requestedEntry?: { id: string; key: number } | null;
 }
 
 const BOOKMARK_STORAGE_KEY = 'micropy_lab_syntax_bookmarks_v1';
 
-const CATEGORIES: Array<'All' | SyntaxCategory> = [
+type CategoryTab = 'All' | 'Bookmarked' | SyntaxCategory;
+
+const CATEGORIES: CategoryTab[] = [
   'All',
+  'Bookmarked',
   'Keywords & Flow',
   'Data Types & Operators',
   'Built-in Functions',
@@ -117,13 +121,14 @@ function highlightByIndices(text: string, indices: number[]) {
   );
 }
 
-export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
-  const [category, setCategory] = useState<'All' | SyntaxCategory>('All');
+export function SyntaxView({ onTryInLab, requestedEntry }: SyntaxViewProps) {
+  const [category, setCategory] = useState<CategoryTab>('All');
   const [letterFilter, setLetterFilter] = useState<string>('All');
-  const [onlySaved, setOnlySaved] = useState(false);
   const [query, setQuery] = useState('');
   const [savedIds, setSavedIds] = useState<string[]>(() => loadSavedIds());
-  const [selectedId, setSelectedId] = useState<string>(SYNTAX_LIBRARY[0]?.id ?? '');
+  const [selectedId, setSelectedId] = useState<string>(
+    requestedEntry?.id ?? SYNTAX_LIBRARY[0]?.id ?? ''
+  );
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -133,7 +138,29 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
   const [hasRunPreview, setHasRunPreview] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const indexContainerRef = useRef<HTMLDivElement | null>(null);
   const stopFlagRef = useRef(false);
+
+  useEffect(() => {
+    if (!requestedEntry) return;
+    const exists = SYNTAX_LIBRARY.some((e) => e.id === requestedEntry.id);
+    if (!exists) return;
+    setCategory('All');
+    setLetterFilter('All');
+    setQuery('');
+    setSelectedId(requestedEntry.id);
+    if (window.innerWidth < 1024) {
+      setMobileDetailOpen(true);
+    }
+    requestAnimationFrame(() => {
+      const targetRow = indexContainerRef.current?.querySelector(
+        `[data-syntax-id="${requestedEntry.id}"]`
+      );
+      if (targetRow instanceof HTMLElement) {
+        targetRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }, [requestedEntry]);
 
   useEffect(() => {
     try {
@@ -181,8 +208,11 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
   const availableLetters = useMemo(() => {
     const set = new Set<string>();
     for (const entry of sortedLibrary) {
-      if (category !== 'All' && entry.category !== category) continue;
-      if (onlySaved && !savedIds.includes(entry.id)) continue;
+      if (category === 'Bookmarked') {
+        if (!savedIds.includes(entry.id)) continue;
+      } else if (category !== 'All' && entry.category !== category) {
+        continue;
+      }
       set.add(getBucketLetter(entry.headword));
     }
     const letters = Array.from(set).sort((a, b) => {
@@ -191,7 +221,7 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
       return a.localeCompare(b);
     });
     return ['All', ...letters];
-  }, [sortedLibrary, category, onlySaved, savedIds]);
+  }, [sortedLibrary, category, savedIds]);
 
   const searchTokens = useMemo(
     () =>
@@ -205,12 +235,15 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
 
   const preFiltered = useMemo(() => {
     return sortedLibrary.filter((entry) => {
-      if (category !== 'All' && entry.category !== category) return false;
-      if (onlySaved && !savedIds.includes(entry.id)) return false;
+      if (category === 'Bookmarked') {
+        if (!savedIds.includes(entry.id)) return false;
+      } else if (category !== 'All' && entry.category !== category) {
+        return false;
+      }
       if (letterFilter !== 'All' && getBucketLetter(entry.headword) !== letterFilter) return false;
       return true;
     });
-  }, [sortedLibrary, category, onlySaved, savedIds, letterFilter]);
+  }, [sortedLibrary, category, savedIds, letterFilter]);
 
   const fuzzyResults = useMemo<FuzzyMatchResult[]>(() => {
     return fuzzySearchSyntaxLibrary(preFiltered, query);
@@ -291,11 +324,11 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
     const target = SYNTAX_LIBRARY.find((e) => e.id === targetId);
     if (!target) return;
     // Ensure target won't be hidden by active filters
-    if (category !== 'All' && target.category !== category) setCategory('All');
+    if (category === 'Bookmarked' && !savedIds.includes(target.id)) setCategory('All');
+    else if (category !== 'All' && category !== 'Bookmarked' && target.category !== category) setCategory('All');
     if (letterFilter !== 'All' && getBucketLetter(target.headword) !== letterFilter) {
       setLetterFilter('All');
     }
-    if (onlySaved && !savedIds.includes(target.id)) setOnlySaved(false);
     if (query.trim() !== '') setQuery('');
     setSelectedId(target.id);
   };
@@ -365,11 +398,10 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
     setQuery('');
     setCategory('All');
     setLetterFilter('All');
-    setOnlySaved(false);
   };
 
   const hasActiveFilters =
-    query.trim() !== '' || category !== 'All' || letterFilter !== 'All' || onlySaved;
+    query.trim() !== '' || category !== 'All' || letterFilter !== 'All';
 
   const renderDefinitionBody = (entry: SyntaxEntry, isMobileSheet = false) => {
     const isSaved = savedIds.includes(entry.id);
@@ -410,15 +442,15 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
               type="button"
               onClick={() => toggleSaved(entry.id)}
               aria-pressed={isSaved}
-              aria-label={isSaved ? `Remove ${entry.headword} from saved` : `Bookmark ${entry.headword}`}
-              title={isSaved ? 'Saved to bookmarks' : 'Bookmark entry'}
+              aria-label={isSaved ? `Remove ${entry.headword} from favorites` : `Favorite ${entry.headword}`}
+              title={isSaved ? 'Bookmarked favorite' : 'Add to Bookmarked'}
               className={`m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full transition-colors ${
                 isSaved
-                  ? 'bg-md-secondary-container text-md-primary'
-                  : 'bg-md-surface-container text-md-on-surface-variant hover:bg-md-surface-container-high'
+                  ? 'bg-rose-500/12 text-rose-500'
+                  : 'bg-md-surface-container text-md-on-surface-variant hover:text-rose-500 hover:bg-md-surface-container-high'
               }`}
             >
-              <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
+              <Heart className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
             </button>
 
             {!isMobileSheet && (
@@ -620,22 +652,6 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
               MicroPython Syntax Dictionary
             </h1>
           </div>
-
-          {/* Bookmarks Filter Toggle */}
-          <button
-            type="button"
-            onClick={() => setOnlySaved((v) => !v)}
-            aria-pressed={onlySaved}
-            title={onlySaved ? 'Showing bookmarked entries' : 'Show bookmarked entries'}
-            className={`m3-pressable self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-              onlySaved
-                ? 'bg-md-primary text-md-on-primary'
-                : 'bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high'
-            }`}
-          >
-            <Bookmark className={`w-4 h-4 ${onlySaved ? 'fill-current' : ''}`} />
-            <span className="tabular-nums">Saved ({savedIds.length})</span>
-          </button>
         </div>
 
         {/* Dedicated Top Fuzzy-Search Input Field */}
@@ -724,22 +740,40 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
 
       {/* Category Tabs + Reset */}
       <div className="flex items-center justify-between gap-2">
-        <div className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5 min-w-0">
+        <div
+          role="tablist"
+          aria-label="Filter dictionary by category"
+          className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5 min-w-0"
+        >
           {CATEGORIES.map((cat) => {
             const active = category === cat;
+            const isBookmarkedTab = cat === 'Bookmarked';
             return (
               <button
                 key={cat}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setCategory(cat)}
                 className={`m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-md-secondary-container text-md-on-secondary-container'
+                    ? isBookmarkedTab
+                      ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                      : 'bg-md-secondary-container text-md-on-secondary-container'
                     : 'bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface'
                 }`}
               >
-                {active && <Check className="w-3.5 h-3.5" />}
+                {isBookmarkedTab ? (
+                  <Heart className={`w-3.5 h-3.5 ${active || savedIds.length > 0 ? 'fill-current text-rose-500' : ''}`} />
+                ) : (
+                  active && <Check className="w-3.5 h-3.5" />
+                )}
                 <span>{cat}</span>
+                {isBookmarkedTab && (
+                  <span className="font-mono text-[11px] opacity-80 tabular-nums">
+                    ({savedIds.length})
+                  </span>
+                )}
               </button>
             );
           })}
@@ -789,8 +823,8 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
         <div className="bg-md-card rounded-[24px] border border-md-outline-variant/50 p-8 text-center space-y-3">
           <BookOpen className="w-7 h-7 text-md-outline mx-auto" />
           <p className="text-sm text-md-on-surface-variant">
-            {onlySaved && savedIds.length === 0
-              ? 'No bookmarked entries yet. Tap the bookmark icon on any word to save it here.'
+            {category === 'Bookmarked' && savedIds.length === 0
+              ? 'No bookmarked syntax yet. Tap the heart icon next to any command to save it here.'
               : `No dictionary entries match "${query || category}".`}
           </p>
           <button
@@ -809,7 +843,10 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
             aria-label="Dictionary index"
             className="lg:col-span-5 bg-md-card rounded-[24px] border border-md-outline-variant/50 overflow-hidden"
           >
-            <div className="divide-y divide-md-outline-variant/35 lg:max-h-[74vh] lg:overflow-y-auto">
+            <div
+              ref={indexContainerRef}
+              className="divide-y divide-md-outline-variant/35 lg:max-h-[74vh] lg:overflow-y-auto"
+            >
               {isFuzzySearching ? (
                 <div>
                   <div className="sticky top-0 z-10 px-5 py-2 bg-md-surface-container-low/95 backdrop-blur-sm border-b border-md-outline-variant/30 flex items-center justify-between text-xs font-medium text-md-primary">
@@ -854,10 +891,12 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
                           <button
                             type="button"
                             onClick={() => toggleSaved(entry.id)}
-                            aria-label={isSaved ? `Unsave ${entry.headword}` : `Save ${entry.headword}`}
-                            className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:text-md-primary hover:bg-md-surface-container transition-colors shrink-0"
+                            aria-pressed={isSaved}
+                            aria-label={isSaved ? `Remove ${entry.headword} from favorites` : `Favorite ${entry.headword}`}
+                            title={isSaved ? 'Bookmarked favorite' : 'Add to Bookmarked'}
+                            className="m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-md-on-surface-variant hover:text-rose-500 hover:bg-md-surface-container transition-colors shrink-0"
                           >
-                            <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current text-md-primary' : ''}`} />
+                            <Heart className={`w-4 h-4 ${isSaved ? 'fill-rose-500 text-rose-500' : ''}`} />
                           </button>
 
                           <button
@@ -890,6 +929,7 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
                         return (
                           <div
                             key={entry.id}
+                            data-syntax-id={entry.id}
                             className={`flex items-center gap-2 pr-2 transition-colors ${
                               isSelected
                                 ? 'bg-md-secondary-container/70 text-md-on-secondary-container'
@@ -918,10 +958,12 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
                             <button
                               type="button"
                               onClick={() => toggleSaved(entry.id)}
-                              aria-label={isSaved ? `Unsave ${entry.headword}` : `Save ${entry.headword}`}
-                              className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:text-md-primary hover:bg-md-surface-container transition-colors shrink-0"
+                              aria-pressed={isSaved}
+                              aria-label={isSaved ? `Remove ${entry.headword} from favorites` : `Favorite ${entry.headword}`}
+                              title={isSaved ? 'Bookmarked favorite' : 'Add to Bookmarked'}
+                              className="m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-md-on-surface-variant hover:text-rose-500 hover:bg-md-surface-container transition-colors shrink-0"
                             >
-                              <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current text-md-primary' : ''}`} />
+                              <Heart className={`w-4 h-4 ${isSaved ? 'fill-rose-500 text-rose-500' : ''}`} />
                             </button>
 
                             <button

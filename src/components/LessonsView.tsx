@@ -49,6 +49,7 @@ interface LessonsViewProps {
   vfsFiles?: VfsFile[];
   onUpsertVfsFile?: (path: string, content: string, append?: boolean) => void;
   onDeleteVfsFile?: (path: string) => void;
+  onOpenSyntaxEntry?: (entryId: string) => void;
 }
 
 function nowTimeLabel(): string {
@@ -69,6 +70,7 @@ export function LessonsView({
   vfsFiles,
   onUpsertVfsFile,
   onDeleteVfsFile,
+  onOpenSyntaxEntry,
 }: LessonsViewProps) {
   const [internalSelectedId, setInternalSelectedId] = useState<string>(
     selectedLessonId ?? LESSONS[0].id
@@ -593,6 +595,7 @@ export function LessonsView({
               enableSyntaxAssist
               boardSpec={boardSpec}
               filenameLabel={`lesson_${activeLesson.number}.py`}
+              onOpenSyntaxEntry={onOpenSyntaxEntry}
             />
 
             <SerialRepl

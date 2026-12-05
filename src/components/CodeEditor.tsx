@@ -4,11 +4,14 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent,
   type SyntheticEvent,
 } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
+  ArrowUpRight,
+  BookOpen,
   CheckCircle2,
   Redo2,
   Sparkles,
@@ -22,7 +25,8 @@ import {
   type AutocompleteItem,
   type SyntaxDiagnostic,
 } from '../engine/micropythonLinter';
-import type { Esp32BoardSpec } from '../types/micropython';
+import { findHoveredSyntaxEntry } from '../utils/syntaxLookup';
+import type { Esp32BoardSpec, SyntaxEntry } from '../types/micropython';
 
 const EDITOR_FONT_STORAGE_KEY = 'micropy_lab_editor_font_v1';
 
@@ -69,6 +73,20 @@ interface CodeEditorProps {
   filenameLabel?: string;
   extraModules?: string[];
   showAccessoryBar?: boolean;
+  onOpenSyntaxEntry?: (entryId: string) => void;
+}
+
+interface HoverTooltipState {
+  entry: SyntaxEntry;
+  qualifiedName: string;
+  line: number;
+  startCol: number;
+  endCol: number;
+  top: number;
+  left: number;
+  placeBelow: boolean;
+  highlightLeftPx: number;
+  highlightWidthPx: number;
 }
 
 interface AccessoryToken {
@@ -111,7 +129,9 @@ export function CodeEditor({
   filenameLabel = 'main.py',
   extraModules,
   showAccessoryBar = true,
+  onOpenSyntaxEntry,
 }: CodeEditorProps) {
+  const editorRootRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const gutterRef = useRef<HTMLDivElement>(null);
   const highlightRef = useRef<HTMLDivElement>(null);
@@ -128,6 +148,13 @@ export function CodeEditor({
     top: 40,
     left: 64,
   });
+
+  // Hover documentation tooltip state & timers
+  const [hoverMatch, setHoverMatch] = useState<HoverTooltipState | null>(null);
+  const hoverOpenTimerRef = useRef<number | null>(null);
+  const hoverCloseTimerRef = useRef<number | null>(null);
+  const isPointerOverTooltipRef = useRef(false);
+  const charWidthCacheRef = useRef<{ font: string; width: number } | null>(null);
 
   // Clean edit history for touch Undo/Redo bar
   const undoStackRef = useRef<string[]>([]);
@@ -242,7 +269,181 @@ export function CodeEditor({
 
   const activeLineDiagnostic = diagnosticByLine.get(cursorLine);
 
+  const clearHoverTimers = () => {
+    if (hoverOpenTimerRef.current !== null) {
+      window.clearTimeout(hoverOpenTimerRef.current);
+      hoverOpenTimerRef.current = null;
+    }
+    if (hoverCloseTimerRef.current !== null) {
+      window.clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  };
+
+  const dismissHoverTooltip = () => {
+    clearHoverTimers();
+    isPointerOverTooltipRef.current = false;
+    setHoverMatch(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      clearHoverTimers();
+    };
+  }, []);
+
+  const measureMonoCharWidth = (el: HTMLTextAreaElement): number => {
+    const computed = getComputedStyle(el);
+    const fontKey = computed.font || `${fontSize}px monospace`;
+    if (charWidthCacheRef.current && charWidthCacheRef.current.font === fontKey) {
+      return charWidthCacheRef.current.width;
+    }
+    try {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.font = fontKey;
+        const measured = ctx.measureText('MMMMMMMMMM').width / 10;
+        if (measured > 0) {
+          charWidthCacheRef.current = { font: fontKey, width: measured };
+          return measured;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+    return fontSize * 0.602;
+  };
+
+  const scheduleHoverClose = (delayMs = 220) => {
+    if (hoverCloseTimerRef.current !== null) {
+      window.clearTimeout(hoverCloseTimerRef.current);
+    }
+    hoverCloseTimerRef.current = window.setTimeout(() => {
+      hoverCloseTimerRef.current = null;
+      if (!isPointerOverTooltipRef.current) {
+        setHoverMatch(null);
+      }
+    }, delayMs);
+  };
+
+  const handleTextareaMouseMove = (e: MouseEvent<HTMLTextAreaElement>) => {
+    // Ignore touch-synthesized mousemove or active autocomplete popup
+    const nativeEvt = e.nativeEvent as globalThis.MouseEvent & { pointerType?: string };
+    if (nativeEvt.pointerType === 'touch' || completions.length > 0) {
+      if (hoverMatch) dismissHoverTooltip();
+      return;
+    }
+
+    const textarea = textareaRef.current;
+    const root = editorRootRef.current;
+    if (!textarea || !root) return;
+
+    const rect = textarea.getBoundingClientRect();
+    const rootRect = root.getBoundingClientRect();
+    const computed = getComputedStyle(textarea);
+    const padTop = parseFloat(computed.paddingTop) || 14;
+    const padLeft = parseFloat(computed.paddingLeft) || 16;
+
+    const yInContent = e.clientY - rect.top - padTop + textarea.scrollTop;
+    const xInContent = e.clientX - rect.left - padLeft + textarea.scrollLeft;
+
+    if (yInContent < 0 || xInContent < 0) {
+      if (hoverOpenTimerRef.current !== null) {
+        window.clearTimeout(hoverOpenTimerRef.current);
+        hoverOpenTimerRef.current = null;
+      }
+      if (hoverMatch) scheduleHoverClose(220);
+      return;
+    }
+
+    const rowIdx = Math.floor(yInContent / lineHeightPx);
+    const lineText = lines[rowIdx];
+    if (rowIdx < 0 || rowIdx >= lines.length || !lineText) {
+      if (hoverOpenTimerRef.current !== null) {
+        window.clearTimeout(hoverOpenTimerRef.current);
+        hoverOpenTimerRef.current = null;
+      }
+      if (hoverMatch) scheduleHoverClose(220);
+      return;
+    }
+
+    const charWidth = measureMonoCharWidth(textarea);
+    const colIdx = Math.floor(xInContent / charWidth);
+    const match = findHoveredSyntaxEntry(lineText, colIdx);
+
+    if (!match) {
+      if (hoverOpenTimerRef.current !== null) {
+        window.clearTimeout(hoverOpenTimerRef.current);
+        hoverOpenTimerRef.current = null;
+      }
+      if (hoverMatch) scheduleHoverClose(220);
+      return;
+    }
+
+    if (hoverCloseTimerRef.current !== null) {
+      window.clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+
+    const lineNum = rowIdx + 1;
+    if (
+      hoverMatch &&
+      hoverMatch.line === lineNum &&
+      hoverMatch.startCol === match.startCol &&
+      hoverMatch.endCol === match.endCol &&
+      hoverMatch.entry.id === match.entry.id
+    ) {
+      return;
+    }
+
+    const tokenLeftInTextarea = padLeft + match.startCol * charWidth - textarea.scrollLeft;
+    const tokenTopInTextarea = padTop + rowIdx * lineHeightPx - textarea.scrollTop;
+    const tokenLeftInRoot = rect.left - rootRect.left + tokenLeftInTextarea;
+    const tokenTopInRoot = rect.top - rootRect.top + tokenTopInTextarea;
+
+    const tooltipWidth = Math.min(320, Math.max(240, rootRect.width - 16));
+    const left = Math.max(8, Math.min(tokenLeftInRoot, rootRect.width - tooltipWidth - 8));
+    const placeBelow = tokenTopInRoot < 156;
+    const top = placeBelow ? tokenTopInRoot + lineHeightPx + 6 : tokenTopInRoot - 6;
+
+    const nextHover: HoverTooltipState = {
+      entry: match.entry,
+      qualifiedName: match.qualifiedName,
+      line: lineNum,
+      startCol: match.startCol,
+      endCol: match.endCol,
+      top,
+      left,
+      placeBelow,
+      highlightLeftPx: tokenLeftInTextarea,
+      highlightWidthPx: (match.endCol - match.startCol) * charWidth,
+    };
+
+    if (hoverOpenTimerRef.current !== null) {
+      window.clearTimeout(hoverOpenTimerRef.current);
+    }
+    const openDelay = hoverMatch ? 75 : 160;
+    hoverOpenTimerRef.current = window.setTimeout(() => {
+      hoverOpenTimerRef.current = null;
+      setHoverMatch(nextHover);
+    }, openDelay);
+  };
+
+  const handleTextareaMouseLeave = () => {
+    if (hoverOpenTimerRef.current !== null) {
+      window.clearTimeout(hoverOpenTimerRef.current);
+      hoverOpenTimerRef.current = null;
+    }
+    if (hoverMatch) {
+      scheduleHoverClose(220);
+    }
+  };
+
   const syncScroll = () => {
+    if (hoverMatch) {
+      dismissHoverTooltip();
+    }
     if (textareaRef.current) {
       if (gutterRef.current) {
         gutterRef.current.scrollTop = textareaRef.current.scrollTop;
@@ -277,6 +478,7 @@ export function CodeEditor({
     setCursorPos(pos);
     setSelectedCompletionIdx(0);
     if (res.items.length > 0) {
+      dismissHoverTooltip();
       computePopupPosition(nextValue, pos);
     }
   };
@@ -339,6 +541,7 @@ export function CodeEditor({
   }, [externalJumpPin?.key]);
 
   const handleChange = (nextValue: string, pos: number) => {
+    if (hoverMatch) dismissHoverTooltip();
     commitInternalChange(nextValue);
     setCursorPos(pos);
     onCursorChange?.(pos);
@@ -386,6 +589,9 @@ export function CodeEditor({
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Escape' && hoverMatch) {
+      dismissHoverTooltip();
+    }
     if (readOnly) return;
 
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
@@ -470,7 +676,7 @@ export function CodeEditor({
   const canRedo = redoStackRef.current.length > 0;
 
   return (
-    <div className="space-y-2">
+    <div ref={editorRootRef} className="relative space-y-2">
       <div className="bg-slate-950 text-slate-100 rounded-2xl border border-slate-800 overflow-hidden">
         {/* Editor Line, GPIO Link & Font Zoom Header */}
         <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px] font-mono text-slate-400">
@@ -631,11 +837,12 @@ export function CodeEditor({
                 const isCursorLine = cursorLine === lineNum && !isCurrent;
                 const isPinLinked = highlightedPinLines.has(lineNum);
                 const diag = diagnosticByLine.get(lineNum);
+                const isHoveredLine = hoverMatch?.line === lineNum;
                 return (
                   <div
                     key={idx}
                     style={{ height: `${lineHeightPx}px` }}
-                    className={`w-full ${
+                    className={`relative w-full ${
                       isCurrent
                         ? 'bg-amber-400/20 border-y border-amber-400/40'
                         : diag?.severity === 'error'
@@ -650,7 +857,17 @@ export function CodeEditor({
                                   ? 'bg-slate-800/35'
                                   : ''
                     }`}
-                  />
+                  >
+                    {isHoveredLine && hoverMatch && (
+                      <span
+                        style={{
+                          left: `${hoverMatch.highlightLeftPx}px`,
+                          width: `${hoverMatch.highlightWidthPx}px`,
+                        }}
+                        className="absolute inset-y-0 bg-emerald-400/20 border-b-2 border-emerald-400/80 rounded-xs"
+                      />
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -661,8 +878,11 @@ export function CodeEditor({
               value={value}
               onChange={(e) => handleChange(e.target.value, e.currentTarget.selectionStart)}
               onSelect={handleSelectionSync}
+              onMouseMove={handleTextareaMouseMove}
+              onMouseLeave={handleTextareaMouseLeave}
               onBlur={() => {
                 setTimeout(() => setCompletions([]), 160);
+                scheduleHoverClose(180);
               }}
               onScroll={syncScroll}
               onKeyDown={handleKeyDown}
@@ -777,6 +997,74 @@ export function CodeEditor({
           </div>
         )}
       </div>
+
+      {/* Hover MicroPython Syntax Tooltip (outside overflow-hidden so edges never clip) */}
+      {hoverMatch && completions.length === 0 && (
+        <div
+          role="region"
+          aria-label={`Quick documentation for ${hoverMatch.qualifiedName}`}
+          onMouseEnter={() => {
+            isPointerOverTooltipRef.current = true;
+            if (hoverCloseTimerRef.current !== null) {
+              window.clearTimeout(hoverCloseTimerRef.current);
+              hoverCloseTimerRef.current = null;
+            }
+          }}
+          onMouseLeave={() => {
+            isPointerOverTooltipRef.current = false;
+            scheduleHoverClose(160);
+          }}
+          style={{
+            top: `${hoverMatch.top}px`,
+            left: `${hoverMatch.left}px`,
+            transform: hoverMatch.placeBelow ? 'none' : 'translateY(-100%)',
+          }}
+          className="absolute z-40 w-[300px] sm:w-[320px] max-w-[calc(100%-16px)] bg-md-card text-md-on-surface border border-md-outline-variant/70 rounded-2xl p-3.5 m3-elev-3 space-y-2"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] text-md-on-surface-variant">
+                <span>{hoverMatch.entry.partOfSpeech}</span>
+                <span aria-hidden="true">·</span>
+                <span className="truncate">{hoverMatch.entry.category}</span>
+              </div>
+              <div className="font-mono text-xs font-bold text-md-primary truncate">
+                {hoverMatch.qualifiedName}
+              </div>
+            </div>
+            <span className="font-mono text-[10px] text-md-on-surface-variant shrink-0">
+              {hoverMatch.entry.headword}
+            </span>
+          </div>
+
+          <div className="font-mono text-[11px] text-md-on-tertiary-container bg-md-tertiary-container/45 rounded-lg px-2.5 py-1.5 truncate">
+            {hoverMatch.entry.signature}
+          </div>
+
+          <p className="text-xs text-md-on-surface-variant leading-relaxed line-clamp-3">
+            {hoverMatch.entry.summary}
+          </p>
+
+          {onOpenSyntaxEntry && (
+            <div className="pt-0.5 flex items-center justify-end">
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  const targetId = hoverMatch.entry.id;
+                  dismissHoverTooltip();
+                  onOpenSyntaxEntry(targetId);
+                }}
+                className="m3-pressable inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 text-xs font-semibold transition-all whitespace-nowrap"
+              >
+                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                <span>Open in Syntax Reference</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Real-time Syntax & Board Diagnostics Bar */}
       {enableSyntaxAssist && (

@@ -208,6 +208,10 @@ export default function App() {
   );
   const [vfsFiles, setVfsFiles] = useState<VfsFile[]>(loadVfsFiles);
   const [isTutorOpen, setIsTutorOpen] = useState(false);
+  const [requestedSyntaxEntry, setRequestedSyntaxEntry] = useState<{
+    id: string;
+    key: number;
+  } | null>(null);
 
   const activeBoardSpec = useMemo(() => getBoardById(selectedBoardId), [selectedBoardId]);
 
@@ -369,6 +373,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenSyntaxEntry = (entryId: string) => {
+    setRequestedSyntaxEntry((prev) => ({ id: entryId, key: (prev?.key ?? 0) + 1 }));
+    setActiveTab('syntax');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const completedIds = completedRecords.map((r) => r.lessonId);
 
   return (
@@ -414,9 +424,15 @@ export default function App() {
               onDeleteVfsFile={(path) =>
                 setVfsFiles((prev) => deleteVfsFile(prev, path))
               }
+              onOpenSyntaxEntry={handleOpenSyntaxEntry}
             />
           )}
-          {activeTab === 'syntax' && <SyntaxView onTryInLab={handleOpenInLab} />}
+          {activeTab === 'syntax' && (
+            <SyntaxView
+              onTryInLab={handleOpenInLab}
+              requestedEntry={requestedSyntaxEntry}
+            />
+          )}
           {activeTab === 'projects' && (
             <ProjectsView
               selectedBoardId={selectedBoardId}
@@ -451,6 +467,7 @@ export default function App() {
               onDeleteVfsFile={(path) =>
                 setVfsFiles((prev) => deleteVfsFile(prev, path))
               }
+              onOpenSyntaxEntry={handleOpenSyntaxEntry}
             />
           )}
           {activeTab === 'studio3d' && (

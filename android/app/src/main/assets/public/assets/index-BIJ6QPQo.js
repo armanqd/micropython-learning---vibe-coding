@@ -11566,12 +11566,12 @@ var ArrowRight = createLucideIcon("arrow-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var BookOpen = createLucideIcon("book-open", [["path", {
-	d: "M12 7v14",
-	key: "1akyts"
+var ArrowUpRight = createLucideIcon("arrow-up-right", [["path", {
+	d: "M7 7h10v10",
+	key: "1tivn9"
 }], ["path", {
-	d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
-	key: "ruj8y"
+	d: "M7 17 17 7",
+	key: "1vkiza"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -11579,9 +11579,12 @@ var BookOpen = createLucideIcon("book-open", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Bookmark = createLucideIcon("bookmark", [["path", {
-	d: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z",
-	key: "1fy3hk"
+var BookOpen = createLucideIcon("book-open", [["path", {
+	d: "M12 7v14",
+	key: "1akyts"
+}], ["path", {
+	d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
+	key: "ruj8y"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12330,6 +12333,16 @@ var HardDrive = createLucideIcon("hard-drive", [
 		key: "1l4acy"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Heart = createLucideIcon("heart", [["path", {
+	d: "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5",
+	key: "mvr1a0"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -40761,7 +40774,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-sg3GZrWB.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-kO4LexZP.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -41928,7 +41941,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-PzISGhPr.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-DfCtDVhx.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -47526,6 +47539,1431 @@ function getMicroPythonCompletions(code, cursorPos, boardSpec, forceOpen = false
 		replaceStart
 	};
 }
+// src/data/syntaxLibrary.ts
+var SYNTAX_LIBRARY = [
+	{
+		id: "syn-comments",
+		headword: "# Comments",
+		partOfSpeech: "Statement",
+		category: "Keywords & Flow",
+		title: "Single-Line Comments & Doc Notes",
+		signature: "# comment text",
+		summary: "Anything after a # symbol on a line is ignored by MicroPython. Use comments to explain wiring, pin numbers, or why a step exists.",
+		code: `# Configure the onboard LED on GPIO 2
+pin_number = 2  # Inline comment after code
+print("Comment lines are skipped automatically!")`,
+		notes: ["Inline comments work at the end of any line after at least two spaces.", "A # inside quotation marks like \"#FFFFFF\" is treated as text, not a comment."],
+		seeAlso: ["syn-variables", "syn-print"]
+	},
+	{
+		id: "syn-variables",
+		headword: "= Variables",
+		partOfSpeech: "Statement",
+		category: "Keywords & Flow",
+		title: "Variable Assignment & Naming",
+		signature: "name = value",
+		summary: "Creates or updates a named container that stores a number, text string, list, or hardware pin object in memory.",
+		params: [{
+			name: "name",
+			meaning: "Lowercase letters, digits, or underscores (cannot start with a digit)."
+		}, {
+			name: "value",
+			meaning: "Any expression, literal, list, or object returned by a function."
+		}],
+		code: `board = "ESP32"
+led_pin = 2
+volts = 3.3
+
+# Reassign or update in place using +=
+count = 1
+count += 4
+print(board, "Pin:", led_pin, "Count:", count)`,
+		notes: ["Use snake_case names like sensor_temp rather than spaces or reserved words like for or if.", "You can unpack multiple values in one line: a, b = 10, 20."],
+		seeAlso: [
+			"syn-numbers",
+			"syn-math-ops",
+			"syn-casting"
+		]
+	},
+	{
+		id: "syn-if-else",
+		headword: "if / elif / else",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Conditional Branching (if, elif, else)",
+		signature: "if cond1:\n    ...\nelif cond2:\n    ...\nelse:\n    ...",
+		summary: "Runs different blocks of indented code depending on whether a condition evaluates to True or False.",
+		pythonDiff: "MicroPython supports inline ternary expressions too: label = \"HOT\" if t > 30 else \"OK\".",
+		params: [{
+			name: "cond1",
+			meaning: "Any comparison or boolean expression ending with a colon (:)."
+		}, {
+			name: "4 spaces",
+			meaning: "Every line inside a branch must share the exact same indentation."
+		}],
+		code: `temp = 29
+
+if temp >= 30:
+    print("Alert: High temperature")
+elif temp >= 22:
+    print("Status: Normal room range")
+else:
+    print("Status: Cool")
+
+badge = "WARN" if temp > 28 else "OK"
+print("Badge:", badge)`,
+		notes: ["Do not forget the trailing colon (:) on if, elif, and else lines.", "Only the first matching branch executes in an if / elif / else chain."],
+		seeAlso: [
+			"syn-logic-ops",
+			"syn-bool-none",
+			"syn-while"
+		]
+	},
+	{
+		id: "syn-for",
+		headword: "for ... in",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "For Loops (Iterating Sequences)",
+		signature: "for item in sequence:\n    ...",
+		summary: "Repeats an indented block once for every number in range() or every element inside a list, tuple, or string.",
+		params: [{
+			name: "item",
+			meaning: "Loop variable receiving the next element on each iteration."
+		}, {
+			name: "sequence",
+			meaning: "range(), list, tuple, string, or dict.items()."
+		}],
+		code: `pins = [2, 4, 5]
+for p in pins:
+    print("Configured GPIO:", p)
+
+for step in range(1, 4):
+    print("Step", step)`,
+		notes: ["Use break to exit a loop early or continue to skip to the next item.", "Pair with enumerate() when you need both the index and the value."],
+		seeAlso: [
+			"syn-range",
+			"syn-break-continue",
+			"syn-enumerate-zip"
+		]
+	},
+	{
+		id: "syn-while",
+		headword: "while",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "While Loops (Condition-Driven)",
+		signature: "while condition:\n    ...",
+		summary: "Keeps repeating an indented block as long as the condition stays True. Essential on ESP32 for main sensor loops and Wi-Fi connection checks.",
+		params: [{
+			name: "condition",
+			meaning: "Checked before every pass; stops when it becomes False or hits break."
+		}],
+		code: `attempts = 0
+connected = False
+
+while not connected and attempts < 3:
+    attempts += 1
+    print("Wi-Fi attempt", attempts)
+    if attempts == 3:
+        connected = True
+
+print("Connected:", connected)`,
+		notes: ["Always include a small sleep_ms() inside infinite while True: loops on ESP32 so the CPU stays responsive.", "Make sure the loop condition eventually changes or uses break to prevent an unintended lockup."],
+		seeAlso: [
+			"syn-break-continue",
+			"time-sleep",
+			"lib-network"
+		]
+	},
+	{
+		id: "syn-break-continue",
+		headword: "break / continue / pass",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Loop Control & Placeholder Statements",
+		signature: "break  |  continue  |  pass",
+		summary: "Controls loop flow from inside the body: break exits the loop immediately, continue jumps to the next iteration, and pass does nothing.",
+		code: `for n in range(1, 7):
+    if n == 2:
+        continue  # Skip 2
+    if n == 5:
+        break     # Stop at 5
+    print("Sample:", n)
+
+if True:
+    pass  # Empty placeholder block`,
+		notes: ["Use pass temporarily inside unfinished functions or if blocks to avoid IndentationError."],
+		seeAlso: ["syn-for", "syn-while"]
+	},
+	{
+		id: "syn-functions",
+		headword: "def",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Defining Functions (def)",
+		signature: "def func_name(param1, param2=default):\n    return value",
+		summary: "Bundles reusable code into a named command with optional input parameters and default values.",
+		params: [{
+			name: "param1",
+			meaning: "Required input passed when calling the function."
+		}, {
+			name: "param2=default",
+			meaning: "Optional parameter that uses default if omitted."
+		}],
+		returns: "Returns whatever expression follows return, or None if no return runs.",
+		code: `def adc_to_volts(raw, vref=3.3):
+    return round(raw * vref / 4095, 2)
+
+print("Midpoint:", adc_to_volts(2048), "V")
+print("Custom ref:", adc_to_volts(2048, vref=3.0), "V")`,
+		notes: ["Clamp hardware values before writing to PWM or servo pins inside helper functions."],
+		seeAlso: ["syn-return", "mod-adc"]
+	},
+	{
+		id: "syn-return",
+		headword: "return",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Returning Results from Functions",
+		signature: "return expression  |  return a, b",
+		summary: "Exits the current function immediately and hands one or multiple values back to the caller.",
+		returns: "Single value, tuple when comma-separated, or None when bare return is used.",
+		code: `def min_max(values):
+    if len(values) == 0:
+        return 0, 0
+    return min(values), max(values)
+
+low, high = min_max([21, 27, 19, 24])
+print("Range:", low, "to", high, "C")`,
+		notes: ["Returning comma-separated values creates a tuple you can unpack with low, high = ...."],
+		seeAlso: ["syn-functions", "syn-tuples"]
+	},
+	{
+		id: "syn-import",
+		headword: "import / from",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Importing Modules & Aliases",
+		signature: "import mod  |  from mod import Sym as Alias",
+		summary: "Loads built-in hardware drivers, standard modules, or your own .py project files from /flash into the current script.",
+		code: `import math
+from machine import Pin
+from time import sleep_ms as pause
+
+led = Pin(2, Pin.OUT)
+led.on()
+pause(60)
+print("Pi rounded:", round(math.pi, 3), "| LED:", led.value())`,
+		notes: ["from machine import Pin lets you write Pin(2) directly instead of machine.Pin(2).", "Use as to give long module names a short alias."],
+		seeAlso: ["mod-pin", "time-sleep"]
+	},
+	{
+		id: "syn-try-except",
+		headword: "try / except",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Exception Handling (try / except)",
+		signature: "try:\n    ...\nexcept:\n    ...",
+		summary: "Catches runtime errors (such as missing files, division by zero, or sensor glitches) so an embedded ESP32 loop keeps running safely.",
+		pythonDiff: "In MicroPython firmware, always prefer catching specific errors or logging fallback defaults rather than crashing.",
+		code: `raw_text = "not_a_number"
+value = 0
+
+try:
+    x = 10 / 0
+except:
+    print("Recovered from error, using fallback:", value)`,
+		notes: ["Wrap file reads (open()) and network requests in try / except on field devices."],
+		seeAlso: ["syn-open", "lib-urequests"]
+	},
+	{
+		id: "syn-with",
+		headword: "with ... as",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Context Managers (with)",
+		signature: "with open(\"/sd/log.csv\", \"a\") as f:\n    f.write(\"...\")",
+		summary: "Automatically opens a resource (like a flash or SD card file) and guarantees .close() runs when the indented block finishes.",
+		code: `with open("/flash/note.txt", "w") as f:
+    f.write("Boot OK\\n")
+
+with open("/flash/note.txt", "r") as f:
+    print("File text:", f.read().strip())`,
+		notes: ["Using with open(...) prevents corrupted files if an error occurs mid-write."],
+		seeAlso: ["syn-open", "sys-os"]
+	},
+	{
+		id: "syn-class",
+		headword: "class",
+		partOfSpeech: "Keyword",
+		category: "Keywords & Flow",
+		title: "Classes & Custom Objects",
+		signature: "class SensorNode:\n    def __init__(self, pin):\n        self.pin = pin",
+		summary: "Defines a reusable object blueprint combining state attributes and methods—the pattern used by MicroPython sensor drivers.",
+		runnable: false,
+		pythonDiff: "Supported on physical ESP32 MicroPython firmware; keep class hierarchies shallow to save RAM.",
+		code: `class StatusLED:
+    def __init__(self, gpio):
+        self.pin = Pin(gpio, Pin.OUT)
+
+    def flash(self, ms=100):
+        self.pin.on()
+        sleep_ms(ms)
+        self.pin.off()`,
+		notes: ["Reference pattern for ESP32 firmware projects; inside the simulator, use def helper functions."],
+		seeAlso: ["syn-functions", "syn-import"]
+	},
+	{
+		id: "syn-numbers",
+		headword: "int / float",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Integers & Floating-Point Numbers",
+		signature: "42  |  0x3C  |  0b1010  |  3.14",
+		summary: "Represents whole integers (including hex 0x3C and binary 0b1010 literals) and decimal floating-point measurements.",
+		pythonDiff: "MicroPython uses 30-bit small ints with zero heap allocation; big ints and floats allocate on the heap.",
+		code: `i2c_addr = 0x3C
+mask = 0b1010_0101
+voltage = 3.285
+
+print("Hex:", i2c_addr, "Bin:", mask, "Volts:", round(voltage, 2))`,
+		notes: ["Underscores inside numeric literals (like 10_000_000) improve readability for SPI baudrates."],
+		seeAlso: [
+			"syn-math-ops",
+			"syn-hex-bin",
+			"syn-casting"
+		]
+	},
+	{
+		id: "syn-bool-none",
+		headword: "bool / None",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Booleans (True / False) & None",
+		signature: "True  |  False  |  None",
+		summary: "True and False represent binary logic states; None represents the absence of a value (empty or uninitialized).",
+		code: `wifi_ready = False
+last_reading = None
+
+print("Is None:", last_reading is None)
+wifi_ready = bool(1)
+print("Ready:", wifi_ready)`,
+		notes: ["0, \"\", [], (), {}, False, and None are considered falsy in if statements.", "Check for None using is None or is not None."],
+		seeAlso: ["syn-if-else", "syn-logic-ops"]
+	},
+	{
+		id: "syn-strings",
+		headword: "str (Strings)",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Strings, Slicing & Text Methods",
+		signature: "s[start:stop]  |  s.strip()  |  s.split(\",\")",
+		summary: "Stores Unicode text inside single or double quotes, with slicing and helpful cleanup methods for parsing serial or CSV data.",
+		code: `line = "  24.5,52,OK  "
+clean = line.strip()
+parts = clean.split(",")
+print("Parts:", parts)
+print("Slice [0:4]:", clean[0:4], "| Upper:", clean.upper())`,
+		notes: ["Common supported methods: .upper(), .lower(), .strip(), .split(), .join(), .replace(), .startswith(), .endswith()."],
+		seeAlso: ["syn-fstrings", "syn-lists"]
+	},
+	{
+		id: "syn-fstrings",
+		headword: "f\"...\" (f-Strings)",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "f-Strings & Numeric Formatting",
+		signature: "f\"{value:.2f}\"  |  f\"{index:02d}\"",
+		summary: "Embeds variables and formatted numbers directly inside text strings—ideal for compact serial logs and OLED/LCD labels.",
+		pythonDiff: "Supported cleanly in modern MicroPython; avoid heavy regex to save SRAM.",
+		code: `temp = 24.678
+adc = 1842
+pin = 2
+print(f"GPIO {pin:02d} | Temp: {temp:.1f} C | ADC: {adc}")`,
+		notes: ["Use :.2f to round sensor floats to 2 decimals.", "Use :02d to zero-pad single-digit numbers."],
+		seeAlso: ["syn-strings", "syn-print"]
+	},
+	{
+		id: "syn-lists",
+		headword: "list []",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Lists, Indexing & Comprehensions",
+		signature: "items = [a, b, c]  |  [expr for x in seq if cond]",
+		summary: "Ordered, changeable sequences enclosed in square brackets. Supports indexing, slicing, .append(), .pop(), and list comprehensions.",
+		code: `samples = [1980, 2048, 2110]
+samples.append(2200)
+volts = [round(r * 3.3 / 4095, 2) for r in samples]
+
+print("Last raw:", samples[-1])
+print("Volts:", volts)`,
+		notes: ["Negative index [-1] grabs the last element cleanly.", "Methods available: .append(), .pop(), .insert(), .extend(), .clear()."],
+		seeAlso: [
+			"syn-tuples",
+			"syn-len",
+			"syn-for"
+		]
+	},
+	{
+		id: "syn-tuples",
+		headword: "tuple ()",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Tuples (Immutable Sequences)",
+		signature: "rgb = (255, 120, 0)  |  pins = (2, 4, 5)",
+		summary: "Fixed, unchangeable sequences written with parentheses. Ideal for RGB color tuples and constant pin tables because they use less RAM than lists.",
+		pythonDiff: "MicroPython recommends tuples for lookup tables on RAM-constrained microcontrollers.",
+		code: `cyan = (6, 182, 212)
+r, g, b = cyan
+print("R:", r, "G:", g, "B:", b)
+print("Count:", len(cyan))`,
+		notes: ["A single-item tuple needs a trailing comma: single = (42,)."],
+		seeAlso: ["syn-lists", "lib-neopixel"]
+	},
+	{
+		id: "syn-dicts",
+		headword: "dict {}",
+		partOfSpeech: "Data Type",
+		category: "Data Types & Operators",
+		title: "Dictionaries (Key-Value Maps)",
+		signature: "d = {\"key\": val}  |  d.get(\"key\", default)",
+		summary: "Stores labeled pairs of keys and values inside curly braces. Perfect for telemetry payloads, configuration objects, and JSON messages.",
+		code: `reading = {"temp": 24.5, "hum": 52, "unit": "C"}
+reading["ok"] = True
+
+print("Temp:", reading.get("temp"), reading["unit"])
+for k, v in reading.items():
+    print(k, "->", v)`,
+		notes: ["Use .get(key, fallback) instead of d[key] if a key might be missing to prevent KeyError."],
+		seeAlso: ["sys-json", "syn-for"]
+	},
+	{
+		id: "syn-math-ops",
+		headword: "+ - * / // % **",
+		partOfSpeech: "Operator",
+		category: "Data Types & Operators",
+		title: "Arithmetic & Compound Operators",
+		signature: "+  -  *  /  //  %  **  +=  -=",
+		summary: "Performs addition, subtraction, multiplication, float division (/), whole-number floor division (//), remainder (%), and exponents (**).",
+		code: `a, b = 17, 5
+print("Float div /:", a / b)
+print("Floor div //:", a // b)
+print("Remainder %:", a % b)
+print("Power **:", 2 ** 8)`,
+		notes: ["/ always produces a decimal float; // rounds down to an integer (handy for milliseconds or pixel coordinates)."],
+		seeAlso: ["syn-numbers", "syn-bitwise-ops"]
+	},
+	{
+		id: "syn-logic-ops",
+		headword: "== != < > and or not",
+		partOfSpeech: "Operator",
+		category: "Data Types & Operators",
+		title: "Comparison & Logical Operators",
+		signature: "==  !=  <  <=  >  >=  and  or  not  in",
+		summary: "Compares values and combines multiple true/false checks inside if statements and while loops.",
+		code: `temp = 26
+door_open = False
+
+print("In range:", temp >= 20 and temp <= 28)
+print("Alert:", temp > 30 or door_open)
+print("PIN in list:", 4 in [2, 4, 5])`,
+		notes: ["Use == to check equality and = to assign a variable—never mix the two inside an if test."],
+		seeAlso: ["syn-if-else", "syn-bool-none"]
+	},
+	{
+		id: "syn-bitwise-ops",
+		headword: "& | ^ ~ << >>",
+		partOfSpeech: "Operator",
+		category: "Data Types & Operators",
+		title: "Bitwise Operators (Registers & RGB565)",
+		signature: "& (AND)  | (OR)  ^ (XOR)  ~ (NOT)  <<  >>",
+		summary: "Manipulates individual binary bits—essential when packing 16-bit RGB565 colors, reading I2C sensor flags, or shifting SPI bytes.",
+		code: `flags = 0b0000_0101
+bit_1 = 1 << 1
+combined = flags | bit_1
+
+print("Flags:", bin(flags), "Combined:", bin(combined))
+print("Bit 2 set?:", bool(combined & (1 << 2)))`,
+		notes: ["1 << n creates a bitmask with only bit n set to 1."],
+		seeAlso: ["syn-hex-bin", "mod-i2c"]
+	},
+	{
+		id: "syn-print",
+		headword: "print()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Printing to Serial Console (print)",
+		signature: "print(*values, sep=\" \")",
+		summary: "Sends one or more text strings, numbers, lists, or sensor values over USB Serial to the Serial Monitor.",
+		params: [{
+			name: "*values",
+			meaning: "Any number of comma-separated values to display."
+		}, {
+			name: "sep",
+			meaning: "Optional separator placed between items (default is a single space)."
+		}],
+		code: `temp = 24.5
+print("ESP32", "Sensor", "OK")
+print("2026", "12", "02", sep="-")
+print("Temp:", temp, "C")`,
+		notes: ["Avoid printing inside ultra-fast loops without a sleep_ms(), or serial output can slow down execution."],
+		seeAlso: ["syn-fstrings", "syn-comments"]
+	},
+	{
+		id: "syn-range",
+		headword: "range()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Generating Number Sequences (range)",
+		signature: "range(stop)  |  range(start, stop, step=1)",
+		summary: "Produces a sequence of integers for counting loops—for example blinking an LED 5 times or ramping PWM duty from 0 to 1023.",
+		params: [
+			{
+				name: "start",
+				meaning: "First number in the sequence (defaults to 0)."
+			},
+			{
+				name: "stop",
+				meaning: "Stops BEFORE reaching this number."
+			},
+			{
+				name: "step",
+				meaning: "Increment (or negative decrement) between numbers."
+			}
+		],
+		code: `print("0..3:", list(range(4)))
+print("1..4:", list(range(1, 5)))
+print("PWM steps:", list(range(0, 1024, 256)))`,
+		notes: ["range(1, 5) produces 1, 2, 3, 4—it always stops one step before stop."],
+		seeAlso: ["syn-for", "mod-pwm"]
+	},
+	{
+		id: "syn-len",
+		headword: "len()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Counting Length (len)",
+		signature: "len(collection)",
+		summary: "Returns the number of items in a list, tuple, dictionary, or the number of characters in a string.",
+		returns: "Integer count >= 0.",
+		code: `word = "MicroPython"
+pins = [2, 4, 5, 13]
+print("Letters:", len(word))
+print("Pins:", len(pins))`,
+		notes: ["Useful before indexing list[0] or looping dynamically over i2c.scan() results."],
+		seeAlso: ["syn-lists", "syn-strings"]
+	},
+	{
+		id: "syn-enumerate-zip",
+		headword: "enumerate() / zip()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Paired Iteration (enumerate & zip)",
+		signature: "enumerate(seq, start=0)  |  zip(seq1, seq2)",
+		summary: "enumerate() yields (index, value) pairs while looping; zip() walks through two lists side-by-side.",
+		code: `names = ["LED", "Button", "Pot"]
+gpios = [2, 14, 34]
+
+for idx, name in enumerate(names, 1):
+    print(idx, name)
+
+for name, pin in zip(names, gpios):
+    print(name, "-> GPIO", pin)`,
+		notes: ["zip() stops automatically when the shortest list finishes."],
+		seeAlso: ["syn-for", "syn-tuples"]
+	},
+	{
+		id: "syn-casting",
+		headword: "type() / int() / str()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Inspecting & Converting Types",
+		signature: "type(x)  |  int(x)  |  float(x)  |  str(x)  |  bool(x)",
+		summary: "Checks what type a value currently has or converts text, floats, and integers between types safely.",
+		code: `raw_str = "42"
+num = int(raw_str)
+dec = float("3.3")
+msg = "Pin " + str(num)
+
+print(type(num), "|", num + 8)
+print(dec, "|", msg)`,
+		notes: ["Use str(number) before joining a number to text with +."],
+		seeAlso: ["syn-numbers", "syn-strings"]
+	},
+	{
+		id: "syn-math-builtins",
+		headword: "min() / max() / round()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Numeric Helpers (abs, round, min, max, sum)",
+		signature: "abs(x)  |  round(x, n)  |  min(...)  |  max(...)  |  sum(seq)",
+		summary: "Built-in math functions for smoothing noisy ADC averages, clamping PWM bounds, and rounding display values.",
+		code: `readings = [21.4, 22.1, 21.8, 22.7]
+avg = sum(readings) / len(readings)
+clamped = max(0, min(1023, 1450))
+
+print("Avg:", round(avg, 2), "Min:", min(readings))
+print("Clamped PWM:", clamped, "Abs(-9):", abs(-9))`,
+		notes: ["max(low, min(high, value)) is the cleanest one-line way to clamp sensor or servo ranges."],
+		seeAlso: ["syn-functions", "sys-math-random"]
+	},
+	{
+		id: "syn-hex-bin",
+		headword: "hex() / bin() / ord()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Base & Character Helpers (hex, bin, ord, chr)",
+		signature: "hex(n)  |  bin(n)  |  ord(ch)  |  chr(code)",
+		summary: "Formats integers into hexadecimal (for I2C addresses like 0x3c) or binary strings, and converts ASCII characters to/from numbers.",
+		code: `addr = 60
+print("OLED I2C addr:", hex(addr))
+print("Binary 13:", bin(13))
+print("ord('A'):", ord("A"), "| chr(66):", chr(66))`,
+		notes: ["Pair [hex(d) for d in i2c.scan()] to display readable bus addresses."],
+		seeAlso: ["mod-i2c", "syn-bitwise-ops"]
+	},
+	{
+		id: "syn-open",
+		headword: "open()",
+		partOfSpeech: "Built-in Function",
+		category: "Built-in Functions",
+		title: "Reading & Writing Flash / SD Files",
+		signature: "open(path, mode=\"r\")",
+		summary: "Opens a file on internal ESP32 /flash or mounted /sd storage for reading (\"r\"), overwriting (\"w\"), or appending (\"a\") CSV logs.",
+		params: [{
+			name: "path",
+			meaning: "e.g. \"/flash/config.json\" or \"/sd/telemetry.csv\"."
+		}, {
+			name: "mode",
+			meaning: "\"r\" read, \"w\" write/overwrite, \"a\" append to end."
+		}],
+		code: `with open("/sd/demo.csv", "w") as f:
+    f.write("ms,temp\\n")
+    f.write("1000,24.5\\n")
+
+with open("/sd/demo.csv", "r") as f:
+    print(f.read())`,
+		notes: ["Always wrap open() inside a with block so the file flushes and closes automatically."],
+		seeAlso: [
+			"syn-with",
+			"sys-os",
+			"sys-json"
+		]
+	},
+	{
+		id: "mod-pin",
+		headword: "machine.Pin",
+		partOfSpeech: "Class / Driver",
+		category: "machine Module",
+		title: "Digital GPIO Input & Output (Pin)",
+		signature: "Pin(id, mode=Pin.OUT|Pin.IN, pull=Pin.PULL_UP|Pin.PULL_DOWN)",
+		summary: "Controls digital 3.3V GPIO direction, internal pull-up/down resistors, and HIGH (1) / LOW (0) pin voltage levels.",
+		pythonDiff: "ESP32 GPIOs 34–39 are input-only and have no internal pull-up or pull-down resistors.",
+		params: [
+			{
+				name: "id",
+				meaning: "GPIO number on the ESP32 board (e.g. 2 for onboard LED, 14 for button)."
+			},
+			{
+				name: "mode",
+				meaning: "Pin.OUT for LEDs/relays, Pin.IN for switches/sensors."
+			},
+			{
+				name: "pull",
+				meaning: "Optional Pin.PULL_UP or Pin.PULL_DOWN."
+			}
+		],
+		code: `from machine import Pin
+from time import sleep_ms
+
+led = Pin(2, Pin.OUT)
+btn = Pin(14, Pin.IN, Pin.PULL_UP)
+
+for _ in range(4):
+    led.toggle()
+    print("LED:", led.value(), "| Button:", btn.value())
+    sleep_ms(120)`,
+		notes: ["led.on() and led.value(1) both set the pin HIGH (3.3V).", "With Pin.PULL_UP, an unpressed button reads 1 and a pressed button wired to GND reads 0."],
+		seeAlso: [
+			"mod-pwm",
+			"mod-adc",
+			"syn-import"
+		]
+	},
+	{
+		id: "mod-pwm",
+		headword: "machine.PWM",
+		partOfSpeech: "Class / Driver",
+		category: "machine Module",
+		title: "Pulse Width Modulation (PWM)",
+		signature: "PWM(Pin(id), freq=5000, duty=512)",
+		summary: "Generates rapid square-wave pulses for dimming LEDs, driving piezo buzzer tones, controlling motor speed, and positioning 50 Hz servos.",
+		pythonDiff: "ESP32 supports 10-bit duty(0..1023) alongside cross-port duty_u16(0..65535).",
+		params: [{
+			name: "freq",
+			meaning: "Carrier frequency in Hz (5000 for LEDs, 50 for servos, 200–2000 for tones)."
+		}, {
+			name: "duty",
+			meaning: "10-bit pulse width from 0 (0%) to 1023 (100%)."
+		}],
+		code: `from machine import Pin, PWM
+from time import sleep_ms
+
+led_pwm = PWM(Pin(5), freq=5000)
+for d in (128, 384, 768, 1023):
+    led_pwm.duty(d)
+    print(f"PWM 5kHz duty={d} (u16={led_pwm.duty_u16()})")
+    sleep_ms(120)`,
+		notes: ["Call pwm.deinit() when finished to release the hardware PWM channel."],
+		seeAlso: ["mod-pin", "lib-sensors-waveshare"]
+	},
+	{
+		id: "mod-adc",
+		headword: "machine.ADC",
+		partOfSpeech: "Class / Driver",
+		category: "machine Module",
+		title: "Analog-to-Digital Converter (ADC)",
+		signature: "adc = ADC(Pin(34)); adc.atten(ADC.ATTN_11DB); adc.read()",
+		summary: "Measures continuous analog voltage (0–3.3V) on ADC1 pins such as GPIO 34 and converts it into a 12-bit integer (0–4095).",
+		pythonDiff: "Default attenuation reads only up to ~1.1V; always call adc.atten(ADC.ATTN_11DB) for full 0–3.3V range.",
+		returns: ".read() returns 0–4095; .read_uv() returns microvolts.",
+		code: `from machine import Pin, ADC
+
+pot = ADC(Pin(34))
+pot.atten(ADC.ATTN_11DB)
+raw = pot.read()
+mv = pot.read_uv() // 1000
+print(f"12-bit: {raw} | Voltage: {mv} mV")`,
+		notes: ["Prefer ADC1 pins (GPIO 32–39) whenever Wi-Fi is active, because ADC2 shares hardware with the Wi-Fi radio."],
+		seeAlso: ["mod-pin", "syn-functions"]
+	},
+	{
+		id: "mod-i2c",
+		headword: "machine.I2C",
+		partOfSpeech: "Class / Driver",
+		category: "machine Module",
+		title: "Two-Wire I2C Bus (I2C)",
+		signature: "I2C(0, scl=Pin(22), sda=Pin(21), freq=400000)",
+		summary: "Shares two wires (Clock SCL and Data SDA) to talk with OLED screens (0x3C), BME280 sensors (0x76), touch controllers (0x5D), and IMUs (0x68).",
+		code: `from machine import Pin, I2C
+
+i2c = I2C(0, scl=Pin(22), sda=Pin(21))
+found = i2c.scan()
+print("Found I2C addresses:", [hex(addr) for addr in found])`,
+		notes: ["Always run i2c.scan() when testing new wiring to confirm the module address appears."],
+		seeAlso: ["lib-ssd1306", "syn-hex-bin"]
+	},
+	{
+		id: "mod-spi",
+		headword: "machine.SPI",
+		partOfSpeech: "Class / Driver",
+		category: "machine Module",
+		title: "High-Speed Serial Bus (SPI)",
+		signature: "SPI(1, baudrate=10000000, sck=Pin(18), mosi=Pin(23))",
+		summary: "Full-duplex high-speed bus used by color LCDs, e-Paper modules, and microSD card readers.",
+		pythonDiff: "Avoid GPIO 6–11 on classic ESP32 because those pins connect to the internal flash chip.",
+		code: `from machine import Pin, SPI
+
+spi = SPI(1, baudrate=10_000_000, sck=Pin(18), mosi=Pin(23))
+cs = Pin(15, Pin.OUT, value=1)
+
+cs.value(0)
+rx = spi.read(4)
+cs.value(1)
+print("SPI RX bytes:", rx)`,
+		notes: ["Pull Chip Select (CS) LOW (0) before transferring bytes and HIGH (1) right after."],
+		seeAlso: ["lib-waveshare-lcd", "lib-waveshare-epd"]
+	},
+	{
+		id: "mod-uart",
+		headword: "machine.UART",
+		partOfSpeech: "Class / Driver",
+		category: "machine Module",
+		title: "Hardware Serial Ports (UART)",
+		signature: "UART(2, baudrate=115200, tx=Pin(17), rx=Pin(16))",
+		summary: "Asynchronous TX/RX serial interface for GPS receivers, RS-485 industrial buses, Bluetooth bridges, and AT modems.",
+		runnable: false,
+		pythonDiff: "UART(0) is reserved for the USB REPL; use UART(1) or UART(2) for external modules.",
+		code: `from machine import Pin, UART
+
+uart = UART(2, baudrate=115200, tx=Pin(17), rx=Pin(16))
+uart.write("AT+GMR\\r\\n")
+if uart.any():
+    print("UART data:", uart.read())`,
+		notes: ["Hardware-only reference pattern: flash to a physical ESP32 with UART peripherals wired."],
+		seeAlso: ["mod-pin", "mod-spi"]
+	},
+	{
+		id: "mod-timer-irq",
+		headword: "machine.Timer / irq",
+		partOfSpeech: "Class / Driver",
+		category: "machine Module",
+		title: "Hardware Timers & GPIO Interrupts",
+		signature: "Timer(0).init(period=500, mode=Timer.PERIODIC, callback=fn)",
+		summary: "Runs background callbacks at fixed intervals or on GPIO rising/falling voltage edges without blocking your main loop.",
+		runnable: false,
+		pythonDiff: "Keep interrupt callbacks fast and tiny; call tim.deinit() when finished.",
+		code: `from machine import Pin, Timer
+
+led = Pin(2, Pin.OUT)
+tim = Timer(0)
+
+def heartbeat(t):
+    led.toggle()
+
+tim.init(period=500, mode=Timer.PERIODIC, callback=heartbeat)`,
+		notes: ["Hardware-only reference pattern for physical ESP32 boards; ESP32 provides 4 hardware timers (0..3)."],
+		seeAlso: ["time-utime", "mod-pin"]
+	},
+	{
+		id: "time-sleep",
+		headword: "time.sleep() / sleep_ms()",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "Pausing Execution (sleep, sleep_ms, sleep_us)",
+		signature: "time.sleep(sec)  |  time.sleep_ms(ms)",
+		summary: "Pauses the script for seconds, milliseconds (1/1000s), or microseconds (1/1,000,000s) between blinks or sensor reads.",
+		code: `from time import sleep, sleep_ms
+
+print("Waiting 150 ms...")
+sleep_ms(150)
+print("Waiting 0.2 s...")
+sleep(0.2)
+print("Timing complete!")`,
+		notes: ["Prefer sleep_ms(100) over sleep(0.1) in MicroPython to avoid floating-point allocation."],
+		seeAlso: ["time-utime", "syn-for"]
+	},
+	{
+		id: "time-utime",
+		headword: "utime.ticks_ms()",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "Non-Blocking Timers (ticks_ms & ticks_diff)",
+		signature: "t0 = utime.ticks_ms(); dt = utime.ticks_diff(utime.ticks_ms(), t0)",
+		summary: "Measures elapsed milliseconds accurately without wrapping bugs, allowing your ESP32 to read buttons and update displays simultaneously.",
+		pythonDiff: "Desktop Python uses time.monotonic(); MicroPython uses integer ticks_ms() + ticks_diff() with zero heap allocation.",
+		code: `import utime
+
+t0 = utime.ticks_ms()
+utime.sleep_ms(150)
+dt = utime.ticks_diff(utime.ticks_ms(), t0)
+print(f"Elapsed: {dt} ms")`,
+		notes: ["Always subtract timestamps using utime.ticks_diff(now, start), never now - start."],
+		seeAlso: ["time-sleep", "syn-while"]
+	},
+	{
+		id: "sys-gc",
+		headword: "gc / sys / esp32",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "Memory, Platform & Chip Diagnostics",
+		signature: "gc.mem_free()  |  gc.collect()  |  esp32.hall_sensor()",
+		summary: "Checks available ESP32 SRAM, runs garbage collection to reclaim unused objects, and reads internal chip diagnostics.",
+		pythonDiff: "gc.mem_free() and esp32.hall_sensor() are MicroPython/ESP32-specific extensions.",
+		code: `import gc, sys, esp32
+
+print("Platform:", sys.platform)
+print("Free heap:", gc.mem_free(), "bytes")
+gc.collect()
+print("Hall sensor:", esp32.hall_sensor())`,
+		notes: ["Call gc.collect() periodically in long-running Wi-Fi or MQTT loops."],
+		seeAlso: ["syn-tuples", "lib-umqtt"]
+	},
+	{
+		id: "sys-os",
+		headword: "os / uos",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "Filesystem Inspection (os.listdir, stat, remove)",
+		signature: "os.listdir(\"/flash\")  |  os.stat(path)  |  os.remove(path)",
+		summary: "Lists stored scripts and CSV files on internal flash or SD storage, inspects byte sizes, and deletes old files.",
+		code: `import os
+
+print("Flash files:", os.listdir("/flash"))
+print("SD files:", os.listdir("/sd"))`,
+		notes: ["On ESP32, boot.py runs first at power-on followed automatically by main.py."],
+		seeAlso: ["syn-open", "syn-with"]
+	},
+	{
+		id: "sys-json",
+		headword: "json / ujson",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "JSON Serialization (dumps & loads)",
+		signature: "json.dumps(dict)  |  json.loads(text)",
+		summary: "Converts Python dictionaries to JSON text for MQTT/HTTP APIs and parses incoming JSON responses back into dictionaries.",
+		code: `import json
+
+payload = {"device": "esp32", "temp": 24.5, "ok": True}
+encoded = json.dumps(payload)
+print("JSON:", encoded)
+
+decoded = json.loads(encoded)
+print("Parsed temp:", decoded["temp"])`,
+		notes: ["json and ujson refer to the same compact MicroPython JSON module."],
+		seeAlso: [
+			"syn-dicts",
+			"lib-urequests",
+			"lib-umqtt"
+		]
+	},
+	{
+		id: "sys-math-random",
+		headword: "math & random",
+		partOfSpeech: "Module",
+		category: "Timing & System",
+		title: "Trigonometry & Random Numbers",
+		signature: "math.sin(x)  |  math.sqrt(x)  |  random.randint(a, b)",
+		summary: "Provides mathematical constants/functions (pi, sin, cos, sqrt) and pseudo-random numbers for LED effects or test signals.",
+		code: `import math, random
+
+angle = math.pi / 4
+print("sin(45 deg):", round(math.sin(angle), 3))
+print("Random LED slot:", random.randint(0, 7))
+print("Random color:", random.choice(["red", "cyan", "emerald"]))`,
+		notes: ["random.randint(a, b) includes BOTH endpoints a and b (unlike range())."],
+		seeAlso: ["syn-math-builtins", "syn-range"]
+	},
+	{
+		id: "lib-dht",
+		headword: "dht.DHT22",
+		partOfSpeech: "Class / Driver",
+		category: "Sensors & Displays",
+		title: "DHT11 / DHT22 Temperature & Humidity",
+		signature: "d = dht.DHT22(Pin(4)); d.measure(); d.temperature()",
+		summary: "Reads ambient Celsius temperature and relative humidity percentage from a single-wire digital DHT sensor.",
+		code: `import dht
+from machine import Pin
+
+sensor = dht.DHT22(Pin(4))
+sensor.measure()
+print(f"Temp: {sensor.temperature():.1f} C")
+print(f"Humidity: {sensor.humidity():.1f} %")`,
+		notes: ["Always call sensor.measure() first before calling temperature() or humidity().", "On physical DHT22 chips, wait ~2 seconds between reads."],
+		seeAlso: ["mod-pin", "syn-fstrings"]
+	},
+	{
+		id: "lib-neopixel",
+		headword: "neopixel.NeoPixel",
+		partOfSpeech: "Class / Driver",
+		category: "Sensors & Displays",
+		title: "WS2812 Addressable RGB LEDs",
+		signature: "np = NeoPixel(Pin(13), 8); np[i] = (r, g, b); np.write()",
+		summary: "Controls individual RGB LEDs on a single data wire using (Red, Green, Blue) tuples from 0 to 255.",
+		code: `import neopixel
+from machine import Pin
+
+np = neopixel.NeoPixel(Pin(13), 8)
+colors = [(220, 38, 38), (217, 119, 6), (5, 150, 105), (2, 132, 199)]
+for i in range(8):
+    np[i] = colors[i % len(colors)]
+np.write()
+print("Updated 8 NeoPixels on GPIO 13")`,
+		notes: ["Changes stay buffered in memory until np.write() transmits them to the LEDs."],
+		seeAlso: ["syn-tuples", "mod-pin"]
+	},
+	{
+		id: "lib-ssd1306",
+		headword: "ssd1306.SSD1306_I2C",
+		partOfSpeech: "Class / Driver",
+		category: "Sensors & Displays",
+		title: "128×64 Monochrome I2C OLED",
+		signature: "oled = SSD1306_I2C(128, 64, i2c); oled.text(s, x, y); oled.show()",
+		summary: "Draws crisp text, pixels, lines, and rectangles onto a 0.96\" I2C OLED framebuffer.",
+		code: `from machine import Pin, I2C
+import ssd1306
+
+i2c = I2C(0, scl=Pin(22), sda=Pin(21))
+oled = ssd1306.SSD1306_I2C(128, 64, i2c)
+oled.fill(0)
+oled.rect(0, 0, 128, 64, 1)
+oled.text("MicroPython", 18, 18)
+oled.text("ESP32 OLED", 22, 36)
+oled.show()
+print("OLED frame flushed!")`,
+		notes: ["Nothing appears on screen until oled.show() pushes the framebuffer over I2C."],
+		seeAlso: ["mod-i2c", "lib-waveshare-lcd"]
+	},
+	{
+		id: "lib-waveshare-lcd",
+		headword: "waveshare_lcd",
+		partOfSpeech: "Module",
+		category: "Sensors & Displays",
+		title: "Waveshare RLCD, SPI, QSPI, RGB & MIPI LCDs",
+		signature: "waveshare_lcd.RLCD() | SPI_LCD() | QSPI_LCD() | RGB_LCD() | MIPI_LCD()",
+		summary: "Unified graphics and touch API for Waveshare 4.2\" RLCD and IPS LCD panels across SPI, QSPI, RGB, and MIPI-DSI buses.",
+		code: `import waveshare_lcd
+
+lcd = waveshare_lcd.QSPI_LCD()
+lcd.init()
+lcd.fill(0x090D16)
+lcd.fill_rect(12, 16, 136, 36, 0x0B4EA2)
+lcd.text("WAVESHARE", 34, 30, 0xFFFFFF)
+pressed, x, y = lcd.touch()
+lcd.show()
+print("Rendered QSPI UI | Touch:", pressed, x, y)`,
+		notes: ["Use rlcd.frontlight(True) on reflective RLCD panels and lcd.show() to flush any drawing."],
+		seeAlso: ["lib-waveshare-epd", "lib-ssd1306"]
+	},
+	{
+		id: "lib-waveshare-epd",
+		headword: "waveshare_epd",
+		partOfSpeech: "Module",
+		category: "Sensors & Displays",
+		title: "Waveshare 1.54\" Tri-Color e-Paper Display",
+		signature: "epd = waveshare_epd.EPD(); epd.init(); epd.text(...); epd.display()",
+		summary: "Drives ultra-low-power black/red/white e-Ink panels that retain their image even when power is removed.",
+		code: `import waveshare_epd
+
+epd = waveshare_epd.EPD()
+epd.init()
+epd.clear(0)
+epd.fill_rect(0, 0, 200, 28, 2)  # Red header
+epd.text("E-PAPER", 12, 10, 0)
+epd.text("Low Power", 12, 50, 1)
+epd.display()
+print("e-Paper refreshed!")`,
+		notes: ["Colors: 0 = Paper White, 1 = Ink Black, 2 = Accent Red."],
+		seeAlso: ["lib-waveshare-lcd", "mod-spi"]
+	},
+	{
+		id: "lib-sensors-waveshare",
+		headword: "mpu6050 / hcsr04 / Buzzer",
+		partOfSpeech: "Module",
+		category: "Sensors & Displays",
+		title: "IMU Tilt, Ultrasonic Range & Piezo Buzzer",
+		signature: "MPU6050().pitch_roll() | HCSR04().distance_cm() | Buzzer(Pin(18)).tone(hz, ms)",
+		summary: "Reads 6-axis motion tilt, ultrasonic/laser distance in centimeters, rotary encoders, 4x4 keypads, and plays PWM audio tones.",
+		code: `import mpu6050, hcsr04, waveshare
+from machine import Pin
+
+imu = mpu6050.MPU6050()
+sonar = hcsr04.HCSR04()
+bz = waveshare.Buzzer(Pin(18))
+
+pitch, roll = imu.pitch_roll()
+dist = sonar.distance_cm()
+bz.tone(660, 80)
+print(f"Pitch: {pitch} deg | Range: {dist} cm")`,
+		notes: ["Also includes vl53l0x.VL53L0X, rotary.RotaryIRQ, and keypad.Keypad4x4."],
+		seeAlso: ["mod-pwm", "mod-i2c"]
+	},
+	{
+		id: "lib-network",
+		headword: "network.WLAN",
+		partOfSpeech: "Class / Driver",
+		category: "Networking",
+		title: "Wi-Fi Station & Access Point (WLAN)",
+		signature: "sta = network.WLAN(network.STA_IF); sta.active(True); sta.connect(ssid, pw)",
+		summary: "Activates the ESP32 Wi-Fi radio, scans nearby access points, connects to a router, and reports the assigned IP address.",
+		pythonDiff: "Classic ESP32 supports 2.4 GHz 802.11 b/g/n; ESP32-C5 adds dual-band 5 GHz.",
+		code: `import network
+
+sta = network.WLAN(network.STA_IF)
+sta.active(True)
+for net in sta.scan():
+    print(f"SSID: {net[0]} | RSSI: {net[3]} dBm")`,
+		notes: ["Wait for sta.isconnected() before calling urequests or MQTTClient."],
+		seeAlso: ["lib-urequests", "lib-umqtt"]
+	},
+	{
+		id: "lib-urequests",
+		headword: "urequests",
+		partOfSpeech: "Module",
+		category: "Networking",
+		title: "HTTP Client (GET & POST)",
+		signature: "res = urequests.get(url); res.json(); res.close()",
+		summary: "Fetches weather/API JSON feeds or sends POST telemetry payloads to cloud webhooks over HTTP.",
+		pythonDiff: "Always call res.close() after reading res.text or res.json() on ESP32 so sockets do not leak RAM.",
+		code: `import urequests
+
+res = urequests.get("https://api.micropylab.local/weather")
+data = res.json()
+res.close()
+print("HTTP status:", res.status_code, "| Data:", data)`,
+		notes: ["urequests and requests both work in the Lab simulator."],
+		seeAlso: ["sys-json", "lib-network"]
+	},
+	{
+		id: "lib-umqtt",
+		headword: "umqtt.simple",
+		partOfSpeech: "Module",
+		category: "Networking",
+		title: "MQTT Publish & Subscribe (MQTTClient)",
+		signature: "c = MQTTClient(id, broker); c.connect(); c.publish(topic, msg)",
+		summary: "Lightweight IoT pub/sub messaging client for streaming sensor data and receiving remote control commands.",
+		code: `from umqtt.simple import MQTTClient
+
+client = MQTTClient("esp32-node", "broker.emqx.io")
+client.connect()
+client.publish("esp32/status", "online")
+print("Published MQTT message to esp32/status")`,
+		notes: ["Use client.set_callback(fn) and client.subscribe(\"topic\") to react to incoming packets."],
+		seeAlso: [
+			"lib-network",
+			"sys-json",
+			"sys-gc"
+		]
+	}
+];
+// src/utils/syntaxLookup.ts
+var ENTRY_BY_ID = new Map(SYNTAX_LIBRARY.map((entry) => [entry.id, entry]));
+var DOTTED_SYNTAX_MAP = {
+	"machine.Pin": "mod-pin",
+	"Pin.OUT": "mod-pin",
+	"Pin.IN": "mod-pin",
+	"Pin.PULL_UP": "mod-pin",
+	"Pin.PULL_DOWN": "mod-pin",
+	"Pin.OPEN_DRAIN": "mod-pin",
+	"Pin.IRQ_RISING": "mod-timer-irq",
+	"Pin.IRQ_FALLING": "mod-timer-irq",
+	"machine.PWM": "mod-pwm",
+	"machine.ADC": "mod-adc",
+	"ADC.ATTN_11DB": "mod-adc",
+	"ADC.ATTN_6DB": "mod-adc",
+	"ADC.ATTN_2_5DB": "mod-adc",
+	"ADC.ATTN_0DB": "mod-adc",
+	"ADC.WIDTH_12BIT": "mod-adc",
+	"machine.I2C": "mod-i2c",
+	"machine.SoftI2C": "mod-i2c",
+	"machine.SPI": "mod-spi",
+	"machine.UART": "mod-uart",
+	"machine.Timer": "mod-timer-irq",
+	"Timer.PERIODIC": "mod-timer-irq",
+	"Timer.ONE_SHOT": "mod-timer-irq",
+	"machine.freq": "mod-pwm",
+	"time.sleep": "time-sleep",
+	"time.sleep_ms": "time-sleep",
+	"time.sleep_us": "time-sleep",
+	"utime.sleep": "time-sleep",
+	"utime.sleep_ms": "time-sleep",
+	"utime.sleep_us": "time-sleep",
+	"time.ticks_ms": "time-utime",
+	"time.ticks_us": "time-utime",
+	"time.ticks_diff": "time-utime",
+	"time.ticks_add": "time-utime",
+	"utime.ticks_ms": "time-utime",
+	"utime.ticks_us": "time-utime",
+	"utime.ticks_diff": "time-utime",
+	"utime.ticks_add": "time-utime",
+	"gc.mem_free": "sys-gc",
+	"gc.mem_alloc": "sys-gc",
+	"gc.collect": "sys-gc",
+	"esp32.hall_sensor": "sys-gc",
+	"esp32.raw_temperature": "sys-gc",
+	"sys.platform": "sys-gc",
+	"sys.implementation": "sys-gc",
+	"os.listdir": "sys-os",
+	"os.stat": "sys-os",
+	"os.remove": "sys-os",
+	"os.mkdir": "sys-os",
+	"uos.listdir": "sys-os",
+	"uos.stat": "sys-os",
+	"uos.remove": "sys-os",
+	"uos.mkdir": "sys-os",
+	"json.dumps": "sys-json",
+	"json.loads": "sys-json",
+	"ujson.dumps": "sys-json",
+	"ujson.loads": "sys-json",
+	"math.sin": "sys-math-random",
+	"math.cos": "sys-math-random",
+	"math.tan": "sys-math-random",
+	"math.sqrt": "sys-math-random",
+	"math.pow": "sys-math-random",
+	"math.floor": "sys-math-random",
+	"math.ceil": "sys-math-random",
+	"math.pi": "sys-math-random",
+	"random.randint": "sys-math-random",
+	"random.random": "sys-math-random",
+	"random.choice": "sys-math-random",
+	"dht.DHT22": "lib-dht",
+	"dht.DHT11": "lib-dht",
+	"neopixel.NeoPixel": "lib-neopixel",
+	"ssd1306.SSD1306_I2C": "lib-ssd1306",
+	"waveshare_lcd.RLCD": "lib-waveshare-lcd",
+	"waveshare_lcd.SPI_LCD": "lib-waveshare-lcd",
+	"waveshare_lcd.QSPI_LCD": "lib-waveshare-lcd",
+	"waveshare_lcd.RGB_LCD": "lib-waveshare-lcd",
+	"waveshare_lcd.MIPI_LCD": "lib-waveshare-lcd",
+	"waveshare_lcd.RGB565": "lib-waveshare-lcd",
+	"waveshare.RLCD": "lib-waveshare-lcd",
+	"waveshare.SPI_LCD": "lib-waveshare-lcd",
+	"waveshare.QSPI_LCD": "lib-waveshare-lcd",
+	"waveshare.RGB_LCD": "lib-waveshare-lcd",
+	"waveshare.MIPI_LCD": "lib-waveshare-lcd",
+	"waveshare.Buzzer": "lib-sensors-waveshare",
+	"waveshare_epd.EPD": "lib-waveshare-epd",
+	"waveshare_epd.EPD_1in54_V2": "lib-waveshare-epd",
+	"epd1in54.EPD": "lib-waveshare-epd",
+	"epd1in54.EPD_1in54_V2": "lib-waveshare-epd",
+	"network.WLAN": "lib-network",
+	"network.STA_IF": "lib-network",
+	"network.AP_IF": "lib-network",
+	"urequests.get": "lib-urequests",
+	"urequests.post": "lib-urequests",
+	"urequests.put": "lib-urequests",
+	"urequests.delete": "lib-urequests",
+	"requests.get": "lib-urequests",
+	"requests.post": "lib-urequests",
+	"umqtt.simple": "lib-umqtt",
+	"simple.MQTTClient": "lib-umqtt"
+};
+var TOKEN_SYNTAX_MAP = {
+	if: "syn-if-else",
+	elif: "syn-if-else",
+	else: "syn-if-else",
+	for: "syn-for",
+	while: "syn-while",
+	break: "syn-break-continue",
+	continue: "syn-break-continue",
+	pass: "syn-break-continue",
+	def: "syn-functions",
+	return: "syn-return",
+	import: "syn-import",
+	from: "syn-import",
+	as: "syn-import",
+	try: "syn-try-except",
+	except: "syn-try-except",
+	finally: "syn-try-except",
+	raise: "syn-try-except",
+	with: "syn-with",
+	class: "syn-class",
+	True: "syn-bool-none",
+	False: "syn-bool-none",
+	None: "syn-bool-none",
+	bool: "syn-casting",
+	int: "syn-casting",
+	float: "syn-casting",
+	str: "syn-casting",
+	list: "syn-lists",
+	tuple: "syn-tuples",
+	dict: "syn-dicts",
+	and: "syn-logic-ops",
+	or: "syn-logic-ops",
+	not: "syn-logic-ops",
+	in: "syn-logic-ops",
+	is: "syn-bool-none",
+	print: "syn-print",
+	range: "syn-range",
+	len: "syn-len",
+	enumerate: "syn-enumerate-zip",
+	zip: "syn-enumerate-zip",
+	type: "syn-casting",
+	abs: "syn-math-builtins",
+	round: "syn-math-builtins",
+	min: "syn-math-builtins",
+	max: "syn-math-builtins",
+	sum: "syn-math-builtins",
+	hex: "syn-hex-bin",
+	bin: "syn-hex-bin",
+	ord: "syn-hex-bin",
+	chr: "syn-hex-bin",
+	open: "syn-open",
+	strip: "syn-strings",
+	split: "syn-strings",
+	upper: "syn-strings",
+	lower: "syn-strings",
+	replace: "syn-strings",
+	join: "syn-strings",
+	startswith: "syn-strings",
+	endswith: "syn-strings",
+	append: "syn-lists",
+	extend: "syn-lists",
+	pop: "syn-lists",
+	keys: "syn-dicts",
+	values: "syn-dicts",
+	items: "syn-dicts",
+	machine: "mod-pin",
+	Pin: "mod-pin",
+	OUT: "mod-pin",
+	IN: "mod-pin",
+	PULL_UP: "mod-pin",
+	PULL_DOWN: "mod-pin",
+	OPEN_DRAIN: "mod-pin",
+	on: "mod-pin",
+	off: "mod-pin",
+	toggle: "mod-pin",
+	PWM: "mod-pwm",
+	duty: "mod-pwm",
+	duty_u16: "mod-pwm",
+	freq: "mod-pwm",
+	deinit: "mod-pwm",
+	ADC: "mod-adc",
+	atten: "mod-adc",
+	ATTN_11DB: "mod-adc",
+	ATTN_6DB: "mod-adc",
+	ATTN_2_5DB: "mod-adc",
+	ATTN_0DB: "mod-adc",
+	WIDTH_12BIT: "mod-adc",
+	I2C: "mod-i2c",
+	SoftI2C: "mod-i2c",
+	scan: "mod-i2c",
+	SPI: "mod-spi",
+	UART: "mod-uart",
+	Timer: "mod-timer-irq",
+	irq: "mod-timer-irq",
+	PERIODIC: "mod-timer-irq",
+	ONE_SHOT: "mod-timer-irq",
+	time: "time-sleep",
+	sleep: "time-sleep",
+	sleep_ms: "time-sleep",
+	sleep_us: "time-sleep",
+	utime: "time-utime",
+	ticks_ms: "time-utime",
+	ticks_us: "time-utime",
+	ticks_diff: "time-utime",
+	ticks_add: "time-utime",
+	gc: "sys-gc",
+	mem_free: "sys-gc",
+	mem_alloc: "sys-gc",
+	collect: "sys-gc",
+	sys: "sys-gc",
+	esp32: "sys-gc",
+	hall_sensor: "sys-gc",
+	raw_temperature: "sys-gc",
+	os: "sys-os",
+	uos: "sys-os",
+	listdir: "sys-os",
+	stat: "sys-os",
+	remove: "sys-os",
+	mkdir: "sys-os",
+	json: "sys-json",
+	ujson: "sys-json",
+	dumps: "sys-json",
+	loads: "sys-json",
+	math: "sys-math-random",
+	random: "sys-math-random",
+	sin: "sys-math-random",
+	cos: "sys-math-random",
+	sqrt: "sys-math-random",
+	randint: "sys-math-random",
+	choice: "sys-math-random",
+	dht: "lib-dht",
+	DHT22: "lib-dht",
+	DHT11: "lib-dht",
+	measure: "lib-dht",
+	temperature: "lib-dht",
+	humidity: "lib-dht",
+	neopixel: "lib-neopixel",
+	NeoPixel: "lib-neopixel",
+	ssd1306: "lib-ssd1306",
+	SSD1306_I2C: "lib-ssd1306",
+	waveshare_lcd: "lib-waveshare-lcd",
+	waveshare: "lib-waveshare-lcd",
+	RLCD: "lib-waveshare-lcd",
+	SPI_LCD: "lib-waveshare-lcd",
+	QSPI_LCD: "lib-waveshare-lcd",
+	RGB_LCD: "lib-waveshare-lcd",
+	MIPI_LCD: "lib-waveshare-lcd",
+	ST7789: "lib-waveshare-lcd",
+	st7789: "lib-waveshare-lcd",
+	rlcd: "lib-waveshare-lcd",
+	qspi_lcd: "lib-waveshare-lcd",
+	rgb_lcd: "lib-waveshare-lcd",
+	mipi_dsi: "lib-waveshare-lcd",
+	RGB565: "lib-waveshare-lcd",
+	waveshare_epd: "lib-waveshare-epd",
+	epd1in54: "lib-waveshare-epd",
+	EPD: "lib-waveshare-epd",
+	EPD_1in54_V2: "lib-waveshare-epd",
+	mpu6050: "lib-sensors-waveshare",
+	MPU6050: "lib-sensors-waveshare",
+	hcsr04: "lib-sensors-waveshare",
+	HCSR04: "lib-sensors-waveshare",
+	vl53l0x: "lib-sensors-waveshare",
+	VL53L0X: "lib-sensors-waveshare",
+	Buzzer: "lib-sensors-waveshare",
+	pitch_roll: "lib-sensors-waveshare",
+	distance_cm: "lib-sensors-waveshare",
+	rotary: "lib-sensors-waveshare",
+	RotaryIRQ: "lib-sensors-waveshare",
+	keypad: "lib-sensors-waveshare",
+	Keypad4x4: "lib-sensors-waveshare",
+	gt911: "lib-sensors-waveshare",
+	GT911: "lib-sensors-waveshare",
+	bme280: "lib-sensors-waveshare",
+	BME280: "lib-sensors-waveshare",
+	network: "lib-network",
+	WLAN: "lib-network",
+	STA_IF: "lib-network",
+	AP_IF: "lib-network",
+	ifconfig: "lib-network",
+	isconnected: "lib-network",
+	urequests: "lib-urequests",
+	requests: "lib-urequests",
+	umqtt: "lib-umqtt",
+	MQTTClient: "lib-umqtt",
+	publish: "lib-umqtt",
+	subscribe: "lib-umqtt",
+	check_msg: "lib-umqtt"
+};
+function isIdentChar(ch) {
+	return ch >= "a" && ch <= "z" || ch >= "A" && ch <= "Z" || ch >= "0" && ch <= "9" || ch === "_";
+}
+function isIdentStart(ch) {
+	return ch >= "a" && ch <= "z" || ch >= "A" && ch <= "Z" || ch === "_";
+}
+function isColInStringOrComment(lineText, colIdx) {
+	let quote = null;
+	for (let i = 0; i <= colIdx && i < lineText.length; i++) {
+		const ch = lineText[i];
+		if (quote) {
+			if (ch === "\\") {
+				i++;
+				continue;
+			}
+			if (ch === quote) {
+				if (i === colIdx) return true;
+				quote = null;
+			}
+			if (i === colIdx) return true;
+		} else {
+			if (ch === "#") return true;
+			if (ch === "\"" || ch === "'") {
+				quote = ch;
+				if (i === colIdx) return true;
+			}
+		}
+	}
+	return false;
+}
+function findHoveredSyntaxEntry(lineText, colIdx) {
+	if (!lineText || colIdx < 0 || colIdx >= lineText.length) return null;
+	if (!isIdentChar(lineText[colIdx])) return null;
+	if (isColInStringOrComment(lineText, colIdx)) return null;
+	let start = colIdx;
+	while (start > 0 && isIdentChar(lineText[start - 1])) start--;
+	let end = colIdx + 1;
+	while (end < lineText.length && isIdentChar(lineText[end])) end++;
+	const token = lineText.slice(start, end);
+	if (!token || !isIdentStart(token[0])) return null;
+	let qualifiedName = token;
+	let entryId;
+	if (start >= 2 && lineText[start - 1] === ".") {
+		let leftStart = start - 2;
+		while (leftStart > 0 && isIdentChar(lineText[leftStart - 1])) leftStart--;
+		const leftToken = lineText.slice(leftStart, start - 1);
+		if (leftToken && isIdentStart(leftToken[0])) {
+			const dotted = `${leftToken}.${token}`;
+			if (DOTTED_SYNTAX_MAP[dotted]) {
+				entryId = DOTTED_SYNTAX_MAP[dotted];
+				qualifiedName = dotted;
+			}
+		}
+	}
+	if (!entryId) entryId = TOKEN_SYNTAX_MAP[token];
+	if (!entryId) return null;
+	const entry = ENTRY_BY_ID.get(entryId);
+	if (!entry) return null;
+	return {
+		entry,
+		token,
+		qualifiedName,
+		startCol: start,
+		endCol: end
+	};
+}
 // src/components/CodeEditor.tsx
 var EDITOR_FONT_STORAGE_KEY = "micropy_lab_editor_font_v1";
 function loadEditorFontSize() {
@@ -47602,7 +49040,8 @@ var ACCESSORY_TOKENS = [
 		title: "Insert sleep call"
 	}
 ];
-function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h-[300px]", ariaLabel = "MicroPython code editor", breakpoints, onToggleBreakpoint, activeDebugLine = null, enableSyntaxAssist = false, boardSpec, onCursorChange, onCursorPinsChange, highlightedPin = null, externalJumpPin = null, externalCaret = null, filenameLabel = "main.py", extraModules, showAccessoryBar = true }) {
+function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h-[300px]", ariaLabel = "MicroPython code editor", breakpoints, onToggleBreakpoint, activeDebugLine = null, enableSyntaxAssist = false, boardSpec, onCursorChange, onCursorPinsChange, highlightedPin = null, externalJumpPin = null, externalCaret = null, filenameLabel = "main.py", extraModules, showAccessoryBar = true, onOpenSyntaxEntry }) {
+	const editorRootRef = (0, import_react.useRef)(null);
 	const textareaRef = (0, import_react.useRef)(null);
 	const gutterRef = (0, import_react.useRef)(null);
 	const highlightRef = (0, import_react.useRef)(null);
@@ -47617,6 +49056,11 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		top: 40,
 		left: 64
 	});
+	const [hoverMatch, setHoverMatch] = (0, import_react.useState)(null);
+	const hoverOpenTimerRef = (0, import_react.useRef)(null);
+	const hoverCloseTimerRef = (0, import_react.useRef)(null);
+	const isPointerOverTooltipRef = (0, import_react.useRef)(false);
+	const charWidthCacheRef = (0, import_react.useRef)(null);
 	const undoStackRef = (0, import_react.useRef)([]);
 	const redoStackRef = (0, import_react.useRef)([]);
 	const lastCommittedValueRef = (0, import_react.useRef)(value);
@@ -47707,7 +49151,137 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		return set;
 	}, [lines, highlightedPin]);
 	const activeLineDiagnostic = diagnosticByLine.get(cursorLine);
+	const clearHoverTimers = () => {
+		if (hoverOpenTimerRef.current !== null) {
+			window.clearTimeout(hoverOpenTimerRef.current);
+			hoverOpenTimerRef.current = null;
+		}
+		if (hoverCloseTimerRef.current !== null) {
+			window.clearTimeout(hoverCloseTimerRef.current);
+			hoverCloseTimerRef.current = null;
+		}
+	};
+	const dismissHoverTooltip = () => {
+		clearHoverTimers();
+		isPointerOverTooltipRef.current = false;
+		setHoverMatch(null);
+	};
+	(0, import_react.useEffect)(() => {
+		return () => {
+			clearHoverTimers();
+		};
+	}, []);
+	const measureMonoCharWidth = (el) => {
+		const fontKey = getComputedStyle(el).font || `${fontSize}px monospace`;
+		if (charWidthCacheRef.current && charWidthCacheRef.current.font === fontKey) return charWidthCacheRef.current.width;
+		try {
+			const ctx = document.createElement("canvas").getContext("2d");
+			if (ctx) {
+				ctx.font = fontKey;
+				const measured = ctx.measureText("MMMMMMMMMM").width / 10;
+				if (measured > 0) {
+					charWidthCacheRef.current = {
+						font: fontKey,
+						width: measured
+					};
+					return measured;
+				}
+			}
+		} catch {}
+		return fontSize * .602;
+	};
+	const scheduleHoverClose = (delayMs = 220) => {
+		if (hoverCloseTimerRef.current !== null) window.clearTimeout(hoverCloseTimerRef.current);
+		hoverCloseTimerRef.current = window.setTimeout(() => {
+			hoverCloseTimerRef.current = null;
+			if (!isPointerOverTooltipRef.current) setHoverMatch(null);
+		}, delayMs);
+	};
+	const handleTextareaMouseMove = (e) => {
+		if (e.nativeEvent.pointerType === "touch" || completions.length > 0) {
+			if (hoverMatch) dismissHoverTooltip();
+			return;
+		}
+		const textarea = textareaRef.current;
+		const root = editorRootRef.current;
+		if (!textarea || !root) return;
+		const rect = textarea.getBoundingClientRect();
+		const rootRect = root.getBoundingClientRect();
+		const computed = getComputedStyle(textarea);
+		const padTop = parseFloat(computed.paddingTop) || 14;
+		const padLeft = parseFloat(computed.paddingLeft) || 16;
+		const yInContent = e.clientY - rect.top - padTop + textarea.scrollTop;
+		const xInContent = e.clientX - rect.left - padLeft + textarea.scrollLeft;
+		if (yInContent < 0 || xInContent < 0) {
+			if (hoverOpenTimerRef.current !== null) {
+				window.clearTimeout(hoverOpenTimerRef.current);
+				hoverOpenTimerRef.current = null;
+			}
+			if (hoverMatch) scheduleHoverClose(220);
+			return;
+		}
+		const rowIdx = Math.floor(yInContent / lineHeightPx);
+		const lineText = lines[rowIdx];
+		if (rowIdx < 0 || rowIdx >= lines.length || !lineText) {
+			if (hoverOpenTimerRef.current !== null) {
+				window.clearTimeout(hoverOpenTimerRef.current);
+				hoverOpenTimerRef.current = null;
+			}
+			if (hoverMatch) scheduleHoverClose(220);
+			return;
+		}
+		const charWidth = measureMonoCharWidth(textarea);
+		const match = findHoveredSyntaxEntry(lineText, Math.floor(xInContent / charWidth));
+		if (!match) {
+			if (hoverOpenTimerRef.current !== null) {
+				window.clearTimeout(hoverOpenTimerRef.current);
+				hoverOpenTimerRef.current = null;
+			}
+			if (hoverMatch) scheduleHoverClose(220);
+			return;
+		}
+		if (hoverCloseTimerRef.current !== null) {
+			window.clearTimeout(hoverCloseTimerRef.current);
+			hoverCloseTimerRef.current = null;
+		}
+		const lineNum = rowIdx + 1;
+		if (hoverMatch && hoverMatch.line === lineNum && hoverMatch.startCol === match.startCol && hoverMatch.endCol === match.endCol && hoverMatch.entry.id === match.entry.id) return;
+		const tokenLeftInTextarea = padLeft + match.startCol * charWidth - textarea.scrollLeft;
+		const tokenTopInTextarea = padTop + rowIdx * lineHeightPx - textarea.scrollTop;
+		const tokenLeftInRoot = rect.left - rootRect.left + tokenLeftInTextarea;
+		const tokenTopInRoot = rect.top - rootRect.top + tokenTopInTextarea;
+		const tooltipWidth = Math.min(320, Math.max(240, rootRect.width - 16));
+		const left = Math.max(8, Math.min(tokenLeftInRoot, rootRect.width - tooltipWidth - 8));
+		const placeBelow = tokenTopInRoot < 156;
+		const top = placeBelow ? tokenTopInRoot + lineHeightPx + 6 : tokenTopInRoot - 6;
+		const nextHover = {
+			entry: match.entry,
+			qualifiedName: match.qualifiedName,
+			line: lineNum,
+			startCol: match.startCol,
+			endCol: match.endCol,
+			top,
+			left,
+			placeBelow,
+			highlightLeftPx: tokenLeftInTextarea,
+			highlightWidthPx: (match.endCol - match.startCol) * charWidth
+		};
+		if (hoverOpenTimerRef.current !== null) window.clearTimeout(hoverOpenTimerRef.current);
+		const openDelay = hoverMatch ? 75 : 160;
+		hoverOpenTimerRef.current = window.setTimeout(() => {
+			hoverOpenTimerRef.current = null;
+			setHoverMatch(nextHover);
+		}, openDelay);
+	};
+	const handleTextareaMouseLeave = () => {
+		if (hoverOpenTimerRef.current !== null) {
+			window.clearTimeout(hoverOpenTimerRef.current);
+			hoverOpenTimerRef.current = null;
+		}
+		if (hoverMatch) scheduleHoverClose(220);
+	};
 	const syncScroll = () => {
+		if (hoverMatch) dismissHoverTooltip();
 		if (textareaRef.current) {
 			if (gutterRef.current) gutterRef.current.scrollTop = textareaRef.current.scrollTop;
 			if (highlightRef.current) highlightRef.current.scrollTop = textareaRef.current.scrollTop;
@@ -47737,7 +49311,10 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		setReplaceStart(res.replaceStart);
 		setCursorPos(pos);
 		setSelectedCompletionIdx(0);
-		if (res.items.length > 0) computePopupPosition(nextValue, pos);
+		if (res.items.length > 0) {
+			dismissHoverTooltip();
+			computePopupPosition(nextValue, pos);
+		}
 	};
 	const applyCompletion = (item) => {
 		const el = textareaRef.current;
@@ -47786,6 +49363,7 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		if (firstMatchIdx >= 0) jumpToLine(firstMatchIdx + 1);
 	}, [externalJumpPin?.key]);
 	const handleChange = (nextValue, pos) => {
+		if (hoverMatch) dismissHoverTooltip();
 		commitInternalChange(nextValue);
 		setCursorPos(pos);
 		onCursorChange?.(pos);
@@ -47827,6 +49405,7 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 		});
 	};
 	const handleKeyDown = (e) => {
+		if (e.key === "Escape" && hoverMatch) dismissHoverTooltip();
 		if (readOnly) return;
 		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
 			e.preventDefault();
@@ -47901,352 +49480,442 @@ function CodeEditor({ value, onChange, readOnly = false, minHeightClass = "min-h
 	const canUndo = undoStackRef.current.length > 0;
 	const canRedo = redoStackRef.current.length > 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-2",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-slate-950 text-slate-100 rounded-2xl border border-slate-800 overflow-hidden",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between gap-2 px-3 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px] font-mono text-slate-400",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 min-w-0",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-slate-200 font-semibold truncate",
-								children: filenameLabel
-							}),
-							cursorLinePins.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "hidden xs:inline-flex items-center gap-1 text-[10px] text-emerald-300 font-semibold truncate",
-								children: ["· ", cursorLinePins.map((p) => `IO${p}`).join(", ")]
-							}),
-							canToggleBp && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "hidden md:inline text-slate-500 truncate",
-								children: "· Tap line # for breakpoint"
+		ref: editorRootRef,
+		className: "relative space-y-2",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "bg-slate-950 text-slate-100 rounded-2xl border border-slate-800 overflow-hidden",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-2 px-3 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px] font-mono text-slate-400",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 min-w-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-slate-200 font-semibold truncate",
+									children: filenameLabel
+								}),
+								cursorLinePins.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "hidden xs:inline-flex items-center gap-1 text-[10px] text-emerald-300 font-semibold truncate",
+									children: ["· ", cursorLinePins.map((p) => `IO${p}`).join(", ")]
+								}),
+								canToggleBp && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "hidden md:inline text-slate-500 truncate",
+									children: "· Tap line # for breakpoint"
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5 shrink-0 tabular-nums",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-slate-300 hidden sm:inline",
+									children: [
+										"Ln ",
+										cursorLine,
+										", Col ",
+										cursorCol
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-slate-300 sm:hidden",
+									children: [
+										"L",
+										cursorLine,
+										":",
+										cursorCol
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-slate-600",
+									"aria-hidden": "true",
+									children: "·"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "inline-flex items-center gap-0.5 bg-slate-800/80 rounded-lg p-0.5",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setFontSize((s) => Math.max(11, s - 1)),
+											disabled: fontSize <= 11,
+											title: "Decrease editor font size",
+											"aria-label": "Decrease editor font size",
+											className: "w-7 h-6 rounded-md inline-flex items-center justify-center text-slate-300 hover:bg-slate-700 disabled:opacity-35 transition-colors",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomOut, { className: "w-3.5 h-3.5" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "px-1 text-[10px] text-slate-300 min-w-[26px] text-center",
+											children: fontSize
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setFontSize((s) => Math.min(18, s + 1)),
+											disabled: fontSize >= 18,
+											title: "Increase editor font size",
+											"aria-label": "Increase editor font size",
+											className: "w-7 h-6 rounded-md inline-flex items-center justify-center text-slate-300 hover:bg-slate-700 disabled:opacity-35 transition-colors",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomIn, { className: "w-3.5 h-3.5" })
+										})
+									]
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: `relative flex overflow-hidden ${minHeightClass}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							ref: gutterRef,
+							"aria-label": "Line numbers",
+							style: {
+								fontSize: `${Math.max(11, fontSize - 1)}px`,
+								lineHeight: `${lineHeightPx}px`
+							},
+							className: `${gutterWidthClass} shrink-0 pt-3.5 pb-7 text-right font-mono text-slate-500 bg-slate-900/90 border-r border-slate-800 select-none overflow-hidden tabular-nums`,
+							children: lines.map((_, idx) => {
+								const lineNum = idx + 1;
+								const hasBp = breakpoints?.has(lineNum) ?? false;
+								const isCurrent = activeDebugLine === lineNum;
+								const isCursorLine = cursorLine === lineNum && !isCurrent;
+								const isPinLinked = highlightedPinLines.has(lineNum);
+								const diag = diagnosticByLine.get(lineNum);
+								const diagTitle = diag ? `${diag.message}` : void 0;
+								const rowTone = isCurrent ? "bg-amber-500/25 text-amber-300 font-bold" : diag?.severity === "error" ? "bg-rose-500/15 text-rose-300 font-semibold" : diag?.severity === "warning" ? "text-amber-300" : isPinLinked ? "bg-emerald-500/20 text-emerald-300 font-semibold" : isCursorLine ? "bg-slate-800/70 text-slate-200 font-semibold" : "";
+								if (!canToggleBp) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									title: diagTitle,
+									style: {
+										height: `${lineHeightPx}px`,
+										lineHeight: `${lineHeightPx}px`
+									},
+									className: `px-2.5 flex items-center justify-end gap-1 ${rowTone}`,
+									children: [diag && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[10px]",
+										children: diag.severity === "error" ? "!" : "▲"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lineNum })]
+								}, idx);
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onToggleBreakpoint?.(lineNum),
+									title: diagTitle ? `${diagTitle} (click to toggle breakpoint)` : hasBp ? `Remove breakpoint on line ${lineNum}` : `Set breakpoint on line ${lineNum}`,
+									"aria-label": hasBp ? `Remove breakpoint on line ${lineNum}` : `Set breakpoint on line ${lineNum}`,
+									"aria-pressed": hasBp,
+									style: {
+										height: `${lineHeightPx}px`,
+										lineHeight: `${lineHeightPx}px`
+									},
+									className: `w-full px-2 flex items-center justify-between gap-1 text-right hover:bg-slate-800/80 transition-colors ${rowTone}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "w-3.5 flex items-center justify-center shrink-0",
+										children: hasBp ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `w-2.5 h-2.5 rounded-full ${isCurrent ? "bg-rose-400 ring-2 ring-amber-300" : "bg-rose-500"}` }) : isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[10px] leading-none text-amber-300",
+											children: "▶"
+										}) : diag ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: `text-[10px] font-bold leading-none ${diag.severity === "error" ? "text-rose-400" : "text-amber-400"}`,
+											children: diag.severity === "error" ? "!" : "▲"
+										}) : null
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lineNum })]
+								}, idx);
 							})
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-1.5 shrink-0 tabular-nums",
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative flex-1 min-w-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									ref: highlightRef,
+									"aria-hidden": "true",
+									className: "pointer-events-none absolute inset-0 pt-3.5 pb-7 overflow-hidden",
+									children: lines.map((_, idx) => {
+										const lineNum = idx + 1;
+										const hasBp = breakpoints?.has(lineNum) ?? false;
+										const isCurrent = activeDebugLine === lineNum;
+										const isCursorLine = cursorLine === lineNum && !isCurrent;
+										const isPinLinked = highlightedPinLines.has(lineNum);
+										const diag = diagnosticByLine.get(lineNum);
+										const isHoveredLine = hoverMatch?.line === lineNum;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											style: { height: `${lineHeightPx}px` },
+											className: `relative w-full ${isCurrent ? "bg-amber-400/20 border-y border-amber-400/40" : diag?.severity === "error" ? "bg-rose-500/20 border-l-2 border-rose-500 border-b border-rose-500/45" : diag?.severity === "warning" ? "bg-amber-500/12 border-l-2 border-amber-400" : isPinLinked ? "bg-emerald-500/16 border-y border-emerald-400/35" : hasBp ? "bg-rose-500/10" : isCursorLine ? "bg-slate-800/35" : ""}`,
+											children: isHoveredLine && hoverMatch && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												style: {
+													left: `${hoverMatch.highlightLeftPx}px`,
+													width: `${hoverMatch.highlightWidthPx}px`
+												},
+												className: "absolute inset-y-0 bg-emerald-400/20 border-b-2 border-emerald-400/80 rounded-xs"
+											})
+										}, idx);
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+									ref: textareaRef,
+									"aria-label": ariaLabel,
+									value,
+									onChange: (e) => handleChange(e.target.value, e.currentTarget.selectionStart),
+									onSelect: handleSelectionSync,
+									onMouseMove: handleTextareaMouseMove,
+									onMouseLeave: handleTextareaMouseLeave,
+									onBlur: () => {
+										setTimeout(() => setCompletions([]), 160);
+										scheduleHoverClose(180);
+									},
+									onScroll: syncScroll,
+									onKeyDown: handleKeyDown,
+									readOnly,
+									wrap: "off",
+									spellCheck: false,
+									autoCapitalize: "off",
+									autoComplete: "off",
+									autoCorrect: "off",
+									style: {
+										fontSize: `${fontSize}px`,
+										lineHeight: `${lineHeightPx}px`
+									},
+									className: "code-input relative z-10 w-full h-full resize-none bg-transparent pt-3.5 pb-7 px-4 font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none overflow-auto whitespace-pre"
+								}),
+								enableSyntaxAssist && completions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									role: "listbox",
+									"aria-label": "MicroPython auto-complete suggestions",
+									style: {
+										top: `${popupCoords.top}px`,
+										left: `${popupCoords.left}px`
+									},
+									className: "absolute z-30 w-72 max-w-[calc(100%-16px)] bg-slate-900 border border-slate-700 rounded-xl m3-elev-3 overflow-hidden",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "px-2.5 py-1 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between text-[10px] text-slate-400",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "inline-flex items-center gap-1 font-medium text-emerald-300",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3" }), "ESP32 Suggestions"]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tab / Enter" })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+										className: "max-h-52 overflow-y-auto divide-y divide-slate-800/70",
+										children: completions.map((item, idx) => {
+											const active = idx === selectedCompletionIdx;
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												role: "option",
+												"aria-selected": active,
+												onMouseDown: (e) => {
+													e.preventDefault();
+													applyCompletion(item);
+												},
+												className: `w-full text-left px-3 py-2 flex flex-col gap-0.5 transition-colors ${active ? "bg-emerald-950/90 text-white" : "hover:bg-slate-800/70 text-slate-200"}`,
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2 text-xs",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-mono font-semibold text-emerald-300 truncate",
+														children: item.label
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-mono text-[10px] text-slate-400 shrink-0",
+														children: item.kind
+													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[11px] text-slate-400 truncate",
+													children: item.detail
+												})]
+											}) }, `${item.label}-${idx}`);
+										})
+									})]
+								})
+							]
+						})]
+					}),
+					showAccessoryBar && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"aria-label": "Touch MicroPython coding accessory bar",
+						className: "flex items-center gap-1 px-2 py-1.5 bg-slate-900 border-t border-slate-800 overflow-x-auto no-scrollbar",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "text-slate-300 hidden sm:inline",
-								children: [
-									"Ln ",
-									cursorLine,
-									", Col ",
-									cursorCol
-								]
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onMouseDown: (e) => e.preventDefault(),
+								onClick: handleUndo,
+								disabled: !canUndo,
+								title: "Undo edit",
+								"aria-label": "Undo edit",
+								className: "m3-pressable min-w-[34px] min-h-[34px] rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-30 inline-flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Undo2, { className: "w-3.5 h-3.5" })
 							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onMouseDown: (e) => e.preventDefault(),
+								onClick: handleRedo,
+								disabled: !canRedo,
+								title: "Redo edit",
+								"aria-label": "Redo edit",
+								className: "m3-pressable min-w-[34px] min-h-[34px] rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-30 inline-flex items-center justify-center shrink-0 mr-1",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Redo2, { className: "w-3.5 h-3.5" })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "w-px h-5 bg-slate-700 shrink-0 mr-1",
+								"aria-hidden": "true"
+							}),
+							ACCESSORY_TOKENS.map((tok) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								title: tok.title,
+								onMouseDown: (e) => e.preventDefault(),
+								onClick: () => handleAccessoryInsert(tok),
+								className: "m3-pressable min-h-[34px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0",
+								children: tok.label
+							}, tok.label))
+						]
+					})
+				]
+			}),
+			hoverMatch && completions.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				role: "region",
+				"aria-label": `Quick documentation for ${hoverMatch.qualifiedName}`,
+				onMouseEnter: () => {
+					isPointerOverTooltipRef.current = true;
+					if (hoverCloseTimerRef.current !== null) {
+						window.clearTimeout(hoverCloseTimerRef.current);
+						hoverCloseTimerRef.current = null;
+					}
+				},
+				onMouseLeave: () => {
+					isPointerOverTooltipRef.current = false;
+					scheduleHoverClose(160);
+				},
+				style: {
+					top: `${hoverMatch.top}px`,
+					left: `${hoverMatch.left}px`,
+					transform: hoverMatch.placeBelow ? "none" : "translateY(-100%)"
+				},
+				className: "absolute z-40 w-[300px] sm:w-[320px] max-w-[calc(100%-16px)] bg-md-card text-md-on-surface border border-md-outline-variant/70 rounded-2xl p-3.5 m3-elev-3 space-y-2",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-start justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5 text-[11px] text-md-on-surface-variant",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: hoverMatch.entry.partOfSpeech }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										"aria-hidden": "true",
+										children: "·"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: hoverMatch.entry.category
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "font-mono text-xs font-bold text-md-primary truncate",
+								children: hoverMatch.qualifiedName
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-mono text-[10px] text-md-on-surface-variant shrink-0",
+							children: hoverMatch.entry.headword
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "font-mono text-[11px] text-md-on-tertiary-container bg-md-tertiary-container/45 rounded-lg px-2.5 py-1.5 truncate",
+						children: hoverMatch.entry.signature
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-md-on-surface-variant leading-relaxed line-clamp-3",
+						children: hoverMatch.entry.summary
+					}),
+					onOpenSyntaxEntry && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-0.5 flex items-center justify-end",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onMouseDown: (e) => e.preventDefault(),
+							onClick: () => {
+								const targetId = hoverMatch.entry.id;
+								dismissHoverTooltip();
+								onOpenSyntaxEntry(targetId);
+							},
+							className: "m3-pressable inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:brightness-95 text-xs font-semibold transition-all whitespace-nowrap",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "w-3.5 h-3.5 shrink-0" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Open in Syntax Reference" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, { className: "w-3.5 h-3.5 shrink-0" })
+							]
+						})
+					})
+				]
+			}),
+			enableSyntaxAssist && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "bg-md-surface-container-low rounded-2xl px-3.5 py-2.5 space-y-2",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-2 text-xs",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex items-center gap-2 min-w-0",
+							children: errorCount === 0 && warningCount === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "inline-flex items-center gap-1.5 font-semibold text-md-primary",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Syntax check clean · Ready to run" })]
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									if (diagnostics[0]) jumpToLine(diagnostics[0].line);
+								},
+								className: "inline-flex items-center gap-2 font-semibold hover:underline focus:outline-none",
+								title: "Jump to first issue",
+								children: [errorCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1 text-md-error",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3.5 h-3.5 shrink-0" }),
+										errorCount,
+										" ",
+										errorCount === 1 ? "error" : "errors"
+									]
+								}), warningCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1 text-amber-700 dark:text-amber-300",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5 shrink-0" }),
+										warningCount,
+										" ",
+										warningCount === 1 ? "warning" : "warnings"
+									]
+								})]
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-mono text-[11px] text-md-on-surface-variant shrink-0",
+							children: boardSpec ? `${boardSpec.name} lint` : "MicroPython lint"
+						})]
+					}),
+					activeLineDiagnostic && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: `px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-2 ${activeLineDiagnostic.severity === "error" ? "bg-md-error-container/60 text-md-on-error-container" : "bg-amber-50/90 dark:bg-amber-950/50 text-amber-950 dark:text-amber-200"}`,
+						children: [
+							activeLineDiagnostic.severity === "error" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3.5 h-3.5 shrink-0 text-md-error" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5 shrink-0 text-amber-500" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "text-slate-300 sm:hidden",
+								className: "font-mono font-semibold shrink-0",
 								children: [
 									"L",
 									cursorLine,
-									":",
-									cursorCol
+									":"
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-slate-600",
-								"aria-hidden": "true",
-								children: "·"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "inline-flex items-center gap-0.5 bg-slate-800/80 rounded-lg p-0.5",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => setFontSize((s) => Math.max(11, s - 1)),
-										disabled: fontSize <= 11,
-										title: "Decrease editor font size",
-										"aria-label": "Decrease editor font size",
-										className: "w-7 h-6 rounded-md inline-flex items-center justify-center text-slate-300 hover:bg-slate-700 disabled:opacity-35 transition-colors",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomOut, { className: "w-3.5 h-3.5" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "px-1 text-[10px] text-slate-300 min-w-[26px] text-center",
-										children: fontSize
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => setFontSize((s) => Math.min(18, s + 1)),
-										disabled: fontSize >= 18,
-										title: "Increase editor font size",
-										"aria-label": "Increase editor font size",
-										className: "w-7 h-6 rounded-md inline-flex items-center justify-center text-slate-300 hover:bg-slate-700 disabled:opacity-35 transition-colors",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomIn, { className: "w-3.5 h-3.5" })
-									})
-								]
+								className: "truncate",
+								children: activeLineDiagnostic.suggestion ?? activeLineDiagnostic.message
 							})
 						]
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `relative flex overflow-hidden ${minHeightClass}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						ref: gutterRef,
-						"aria-label": "Line numbers",
-						style: {
-							fontSize: `${Math.max(11, fontSize - 1)}px`,
-							lineHeight: `${lineHeightPx}px`
-						},
-						className: `${gutterWidthClass} shrink-0 pt-3.5 pb-7 text-right font-mono text-slate-500 bg-slate-900/90 border-r border-slate-800 select-none overflow-hidden tabular-nums`,
-						children: lines.map((_, idx) => {
-							const lineNum = idx + 1;
-							const hasBp = breakpoints?.has(lineNum) ?? false;
-							const isCurrent = activeDebugLine === lineNum;
-							const isCursorLine = cursorLine === lineNum && !isCurrent;
-							const isPinLinked = highlightedPinLines.has(lineNum);
-							const diag = diagnosticByLine.get(lineNum);
-							const diagTitle = diag ? `${diag.message}` : void 0;
-							const rowTone = isCurrent ? "bg-amber-500/25 text-amber-300 font-bold" : diag?.severity === "error" ? "bg-rose-500/15 text-rose-300 font-semibold" : diag?.severity === "warning" ? "text-amber-300" : isPinLinked ? "bg-emerald-500/20 text-emerald-300 font-semibold" : isCursorLine ? "bg-slate-800/70 text-slate-200 font-semibold" : "";
-							if (!canToggleBp) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								title: diagTitle,
-								style: {
-									height: `${lineHeightPx}px`,
-									lineHeight: `${lineHeightPx}px`
-								},
-								className: `px-2.5 flex items-center justify-end gap-1 ${rowTone}`,
-								children: [diag && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[10px]",
-									children: diag.severity === "error" ? "!" : "▲"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lineNum })]
-							}, idx);
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => onToggleBreakpoint?.(lineNum),
-								title: diagTitle ? `${diagTitle} (click to toggle breakpoint)` : hasBp ? `Remove breakpoint on line ${lineNum}` : `Set breakpoint on line ${lineNum}`,
-								"aria-label": hasBp ? `Remove breakpoint on line ${lineNum}` : `Set breakpoint on line ${lineNum}`,
-								"aria-pressed": hasBp,
-								style: {
-									height: `${lineHeightPx}px`,
-									lineHeight: `${lineHeightPx}px`
-								},
-								className: `w-full px-2 flex items-center justify-between gap-1 text-right hover:bg-slate-800/80 transition-colors ${rowTone}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "w-3.5 flex items-center justify-center shrink-0",
-									children: hasBp ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `w-2.5 h-2.5 rounded-full ${isCurrent ? "bg-rose-400 ring-2 ring-amber-300" : "bg-rose-500"}` }) : isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[10px] leading-none text-amber-300",
-										children: "▶"
-									}) : diag ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: `text-[10px] font-bold leading-none ${diag.severity === "error" ? "text-rose-400" : "text-amber-400"}`,
-										children: diag.severity === "error" ? "!" : "▲"
-									}) : null
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lineNum })]
-							}, idx);
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "relative flex-1 min-w-0",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								ref: highlightRef,
-								"aria-hidden": "true",
-								className: "pointer-events-none absolute inset-0 pt-3.5 pb-7 overflow-hidden",
-								children: lines.map((_, idx) => {
-									const lineNum = idx + 1;
-									const hasBp = breakpoints?.has(lineNum) ?? false;
-									const isCurrent = activeDebugLine === lineNum;
-									const isCursorLine = cursorLine === lineNum && !isCurrent;
-									const isPinLinked = highlightedPinLines.has(lineNum);
-									const diag = diagnosticByLine.get(lineNum);
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										style: { height: `${lineHeightPx}px` },
-										className: `w-full ${isCurrent ? "bg-amber-400/20 border-y border-amber-400/40" : diag?.severity === "error" ? "bg-rose-500/20 border-l-2 border-rose-500 border-b border-rose-500/45" : diag?.severity === "warning" ? "bg-amber-500/12 border-l-2 border-amber-400" : isPinLinked ? "bg-emerald-500/16 border-y border-emerald-400/35" : hasBp ? "bg-rose-500/10" : isCursorLine ? "bg-slate-800/35" : ""}`
-									}, idx);
-								})
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-								ref: textareaRef,
-								"aria-label": ariaLabel,
-								value,
-								onChange: (e) => handleChange(e.target.value, e.currentTarget.selectionStart),
-								onSelect: handleSelectionSync,
-								onBlur: () => {
-									setTimeout(() => setCompletions([]), 160);
-								},
-								onScroll: syncScroll,
-								onKeyDown: handleKeyDown,
-								readOnly,
-								wrap: "off",
-								spellCheck: false,
-								autoCapitalize: "off",
-								autoComplete: "off",
-								autoCorrect: "off",
-								style: {
-									fontSize: `${fontSize}px`,
-									lineHeight: `${lineHeightPx}px`
-								},
-								className: "code-input relative z-10 w-full h-full resize-none bg-transparent pt-3.5 pb-7 px-4 font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none overflow-auto whitespace-pre"
-							}),
-							enableSyntaxAssist && completions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								role: "listbox",
-								"aria-label": "MicroPython auto-complete suggestions",
-								style: {
-									top: `${popupCoords.top}px`,
-									left: `${popupCoords.left}px`
-								},
-								className: "absolute z-30 w-72 max-w-[calc(100%-16px)] bg-slate-900 border border-slate-700 rounded-xl m3-elev-3 overflow-hidden",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "px-2.5 py-1 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between text-[10px] text-slate-400",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "inline-flex items-center gap-1 font-medium text-emerald-300",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3" }), "ESP32 Suggestions"]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tab / Enter" })]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-									className: "max-h-52 overflow-y-auto divide-y divide-slate-800/70",
-									children: completions.map((item, idx) => {
-										const active = idx === selectedCompletionIdx;
-										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											role: "option",
-											"aria-selected": active,
-											onMouseDown: (e) => {
-												e.preventDefault();
-												applyCompletion(item);
-											},
-											className: `w-full text-left px-3 py-2 flex flex-col gap-0.5 transition-colors ${active ? "bg-emerald-950/90 text-white" : "hover:bg-slate-800/70 text-slate-200"}`,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "flex items-center justify-between gap-2 text-xs",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "font-mono font-semibold text-emerald-300 truncate",
-													children: item.label
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "font-mono text-[10px] text-slate-400 shrink-0",
-													children: item.kind
-												})]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-[11px] text-slate-400 truncate",
-												children: item.detail
-											})]
-										}) }, `${item.label}-${idx}`);
-									})
-								})]
-							})
-						]
-					})]
-				}),
-				showAccessoryBar && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"aria-label": "Touch MicroPython coding accessory bar",
-					className: "flex items-center gap-1 px-2 py-1.5 bg-slate-900 border-t border-slate-800 overflow-x-auto no-scrollbar",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					}),
+					diagnostics.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+						className: "space-y-1 max-h-32 overflow-y-auto",
+						children: diagnostics.map((d, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
-							onMouseDown: (e) => e.preventDefault(),
-							onClick: handleUndo,
-							disabled: !canUndo,
-							title: "Undo edit",
-							"aria-label": "Undo edit",
-							className: "m3-pressable min-w-[34px] min-h-[34px] rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-30 inline-flex items-center justify-center shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Undo2, { className: "w-3.5 h-3.5" })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onMouseDown: (e) => e.preventDefault(),
-							onClick: handleRedo,
-							disabled: !canRedo,
-							title: "Redo edit",
-							"aria-label": "Redo edit",
-							className: "m3-pressable min-w-[34px] min-h-[34px] rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-30 inline-flex items-center justify-center shrink-0 mr-1",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Redo2, { className: "w-3.5 h-3.5" })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "w-px h-5 bg-slate-700 shrink-0 mr-1",
-							"aria-hidden": "true"
-						}),
-						ACCESSORY_TOKENS.map((tok) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							title: tok.title,
-							onMouseDown: (e) => e.preventDefault(),
-							onClick: () => handleAccessoryInsert(tok),
-							className: "m3-pressable min-h-[34px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0",
-							children: tok.label
-						}, tok.label))
-					]
-				})
-			]
-		}), enableSyntaxAssist && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-md-surface-container-low rounded-2xl px-3.5 py-2.5 space-y-2",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center justify-between gap-2 text-xs",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex items-center gap-2 min-w-0",
-						children: errorCount === 0 && warningCount === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "inline-flex items-center gap-1.5 font-semibold text-md-primary",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Syntax check clean · Ready to run" })]
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => {
-								if (diagnostics[0]) jumpToLine(diagnostics[0].line);
-							},
-							className: "inline-flex items-center gap-2 font-semibold hover:underline focus:outline-none",
-							title: "Jump to first issue",
-							children: [errorCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "inline-flex items-center gap-1 text-md-error",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3.5 h-3.5 shrink-0" }),
-									errorCount,
-									" ",
-									errorCount === 1 ? "error" : "errors"
-								]
-							}), warningCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "inline-flex items-center gap-1 text-amber-700 dark:text-amber-300",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5 shrink-0" }),
-									warningCount,
-									" ",
-									warningCount === 1 ? "warning" : "warnings"
-								]
-							})]
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "font-mono text-[11px] text-md-on-surface-variant shrink-0",
-						children: boardSpec ? `${boardSpec.name} lint` : "MicroPython lint"
-					})]
-				}),
-				activeLineDiagnostic && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-2 ${activeLineDiagnostic.severity === "error" ? "bg-md-error-container/60 text-md-on-error-container" : "bg-amber-50/90 dark:bg-amber-950/50 text-amber-950 dark:text-amber-200"}`,
-					children: [
-						activeLineDiagnostic.severity === "error" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3.5 h-3.5 shrink-0 text-md-error" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5 shrink-0 text-amber-500" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "font-mono font-semibold shrink-0",
+							onClick: () => jumpToLine(d.line),
+							className: `w-full text-left px-2.5 py-1.5 rounded-xl text-xs flex items-start gap-2 transition-colors ${d.severity === "error" ? "bg-md-error-container/70 text-md-on-error-container hover:bg-md-error-container" : "bg-amber-50 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-950"}`,
 							children: [
-								"L",
-								cursorLine,
-								":"
+								d.severity === "error" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3.5 h-3.5 shrink-0 mt-0.5 text-md-error" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-500" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-mono font-semibold shrink-0 tabular-nums",
+									children: ["L", d.line]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 space-y-0.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "leading-snug",
+										children: d.message
+									}), d.suggestion && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "text-[11px] opacity-80 leading-snug",
+										children: ["Tip: ", d.suggestion]
+									})]
+								})
 							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "truncate",
-							children: activeLineDiagnostic.suggestion ?? activeLineDiagnostic.message
-						})
-					]
-				}),
-				diagnostics.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-					className: "space-y-1 max-h-32 overflow-y-auto",
-					children: diagnostics.map((d, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => jumpToLine(d.line),
-						className: `w-full text-left px-2.5 py-1.5 rounded-xl text-xs flex items-start gap-2 transition-colors ${d.severity === "error" ? "bg-md-error-container/70 text-md-on-error-container hover:bg-md-error-container" : "bg-amber-50 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-950"}`,
-						children: [
-							d.severity === "error" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3.5 h-3.5 shrink-0 mt-0.5 text-md-error" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-500" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-mono font-semibold shrink-0 tabular-nums",
-								children: ["L", d.line]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0 space-y-0.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "leading-snug",
-									children: d.message
-								}), d.suggestion && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-[11px] opacity-80 leading-snug",
-									children: ["Tip: ", d.suggestion]
-								})]
-							})
-						]
-					}) }, `${d.line}-${d.code}-${idx}`))
-				})
-			]
-		})]
+						}) }, `${d.line}-${d.code}-${idx}`))
+					})
+				]
+			})
+		]
 	});
 }
 // src/components/SerialRepl.tsx
@@ -50427,7 +52096,7 @@ function BoardSelector({ selectedBoardId, onSelectBoard, variant = "chips" }) {
 function nowTimeLabel$1() {
 	return (/* @__PURE__ */ new Date()).toTimeString().slice(0, 8);
 }
-function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLessonId, onSelectLessonId, selectedBoardId, onSelectBoard, mountedWaveshare, onToggleWaveshare, vfsFiles, onUpsertVfsFile, onDeleteVfsFile }) {
+function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLessonId, onSelectLessonId, selectedBoardId, onSelectBoard, mountedWaveshare, onToggleWaveshare, vfsFiles, onUpsertVfsFile, onDeleteVfsFile, onOpenSyntaxEntry }) {
 	const [internalSelectedId, setInternalSelectedId] = (0, import_react.useState)(selectedLessonId ?? LESSONS[0].id);
 	const [internalBoardId, setInternalBoardId] = (0, import_react.useState)("esp32");
 	const effectiveBoardId = selectedBoardId ?? internalBoardId;
@@ -50894,7 +52563,8 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 								ariaLabel: `Code editor for ${activeLesson.title}`,
 								enableSyntaxAssist: true,
 								boardSpec,
-								filenameLabel: `lesson_${activeLesson.number}.py`
+								filenameLabel: `lesson_${activeLesson.number}.py`,
+								onOpenSyntaxEntry
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SerialRepl, {
 								lines: serialLines,
@@ -50931,1074 +52601,6 @@ function LessonsView({ completedIds, onMarkCompleted, onOpenInLab, selectedLesso
 		]
 	});
 }
-// src/data/syntaxLibrary.ts
-var SYNTAX_LIBRARY = [
-	{
-		id: "syn-comments",
-		headword: "# Comments",
-		partOfSpeech: "Statement",
-		category: "Keywords & Flow",
-		title: "Single-Line Comments & Doc Notes",
-		signature: "# comment text",
-		summary: "Anything after a # symbol on a line is ignored by MicroPython. Use comments to explain wiring, pin numbers, or why a step exists.",
-		code: `# Configure the onboard LED on GPIO 2
-pin_number = 2  # Inline comment after code
-print("Comment lines are skipped automatically!")`,
-		notes: ["Inline comments work at the end of any line after at least two spaces.", "A # inside quotation marks like \"#FFFFFF\" is treated as text, not a comment."],
-		seeAlso: ["syn-variables", "syn-print"]
-	},
-	{
-		id: "syn-variables",
-		headword: "= Variables",
-		partOfSpeech: "Statement",
-		category: "Keywords & Flow",
-		title: "Variable Assignment & Naming",
-		signature: "name = value",
-		summary: "Creates or updates a named container that stores a number, text string, list, or hardware pin object in memory.",
-		params: [{
-			name: "name",
-			meaning: "Lowercase letters, digits, or underscores (cannot start with a digit)."
-		}, {
-			name: "value",
-			meaning: "Any expression, literal, list, or object returned by a function."
-		}],
-		code: `board = "ESP32"
-led_pin = 2
-volts = 3.3
-
-# Reassign or update in place using +=
-count = 1
-count += 4
-print(board, "Pin:", led_pin, "Count:", count)`,
-		notes: ["Use snake_case names like sensor_temp rather than spaces or reserved words like for or if.", "You can unpack multiple values in one line: a, b = 10, 20."],
-		seeAlso: [
-			"syn-numbers",
-			"syn-math-ops",
-			"syn-casting"
-		]
-	},
-	{
-		id: "syn-if-else",
-		headword: "if / elif / else",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "Conditional Branching (if, elif, else)",
-		signature: "if cond1:\n    ...\nelif cond2:\n    ...\nelse:\n    ...",
-		summary: "Runs different blocks of indented code depending on whether a condition evaluates to True or False.",
-		pythonDiff: "MicroPython supports inline ternary expressions too: label = \"HOT\" if t > 30 else \"OK\".",
-		params: [{
-			name: "cond1",
-			meaning: "Any comparison or boolean expression ending with a colon (:)."
-		}, {
-			name: "4 spaces",
-			meaning: "Every line inside a branch must share the exact same indentation."
-		}],
-		code: `temp = 29
-
-if temp >= 30:
-    print("Alert: High temperature")
-elif temp >= 22:
-    print("Status: Normal room range")
-else:
-    print("Status: Cool")
-
-badge = "WARN" if temp > 28 else "OK"
-print("Badge:", badge)`,
-		notes: ["Do not forget the trailing colon (:) on if, elif, and else lines.", "Only the first matching branch executes in an if / elif / else chain."],
-		seeAlso: [
-			"syn-logic-ops",
-			"syn-bool-none",
-			"syn-while"
-		]
-	},
-	{
-		id: "syn-for",
-		headword: "for ... in",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "For Loops (Iterating Sequences)",
-		signature: "for item in sequence:\n    ...",
-		summary: "Repeats an indented block once for every number in range() or every element inside a list, tuple, or string.",
-		params: [{
-			name: "item",
-			meaning: "Loop variable receiving the next element on each iteration."
-		}, {
-			name: "sequence",
-			meaning: "range(), list, tuple, string, or dict.items()."
-		}],
-		code: `pins = [2, 4, 5]
-for p in pins:
-    print("Configured GPIO:", p)
-
-for step in range(1, 4):
-    print("Step", step)`,
-		notes: ["Use break to exit a loop early or continue to skip to the next item.", "Pair with enumerate() when you need both the index and the value."],
-		seeAlso: [
-			"syn-range",
-			"syn-break-continue",
-			"syn-enumerate-zip"
-		]
-	},
-	{
-		id: "syn-while",
-		headword: "while",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "While Loops (Condition-Driven)",
-		signature: "while condition:\n    ...",
-		summary: "Keeps repeating an indented block as long as the condition stays True. Essential on ESP32 for main sensor loops and Wi-Fi connection checks.",
-		params: [{
-			name: "condition",
-			meaning: "Checked before every pass; stops when it becomes False or hits break."
-		}],
-		code: `attempts = 0
-connected = False
-
-while not connected and attempts < 3:
-    attempts += 1
-    print("Wi-Fi attempt", attempts)
-    if attempts == 3:
-        connected = True
-
-print("Connected:", connected)`,
-		notes: ["Always include a small sleep_ms() inside infinite while True: loops on ESP32 so the CPU stays responsive.", "Make sure the loop condition eventually changes or uses break to prevent an unintended lockup."],
-		seeAlso: [
-			"syn-break-continue",
-			"time-sleep",
-			"lib-network"
-		]
-	},
-	{
-		id: "syn-break-continue",
-		headword: "break / continue / pass",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "Loop Control & Placeholder Statements",
-		signature: "break  |  continue  |  pass",
-		summary: "Controls loop flow from inside the body: break exits the loop immediately, continue jumps to the next iteration, and pass does nothing.",
-		code: `for n in range(1, 7):
-    if n == 2:
-        continue  # Skip 2
-    if n == 5:
-        break     # Stop at 5
-    print("Sample:", n)
-
-if True:
-    pass  # Empty placeholder block`,
-		notes: ["Use pass temporarily inside unfinished functions or if blocks to avoid IndentationError."],
-		seeAlso: ["syn-for", "syn-while"]
-	},
-	{
-		id: "syn-functions",
-		headword: "def",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "Defining Functions (def)",
-		signature: "def func_name(param1, param2=default):\n    return value",
-		summary: "Bundles reusable code into a named command with optional input parameters and default values.",
-		params: [{
-			name: "param1",
-			meaning: "Required input passed when calling the function."
-		}, {
-			name: "param2=default",
-			meaning: "Optional parameter that uses default if omitted."
-		}],
-		returns: "Returns whatever expression follows return, or None if no return runs.",
-		code: `def adc_to_volts(raw, vref=3.3):
-    return round(raw * vref / 4095, 2)
-
-print("Midpoint:", adc_to_volts(2048), "V")
-print("Custom ref:", adc_to_volts(2048, vref=3.0), "V")`,
-		notes: ["Clamp hardware values before writing to PWM or servo pins inside helper functions."],
-		seeAlso: ["syn-return", "mod-adc"]
-	},
-	{
-		id: "syn-return",
-		headword: "return",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "Returning Results from Functions",
-		signature: "return expression  |  return a, b",
-		summary: "Exits the current function immediately and hands one or multiple values back to the caller.",
-		returns: "Single value, tuple when comma-separated, or None when bare return is used.",
-		code: `def min_max(values):
-    if len(values) == 0:
-        return 0, 0
-    return min(values), max(values)
-
-low, high = min_max([21, 27, 19, 24])
-print("Range:", low, "to", high, "C")`,
-		notes: ["Returning comma-separated values creates a tuple you can unpack with low, high = ...."],
-		seeAlso: ["syn-functions", "syn-tuples"]
-	},
-	{
-		id: "syn-import",
-		headword: "import / from",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "Importing Modules & Aliases",
-		signature: "import mod  |  from mod import Sym as Alias",
-		summary: "Loads built-in hardware drivers, standard modules, or your own .py project files from /flash into the current script.",
-		code: `import math
-from machine import Pin
-from time import sleep_ms as pause
-
-led = Pin(2, Pin.OUT)
-led.on()
-pause(60)
-print("Pi rounded:", round(math.pi, 3), "| LED:", led.value())`,
-		notes: ["from machine import Pin lets you write Pin(2) directly instead of machine.Pin(2).", "Use as to give long module names a short alias."],
-		seeAlso: ["mod-pin", "time-sleep"]
-	},
-	{
-		id: "syn-try-except",
-		headword: "try / except",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "Exception Handling (try / except)",
-		signature: "try:\n    ...\nexcept:\n    ...",
-		summary: "Catches runtime errors (such as missing files, division by zero, or sensor glitches) so an embedded ESP32 loop keeps running safely.",
-		pythonDiff: "In MicroPython firmware, always prefer catching specific errors or logging fallback defaults rather than crashing.",
-		code: `raw_text = "not_a_number"
-value = 0
-
-try:
-    x = 10 / 0
-except:
-    print("Recovered from error, using fallback:", value)`,
-		notes: ["Wrap file reads (open()) and network requests in try / except on field devices."],
-		seeAlso: ["syn-open", "lib-urequests"]
-	},
-	{
-		id: "syn-with",
-		headword: "with ... as",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "Context Managers (with)",
-		signature: "with open(\"/sd/log.csv\", \"a\") as f:\n    f.write(\"...\")",
-		summary: "Automatically opens a resource (like a flash or SD card file) and guarantees .close() runs when the indented block finishes.",
-		code: `with open("/flash/note.txt", "w") as f:
-    f.write("Boot OK\\n")
-
-with open("/flash/note.txt", "r") as f:
-    print("File text:", f.read().strip())`,
-		notes: ["Using with open(...) prevents corrupted files if an error occurs mid-write."],
-		seeAlso: ["syn-open", "sys-os"]
-	},
-	{
-		id: "syn-class",
-		headword: "class",
-		partOfSpeech: "Keyword",
-		category: "Keywords & Flow",
-		title: "Classes & Custom Objects",
-		signature: "class SensorNode:\n    def __init__(self, pin):\n        self.pin = pin",
-		summary: "Defines a reusable object blueprint combining state attributes and methods—the pattern used by MicroPython sensor drivers.",
-		runnable: false,
-		pythonDiff: "Supported on physical ESP32 MicroPython firmware; keep class hierarchies shallow to save RAM.",
-		code: `class StatusLED:
-    def __init__(self, gpio):
-        self.pin = Pin(gpio, Pin.OUT)
-
-    def flash(self, ms=100):
-        self.pin.on()
-        sleep_ms(ms)
-        self.pin.off()`,
-		notes: ["Reference pattern for ESP32 firmware projects; inside the simulator, use def helper functions."],
-		seeAlso: ["syn-functions", "syn-import"]
-	},
-	{
-		id: "syn-numbers",
-		headword: "int / float",
-		partOfSpeech: "Data Type",
-		category: "Data Types & Operators",
-		title: "Integers & Floating-Point Numbers",
-		signature: "42  |  0x3C  |  0b1010  |  3.14",
-		summary: "Represents whole integers (including hex 0x3C and binary 0b1010 literals) and decimal floating-point measurements.",
-		pythonDiff: "MicroPython uses 30-bit small ints with zero heap allocation; big ints and floats allocate on the heap.",
-		code: `i2c_addr = 0x3C
-mask = 0b1010_0101
-voltage = 3.285
-
-print("Hex:", i2c_addr, "Bin:", mask, "Volts:", round(voltage, 2))`,
-		notes: ["Underscores inside numeric literals (like 10_000_000) improve readability for SPI baudrates."],
-		seeAlso: [
-			"syn-math-ops",
-			"syn-hex-bin",
-			"syn-casting"
-		]
-	},
-	{
-		id: "syn-bool-none",
-		headword: "bool / None",
-		partOfSpeech: "Data Type",
-		category: "Data Types & Operators",
-		title: "Booleans (True / False) & None",
-		signature: "True  |  False  |  None",
-		summary: "True and False represent binary logic states; None represents the absence of a value (empty or uninitialized).",
-		code: `wifi_ready = False
-last_reading = None
-
-print("Is None:", last_reading is None)
-wifi_ready = bool(1)
-print("Ready:", wifi_ready)`,
-		notes: ["0, \"\", [], (), {}, False, and None are considered falsy in if statements.", "Check for None using is None or is not None."],
-		seeAlso: ["syn-if-else", "syn-logic-ops"]
-	},
-	{
-		id: "syn-strings",
-		headword: "str (Strings)",
-		partOfSpeech: "Data Type",
-		category: "Data Types & Operators",
-		title: "Strings, Slicing & Text Methods",
-		signature: "s[start:stop]  |  s.strip()  |  s.split(\",\")",
-		summary: "Stores Unicode text inside single or double quotes, with slicing and helpful cleanup methods for parsing serial or CSV data.",
-		code: `line = "  24.5,52,OK  "
-clean = line.strip()
-parts = clean.split(",")
-print("Parts:", parts)
-print("Slice [0:4]:", clean[0:4], "| Upper:", clean.upper())`,
-		notes: ["Common supported methods: .upper(), .lower(), .strip(), .split(), .join(), .replace(), .startswith(), .endswith()."],
-		seeAlso: ["syn-fstrings", "syn-lists"]
-	},
-	{
-		id: "syn-fstrings",
-		headword: "f\"...\" (f-Strings)",
-		partOfSpeech: "Data Type",
-		category: "Data Types & Operators",
-		title: "f-Strings & Numeric Formatting",
-		signature: "f\"{value:.2f}\"  |  f\"{index:02d}\"",
-		summary: "Embeds variables and formatted numbers directly inside text strings—ideal for compact serial logs and OLED/LCD labels.",
-		pythonDiff: "Supported cleanly in modern MicroPython; avoid heavy regex to save SRAM.",
-		code: `temp = 24.678
-adc = 1842
-pin = 2
-print(f"GPIO {pin:02d} | Temp: {temp:.1f} C | ADC: {adc}")`,
-		notes: ["Use :.2f to round sensor floats to 2 decimals.", "Use :02d to zero-pad single-digit numbers."],
-		seeAlso: ["syn-strings", "syn-print"]
-	},
-	{
-		id: "syn-lists",
-		headword: "list []",
-		partOfSpeech: "Data Type",
-		category: "Data Types & Operators",
-		title: "Lists, Indexing & Comprehensions",
-		signature: "items = [a, b, c]  |  [expr for x in seq if cond]",
-		summary: "Ordered, changeable sequences enclosed in square brackets. Supports indexing, slicing, .append(), .pop(), and list comprehensions.",
-		code: `samples = [1980, 2048, 2110]
-samples.append(2200)
-volts = [round(r * 3.3 / 4095, 2) for r in samples]
-
-print("Last raw:", samples[-1])
-print("Volts:", volts)`,
-		notes: ["Negative index [-1] grabs the last element cleanly.", "Methods available: .append(), .pop(), .insert(), .extend(), .clear()."],
-		seeAlso: [
-			"syn-tuples",
-			"syn-len",
-			"syn-for"
-		]
-	},
-	{
-		id: "syn-tuples",
-		headword: "tuple ()",
-		partOfSpeech: "Data Type",
-		category: "Data Types & Operators",
-		title: "Tuples (Immutable Sequences)",
-		signature: "rgb = (255, 120, 0)  |  pins = (2, 4, 5)",
-		summary: "Fixed, unchangeable sequences written with parentheses. Ideal for RGB color tuples and constant pin tables because they use less RAM than lists.",
-		pythonDiff: "MicroPython recommends tuples for lookup tables on RAM-constrained microcontrollers.",
-		code: `cyan = (6, 182, 212)
-r, g, b = cyan
-print("R:", r, "G:", g, "B:", b)
-print("Count:", len(cyan))`,
-		notes: ["A single-item tuple needs a trailing comma: single = (42,)."],
-		seeAlso: ["syn-lists", "lib-neopixel"]
-	},
-	{
-		id: "syn-dicts",
-		headword: "dict {}",
-		partOfSpeech: "Data Type",
-		category: "Data Types & Operators",
-		title: "Dictionaries (Key-Value Maps)",
-		signature: "d = {\"key\": val}  |  d.get(\"key\", default)",
-		summary: "Stores labeled pairs of keys and values inside curly braces. Perfect for telemetry payloads, configuration objects, and JSON messages.",
-		code: `reading = {"temp": 24.5, "hum": 52, "unit": "C"}
-reading["ok"] = True
-
-print("Temp:", reading.get("temp"), reading["unit"])
-for k, v in reading.items():
-    print(k, "->", v)`,
-		notes: ["Use .get(key, fallback) instead of d[key] if a key might be missing to prevent KeyError."],
-		seeAlso: ["sys-json", "syn-for"]
-	},
-	{
-		id: "syn-math-ops",
-		headword: "+ - * / // % **",
-		partOfSpeech: "Operator",
-		category: "Data Types & Operators",
-		title: "Arithmetic & Compound Operators",
-		signature: "+  -  *  /  //  %  **  +=  -=",
-		summary: "Performs addition, subtraction, multiplication, float division (/), whole-number floor division (//), remainder (%), and exponents (**).",
-		code: `a, b = 17, 5
-print("Float div /:", a / b)
-print("Floor div //:", a // b)
-print("Remainder %:", a % b)
-print("Power **:", 2 ** 8)`,
-		notes: ["/ always produces a decimal float; // rounds down to an integer (handy for milliseconds or pixel coordinates)."],
-		seeAlso: ["syn-numbers", "syn-bitwise-ops"]
-	},
-	{
-		id: "syn-logic-ops",
-		headword: "== != < > and or not",
-		partOfSpeech: "Operator",
-		category: "Data Types & Operators",
-		title: "Comparison & Logical Operators",
-		signature: "==  !=  <  <=  >  >=  and  or  not  in",
-		summary: "Compares values and combines multiple true/false checks inside if statements and while loops.",
-		code: `temp = 26
-door_open = False
-
-print("In range:", temp >= 20 and temp <= 28)
-print("Alert:", temp > 30 or door_open)
-print("PIN in list:", 4 in [2, 4, 5])`,
-		notes: ["Use == to check equality and = to assign a variable—never mix the two inside an if test."],
-		seeAlso: ["syn-if-else", "syn-bool-none"]
-	},
-	{
-		id: "syn-bitwise-ops",
-		headword: "& | ^ ~ << >>",
-		partOfSpeech: "Operator",
-		category: "Data Types & Operators",
-		title: "Bitwise Operators (Registers & RGB565)",
-		signature: "& (AND)  | (OR)  ^ (XOR)  ~ (NOT)  <<  >>",
-		summary: "Manipulates individual binary bits—essential when packing 16-bit RGB565 colors, reading I2C sensor flags, or shifting SPI bytes.",
-		code: `flags = 0b0000_0101
-bit_1 = 1 << 1
-combined = flags | bit_1
-
-print("Flags:", bin(flags), "Combined:", bin(combined))
-print("Bit 2 set?:", bool(combined & (1 << 2)))`,
-		notes: ["1 << n creates a bitmask with only bit n set to 1."],
-		seeAlso: ["syn-hex-bin", "mod-i2c"]
-	},
-	{
-		id: "syn-print",
-		headword: "print()",
-		partOfSpeech: "Built-in Function",
-		category: "Built-in Functions",
-		title: "Printing to Serial Console (print)",
-		signature: "print(*values, sep=\" \")",
-		summary: "Sends one or more text strings, numbers, lists, or sensor values over USB Serial to the Serial Monitor.",
-		params: [{
-			name: "*values",
-			meaning: "Any number of comma-separated values to display."
-		}, {
-			name: "sep",
-			meaning: "Optional separator placed between items (default is a single space)."
-		}],
-		code: `temp = 24.5
-print("ESP32", "Sensor", "OK")
-print("2026", "12", "02", sep="-")
-print("Temp:", temp, "C")`,
-		notes: ["Avoid printing inside ultra-fast loops without a sleep_ms(), or serial output can slow down execution."],
-		seeAlso: ["syn-fstrings", "syn-comments"]
-	},
-	{
-		id: "syn-range",
-		headword: "range()",
-		partOfSpeech: "Built-in Function",
-		category: "Built-in Functions",
-		title: "Generating Number Sequences (range)",
-		signature: "range(stop)  |  range(start, stop, step=1)",
-		summary: "Produces a sequence of integers for counting loops—for example blinking an LED 5 times or ramping PWM duty from 0 to 1023.",
-		params: [
-			{
-				name: "start",
-				meaning: "First number in the sequence (defaults to 0)."
-			},
-			{
-				name: "stop",
-				meaning: "Stops BEFORE reaching this number."
-			},
-			{
-				name: "step",
-				meaning: "Increment (or negative decrement) between numbers."
-			}
-		],
-		code: `print("0..3:", list(range(4)))
-print("1..4:", list(range(1, 5)))
-print("PWM steps:", list(range(0, 1024, 256)))`,
-		notes: ["range(1, 5) produces 1, 2, 3, 4—it always stops one step before stop."],
-		seeAlso: ["syn-for", "mod-pwm"]
-	},
-	{
-		id: "syn-len",
-		headword: "len()",
-		partOfSpeech: "Built-in Function",
-		category: "Built-in Functions",
-		title: "Counting Length (len)",
-		signature: "len(collection)",
-		summary: "Returns the number of items in a list, tuple, dictionary, or the number of characters in a string.",
-		returns: "Integer count >= 0.",
-		code: `word = "MicroPython"
-pins = [2, 4, 5, 13]
-print("Letters:", len(word))
-print("Pins:", len(pins))`,
-		notes: ["Useful before indexing list[0] or looping dynamically over i2c.scan() results."],
-		seeAlso: ["syn-lists", "syn-strings"]
-	},
-	{
-		id: "syn-enumerate-zip",
-		headword: "enumerate() / zip()",
-		partOfSpeech: "Built-in Function",
-		category: "Built-in Functions",
-		title: "Paired Iteration (enumerate & zip)",
-		signature: "enumerate(seq, start=0)  |  zip(seq1, seq2)",
-		summary: "enumerate() yields (index, value) pairs while looping; zip() walks through two lists side-by-side.",
-		code: `names = ["LED", "Button", "Pot"]
-gpios = [2, 14, 34]
-
-for idx, name in enumerate(names, 1):
-    print(idx, name)
-
-for name, pin in zip(names, gpios):
-    print(name, "-> GPIO", pin)`,
-		notes: ["zip() stops automatically when the shortest list finishes."],
-		seeAlso: ["syn-for", "syn-tuples"]
-	},
-	{
-		id: "syn-casting",
-		headword: "type() / int() / str()",
-		partOfSpeech: "Built-in Function",
-		category: "Built-in Functions",
-		title: "Inspecting & Converting Types",
-		signature: "type(x)  |  int(x)  |  float(x)  |  str(x)  |  bool(x)",
-		summary: "Checks what type a value currently has or converts text, floats, and integers between types safely.",
-		code: `raw_str = "42"
-num = int(raw_str)
-dec = float("3.3")
-msg = "Pin " + str(num)
-
-print(type(num), "|", num + 8)
-print(dec, "|", msg)`,
-		notes: ["Use str(number) before joining a number to text with +."],
-		seeAlso: ["syn-numbers", "syn-strings"]
-	},
-	{
-		id: "syn-math-builtins",
-		headword: "min() / max() / round()",
-		partOfSpeech: "Built-in Function",
-		category: "Built-in Functions",
-		title: "Numeric Helpers (abs, round, min, max, sum)",
-		signature: "abs(x)  |  round(x, n)  |  min(...)  |  max(...)  |  sum(seq)",
-		summary: "Built-in math functions for smoothing noisy ADC averages, clamping PWM bounds, and rounding display values.",
-		code: `readings = [21.4, 22.1, 21.8, 22.7]
-avg = sum(readings) / len(readings)
-clamped = max(0, min(1023, 1450))
-
-print("Avg:", round(avg, 2), "Min:", min(readings))
-print("Clamped PWM:", clamped, "Abs(-9):", abs(-9))`,
-		notes: ["max(low, min(high, value)) is the cleanest one-line way to clamp sensor or servo ranges."],
-		seeAlso: ["syn-functions", "sys-math-random"]
-	},
-	{
-		id: "syn-hex-bin",
-		headword: "hex() / bin() / ord()",
-		partOfSpeech: "Built-in Function",
-		category: "Built-in Functions",
-		title: "Base & Character Helpers (hex, bin, ord, chr)",
-		signature: "hex(n)  |  bin(n)  |  ord(ch)  |  chr(code)",
-		summary: "Formats integers into hexadecimal (for I2C addresses like 0x3c) or binary strings, and converts ASCII characters to/from numbers.",
-		code: `addr = 60
-print("OLED I2C addr:", hex(addr))
-print("Binary 13:", bin(13))
-print("ord('A'):", ord("A"), "| chr(66):", chr(66))`,
-		notes: ["Pair [hex(d) for d in i2c.scan()] to display readable bus addresses."],
-		seeAlso: ["mod-i2c", "syn-bitwise-ops"]
-	},
-	{
-		id: "syn-open",
-		headword: "open()",
-		partOfSpeech: "Built-in Function",
-		category: "Built-in Functions",
-		title: "Reading & Writing Flash / SD Files",
-		signature: "open(path, mode=\"r\")",
-		summary: "Opens a file on internal ESP32 /flash or mounted /sd storage for reading (\"r\"), overwriting (\"w\"), or appending (\"a\") CSV logs.",
-		params: [{
-			name: "path",
-			meaning: "e.g. \"/flash/config.json\" or \"/sd/telemetry.csv\"."
-		}, {
-			name: "mode",
-			meaning: "\"r\" read, \"w\" write/overwrite, \"a\" append to end."
-		}],
-		code: `with open("/sd/demo.csv", "w") as f:
-    f.write("ms,temp\\n")
-    f.write("1000,24.5\\n")
-
-with open("/sd/demo.csv", "r") as f:
-    print(f.read())`,
-		notes: ["Always wrap open() inside a with block so the file flushes and closes automatically."],
-		seeAlso: [
-			"syn-with",
-			"sys-os",
-			"sys-json"
-		]
-	},
-	{
-		id: "mod-pin",
-		headword: "machine.Pin",
-		partOfSpeech: "Class / Driver",
-		category: "machine Module",
-		title: "Digital GPIO Input & Output (Pin)",
-		signature: "Pin(id, mode=Pin.OUT|Pin.IN, pull=Pin.PULL_UP|Pin.PULL_DOWN)",
-		summary: "Controls digital 3.3V GPIO direction, internal pull-up/down resistors, and HIGH (1) / LOW (0) pin voltage levels.",
-		pythonDiff: "ESP32 GPIOs 34–39 are input-only and have no internal pull-up or pull-down resistors.",
-		params: [
-			{
-				name: "id",
-				meaning: "GPIO number on the ESP32 board (e.g. 2 for onboard LED, 14 for button)."
-			},
-			{
-				name: "mode",
-				meaning: "Pin.OUT for LEDs/relays, Pin.IN for switches/sensors."
-			},
-			{
-				name: "pull",
-				meaning: "Optional Pin.PULL_UP or Pin.PULL_DOWN."
-			}
-		],
-		code: `from machine import Pin
-from time import sleep_ms
-
-led = Pin(2, Pin.OUT)
-btn = Pin(14, Pin.IN, Pin.PULL_UP)
-
-for _ in range(4):
-    led.toggle()
-    print("LED:", led.value(), "| Button:", btn.value())
-    sleep_ms(120)`,
-		notes: ["led.on() and led.value(1) both set the pin HIGH (3.3V).", "With Pin.PULL_UP, an unpressed button reads 1 and a pressed button wired to GND reads 0."],
-		seeAlso: [
-			"mod-pwm",
-			"mod-adc",
-			"syn-import"
-		]
-	},
-	{
-		id: "mod-pwm",
-		headword: "machine.PWM",
-		partOfSpeech: "Class / Driver",
-		category: "machine Module",
-		title: "Pulse Width Modulation (PWM)",
-		signature: "PWM(Pin(id), freq=5000, duty=512)",
-		summary: "Generates rapid square-wave pulses for dimming LEDs, driving piezo buzzer tones, controlling motor speed, and positioning 50 Hz servos.",
-		pythonDiff: "ESP32 supports 10-bit duty(0..1023) alongside cross-port duty_u16(0..65535).",
-		params: [{
-			name: "freq",
-			meaning: "Carrier frequency in Hz (5000 for LEDs, 50 for servos, 200–2000 for tones)."
-		}, {
-			name: "duty",
-			meaning: "10-bit pulse width from 0 (0%) to 1023 (100%)."
-		}],
-		code: `from machine import Pin, PWM
-from time import sleep_ms
-
-led_pwm = PWM(Pin(5), freq=5000)
-for d in (128, 384, 768, 1023):
-    led_pwm.duty(d)
-    print(f"PWM 5kHz duty={d} (u16={led_pwm.duty_u16()})")
-    sleep_ms(120)`,
-		notes: ["Call pwm.deinit() when finished to release the hardware PWM channel."],
-		seeAlso: ["mod-pin", "lib-sensors-waveshare"]
-	},
-	{
-		id: "mod-adc",
-		headword: "machine.ADC",
-		partOfSpeech: "Class / Driver",
-		category: "machine Module",
-		title: "Analog-to-Digital Converter (ADC)",
-		signature: "adc = ADC(Pin(34)); adc.atten(ADC.ATTN_11DB); adc.read()",
-		summary: "Measures continuous analog voltage (0–3.3V) on ADC1 pins such as GPIO 34 and converts it into a 12-bit integer (0–4095).",
-		pythonDiff: "Default attenuation reads only up to ~1.1V; always call adc.atten(ADC.ATTN_11DB) for full 0–3.3V range.",
-		returns: ".read() returns 0–4095; .read_uv() returns microvolts.",
-		code: `from machine import Pin, ADC
-
-pot = ADC(Pin(34))
-pot.atten(ADC.ATTN_11DB)
-raw = pot.read()
-mv = pot.read_uv() // 1000
-print(f"12-bit: {raw} | Voltage: {mv} mV")`,
-		notes: ["Prefer ADC1 pins (GPIO 32–39) whenever Wi-Fi is active, because ADC2 shares hardware with the Wi-Fi radio."],
-		seeAlso: ["mod-pin", "syn-functions"]
-	},
-	{
-		id: "mod-i2c",
-		headword: "machine.I2C",
-		partOfSpeech: "Class / Driver",
-		category: "machine Module",
-		title: "Two-Wire I2C Bus (I2C)",
-		signature: "I2C(0, scl=Pin(22), sda=Pin(21), freq=400000)",
-		summary: "Shares two wires (Clock SCL and Data SDA) to talk with OLED screens (0x3C), BME280 sensors (0x76), touch controllers (0x5D), and IMUs (0x68).",
-		code: `from machine import Pin, I2C
-
-i2c = I2C(0, scl=Pin(22), sda=Pin(21))
-found = i2c.scan()
-print("Found I2C addresses:", [hex(addr) for addr in found])`,
-		notes: ["Always run i2c.scan() when testing new wiring to confirm the module address appears."],
-		seeAlso: ["lib-ssd1306", "syn-hex-bin"]
-	},
-	{
-		id: "mod-spi",
-		headword: "machine.SPI",
-		partOfSpeech: "Class / Driver",
-		category: "machine Module",
-		title: "High-Speed Serial Bus (SPI)",
-		signature: "SPI(1, baudrate=10000000, sck=Pin(18), mosi=Pin(23))",
-		summary: "Full-duplex high-speed bus used by color LCDs, e-Paper modules, and microSD card readers.",
-		pythonDiff: "Avoid GPIO 6–11 on classic ESP32 because those pins connect to the internal flash chip.",
-		code: `from machine import Pin, SPI
-
-spi = SPI(1, baudrate=10_000_000, sck=Pin(18), mosi=Pin(23))
-cs = Pin(15, Pin.OUT, value=1)
-
-cs.value(0)
-rx = spi.read(4)
-cs.value(1)
-print("SPI RX bytes:", rx)`,
-		notes: ["Pull Chip Select (CS) LOW (0) before transferring bytes and HIGH (1) right after."],
-		seeAlso: ["lib-waveshare-lcd", "lib-waveshare-epd"]
-	},
-	{
-		id: "mod-uart",
-		headword: "machine.UART",
-		partOfSpeech: "Class / Driver",
-		category: "machine Module",
-		title: "Hardware Serial Ports (UART)",
-		signature: "UART(2, baudrate=115200, tx=Pin(17), rx=Pin(16))",
-		summary: "Asynchronous TX/RX serial interface for GPS receivers, RS-485 industrial buses, Bluetooth bridges, and AT modems.",
-		runnable: false,
-		pythonDiff: "UART(0) is reserved for the USB REPL; use UART(1) or UART(2) for external modules.",
-		code: `from machine import Pin, UART
-
-uart = UART(2, baudrate=115200, tx=Pin(17), rx=Pin(16))
-uart.write("AT+GMR\\r\\n")
-if uart.any():
-    print("UART data:", uart.read())`,
-		notes: ["Hardware-only reference pattern: flash to a physical ESP32 with UART peripherals wired."],
-		seeAlso: ["mod-pin", "mod-spi"]
-	},
-	{
-		id: "mod-timer-irq",
-		headword: "machine.Timer / irq",
-		partOfSpeech: "Class / Driver",
-		category: "machine Module",
-		title: "Hardware Timers & GPIO Interrupts",
-		signature: "Timer(0).init(period=500, mode=Timer.PERIODIC, callback=fn)",
-		summary: "Runs background callbacks at fixed intervals or on GPIO rising/falling voltage edges without blocking your main loop.",
-		runnable: false,
-		pythonDiff: "Keep interrupt callbacks fast and tiny; call tim.deinit() when finished.",
-		code: `from machine import Pin, Timer
-
-led = Pin(2, Pin.OUT)
-tim = Timer(0)
-
-def heartbeat(t):
-    led.toggle()
-
-tim.init(period=500, mode=Timer.PERIODIC, callback=heartbeat)`,
-		notes: ["Hardware-only reference pattern for physical ESP32 boards; ESP32 provides 4 hardware timers (0..3)."],
-		seeAlso: ["time-utime", "mod-pin"]
-	},
-	{
-		id: "time-sleep",
-		headword: "time.sleep() / sleep_ms()",
-		partOfSpeech: "Module",
-		category: "Timing & System",
-		title: "Pausing Execution (sleep, sleep_ms, sleep_us)",
-		signature: "time.sleep(sec)  |  time.sleep_ms(ms)",
-		summary: "Pauses the script for seconds, milliseconds (1/1000s), or microseconds (1/1,000,000s) between blinks or sensor reads.",
-		code: `from time import sleep, sleep_ms
-
-print("Waiting 150 ms...")
-sleep_ms(150)
-print("Waiting 0.2 s...")
-sleep(0.2)
-print("Timing complete!")`,
-		notes: ["Prefer sleep_ms(100) over sleep(0.1) in MicroPython to avoid floating-point allocation."],
-		seeAlso: ["time-utime", "syn-for"]
-	},
-	{
-		id: "time-utime",
-		headword: "utime.ticks_ms()",
-		partOfSpeech: "Module",
-		category: "Timing & System",
-		title: "Non-Blocking Timers (ticks_ms & ticks_diff)",
-		signature: "t0 = utime.ticks_ms(); dt = utime.ticks_diff(utime.ticks_ms(), t0)",
-		summary: "Measures elapsed milliseconds accurately without wrapping bugs, allowing your ESP32 to read buttons and update displays simultaneously.",
-		pythonDiff: "Desktop Python uses time.monotonic(); MicroPython uses integer ticks_ms() + ticks_diff() with zero heap allocation.",
-		code: `import utime
-
-t0 = utime.ticks_ms()
-utime.sleep_ms(150)
-dt = utime.ticks_diff(utime.ticks_ms(), t0)
-print(f"Elapsed: {dt} ms")`,
-		notes: ["Always subtract timestamps using utime.ticks_diff(now, start), never now - start."],
-		seeAlso: ["time-sleep", "syn-while"]
-	},
-	{
-		id: "sys-gc",
-		headword: "gc / sys / esp32",
-		partOfSpeech: "Module",
-		category: "Timing & System",
-		title: "Memory, Platform & Chip Diagnostics",
-		signature: "gc.mem_free()  |  gc.collect()  |  esp32.hall_sensor()",
-		summary: "Checks available ESP32 SRAM, runs garbage collection to reclaim unused objects, and reads internal chip diagnostics.",
-		pythonDiff: "gc.mem_free() and esp32.hall_sensor() are MicroPython/ESP32-specific extensions.",
-		code: `import gc, sys, esp32
-
-print("Platform:", sys.platform)
-print("Free heap:", gc.mem_free(), "bytes")
-gc.collect()
-print("Hall sensor:", esp32.hall_sensor())`,
-		notes: ["Call gc.collect() periodically in long-running Wi-Fi or MQTT loops."],
-		seeAlso: ["syn-tuples", "lib-umqtt"]
-	},
-	{
-		id: "sys-os",
-		headword: "os / uos",
-		partOfSpeech: "Module",
-		category: "Timing & System",
-		title: "Filesystem Inspection (os.listdir, stat, remove)",
-		signature: "os.listdir(\"/flash\")  |  os.stat(path)  |  os.remove(path)",
-		summary: "Lists stored scripts and CSV files on internal flash or SD storage, inspects byte sizes, and deletes old files.",
-		code: `import os
-
-print("Flash files:", os.listdir("/flash"))
-print("SD files:", os.listdir("/sd"))`,
-		notes: ["On ESP32, boot.py runs first at power-on followed automatically by main.py."],
-		seeAlso: ["syn-open", "syn-with"]
-	},
-	{
-		id: "sys-json",
-		headword: "json / ujson",
-		partOfSpeech: "Module",
-		category: "Timing & System",
-		title: "JSON Serialization (dumps & loads)",
-		signature: "json.dumps(dict)  |  json.loads(text)",
-		summary: "Converts Python dictionaries to JSON text for MQTT/HTTP APIs and parses incoming JSON responses back into dictionaries.",
-		code: `import json
-
-payload = {"device": "esp32", "temp": 24.5, "ok": True}
-encoded = json.dumps(payload)
-print("JSON:", encoded)
-
-decoded = json.loads(encoded)
-print("Parsed temp:", decoded["temp"])`,
-		notes: ["json and ujson refer to the same compact MicroPython JSON module."],
-		seeAlso: [
-			"syn-dicts",
-			"lib-urequests",
-			"lib-umqtt"
-		]
-	},
-	{
-		id: "sys-math-random",
-		headword: "math & random",
-		partOfSpeech: "Module",
-		category: "Timing & System",
-		title: "Trigonometry & Random Numbers",
-		signature: "math.sin(x)  |  math.sqrt(x)  |  random.randint(a, b)",
-		summary: "Provides mathematical constants/functions (pi, sin, cos, sqrt) and pseudo-random numbers for LED effects or test signals.",
-		code: `import math, random
-
-angle = math.pi / 4
-print("sin(45 deg):", round(math.sin(angle), 3))
-print("Random LED slot:", random.randint(0, 7))
-print("Random color:", random.choice(["red", "cyan", "emerald"]))`,
-		notes: ["random.randint(a, b) includes BOTH endpoints a and b (unlike range())."],
-		seeAlso: ["syn-math-builtins", "syn-range"]
-	},
-	{
-		id: "lib-dht",
-		headword: "dht.DHT22",
-		partOfSpeech: "Class / Driver",
-		category: "Sensors & Displays",
-		title: "DHT11 / DHT22 Temperature & Humidity",
-		signature: "d = dht.DHT22(Pin(4)); d.measure(); d.temperature()",
-		summary: "Reads ambient Celsius temperature and relative humidity percentage from a single-wire digital DHT sensor.",
-		code: `import dht
-from machine import Pin
-
-sensor = dht.DHT22(Pin(4))
-sensor.measure()
-print(f"Temp: {sensor.temperature():.1f} C")
-print(f"Humidity: {sensor.humidity():.1f} %")`,
-		notes: ["Always call sensor.measure() first before calling temperature() or humidity().", "On physical DHT22 chips, wait ~2 seconds between reads."],
-		seeAlso: ["mod-pin", "syn-fstrings"]
-	},
-	{
-		id: "lib-neopixel",
-		headword: "neopixel.NeoPixel",
-		partOfSpeech: "Class / Driver",
-		category: "Sensors & Displays",
-		title: "WS2812 Addressable RGB LEDs",
-		signature: "np = NeoPixel(Pin(13), 8); np[i] = (r, g, b); np.write()",
-		summary: "Controls individual RGB LEDs on a single data wire using (Red, Green, Blue) tuples from 0 to 255.",
-		code: `import neopixel
-from machine import Pin
-
-np = neopixel.NeoPixel(Pin(13), 8)
-colors = [(220, 38, 38), (217, 119, 6), (5, 150, 105), (2, 132, 199)]
-for i in range(8):
-    np[i] = colors[i % len(colors)]
-np.write()
-print("Updated 8 NeoPixels on GPIO 13")`,
-		notes: ["Changes stay buffered in memory until np.write() transmits them to the LEDs."],
-		seeAlso: ["syn-tuples", "mod-pin"]
-	},
-	{
-		id: "lib-ssd1306",
-		headword: "ssd1306.SSD1306_I2C",
-		partOfSpeech: "Class / Driver",
-		category: "Sensors & Displays",
-		title: "128×64 Monochrome I2C OLED",
-		signature: "oled = SSD1306_I2C(128, 64, i2c); oled.text(s, x, y); oled.show()",
-		summary: "Draws crisp text, pixels, lines, and rectangles onto a 0.96\" I2C OLED framebuffer.",
-		code: `from machine import Pin, I2C
-import ssd1306
-
-i2c = I2C(0, scl=Pin(22), sda=Pin(21))
-oled = ssd1306.SSD1306_I2C(128, 64, i2c)
-oled.fill(0)
-oled.rect(0, 0, 128, 64, 1)
-oled.text("MicroPython", 18, 18)
-oled.text("ESP32 OLED", 22, 36)
-oled.show()
-print("OLED frame flushed!")`,
-		notes: ["Nothing appears on screen until oled.show() pushes the framebuffer over I2C."],
-		seeAlso: ["mod-i2c", "lib-waveshare-lcd"]
-	},
-	{
-		id: "lib-waveshare-lcd",
-		headword: "waveshare_lcd",
-		partOfSpeech: "Module",
-		category: "Sensors & Displays",
-		title: "Waveshare RLCD, SPI, QSPI, RGB & MIPI LCDs",
-		signature: "waveshare_lcd.RLCD() | SPI_LCD() | QSPI_LCD() | RGB_LCD() | MIPI_LCD()",
-		summary: "Unified graphics and touch API for Waveshare 4.2\" RLCD and IPS LCD panels across SPI, QSPI, RGB, and MIPI-DSI buses.",
-		code: `import waveshare_lcd
-
-lcd = waveshare_lcd.QSPI_LCD()
-lcd.init()
-lcd.fill(0x090D16)
-lcd.fill_rect(12, 16, 136, 36, 0x0B4EA2)
-lcd.text("WAVESHARE", 34, 30, 0xFFFFFF)
-pressed, x, y = lcd.touch()
-lcd.show()
-print("Rendered QSPI UI | Touch:", pressed, x, y)`,
-		notes: ["Use rlcd.frontlight(True) on reflective RLCD panels and lcd.show() to flush any drawing."],
-		seeAlso: ["lib-waveshare-epd", "lib-ssd1306"]
-	},
-	{
-		id: "lib-waveshare-epd",
-		headword: "waveshare_epd",
-		partOfSpeech: "Module",
-		category: "Sensors & Displays",
-		title: "Waveshare 1.54\" Tri-Color e-Paper Display",
-		signature: "epd = waveshare_epd.EPD(); epd.init(); epd.text(...); epd.display()",
-		summary: "Drives ultra-low-power black/red/white e-Ink panels that retain their image even when power is removed.",
-		code: `import waveshare_epd
-
-epd = waveshare_epd.EPD()
-epd.init()
-epd.clear(0)
-epd.fill_rect(0, 0, 200, 28, 2)  # Red header
-epd.text("E-PAPER", 12, 10, 0)
-epd.text("Low Power", 12, 50, 1)
-epd.display()
-print("e-Paper refreshed!")`,
-		notes: ["Colors: 0 = Paper White, 1 = Ink Black, 2 = Accent Red."],
-		seeAlso: ["lib-waveshare-lcd", "mod-spi"]
-	},
-	{
-		id: "lib-sensors-waveshare",
-		headword: "mpu6050 / hcsr04 / Buzzer",
-		partOfSpeech: "Module",
-		category: "Sensors & Displays",
-		title: "IMU Tilt, Ultrasonic Range & Piezo Buzzer",
-		signature: "MPU6050().pitch_roll() | HCSR04().distance_cm() | Buzzer(Pin(18)).tone(hz, ms)",
-		summary: "Reads 6-axis motion tilt, ultrasonic/laser distance in centimeters, rotary encoders, 4x4 keypads, and plays PWM audio tones.",
-		code: `import mpu6050, hcsr04, waveshare
-from machine import Pin
-
-imu = mpu6050.MPU6050()
-sonar = hcsr04.HCSR04()
-bz = waveshare.Buzzer(Pin(18))
-
-pitch, roll = imu.pitch_roll()
-dist = sonar.distance_cm()
-bz.tone(660, 80)
-print(f"Pitch: {pitch} deg | Range: {dist} cm")`,
-		notes: ["Also includes vl53l0x.VL53L0X, rotary.RotaryIRQ, and keypad.Keypad4x4."],
-		seeAlso: ["mod-pwm", "mod-i2c"]
-	},
-	{
-		id: "lib-network",
-		headword: "network.WLAN",
-		partOfSpeech: "Class / Driver",
-		category: "Networking",
-		title: "Wi-Fi Station & Access Point (WLAN)",
-		signature: "sta = network.WLAN(network.STA_IF); sta.active(True); sta.connect(ssid, pw)",
-		summary: "Activates the ESP32 Wi-Fi radio, scans nearby access points, connects to a router, and reports the assigned IP address.",
-		pythonDiff: "Classic ESP32 supports 2.4 GHz 802.11 b/g/n; ESP32-C5 adds dual-band 5 GHz.",
-		code: `import network
-
-sta = network.WLAN(network.STA_IF)
-sta.active(True)
-for net in sta.scan():
-    print(f"SSID: {net[0]} | RSSI: {net[3]} dBm")`,
-		notes: ["Wait for sta.isconnected() before calling urequests or MQTTClient."],
-		seeAlso: ["lib-urequests", "lib-umqtt"]
-	},
-	{
-		id: "lib-urequests",
-		headword: "urequests",
-		partOfSpeech: "Module",
-		category: "Networking",
-		title: "HTTP Client (GET & POST)",
-		signature: "res = urequests.get(url); res.json(); res.close()",
-		summary: "Fetches weather/API JSON feeds or sends POST telemetry payloads to cloud webhooks over HTTP.",
-		pythonDiff: "Always call res.close() after reading res.text or res.json() on ESP32 so sockets do not leak RAM.",
-		code: `import urequests
-
-res = urequests.get("https://api.micropylab.local/weather")
-data = res.json()
-res.close()
-print("HTTP status:", res.status_code, "| Data:", data)`,
-		notes: ["urequests and requests both work in the Lab simulator."],
-		seeAlso: ["sys-json", "lib-network"]
-	},
-	{
-		id: "lib-umqtt",
-		headword: "umqtt.simple",
-		partOfSpeech: "Module",
-		category: "Networking",
-		title: "MQTT Publish & Subscribe (MQTTClient)",
-		signature: "c = MQTTClient(id, broker); c.connect(); c.publish(topic, msg)",
-		summary: "Lightweight IoT pub/sub messaging client for streaming sensor data and receiving remote control commands.",
-		code: `from umqtt.simple import MQTTClient
-
-client = MQTTClient("esp32-node", "broker.emqx.io")
-client.connect()
-client.publish("esp32/status", "online")
-print("Published MQTT message to esp32/status")`,
-		notes: ["Use client.set_callback(fn) and client.subscribe(\"topic\") to react to incoming packets."],
-		seeAlso: [
-			"lib-network",
-			"sys-json",
-			"sys-gc"
-		]
-	}
-];
 // src/utils/fuzzySearch.ts
 function damerauLevenshtein(a, b) {
 	const la = a.length;
@@ -52154,6 +52756,7 @@ function fuzzySearchSyntaxLibrary(entries, rawQuery) {
 var BOOKMARK_STORAGE_KEY = "micropy_lab_syntax_bookmarks_v1";
 var CATEGORIES$1 = [
 	"All",
+	"Bookmarked",
 	"Keywords & Flow",
 	"Data Types & Operators",
 	"Built-in Functions",
@@ -52220,13 +52823,12 @@ function highlightByIndices(text, indices) {
 		children: seg.text
 	}, idx) : seg.text);
 }
-function SyntaxView({ onTryInLab }) {
+function SyntaxView({ onTryInLab, requestedEntry }) {
 	const [category, setCategory] = (0, import_react.useState)("All");
 	const [letterFilter, setLetterFilter] = (0, import_react.useState)("All");
-	const [onlySaved, setOnlySaved] = (0, import_react.useState)(false);
 	const [query, setQuery] = (0, import_react.useState)("");
 	const [savedIds, setSavedIds] = (0, import_react.useState)(() => loadSavedIds());
-	const [selectedId, setSelectedId] = (0, import_react.useState)(SYNTAX_LIBRARY[0]?.id ?? "");
+	const [selectedId, setSelectedId] = (0, import_react.useState)(requestedEntry?.id ?? SYNTAX_LIBRARY[0]?.id ?? "");
 	const [mobileDetailOpen, setMobileDetailOpen] = (0, import_react.useState)(false);
 	const [copiedId, setCopiedId] = (0, import_react.useState)(null);
 	const [isRunningPreview, setIsRunningPreview] = (0, import_react.useState)(false);
@@ -52234,7 +52836,24 @@ function SyntaxView({ onTryInLab }) {
 	const [previewError, setPreviewError] = (0, import_react.useState)(null);
 	const [hasRunPreview, setHasRunPreview] = (0, import_react.useState)(false);
 	const searchInputRef = (0, import_react.useRef)(null);
+	const indexContainerRef = (0, import_react.useRef)(null);
 	const stopFlagRef = (0, import_react.useRef)(false);
+	(0, import_react.useEffect)(() => {
+		if (!requestedEntry) return;
+		if (!SYNTAX_LIBRARY.some((e) => e.id === requestedEntry.id)) return;
+		setCategory("All");
+		setLetterFilter("All");
+		setQuery("");
+		setSelectedId(requestedEntry.id);
+		if (window.innerWidth < 1024) setMobileDetailOpen(true);
+		requestAnimationFrame(() => {
+			const targetRow = indexContainerRef.current?.querySelector(`[data-syntax-id="${requestedEntry.id}"]`);
+			if (targetRow instanceof HTMLElement) targetRow.scrollIntoView({
+				block: "nearest",
+				behavior: "smooth"
+			});
+		});
+	}, [requestedEntry]);
 	(0, import_react.useEffect)(() => {
 		try {
 			localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(savedIds));
@@ -52267,8 +52886,9 @@ function SyntaxView({ onTryInLab }) {
 	const availableLetters = (0, import_react.useMemo)(() => {
 		const set = /* @__PURE__ */ new Set();
 		for (const entry of sortedLibrary) {
-			if (category !== "All" && entry.category !== category) continue;
-			if (onlySaved && !savedIds.includes(entry.id)) continue;
+			if (category === "Bookmarked") {
+				if (!savedIds.includes(entry.id)) continue;
+			} else if (category !== "All" && entry.category !== category) continue;
 			set.add(getBucketLetter(entry.headword));
 		}
 		return ["All", ...Array.from(set).sort((a, b) => {
@@ -52279,21 +52899,20 @@ function SyntaxView({ onTryInLab }) {
 	}, [
 		sortedLibrary,
 		category,
-		onlySaved,
 		savedIds
 	]);
 	const searchTokens = (0, import_react.useMemo)(() => query.trim().toLowerCase().split(/\s+/).filter(Boolean), [query]);
 	const preFiltered = (0, import_react.useMemo)(() => {
 		return sortedLibrary.filter((entry) => {
-			if (category !== "All" && entry.category !== category) return false;
-			if (onlySaved && !savedIds.includes(entry.id)) return false;
+			if (category === "Bookmarked") {
+				if (!savedIds.includes(entry.id)) return false;
+			} else if (category !== "All" && entry.category !== category) return false;
 			if (letterFilter !== "All" && getBucketLetter(entry.headword) !== letterFilter) return false;
 			return true;
 		});
 	}, [
 		sortedLibrary,
 		category,
-		onlySaved,
 		savedIds,
 		letterFilter
 	]);
@@ -52351,9 +52970,9 @@ function SyntaxView({ onTryInLab }) {
 	const handleJumpSeeAlso = (targetId) => {
 		const target = SYNTAX_LIBRARY.find((e) => e.id === targetId);
 		if (!target) return;
-		if (category !== "All" && target.category !== category) setCategory("All");
+		if (category === "Bookmarked" && !savedIds.includes(target.id)) setCategory("All");
+		else if (category !== "All" && category !== "Bookmarked" && target.category !== category) setCategory("All");
 		if (letterFilter !== "All" && getBucketLetter(target.headword) !== letterFilter) setLetterFilter("All");
-		if (onlySaved && !savedIds.includes(target.id)) setOnlySaved(false);
 		if (query.trim() !== "") setQuery("");
 		setSelectedId(target.id);
 	};
@@ -52411,9 +53030,8 @@ function SyntaxView({ onTryInLab }) {
 		setQuery("");
 		setCategory("All");
 		setLetterFilter("All");
-		setOnlySaved(false);
 	};
-	const hasActiveFilters = query.trim() !== "" || category !== "All" || letterFilter !== "All" || onlySaved;
+	const hasActiveFilters = query.trim() !== "" || category !== "All" || letterFilter !== "All";
 	const renderDefinitionBody = (entry, isMobileSheet = false) => {
 		const isSaved = savedIds.includes(entry.id);
 		const seeAlsoEntries = (entry.seeAlso ?? []).map((id) => SYNTAX_LIBRARY.find((e) => e.id === id)).filter((item) => Boolean(item));
@@ -52451,10 +53069,10 @@ function SyntaxView({ onTryInLab }) {
 							type: "button",
 							onClick: () => toggleSaved(entry.id),
 							"aria-pressed": isSaved,
-							"aria-label": isSaved ? `Remove ${entry.headword} from saved` : `Bookmark ${entry.headword}`,
-							title: isSaved ? "Saved to bookmarks" : "Bookmark entry",
-							className: `m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full transition-colors ${isSaved ? "bg-md-secondary-container text-md-primary" : "bg-md-surface-container text-md-on-surface-variant hover:bg-md-surface-container-high"}`,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: `w-4 h-4 ${isSaved ? "fill-current" : ""}` })
+							"aria-label": isSaved ? `Remove ${entry.headword} from favorites` : `Favorite ${entry.headword}`,
+							title: isSaved ? "Bookmarked favorite" : "Add to Bookmarked",
+							className: `m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full transition-colors ${isSaved ? "bg-rose-500/12 text-rose-500" : "bg-md-surface-container text-md-on-surface-variant hover:text-rose-500 hover:bg-md-surface-container-high"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `w-4 h-4 ${isSaved ? "fill-current" : ""}` })
 						}), !isMobileSheet && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => onTryInLab(entry.code),
@@ -52609,9 +53227,9 @@ function SyntaxView({ onTryInLab }) {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-4 pb-5 border-b border-md-outline-variant/50",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "flex flex-col sm:flex-row sm:items-end justify-between gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-1.5 max-w-2xl",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-2 text-xs font-medium text-md-on-surface-variant",
@@ -52640,21 +53258,7 @@ function SyntaxView({ onTryInLab }) {
 								className: "font-display text-2xl sm:text-3xl font-bold tracking-tight text-md-on-surface text-balance",
 								children: "MicroPython Syntax Dictionary"
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => setOnlySaved((v) => !v),
-							"aria-pressed": onlySaved,
-							title: onlySaved ? "Showing bookmarked entries" : "Show bookmarked entries",
-							className: `m3-pressable self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${onlySaved ? "bg-md-primary text-md-on-primary" : "bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: `w-4 h-4 ${onlySaved ? "fill-current" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "tabular-nums",
-								children: [
-									"Saved (",
-									savedIds.length,
-									")"
-								]
-							})]
-						})]
+						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "relative w-full",
@@ -52730,14 +53334,30 @@ function SyntaxView({ onTryInLab }) {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center justify-between gap-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					role: "tablist",
+					"aria-label": "Filter dictionary by category",
 					className: "flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5 min-w-0",
 					children: CATEGORIES$1.map((cat) => {
 						const active = category === cat;
+						const isBookmarkedTab = cat === "Bookmarked";
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
+							role: "tab",
+							"aria-selected": active,
 							onClick: () => setCategory(cat),
-							className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
-							children: [active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: cat })]
+							className: `m3-pressable inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 ${active ? isBookmarkedTab ? "bg-rose-500/15 text-rose-600 dark:text-rose-400" : "bg-md-secondary-container text-md-on-secondary-container" : "bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
+							children: [
+								isBookmarkedTab ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `w-3.5 h-3.5 ${active || savedIds.length > 0 ? "fill-current text-rose-500" : ""}` }) : active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: cat }),
+								isBookmarkedTab && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-mono text-[11px] opacity-80 tabular-nums",
+									children: [
+										"(",
+										savedIds.length,
+										")"
+									]
+								})
+							]
 						}, cat);
 					})
 				}), hasActiveFilters && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -52770,7 +53390,7 @@ function SyntaxView({ onTryInLab }) {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "w-7 h-7 text-md-outline mx-auto" }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-sm text-md-on-surface-variant",
-						children: onlySaved && savedIds.length === 0 ? "No bookmarked entries yet. Tap the bookmark icon on any word to save it here." : `No dictionary entries match "${query || category}".`
+						children: category === "Bookmarked" && savedIds.length === 0 ? "No bookmarked syntax yet. Tap the heart icon next to any command to save it here." : `No dictionary entries match "${query || category}".`
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
@@ -52789,6 +53409,7 @@ function SyntaxView({ onTryInLab }) {
 					"aria-label": "Dictionary index",
 					className: "lg:col-span-5 bg-md-card rounded-[24px] border border-md-outline-variant/50 overflow-hidden",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						ref: indexContainerRef,
 						className: "divide-y divide-md-outline-variant/35 lg:max-h-[74vh] lg:overflow-y-auto",
 						children: isFuzzySearching ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "sticky top-0 z-10 px-5 py-2 bg-md-surface-container-low/95 backdrop-blur-sm border-b border-md-outline-variant/30 flex items-center justify-between text-xs font-medium text-md-primary",
@@ -52827,9 +53448,11 @@ function SyntaxView({ onTryInLab }) {
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => toggleSaved(entry.id),
-											"aria-label": isSaved ? `Unsave ${entry.headword}` : `Save ${entry.headword}`,
-											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:text-md-primary hover:bg-md-surface-container transition-colors shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: `w-4 h-4 ${isSaved ? "fill-current text-md-primary" : ""}` })
+											"aria-pressed": isSaved,
+											"aria-label": isSaved ? `Remove ${entry.headword} from favorites` : `Favorite ${entry.headword}`,
+											title: isSaved ? "Bookmarked favorite" : "Add to Bookmarked",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-md-on-surface-variant hover:text-rose-500 hover:bg-md-surface-container transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `w-4 h-4 ${isSaved ? "fill-rose-500 text-rose-500" : ""}` })
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
@@ -52853,6 +53476,7 @@ function SyntaxView({ onTryInLab }) {
 								const isSelected = activeEntry.id === entry.id;
 								const isSaved = savedIds.includes(entry.id);
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									"data-syntax-id": entry.id,
 									className: `flex items-center gap-2 pr-2 transition-colors ${isSelected ? "bg-md-secondary-container/70 text-md-on-secondary-container" : "hover:bg-md-surface-container-low text-md-on-surface"}`,
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -52877,9 +53501,11 @@ function SyntaxView({ onTryInLab }) {
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => toggleSaved(entry.id),
-											"aria-label": isSaved ? `Unsave ${entry.headword}` : `Save ${entry.headword}`,
-											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:text-md-primary hover:bg-md-surface-container transition-colors shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: `w-4 h-4 ${isSaved ? "fill-current text-md-primary" : ""}` })
+											"aria-pressed": isSaved,
+											"aria-label": isSaved ? `Remove ${entry.headword} from favorites` : `Favorite ${entry.headword}`,
+											title: isSaved ? "Bookmarked favorite" : "Add to Bookmarked",
+											className: "m3-pressable inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-md-on-surface-variant hover:text-rose-500 hover:bg-md-surface-container transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `w-4 h-4 ${isSaved ? "fill-rose-500 text-rose-500" : ""}` })
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
@@ -57175,7 +57801,7 @@ function formatBytes(bytes) {
 	if (bytes < 1024) return `${bytes} B`;
 	return `${(bytes / 1024).toFixed(1)} KB`;
 }
-function LabView({ externalCode, externalRunKey, externalAutoRun = true, externalSnippetId, externalSnippetTitle, selectedBoardId, onSelectBoard, sharedEspState, onChangeSharedEspState, sharedInputs, onChangeSharedInputs, onActiveCodeChange, onSaveRecentSnippet, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE, onToggleWaveshare, onOpen3DWorkbench, vfsFiles: propVfsFiles, onUpsertVfsFile: propUpsertVfsFile, onDeleteVfsFile: propDeleteVfsFile }) {
+function LabView({ externalCode, externalRunKey, externalAutoRun = true, externalSnippetId, externalSnippetTitle, selectedBoardId, onSelectBoard, sharedEspState, onChangeSharedEspState, sharedInputs, onChangeSharedInputs, onActiveCodeChange, onSaveRecentSnippet, mountedWaveshare = DEFAULT_MOUNTED_WAVESHARE, onToggleWaveshare, onOpen3DWorkbench, vfsFiles: propVfsFiles, onUpsertVfsFile: propUpsertVfsFile, onDeleteVfsFile: propDeleteVfsFile, onOpenSyntaxEntry }) {
 	const boardSpec = (0, import_react.useMemo)(() => getBoardById(selectedBoardId), [selectedBoardId]);
 	const [localVfsFiles, setLocalVfsFiles] = (0, import_react.useState)(loadVfsFiles);
 	(0, import_react.useEffect)(() => {
@@ -58219,7 +58845,8 @@ function LabView({ externalCode, externalRunKey, externalAutoRun = true, externa
 								externalJumpPin,
 								externalCaret,
 								filenameLabel: activeWorkspaceFile === "main.py" ? "main.py" : activeWorkspaceFile.replace(/^\/flash\//, ""),
-								extraModules: workspacePyModules
+								extraModules: workspacePyModules,
+								onOpenSyntaxEntry
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 								"aria-label": "Active code statistics",
@@ -100832,6 +101459,7 @@ function App() {
 	const [sharedInputs, setSharedInputs] = (0, import_react.useState)(() => createInitialHardwareInputs());
 	const [vfsFiles, setVfsFiles] = (0, import_react.useState)(loadVfsFiles);
 	const [isTutorOpen, setIsTutorOpen] = (0, import_react.useState)(false);
+	const [requestedSyntaxEntry, setRequestedSyntaxEntry] = (0, import_react.useState)(null);
 	const activeBoardSpec = (0, import_react.useMemo)(() => getBoardById(selectedBoardId), [selectedBoardId]);
 	(0, import_react.useEffect)(() => {
 		saveVfsFiles(vfsFiles);
@@ -100955,6 +101583,17 @@ function App() {
 			behavior: "smooth"
 		});
 	};
+	const handleOpenSyntaxEntry = (entryId) => {
+		setRequestedSyntaxEntry((prev) => ({
+			id: entryId,
+			key: (prev?.key ?? 0) + 1
+		}));
+		setActiveTab("syntax");
+		window.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
+	};
 	const completedIds = completedRecords.map((r) => r.lessonId);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-md-surface text-md-on-surface transition-colors",
@@ -100994,9 +101633,13 @@ function App() {
 							onToggleWaveshare: handleToggleWaveshare,
 							vfsFiles,
 							onUpsertVfsFile: (path, content, append) => setVfsFiles((prev) => upsertVfsFile(prev, path, content, append)),
-							onDeleteVfsFile: (path) => setVfsFiles((prev) => deleteVfsFile(prev, path))
+							onDeleteVfsFile: (path) => setVfsFiles((prev) => deleteVfsFile(prev, path)),
+							onOpenSyntaxEntry: handleOpenSyntaxEntry
 						}),
-						activeTab === "syntax" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyntaxView, { onTryInLab: handleOpenInLab }),
+						activeTab === "syntax" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyntaxView, {
+							onTryInLab: handleOpenInLab,
+							requestedEntry: requestedSyntaxEntry
+						}),
 						activeTab === "projects" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProjectsView, {
 							selectedBoardId,
 							onSelectBoard: setSelectedBoardId,
@@ -101023,7 +101666,8 @@ function App() {
 							onOpen3DWorkbench: () => setActiveTab("studio3d"),
 							vfsFiles,
 							onUpsertVfsFile: (path, content, append) => setVfsFiles((prev) => upsertVfsFile(prev, path, content, append)),
-							onDeleteVfsFile: (path) => setVfsFiles((prev) => deleteVfsFile(prev, path))
+							onDeleteVfsFile: (path) => setVfsFiles((prev) => deleteVfsFile(prev, path)),
+							onOpenSyntaxEntry: handleOpenSyntaxEntry
 						}),
 						activeTab === "studio3d" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThreeWorkbenchView, {
 							boardSpec: activeBoardSpec,
