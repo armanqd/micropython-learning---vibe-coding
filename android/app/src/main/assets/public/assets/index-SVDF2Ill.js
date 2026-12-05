@@ -40761,7 +40761,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-DAY4y3X9.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-sg3GZrWB.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -41928,7 +41928,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-CdVYBohX.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-PzISGhPr.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -51999,6 +51999,157 @@ print("Published MQTT message to esp32/status")`,
 		]
 	}
 ];
+// src/utils/fuzzySearch.ts
+function damerauLevenshtein(a, b) {
+	const la = a.length;
+	const lb = b.length;
+	if (la === 0) return lb;
+	if (lb === 0) return la;
+	const dp = Array.from({ length: la + 1 }, () => new Array(lb + 1).fill(0));
+	for (let i = 0; i <= la; i++) dp[i][0] = i;
+	for (let j = 0; j <= lb; j++) dp[0][j] = j;
+	for (let i = 1; i <= la; i++) for (let j = 1; j <= lb; j++) {
+		const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+		let val = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+		if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) val = Math.min(val, dp[i - 2][j - 2] + cost);
+		dp[i][j] = val;
+	}
+	return dp[la][lb];
+}
+function subsequenceFuzzyMatch(query, target) {
+	const q = query.toLowerCase();
+	const t = target.toLowerCase();
+	if (!q) return {
+		score: 0,
+		indices: []
+	};
+	const directIdx = t.indexOf(q);
+	if (directIdx !== -1) {
+		const indices = [];
+		for (let k = 0; k < q.length; k++) indices.push(directIdx + k);
+		const isStart = directIdx === 0 || /[^a-z0-9]/.test(t[directIdx - 1]);
+		return {
+			score: (directIdx === 0 ? 110 : isStart ? 92 : 76) - Math.min(20, t.length * .4),
+			indices
+		};
+	}
+	const indices = [];
+	let qi = 0;
+	let score = 0;
+	let prevMatch = -2;
+	for (let ti = 0; ti < target.length && qi < q.length; ti++) if (t[ti] === q[qi]) {
+		indices.push(ti);
+		const isBoundary = ti === 0 || /[^a-z0-9]/i.test(target[ti - 1]) || /[a-z]/.test(target[ti - 1]) && /[A-Z]/.test(target[ti]);
+		if (ti === prevMatch + 1) score += 14;
+		else if (isBoundary) score += 11;
+		else score += 4;
+		prevMatch = ti;
+		qi++;
+	}
+	if (qi < q.length) return null;
+	const span = indices[indices.length - 1] - indices[0] + 1;
+	const compactnessBonus = Math.max(0, 24 - (span - q.length) * 1.5);
+	return {
+		score: 36 + score + compactnessBonus - Math.min(14, target.length * .25),
+		indices
+	};
+}
+function extractSymbolTokens(text) {
+	return text.toLowerCase().split(/[^a-z0-9_]+/).filter((tok) => tok.length > 0);
+}
+function scoreTokenAgainstText(token, text, baseWeight) {
+	const lowerText = text.toLowerCase();
+	const sub = subsequenceFuzzyMatch(token, text);
+	if (sub) {
+		const symbols = extractSymbolTokens(text);
+		const exactSymbol = symbols.some((s) => s === token);
+		const prefixSymbol = symbols.some((s) => s.startsWith(token));
+		const bonus = exactSymbol ? 45 : prefixSymbol ? 22 : 0;
+		return {
+			score: sub.score * baseWeight + bonus,
+			indices: sub.indices
+		};
+	}
+	if (token.length >= 3) {
+		const maxDist = token.length <= 5 ? 1 : 2;
+		const symbols = extractSymbolTokens(text);
+		let bestTypoScore = 0;
+		let bestSym = "";
+		for (const sym of symbols) {
+			if (Math.abs(sym.length - token.length) > maxDist && !sym.startsWith(token.slice(0, 2))) continue;
+			const candidate = sym.length > token.length + 1 ? sym.slice(0, token.length) : sym;
+			const dist = Math.min(damerauLevenshtein(token, sym), damerauLevenshtein(token, candidate) + (sym.length > token.length ? .5 : 0));
+			if (dist <= maxDist) {
+				const s = (44 - dist * 16) * baseWeight;
+				if (s > bestTypoScore) {
+					bestTypoScore = s;
+					bestSym = sym;
+				}
+			}
+		}
+		if (bestTypoScore > 0 && bestSym) {
+			const idx = lowerText.indexOf(bestSym);
+			const indices = idx !== -1 ? Array.from({ length: Math.min(bestSym.length, token.length) }, (_, k) => idx + k) : [];
+			return {
+				score: bestTypoScore,
+				indices
+			};
+		}
+	}
+	return {
+		score: 0,
+		indices: []
+	};
+}
+function fuzzySearchSyntaxLibrary(entries, rawQuery) {
+	const tokens = rawQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+	if (tokens.length === 0) return entries.map((entry) => ({
+		entry,
+		score: 0,
+		headwordMatchIndices: [],
+		titleMatchIndices: []
+	}));
+	const results = [];
+	for (const entry of entries) {
+		let totalScore = 0;
+		let allTokensMatched = true;
+		const headwordIndices = /* @__PURE__ */ new Set();
+		const titleIndices = /* @__PURE__ */ new Set();
+		const secondaryText = [
+			entry.category,
+			entry.partOfSpeech,
+			entry.summary,
+			entry.pythonDiff ?? "",
+			entry.code,
+			...entry.notes,
+			...entry.params?.map((p) => `${p.name} ${p.meaning}`) ?? []
+		].join(" ").toLowerCase();
+		for (const token of tokens) {
+			const hwMatch = scoreTokenAgainstText(token, entry.headword, 1.35);
+			const titleMatch = scoreTokenAgainstText(token, entry.title, 1);
+			const sigMatch = scoreTokenAgainstText(token, entry.signature, .85);
+			const bodyScore = secondaryText.indexOf(token) !== -1 ? 26 : 0;
+			const bestForToken = Math.max(hwMatch.score, titleMatch.score, sigMatch.score, bodyScore);
+			if (bestForToken <= 0) {
+				allTokensMatched = false;
+				break;
+			}
+			totalScore += bestForToken;
+			hwMatch.indices.forEach((i) => headwordIndices.add(i));
+			titleMatch.indices.forEach((i) => titleIndices.add(i));
+		}
+		if (allTokensMatched) results.push({
+			entry,
+			score: totalScore,
+			headwordMatchIndices: Array.from(headwordIndices).sort((a, b) => a - b),
+			titleMatchIndices: Array.from(titleIndices).sort((a, b) => a - b)
+		});
+	}
+	return results.sort((a, b) => {
+		if (Math.abs(b.score - a.score) > .01) return b.score - a.score;
+		return a.entry.headword.localeCompare(b.entry.headword);
+	});
+}
 // src/components/SyntaxView.tsx
 var BOOKMARK_STORAGE_KEY = "micropy_lab_syntax_bookmarks_v1";
 var CATEGORIES$1 = [
@@ -52050,6 +52201,24 @@ function highlightMatch(text, tokens) {
 		className: "bg-md-primary-container text-md-on-primary-container rounded px-0.5 font-semibold",
 		children: part
 	}, idx) : part);
+}
+function highlightByIndices(text, indices) {
+	if (!indices || indices.length === 0) return text;
+	const idxSet = new Set(indices);
+	const segments = [];
+	for (let i = 0; i < text.length; i++) {
+		const hit = idxSet.has(i);
+		const last = segments[segments.length - 1];
+		if (last && last.hit === hit) last.text += text[i];
+		else segments.push({
+			text: text[i],
+			hit
+		});
+	}
+	return segments.map((seg, idx) => seg.hit ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("mark", {
+		className: "bg-md-primary-container text-md-on-primary-container rounded px-0.5 font-semibold",
+		children: seg.text
+	}, idx) : seg.text);
 }
 function SyntaxView({ onTryInLab }) {
 	const [category, setCategory] = (0, import_react.useState)("All");
@@ -52114,34 +52283,33 @@ function SyntaxView({ onTryInLab }) {
 		savedIds
 	]);
 	const searchTokens = (0, import_react.useMemo)(() => query.trim().toLowerCase().split(/\s+/).filter(Boolean), [query]);
-	const filtered = (0, import_react.useMemo)(() => {
+	const preFiltered = (0, import_react.useMemo)(() => {
 		return sortedLibrary.filter((entry) => {
 			if (category !== "All" && entry.category !== category) return false;
 			if (onlySaved && !savedIds.includes(entry.id)) return false;
 			if (letterFilter !== "All" && getBucketLetter(entry.headword) !== letterFilter) return false;
-			if (searchTokens.length === 0) return true;
-			const haystack = [
-				entry.headword,
-				entry.partOfSpeech,
-				entry.title,
-				entry.category,
-				entry.signature,
-				entry.summary,
-				entry.pythonDiff ?? "",
-				entry.code,
-				...entry.notes,
-				...entry.params?.map((p) => `${p.name} ${p.meaning}`) ?? []
-			].join("\n").toLowerCase();
-			return searchTokens.every((token) => haystack.includes(token));
+			return true;
 		});
 	}, [
 		sortedLibrary,
 		category,
 		onlySaved,
 		savedIds,
-		letterFilter,
-		searchTokens
+		letterFilter
 	]);
+	const fuzzyResults = (0, import_react.useMemo)(() => {
+		return fuzzySearchSyntaxLibrary(preFiltered, query);
+	}, [preFiltered, query]);
+	const filtered = (0, import_react.useMemo)(() => fuzzyResults.map((r) => r.entry), [fuzzyResults]);
+	const isFuzzySearching = searchTokens.length > 0;
+	const matchIndicesMap = (0, import_react.useMemo)(() => {
+		const map = /* @__PURE__ */ new Map();
+		for (const res of fuzzyResults) map.set(res.entry.id, {
+			headword: res.headwordMatchIndices,
+			title: res.titleMatchIndices
+		});
+		return map;
+	}, [fuzzyResults]);
 	const groupedEntries = (0, import_react.useMemo)(() => {
 		const groups = [];
 		for (const entry of filtered) {
@@ -52155,6 +52323,13 @@ function SyntaxView({ onTryInLab }) {
 		}
 		return groups;
 	}, [filtered]);
+	(0, import_react.useEffect)(() => {
+		if (isFuzzySearching && filtered.length > 0 && !filtered.some((e) => e.id === selectedId)) setSelectedId(filtered[0].id);
+	}, [
+		isFuzzySearching,
+		filtered,
+		selectedId
+	]);
 	const activeEntry = (0, import_react.useMemo)(() => filtered.find((e) => e.id === selectedId) ?? filtered[0] ?? SYNTAX_LIBRARY.find((e) => e.id === selectedId) ?? SYNTAX_LIBRARY[0], [filtered, selectedId]);
 	(0, import_react.useEffect)(() => {
 		stopFlagRef.current = true;
@@ -52263,11 +52438,11 @@ function SyntaxView({ onTryInLab }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 								className: "font-mono text-xl sm:text-2xl font-bold text-md-on-surface break-words",
-								children: highlightMatch(entry.headword, searchTokens)
+								children: isFuzzySearching ? highlightByIndices(entry.headword, matchIndicesMap.get(entry.id)?.headword ?? []) : entry.headword
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-sm font-medium text-md-on-surface-variant",
-								children: highlightMatch(entry.title, searchTokens)
+								children: isFuzzySearching ? highlightByIndices(entry.title, matchIndicesMap.get(entry.id)?.title ?? []) : entry.title
 							})
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -52433,69 +52608,44 @@ function SyntaxView({ onTryInLab }) {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-4 pb-5 border-b border-md-outline-variant/50",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-col lg:flex-row lg:items-end justify-between gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-1.5 max-w-2xl",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-col sm:flex-row sm:items-end justify-between gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 text-xs font-medium text-md-on-surface-variant",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Syntax Dictionary" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"aria-hidden": "true",
-									children: "·"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "MicroPython & ESP32" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"aria-hidden": "true",
-									children: "·"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "tabular-nums",
-									children: [
-										filtered.length,
-										" of ",
-										SYNTAX_LIBRARY.length,
-										" entries"
-									]
-								})
-							]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-							className: "font-display text-2xl sm:text-3xl font-bold tracking-tight text-md-on-surface text-balance",
-							children: "MicroPython Syntax Dictionary"
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 w-full lg:w-auto",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "relative flex-1 lg:w-[24rem]",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									ref: searchInputRef,
-									type: "text",
-									value: query,
-									onChange: (e) => setQuery(e.target.value),
-									placeholder: "Look up print, if, for, Pin, PWM, list...",
-									"aria-label": "Search the MicroPython syntax dictionary",
-									className: "w-full min-h-[46px] pl-11 pr-14 py-2 text-sm bg-md-surface-container-high rounded-full text-md-on-surface placeholder:text-md-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-md-primary"
-								}),
-								query ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setQuery(""),
-									"aria-label": "Clear search query",
-									className: "absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[38px] min-h-[38px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-highest hover:text-md-on-surface transition-colors",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
-								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
-									className: "hidden sm:inline-flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[10px] font-mono text-md-on-surface-variant bg-md-card rounded-md pointer-events-none",
-									children: "/"
-								})
-							]
+							className: "space-y-1.5 max-w-2xl",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 text-xs font-medium text-md-on-surface-variant",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Syntax Dictionary" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										"aria-hidden": "true",
+										children: "·"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "MicroPython & ESP32" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										"aria-hidden": "true",
+										children: "·"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "tabular-nums",
+										children: [
+											filtered.length,
+											" of ",
+											SYNTAX_LIBRARY.length,
+											" entries"
+										]
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+								className: "font-display text-2xl sm:text-3xl font-bold tracking-tight text-md-on-surface text-balance",
+								children: "MicroPython Syntax Dictionary"
+							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => setOnlySaved((v) => !v),
 							"aria-pressed": onlySaved,
 							title: onlySaved ? "Showing bookmarked entries" : "Show bookmarked entries",
-							className: `m3-pressable inline-flex items-center gap-1.5 min-h-[46px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${onlySaved ? "bg-md-primary text-md-on-primary" : "bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high"}`,
+							className: `m3-pressable self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${onlySaved ? "bg-md-primary text-md-on-primary" : "bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: `w-4 h-4 ${onlySaved ? "fill-current" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								className: "tabular-nums",
 								children: [
@@ -52505,22 +52655,77 @@ function SyntaxView({ onTryInLab }) {
 								]
 							})]
 						})]
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-[11px] font-medium text-md-on-surface-variant mr-1 whitespace-nowrap shrink-0",
-						children: "Quick lookup:"
-					}), QUICK_SEARCH_TERMS.map((term) => {
-						const active = query.trim().toLowerCase() === term.toLowerCase();
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => setQuery(active ? "" : term),
-							className: `min-h-[34px] px-3 py-1 rounded-full font-mono text-[11px] transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-primary text-md-on-primary font-semibold" : "bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
-							children: term
-						}, term);
-					})]
-				})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative w-full",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								ref: searchInputRef,
+								type: "text",
+								inputMode: "search",
+								role: "searchbox",
+								value: query,
+								onChange: (e) => {
+									const nextVal = e.target.value;
+									setQuery(nextVal);
+									if (nextVal.trim()) {
+										const top = fuzzySearchSyntaxLibrary(preFiltered, nextVal)[0];
+										if (top) setSelectedId(top.entry.id);
+									}
+								},
+								onKeyDown: (e) => {
+									if (filtered.length === 0) return;
+									const curIdx = filtered.findIndex((item) => item.id === activeEntry.id);
+									if (e.key === "ArrowDown") {
+										e.preventDefault();
+										const next = filtered[(curIdx + 1) % filtered.length];
+										if (next) setSelectedId(next.id);
+									} else if (e.key === "ArrowUp") {
+										e.preventDefault();
+										const prev = filtered[(curIdx - 1 + filtered.length) % filtered.length];
+										if (prev) setSelectedId(prev.id);
+									} else if (e.key === "Enter" && filtered[0]) {
+										e.preventDefault();
+										const target = filtered.find((item) => item.id === activeEntry.id) ?? filtered[0];
+										handleSelectEntry(target.id, window.innerWidth < 1024);
+									} else if (e.key === "Escape" && query) setQuery("");
+								},
+								placeholder: "Fuzzy search MicroPython functions, modules, or keywords (e.g. Pin, tkms, machne, PWM)...",
+								"aria-label": "Fuzzy search MicroPython functions and modules",
+								className: "w-full min-h-[48px] pl-11 pr-20 py-2.5 text-sm bg-md-surface-container-high rounded-full text-md-on-surface placeholder:text-md-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-md-primary"
+							}),
+							query ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setQuery("");
+									searchInputRef.current?.focus();
+								},
+								"aria-label": "Clear fuzzy search",
+								className: "absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-highest hover:text-md-on-surface transition-colors",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
+								className: "hidden sm:inline-flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[10px] font-mono text-md-on-surface-variant bg-md-card rounded-md pointer-events-none",
+								children: "/"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[11px] font-medium text-md-on-surface-variant mr-1 whitespace-nowrap shrink-0",
+							children: "Quick lookup:"
+						}), QUICK_SEARCH_TERMS.map((term) => {
+							const active = query.trim().toLowerCase() === term.toLowerCase();
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setQuery(active ? "" : term),
+								className: `min-h-[34px] px-3 py-1 rounded-full font-mono text-[11px] transition-colors whitespace-nowrap shrink-0 ${active ? "bg-md-primary text-md-on-primary font-semibold" : "bg-md-surface-container-low text-md-on-surface-variant hover:bg-md-surface-container hover:text-md-on-surface"}`,
+								children: term
+							}, term);
+						})]
+					})
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center justify-between gap-2",
@@ -52585,7 +52790,58 @@ function SyntaxView({ onTryInLab }) {
 					className: "lg:col-span-5 bg-md-card rounded-[24px] border border-md-outline-variant/50 overflow-hidden",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "divide-y divide-md-outline-variant/35 lg:max-h-[74vh] lg:overflow-y-auto",
-						children: groupedEntries.map((group) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						children: isFuzzySearching ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "sticky top-0 z-10 px-5 py-2 bg-md-surface-container-low/95 backdrop-blur-sm border-b border-md-outline-variant/30 flex items-center justify-between text-xs font-medium text-md-primary",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Best Matches" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-mono font-normal text-md-on-surface-variant tabular-nums",
+								children: filtered.length
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "divide-y divide-md-outline-variant/25",
+							children: filtered.map((entry) => {
+								const isSelected = activeEntry.id === entry.id;
+								const isSaved = savedIds.includes(entry.id);
+								const indices = matchIndicesMap.get(entry.id);
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: `flex items-center gap-2 pr-2 transition-colors ${isSelected ? "bg-md-secondary-container/70 text-md-on-secondary-container" : "hover:bg-md-surface-container-low text-md-on-surface"}`,
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => handleSelectEntry(entry.id, true),
+											"aria-current": isSelected ? "true" : void 0,
+											className: "flex-1 min-w-0 text-left px-5 py-3.5 min-h-[64px] space-y-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-between gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-mono text-sm font-semibold truncate",
+													children: highlightByIndices(entry.headword, indices?.headword ?? [])
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[11px] text-md-on-surface-variant shrink-0",
+													children: entry.partOfSpeech
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-xs text-md-on-surface-variant line-clamp-1",
+												children: highlightByIndices(entry.title, indices?.title ?? [])
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => toggleSaved(entry.id),
+											"aria-label": isSaved ? `Unsave ${entry.headword}` : `Save ${entry.headword}`,
+											className: "m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:text-md-primary hover:bg-md-surface-container transition-colors shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: `w-4 h-4 ${isSaved ? "fill-current text-md-primary" : ""}` })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => handleSelectEntry(entry.id, true),
+											"aria-label": `Open ${entry.headword}`,
+											className: "lg:hidden m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full text-md-on-surface-variant shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })
+										})
+									]
+								}, entry.id);
+							})
+						})] }) : groupedEntries.map((group) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "sticky top-0 z-10 px-5 py-2 bg-md-surface-container-low/95 backdrop-blur-sm border-b border-md-outline-variant/30 flex items-center justify-between text-xs font-mono font-bold text-md-primary",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: group.letter === "#" ? "# Symbols" : group.letter }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-[11px] font-normal text-md-on-surface-variant tabular-nums",
@@ -52608,14 +52864,14 @@ function SyntaxView({ onTryInLab }) {
 												className: "flex items-center justify-between gap-2",
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 													className: "font-mono text-sm font-semibold truncate",
-													children: highlightMatch(entry.headword, searchTokens)
+													children: entry.headword
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 													className: "text-[11px] text-md-on-surface-variant shrink-0",
 													children: entry.partOfSpeech
 												})]
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 												className: "text-xs text-md-on-surface-variant line-clamp-1",
-												children: highlightMatch(entry.summary, searchTokens)
+												children: entry.summary
 											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {

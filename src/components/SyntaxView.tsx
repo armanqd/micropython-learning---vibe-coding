@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { SYNTAX_LIBRARY } from '../data/syntaxLibrary';
+import { fuzzySearchSyntaxLibrary, type FuzzyMatchResult } from '../utils/fuzzySearch';
 import {
   createInitialEsp32State,
   createInitialHardwareInputs,
@@ -85,6 +86,33 @@ function highlightMatch(text: string, tokens: string[]) {
       </mark>
     ) : (
       part
+    )
+  );
+}
+
+function highlightByIndices(text: string, indices: number[]) {
+  if (!indices || indices.length === 0) return text;
+  const idxSet = new Set(indices);
+  const segments: Array<{ text: string; hit: boolean }> = [];
+  for (let i = 0; i < text.length; i++) {
+    const hit = idxSet.has(i);
+    const last = segments[segments.length - 1];
+    if (last && last.hit === hit) {
+      last.text += text[i];
+    } else {
+      segments.push({ text: text[i], hit });
+    }
+  }
+  return segments.map((seg, idx) =>
+    seg.hit ? (
+      <mark
+        key={idx}
+        className="bg-md-primary-container text-md-on-primary-container rounded px-0.5 font-semibold"
+      >
+        {seg.text}
+      </mark>
+    ) : (
+      seg.text
     )
   );
 }
@@ -175,29 +203,32 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
     [query]
   );
 
-  const filtered = useMemo(() => {
+  const preFiltered = useMemo(() => {
     return sortedLibrary.filter((entry) => {
       if (category !== 'All' && entry.category !== category) return false;
       if (onlySaved && !savedIds.includes(entry.id)) return false;
       if (letterFilter !== 'All' && getBucketLetter(entry.headword) !== letterFilter) return false;
-      if (searchTokens.length === 0) return true;
-      const haystack = [
-        entry.headword,
-        entry.partOfSpeech,
-        entry.title,
-        entry.category,
-        entry.signature,
-        entry.summary,
-        entry.pythonDiff ?? '',
-        entry.code,
-        ...entry.notes,
-        ...(entry.params?.map((p) => `${p.name} ${p.meaning}`) ?? []),
-      ]
-        .join('\n')
-        .toLowerCase();
-      return searchTokens.every((token) => haystack.includes(token));
+      return true;
     });
-  }, [sortedLibrary, category, onlySaved, savedIds, letterFilter, searchTokens]);
+  }, [sortedLibrary, category, onlySaved, savedIds, letterFilter]);
+
+  const fuzzyResults = useMemo<FuzzyMatchResult[]>(() => {
+    return fuzzySearchSyntaxLibrary(preFiltered, query);
+  }, [preFiltered, query]);
+
+  const filtered = useMemo(() => fuzzyResults.map((r) => r.entry), [fuzzyResults]);
+  const isFuzzySearching = searchTokens.length > 0;
+
+  const matchIndicesMap = useMemo(() => {
+    const map = new Map<string, { headword: number[]; title: number[] }>();
+    for (const res of fuzzyResults) {
+      map.set(res.entry.id, {
+        headword: res.headwordMatchIndices,
+        title: res.titleMatchIndices,
+      });
+    }
+    return map;
+  }, [fuzzyResults]);
 
   const groupedEntries = useMemo(() => {
     const groups: Array<{ letter: string; items: SyntaxEntry[] }> = [];
@@ -212,6 +243,13 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
     }
     return groups;
   }, [filtered]);
+
+  // When typing a fuzzy query, automatically preview the highest-ranked match if the current selection fell out
+  useEffect(() => {
+    if (isFuzzySearching && filtered.length > 0 && !filtered.some((e) => e.id === selectedId)) {
+      setSelectedId(filtered[0].id);
+    }
+  }, [isFuzzySearching, filtered, selectedId]);
 
   const activeEntry = useMemo(
     () =>
@@ -350,10 +388,20 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
               <span>{entry.category}</span>
             </div>
             <h2 className="font-mono text-xl sm:text-2xl font-bold text-md-on-surface break-words">
-              {highlightMatch(entry.headword, searchTokens)}
+              {isFuzzySearching
+                ? highlightByIndices(
+                    entry.headword,
+                    matchIndicesMap.get(entry.id)?.headword ?? []
+                  )
+                : entry.headword}
             </h2>
             <p className="text-sm font-medium text-md-on-surface-variant">
-              {highlightMatch(entry.title, searchTokens)}
+              {isFuzzySearching
+                ? highlightByIndices(
+                    entry.title,
+                    matchIndicesMap.get(entry.id)?.title ?? []
+                  )
+                : entry.title}
             </p>
           </div>
 
@@ -555,9 +603,9 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
-      {/* Header & Material 3 Search Bar */}
+      {/* Top Header & Prominent Fuzzy-Search Input Bar */}
       <div className="space-y-4 pb-5 border-b border-md-outline-variant/50">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2 text-xs font-medium text-md-on-surface-variant">
               <span>Syntax Dictionary</span>
@@ -573,51 +621,80 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 w-full lg:w-auto">
-            {/* Search Bar */}
-            <div className="relative flex-1 lg:w-[24rem]">
-              <Search className="w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                ref={searchInputRef}
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Look up print, if, for, Pin, PWM, list..."
-                aria-label="Search the MicroPython syntax dictionary"
-                className="w-full min-h-[46px] pl-11 pr-14 py-2 text-sm bg-md-surface-container-high rounded-full text-md-on-surface placeholder:text-md-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-md-primary"
-              />
-              {query ? (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  aria-label="Clear search query"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[38px] min-h-[38px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-highest hover:text-md-on-surface transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              ) : (
-                <kbd className="hidden sm:inline-flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[10px] font-mono text-md-on-surface-variant bg-md-card rounded-md pointer-events-none">
-                  /
-                </kbd>
-              )}
-            </div>
+          {/* Bookmarks Filter Toggle */}
+          <button
+            type="button"
+            onClick={() => setOnlySaved((v) => !v)}
+            aria-pressed={onlySaved}
+            title={onlySaved ? 'Showing bookmarked entries' : 'Show bookmarked entries'}
+            className={`m3-pressable self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              onlySaved
+                ? 'bg-md-primary text-md-on-primary'
+                : 'bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high'
+            }`}
+          >
+            <Bookmark className={`w-4 h-4 ${onlySaved ? 'fill-current' : ''}`} />
+            <span className="tabular-nums">Saved ({savedIds.length})</span>
+          </button>
+        </div>
 
-            {/* Bookmarks Filter Toggle */}
+        {/* Dedicated Top Fuzzy-Search Input Field */}
+        <div className="relative w-full">
+          <Search className="w-4 h-4 text-md-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            ref={searchInputRef}
+            type="text"
+            inputMode="search"
+            role="searchbox"
+            value={query}
+            onChange={(e) => {
+              const nextVal = e.target.value;
+              setQuery(nextVal);
+              if (nextVal.trim()) {
+                const top = fuzzySearchSyntaxLibrary(preFiltered, nextVal)[0];
+                if (top) setSelectedId(top.entry.id);
+              }
+            }}
+            onKeyDown={(e) => {
+              if (filtered.length === 0) return;
+              const curIdx = filtered.findIndex((item) => item.id === activeEntry.id);
+              if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                const next = filtered[(curIdx + 1) % filtered.length];
+                if (next) setSelectedId(next.id);
+              } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                const prev = filtered[(curIdx - 1 + filtered.length) % filtered.length];
+                if (prev) setSelectedId(prev.id);
+              } else if (e.key === 'Enter' && filtered[0]) {
+                e.preventDefault();
+                const target = filtered.find((item) => item.id === activeEntry.id) ?? filtered[0];
+                handleSelectEntry(target.id, window.innerWidth < 1024);
+              } else if (e.key === 'Escape' && query) {
+                setQuery('');
+              }
+            }}
+            placeholder="Fuzzy search MicroPython functions, modules, or keywords (e.g. Pin, tkms, machne, PWM)..."
+            aria-label="Fuzzy search MicroPython functions and modules"
+            className="w-full min-h-[48px] pl-11 pr-20 py-2.5 text-sm bg-md-surface-container-high rounded-full text-md-on-surface placeholder:text-md-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-md-primary"
+          />
+          {query ? (
             <button
               type="button"
-              onClick={() => setOnlySaved((v) => !v)}
-              aria-pressed={onlySaved}
-              title={onlySaved ? 'Showing bookmarked entries' : 'Show bookmarked entries'}
-              className={`m3-pressable inline-flex items-center gap-1.5 min-h-[46px] px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                onlySaved
-                  ? 'bg-md-primary text-md-on-primary'
-                  : 'bg-md-surface-container text-md-on-surface hover:bg-md-surface-container-high'
-              }`}
+              onClick={() => {
+                setQuery('');
+                searchInputRef.current?.focus();
+              }}
+              aria-label="Clear fuzzy search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-md-on-surface-variant hover:bg-md-surface-container-highest hover:text-md-on-surface transition-colors"
             >
-              <Bookmark className={`w-4 h-4 ${onlySaved ? 'fill-current' : ''}`} />
-              <span className="tabular-nums">Saved ({savedIds.length})</span>
+              <X className="w-4 h-4" />
             </button>
-          </div>
+          ) : (
+            <kbd className="hidden sm:inline-flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[10px] font-mono text-md-on-surface-variant bg-md-card rounded-md pointer-events-none">
+              /
+            </kbd>
+          )}
         </div>
 
         {/* Quick Lookup Words */}
@@ -727,25 +804,25 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Left Column: Alphabetical Dictionary Word List */}
+          {/* Left Column: Best Matches (when fuzzy searching) or Alphabetical Dictionary Index */}
           <section
             aria-label="Dictionary index"
             className="lg:col-span-5 bg-md-card rounded-[24px] border border-md-outline-variant/50 overflow-hidden"
           >
             <div className="divide-y divide-md-outline-variant/35 lg:max-h-[74vh] lg:overflow-y-auto">
-              {groupedEntries.map((group) => (
-                <div key={group.letter}>
-                  <div className="sticky top-0 z-10 px-5 py-2 bg-md-surface-container-low/95 backdrop-blur-sm border-b border-md-outline-variant/30 flex items-center justify-between text-xs font-mono font-bold text-md-primary">
-                    <span>{group.letter === '#' ? '# Symbols' : group.letter}</span>
-                    <span className="text-[11px] font-normal text-md-on-surface-variant tabular-nums">
-                      {group.items.length}
+              {isFuzzySearching ? (
+                <div>
+                  <div className="sticky top-0 z-10 px-5 py-2 bg-md-surface-container-low/95 backdrop-blur-sm border-b border-md-outline-variant/30 flex items-center justify-between text-xs font-medium text-md-primary">
+                    <span>Best Matches</span>
+                    <span className="text-[11px] font-mono font-normal text-md-on-surface-variant tabular-nums">
+                      {filtered.length}
                     </span>
                   </div>
-
                   <div className="divide-y divide-md-outline-variant/25">
-                    {group.items.map((entry) => {
+                    {filtered.map((entry) => {
                       const isSelected = activeEntry.id === entry.id;
                       const isSaved = savedIds.includes(entry.id);
+                      const indices = matchIndicesMap.get(entry.id);
                       return (
                         <div
                           key={entry.id}
@@ -763,14 +840,14 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span className="font-mono text-sm font-semibold truncate">
-                                {highlightMatch(entry.headword, searchTokens)}
+                                {highlightByIndices(entry.headword, indices?.headword ?? [])}
                               </span>
                               <span className="text-[11px] text-md-on-surface-variant shrink-0">
                                 {entry.partOfSpeech}
                               </span>
                             </div>
                             <p className="text-xs text-md-on-surface-variant line-clamp-1">
-                              {highlightMatch(entry.summary, searchTokens)}
+                              {highlightByIndices(entry.title, indices?.title ?? [])}
                             </p>
                           </button>
 
@@ -796,7 +873,72 @@ export function SyntaxView({ onTryInLab }: SyntaxViewProps) {
                     })}
                   </div>
                 </div>
-              ))}
+              ) : (
+                groupedEntries.map((group) => (
+                  <div key={group.letter}>
+                    <div className="sticky top-0 z-10 px-5 py-2 bg-md-surface-container-low/95 backdrop-blur-sm border-b border-md-outline-variant/30 flex items-center justify-between text-xs font-mono font-bold text-md-primary">
+                      <span>{group.letter === '#' ? '# Symbols' : group.letter}</span>
+                      <span className="text-[11px] font-normal text-md-on-surface-variant tabular-nums">
+                        {group.items.length}
+                      </span>
+                    </div>
+
+                    <div className="divide-y divide-md-outline-variant/25">
+                      {group.items.map((entry) => {
+                        const isSelected = activeEntry.id === entry.id;
+                        const isSaved = savedIds.includes(entry.id);
+                        return (
+                          <div
+                            key={entry.id}
+                            className={`flex items-center gap-2 pr-2 transition-colors ${
+                              isSelected
+                                ? 'bg-md-secondary-container/70 text-md-on-secondary-container'
+                                : 'hover:bg-md-surface-container-low text-md-on-surface'
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => handleSelectEntry(entry.id, true)}
+                              aria-current={isSelected ? 'true' : undefined}
+                              className="flex-1 min-w-0 text-left px-5 py-3.5 min-h-[64px] space-y-0.5"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono text-sm font-semibold truncate">
+                                  {entry.headword}
+                                </span>
+                                <span className="text-[11px] text-md-on-surface-variant shrink-0">
+                                  {entry.partOfSpeech}
+                                </span>
+                              </div>
+                              <p className="text-xs text-md-on-surface-variant line-clamp-1">
+                                {entry.summary}
+                              </p>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => toggleSaved(entry.id)}
+                              aria-label={isSaved ? `Unsave ${entry.headword}` : `Save ${entry.headword}`}
+                              className="m3-pressable inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-md-on-surface-variant hover:text-md-primary hover:bg-md-surface-container transition-colors shrink-0"
+                            >
+                              <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current text-md-primary' : ''}`} />
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => handleSelectEntry(entry.id, true)}
+                              aria-label={`Open ${entry.headword}`}
+                              className="lg:hidden m3-pressable inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full text-md-on-surface-variant shrink-0"
+                            >
+                              <ChevronRight className="w-4 h-4" />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </section>
 
